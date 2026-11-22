@@ -27,3 +27,8 @@ Node 24, npm, TypeScript 5.9.3 (pinned: typescript-eslint does not support TS 7)
 - Before ending a session: `PROJECT_STATE.md` must say exactly what is done, in progress, and next.
 - Report test results exactly as run. Never write "passed" for something not executed.
 - Shell note: Git Bash on Windows. Very large heredocs can fail to parse; use the Write tool for big files. A failing command in an `&&` chain silently skips the rest.
+
+## Curriculum governance (do not skip)
+- The curriculum baseline is `content/inventory/*.json` (rendered to `docs/MASTER_CURRICULUM.md` with `npm run curriculum:doc`). Add or change a topic THERE first, regenerate, then write the lesson and attach it via `lessonIds`. Never add one-off lessons.
+- Nothing from the three spec files may be dropped silently. Descoping needs a `deferredReason` and the user's approval, and must appear in `docs/REQUIREMENTS_TRACEABILITY.md`.
+- Terminology: "Phase 0-8" = build phases; "Stage 0-23" = curriculum units; "Level 1-24" = original Master Brief levels. After each phase, report and wait for the user's go-ahead.

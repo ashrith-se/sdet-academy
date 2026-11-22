@@ -9,6 +9,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "curriculum:doc": "tsx scripts/gen-curriculum-doc.ts",
     "lint": "eslint src tests",
     "test": "vitest run",
     "dev:api": "tsx watch src/server/index.ts",

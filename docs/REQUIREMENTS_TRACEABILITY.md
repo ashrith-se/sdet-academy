@@ -1,51 +1,205 @@
-# Requirements Traceability
+# Requirements Traceability Matrix
 
-Status values: **Implemented and verified** · Implemented but not verified · Content only · Placeholder · Deferred (reason) · Not implemented.
-Update after each phase. "Implemented" means real functionality, not a nav link. Source documents: MB = Master Brief, EX = Expansion, EP = Execution Prompt.
+Source documents: **MB** = Master Brief, **EX** = Expansion, **EP** = Execution Prompt. Section numbers refer to those files.
+Status values (EX §37): **Implemented and verified** · **Implemented but not verified** · **Content only** · **Placeholder** · **Deferred** (reason) · **Not implemented**.
+"Verified" means I ran it and the result is in `docs/TEST_STATUS.md`. A navigation link or an empty page is never "implemented".
 
-## Core platform (MB 0.3 Definition of Done)
-| # | Requirement | Status | Notes / phase |
+**Baseline rule:** the curriculum baseline is `content/inventory/*.json`, rendered to `docs/MASTER_CURRICULUM.md` (`npm run curriculum:doc`). `tests/content/inventory.test.ts` fails if a stage 0-23, an original Level 1-24, a skill, a project, a graduation item or a lesson is dropped or detached. New topics are added to the inventory first, never as a one-off lesson. Curriculum rows here are one per stage and per original level; the topic-level rows live in the inventory.
+
+_Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase 1)._
+
+## A. Definition of Done (MB §0.3)
+| ID | Requirement | Status | Notes |
 |---|---|---|---|
-| 1 | Open the local app | Not implemented | UI agent building (Phase 1) |
-| 2 | Choose JS or TS path | Not implemented | UI agent (Phase 1) |
-| 3-4 | Open a lesson, read explanation | Content only | 1 lesson written (`locators-login`); not served/verified |
-| 5 | Edit starter code in an editor | Not implemented | UI agent (Phase 1) |
-| 6-7 | Run real Playwright vs local app, see real result | Implemented but not verified | Spike verified; runner by Runtime agent, unverified |
-| 8-9 | Guided exercise and independent challenge | Content only | 3 exercises written, not yet run through the runner |
-| 10-11 | Progress saved and survives refresh | Not implemented | Persistence agent (Phase 1) |
-| 12 | End-to-end mini-project | Not implemented | Phase 6 |
+| A1 | Open the local app | Implemented and verified | e2e journey opens the served UI |
+| A2 | Select JS or TS path | Implemented and verified | language selector in the UI; e2e uses it |
+| A3-A4 | Open a lesson, read a concise explanation | Implemented and verified | 1 lesson (`locators-login`) |
+| A5 | Edit starter code in an editor | Implemented and verified | CodeMirror 6, e2e |
+| A6-A7 | Run real Playwright vs the local app; see real result and error output | Implemented and verified | runner tests + e2e; result from exit code |
+| A8-A9 | Guided exercise and independent challenge | Implemented and verified (1 lesson only) | content-integrity test runs solution/starter/mutants |
+| A10-A11 | Progress saved; survives refresh | Implemented and verified | e2e reload test; restart persistence covered by persistence tests |
+| A12 | Complete at least one end-to-end mini-project | Not implemented | topic `s12-mini-project-login-account`; **proposed for Phase 3** (BUILD_PLAN had Phase 6): needs your decision |
 
-## Safety / quality (MB 7.2, 11; EP 9)
+## B. Product principles and MVP features (MB §1.2, §2.1, §3, §5)
+| ID | Requirement | Status | Notes |
+|---|---|---|---|
+| B1 | Hands-on first; real execution; no fabricated results | Implemented and verified | runner is the only source of pass/fail |
+| B2 | JS and TS both first-class | Partial | both tracks run for the one lesson; Stages 2/3 content not yet written (Phase 2) |
+| B3 | Debugging is core | Partial | 1 debug exercise; catalogue of 8 defect types planned (`s14-flaky-diagnosis`, Phase 3) |
+| B4 | Hints reduce as skills improve; hint usage tracked | Implemented but not verified | hint button and `hintsUsed` stored with attempts; "progressive independence" logic not built |
+| B5 | Solutions hidden until requested or attempt policy | Implemented but not verified | reveal event recorded; policy not tested |
+| B6 | Dashboard (continue, path, progress, recent attempts, mastered/needs practice, current project, suggested next, local-only status) | Partial | dashboard exists; "current project" absent because no projects exist |
+| B7 | Academy: levels/topics, prerequisites, JS/TS selection, completion, exercise status, search/filter, continue | Partial | section pages with search/filter exist; real curriculum is 1 lesson |
+| B8 | Practice Lab: editor, language, starter, reset, run, output, instructions, hints, validation feedback | Implemented and verified (core) | e2e covers edit/run/result; "browser preview" is NOT provided and the UI must not claim it |
+| B9 | Debugging Lab: broken scenario, evidence, hints, fix-and-rerun, root-cause explanation, independent vs hinted tracking | Partial | 1 debug exercise; root-cause reveal and a dedicated lab are Phase 3 |
+| B10 | Projects: brief, requirements, milestones, tasks, starter workspace, automated checks, review checklist | Not implemented | Phase 6 (mini-project proposed Phase 3) |
+| B11 | Knowledge Library: quick references, locator guide, assertion guide, CLI cheat sheet, common errors, framework patterns, interview notes, searchable | Placeholder | **Gap found by audit**: BUILD_PLAN had no phase for it. Now: each content phase contributes entries; searchable library UI built in Phase 7 |
+| B12 | Learning modes: Learn, Practice, Challenge, Debug, Project, Interview | Partial | guided/debug/challenge exist; Project and Interview modes later |
+| B13 | Hands-on balance 60-70% practical | Not implemented | design target; reviewed per phase |
+| B14 | Lesson workflow (10 steps) and EX §31 16-section template | Partial | `locators-login` follows it; template enforced by a lint test is **not yet written** (Phase 2 task) |
+| B15 | Beginner teaching rules (acronyms, expected output, common errors, small examples, analogies per EP §4) | Not implemented | applies to all Phase 2 content |
+
+## C. AI features (MB §6; excluded from MVP by EX §35)
+| ID | Requirement | Status |
+|---|---|---|
+| C1-C8 | AI Tutor, Code Mentor, Test Healer, Tutorial Generator, Exercise Generator, Interview Coach, Gap Analyzer, Bug Simulator | Deferred: intentionally excluded (EX §35). Non-AI equivalents are in scope: authored defect catalogue (`s14-flaky-diagnosis`) replaces the Bug Simulator; revision queue replaces the Gap Analyzer |
+| C9 | Provider abstraction (`NullProvider`), app works with no key | Not implemented | optional; nothing depends on AI. Label "Coming later" if surfaced |
+
+## D. Architecture, safety and privacy (MB §7, §11; EX §2; EP §6, §9)
+| ID | Requirement | Status | Evidence |
+|---|---|---|---|
+| D1 | Execution in a local Node/Playwright child process, not in the browser | Implemented and verified | runner tests |
+| D2 | Loopback-only (127.0.0.1) | Implemented and verified | netstat during/after e2e: only 127.0.0.1 |
+| D3 | Fixed allowlisted commands, exercise-ID validation, no shell, argument arrays | Implemented and verified | runner tests, invalid-ID API test |
+| D4 | Timeout, output cap, controlled cwd, sanitised env (no secrets), cleanup, kill tree | Implemented and verified | runner tests (hang, spam, env-dump fixtures); `.runtime/ws` empty after runs |
+| D5 | One run at a time (409) | Implemented and verified | runner tests |
+| D6 | Learner code cannot modify app source; no host fs access from the UI | Implemented but not verified | design only; needs a dedicated test in Phase 8 |
+| D7 | Document residual risk (not a hostile-code sandbox) | Not implemented | `docs/SECURITY.md` (Phase 8) |
+| D8 | No telemetry, no external calls, no AI | Implemented (none added) | re-verify in Phase 8 |
+| D9 | Offline operation after approved setup | Implemented but not verified | verify in Phase 8 |
+| D10 | Reset local progress with confirmation | Implemented and verified | e2e: reset requires confirmation |
+| D11 | Backup export/import of progress | Implemented but not verified | routes exist; round-trip test needed |
+| D12 | Never reset learner data; append-only migrations | Implemented and verified | persistence tests (v1-v3) |
+| D13 | Synthetic data only; no organization data | Implemented | practice app uses fake data |
+| D14 | Respect device security limits; no installs without approval | Implemented | pinned versions; Cucumber/axe/Allure deferred pending approval |
+| D15 | Disable Run and say why if execution is unavailable | Implemented but not verified | UI path exists; unavailable-runtime case not tested |
+| D16 | Execution: TS strictness shown separately (`tsc --noEmit --strict`) | Not implemented | planned in BUILD_PLAN; needed for the TS track in Phase 2 |
+| D17 | Practice app with mutants for behavioural validation | Implemented and verified | 5 mutants; content-integrity test |
+
+## E. UX (MB §8)
+| ID | Requirement | Status |
+|---|---|---|
+| E1 | Professional design system, desktop-first, light/dark theme | Implemented but not verified (theme toggle exists; no visual review done) |
+| E2 | Loading/empty/error/success states; no do-nothing buttons; no fabricated charts | Implemented but not verified (manual browser smoke test not run) |
+| E3 | Accessible controls and keyboard navigation | Not implemented as verified (no a11y test run on the academy UI) |
+| E4 | "Coming later" for unfinished sections | Implemented and verified for section pages without lessons (visible in `SectionPage`) |
+
+## F. Navigation (EX §3): 17 sections
+| Section | Status |
+|---|---|
+| Dashboard | Implemented but not verified |
+| Getting Started, Programming Foundations, Web Foundations, Testing & SDET Foundations | Placeholder ("Coming later"): Phase 2 |
+| Playwright Academy | Partial: 1 lesson |
+| Interactive Elements Lab | Placeholder: Phase 4 |
+| API Testing Academy, Network Mocking Lab | Placeholder: Phase 4 |
+| Framework Engineering, Debugging & Reliability Lab | Placeholder: Phase 3 |
+| CI/CD & Reporting | Placeholder: Phase 3 (reporting) and Phase 6 (CI/CD) |
+| Projects & Capstone | Placeholder: Phase 6 |
+| Interview Centre | Placeholder: Phase 7 |
+| Skill Mastery | Partial: page and engine exist; 11 of 51 skills defined |
+| Knowledge Library | Placeholder: Phase 7 (content accrues from Phase 2) |
+| Settings | Implemented but not verified |
+
+## G. Skill Mastery (EX §30; MB §9; EP §7)
+| ID | Requirement | Status | Notes |
+|---|---|---|---|
+| G1 | Six states; no mastery from views or one quiz | Implemented and verified | mastery engine tests |
+| G2 | JS and TS evidence kept separate | Implemented and verified (engine) | keyed by (skill, language) |
+| G3 | 37 listed skills + one per UI category | Content only | full registry (51 entries incl. 6 added by the audit: database-sql, bdd-cucumber, pw-library, enterprise-standards, test-data-management, visual-regression-i18n) now in `content/inventory/skills.json`; `content/skills.json` still has 11 and the engine reads that one. **Reconciling the two is a Phase 5 task** |
+| G4 | Evidence stored per skill (attempts, challenge, debug, assessment, project, last practice, notes) | Implemented but not verified | partial in store; assessment/project evidence not yet produced |
+| G5 | Tracker views: readiness, JS vs TS, UI matrix, API/network, framework/debug/project, interview, revision, stale | Partial | basic page; full views Phase 5 |
+| G6 | Explain score calculation; no "objective competence" claim | Not implemented | Phase 5 |
+| G7 | Revision flags, stale suggestions, fresh-challenge re-tests, no automatic erase | Partial | revision flags in engine; fresh re-test content later |
+| G8 | Export/backup, versioned migrations | Implemented but not verified | see D11 |
+| G9 | Graduation evidence (MB §9.1, 12 items) | Not implemented | tracked in `assessments.json`: phases 2-7 |
+
+## H. Stages 0-23 (EX §4-27). Topic-level detail: `docs/MASTER_CURRICULUM.md`
+| Stage | Topic(s) | Build phase | Status |
+|---|---|---|---|
+| 0 | Computer, OS, terminal, web basics, devtools (5 topics) | 2 | Not implemented |
+| 1 | Node.js, npm, practice project, JSON, debugging basics (5) | 2 | Not implemented |
+| 2 | JavaScript (12 topics, async emphasis) | 2 | Not implemented |
+| 3 | TypeScript (9 topics, independent track) | 2 | Not implemented |
+| 4 | HTML/CSS/DOM/browser (7) | 2 | Not implemented |
+| 5 | Testing, test design, defects, Git (8) | 2 | Not implemented |
+| 6 | Playwright fundamentals/setup (4) | 3 | Not implemented |
+| 7 | Locators, actions, assertions, sync (7) | 3 | Partial: `locators-login` lesson built (hands-on) |
+| 8 | Interactive Elements Lab (12) | 4 | Not implemented |
+| 9 | Contexts, auth, state (5) | 3 | Not implemented |
+| 10 | Runner, config, execution (3) | 3 | Not implemented |
+| 11 | Fixtures (2) | 3 | Not implemented |
+| 12 | POM and framework (4 + BDD + mini-project) | 3 (BDD 6) | Not implemented; BDD deferred (needs approved dependency) |
+| 13 | Test data, environments, database/SQL (4) | 3 | Not implemented |
+| 14 | Debugging, diagnostics, flaky (4) | 3 | Not implemented |
+| 15 | Reporting and metrics (2) | 3 | Not implemented |
+| 16 | CI/CD and YAML (4) | 6 | Not implemented |
+| 17 | Playwright Library and adjacent tools (2) | 3 | Not implemented. **Conflict resolved:** the previous traceability said Phase 6, BUILD_PLAN said Phase 3; Phase 3 is used |
+| 18 | API Testing Academy (7) | 4 | Not implemented |
+| 19 | Network Mocking Lab (6) | 4 | Not implemented |
+| 20 | Test strategy, enterprise standards, E2E strategy (3) | 6 | Not implemented |
+| 21 | Accessibility, compatibility/i18n/visual, security (3) | 6 | Not implemented |
+| 22 | Performance and reliability (1) | 6 | Not implemented |
+| 23 | Professional communication (1) | 6 | Not implemented |
+
+## I. Original Levels 1-24 (MB §4): all preserved via `legacyLevels`
+| Level | Where it lives | Status |
+|---|---|---|
+| 1 | Stages 0, 1, 5 | Not implemented |
+| 2 | Stage 2 | Not implemented |
+| 3 | Stage 3 | Not implemented |
+| 4 | Stages 0, 4 | Not implemented |
+| 5 | Stage 6 | Not implemented |
+| 6 | Stage 7 (+ tables in Stage 8) | Partial: 1 lesson |
+| 7 | Stage 7 and Stage 8 | Not implemented |
+| 8 | Stage 7 | Not implemented |
+| 9 | Stages 8, 9 | Not implemented |
+| 10 | Stage 9 (+ API auth in Stage 18) | Not implemented |
+| 11 | Stage 19 | Not implemented |
+| 12 | Stages 10, 11 | Not implemented |
+| 13 | Stage 18 | Not implemented |
+| 14 | Stages 14, 15 | Not implemented |
+| 15 | Stages 12, 13 | Not implemented |
+| 16 | Stages 5, 13 | Not implemented |
+| 17 | Stage 13 (`s13-database-sql`) | Not implemented. **Gap found by audit: was in no phase** |
+| 18 | Stage 16 | Not implemented |
+| 19 | Stages 5, 9, 19, 20, 21, 22 | Not implemented. **Gap found by audit: visual regression, i18n, WebSockets, multi-user were unplanned** |
+| 20 | Stages 12, 15, 20, 23 | Not implemented |
+| 21 | Projects 3, 6, 7, 8, 9 (+ mini-project) | Not implemented |
+| 22 | Stage 12 (`s12-bdd-cucumber`) | Deferred: needs approved dependency; content depth until then |
+| 23 | Stage 17 | Not implemented |
+| 24 | Interview Centre, Stage 23 | Not implemented: Phase 7 |
+
+## J. Projects (EX §28; MB Level 21)
+| # | Project | MB project | Phase | Status |
+|---|---|---|---|---|
+| 1 | Web fundamentals playground | - | 2 | Not implemented (practice app has login + shop only) |
+| 2 | Interactive Elements application | - | 4 | Not implemented |
+| 3 | E-commerce UI automation | 1 | 6 | Not implemented (shop pages exist as a base) |
+| 4 | API testing | - | 4 | Not implemented |
+| 5 | Network mocking | - | 4 | Not implemented |
+| 6 | Banking-style workflow | 2 | 6 | Not implemented |
+| 7 | CRM | 3 | 6 | Not implemented |
+| 8 | Insurance-style workflow | 5 | 6 | Not implemented |
+| 9 | Enterprise Playwright framework | 4 | 6 | Not implemented |
+| 10 | SDET capstone | - | 6 | Not implemented |
+
+## K. Interview Centre (EX §29; MB L24) and assessments
 | Requirement | Status |
 |---|---|
-| Loopback-only binding | Practice app: verified by test; API server and runner: not yet verified |
-| shell:false, argument arrays, sanitised env, timeout, output cap, cleanup | Implemented but not verified (Runtime agent) |
-| No fake results; unavailable execution disables Run | Implemented but not verified |
-| No telemetry / cloud / AI dependency | Implemented (none added); re-verify in Phase 8 |
-| docs/SECURITY.md, KNOWN_LIMITATIONS.md, NEXT_PHASES.md, README.md | Not implemented (Phase 8) |
+| Questions for 15 areas across 4 bands (junior, intermediate, senior, lead) | Not implemented: Phase 7 |
+| Competency shown per question; attempt before reveal; why wrong approaches fail; tracking; new questions for weak areas | Not implemented: Phase 7 |
+| Coding/debug rounds reuse the runner; timed mock interviews (>= 3 for graduation) | Not implemented: Phase 7 |
+| 13 readiness gates shown honestly; no job guarantee | Not implemented: Phase 7 |
 
-## Curriculum (EX 4-27, MB 4)
-| Area | Status |
+## L. Documentation and final report (MB §12; EX §34, §37; EP §13)
+| Item | Status |
 |---|---|
-| Stage 0 Computer/terminal, Stage 1 Node/npm | Not implemented (Phase 2) |
-| Stage 2 JavaScript, Stage 3 TypeScript (separate tracks) | Not implemented (Phase 2) |
-| Stage 4 HTML/CSS/DOM/browser, Stage 5 Testing/SDET fundamentals, Git | Not implemented (Phase 2) |
-| Stage 6-7 Playwright setup, locators, actions, assertions | Partial: one locators lesson (content only, unverified) |
-| Stage 9-15 contexts/auth, runner, fixtures, POM, test data, debugging, reporting | Not implemented (Phase 3) |
-| Stage 8 Interactive Elements Lab (all categories) | Not implemented (Phase 4) |
-| Stage 18 API Testing Academy | Not implemented (Phase 4) |
-| Stage 19 Network Mocking Lab | Not implemented (Phase 4) |
-| Stage 16-17, 20-23 CI/CD, Library, SDET strategy, a11y/security/perf, communication | Not implemented (Phase 6) |
-| Original Levels 1-24 preserved via `legacyLevel` mapping | Not implemented; only Level 6 mapped so far |
-| Projects (10) | Not implemented (Phase 6) |
-| Interview Centre | Not implemented (Phase 7) |
+| `CLAUDE.md` | Implemented |
+| `docs/BUILD_PLAN.md`, `CONTRACTS.md`, `ARCHITECTURE_DECISIONS.md`, `PROJECT_STATE.md`, `TEST_STATUS.md` | Implemented |
+| `docs/MASTER_CURRICULUM.md` (generated, test-guarded) | Implemented and verified |
+| `docs/REQUIREMENTS_TRACEABILITY.md` | Implemented (this file) |
+| `README.md`, `docs/ARCHITECTURE.md`, `docs/CURRICULUM.md` (level mapping is in MASTER_CURRICULUM), `docs/SECURITY.md`, `docs/KNOWN_LIMITATIONS.md`, `docs/NEXT_PHASES.md`, `docs/TEST_REPORT.md` | Not implemented: Phase 8 |
+| Final implementation report (EX §34, 14 items) | Not implemented: Phase 8 |
 
-## Skill Mastery (EX 30)
-| Requirement | Status |
-|---|---|
-| Six states, evidence model, separate JS/TS | Implemented but not verified (Persistence agent) |
-| 37 skills + per-UI-category skills | Partial: 11 skills in `content/skills.json` (Phase 5) |
-| Tracker views, revision flags, export/import, migrations | Implemented but not verified (basic); full views Phase 5 |
-
-## Explicitly excluded
-AI Tutor / Code Mentor / Test Healer / generators (EX 35: excluded from this MVP). Only a future provider interface may exist.
+## M. Audit findings (omissions found against BUILD_PLAN, now in the baseline)
+1. **MB Level 17 (database/SQL) had no phase.** Added `s13-database-sql` (Phase 3) using local `node:sqlite`; PostgreSQL/MySQL stay conceptual (no installs). New skill `database-sql`.
+2. **MB Level 19 sub-items unplanned:** visual regression, i18n/l10n, WebSockets, multi-user workflows, network resilience, response-time assertions. Added to Stages 19, 20, 21, 22.
+3. **MB Level 22 (BDD) had no stage.** Placed in Stage 12 (`s12-bdd-cucumber`), content depth, deferred pending an approved dependency.
+4. **Stage 17 phase conflict** between BUILD_PLAN (Phase 3) and the old traceability (Phase 6): resolved to Phase 3.
+5. **Knowledge Library had no build phase.** Assigned (content from Phase 2, searchable UI Phase 7).
+6. **Definition-of-Done item 12 (mini-project)** was scheduled in Phase 6, the last content phase. Proposed Phase 3: awaiting your decision.
+7. **Skills:** the EX list of 37 omitted database, BDD, Library, enterprise standards, data-driven testing and visual/i18n. Six skills added. Skill registry not yet wired to the mastery engine (Phase 5).
+8. **Terminal, npm and Git lessons cannot run a real shell** (safety rule). Planned as scenario and output-interpretation exercises; limitation to be stated in `KNOWN_LIMITATIONS.md`.
+9. **TS track needs `tsc --strict` output** (D16) before Phase 2 TS content can validate type errors.
+10. **Lesson-template conformance** is a convention only; a content lint test is planned at the start of Phase 2.
+11. **Section ids** in the inventory had drifted from the UI's; now aligned and test-guarded.

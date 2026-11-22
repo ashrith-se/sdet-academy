@@ -134,3 +134,14 @@ Priority if time is tight follows Master Brief §10: execution and the learning 
 - `npm run test:e2e`: Playwright drives the academy UI through the learner journey (open lesson → edit → run → real result → fix broken test → challenge → refresh/restart → progress retained).
 - Manual smoke via the `run` skill, a `netstat` check that only 127.0.0.1 is bound, and a check for no orphan `node`/browser processes after timeouts.
 - Results are reported exactly as executed. Failures are listed, never hidden. Checkpoint commit after the phase passes.
+
+---
+
+## Amendment 2026-11-22: curriculum baseline (supersedes phase assignments above where they differ)
+After a completeness audit against all three specs, the full curriculum is now defined as data in `content/inventory/*.json` and rendered to `docs/MASTER_CURRICULUM.md` (122 topics, 51 skills, 10 projects). Changes to the phase plan:
+- **Phase 3** also covers: Stage 13 database/SQL (MB Level 17), Stage 15 reporting, Stage 17 Playwright Library (resolves the Phase 3 vs 6 conflict), Stage 14 authored defect catalogue (8 defects), and the **proposed** login/e-commerce mini-project (needs user approval; was Phase 6).
+- **Phase 4** also covers WebSockets/service worker/CORS (MB Level 19 parts) in the Network lab.
+- **Phase 6** also covers visual regression, i18n, multi-user E2E strategy, and BDD (content depth; Cucumber dependency deferred pending approval).
+- **Phase 7** also owns the searchable Knowledge Library UI; content for it accrues from Phase 2.
+- **Phase 2 start tasks:** add `tsc --strict` output to the runner for the TS track; add a lesson-template conformance test.
+Rule: add a topic to the inventory before writing any lesson for it. A lesson must attach to exactly one inventory topic (enforced by `tests/content/inventory.test.ts`).

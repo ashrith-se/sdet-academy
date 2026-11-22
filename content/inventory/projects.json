@@ -1,0 +1,22 @@
+[
+  {"id": "p01-web-fundamentals-playground", "n": 1, "title": "Web fundamentals playground", "phase": 2, "depthTarget": "hands-on", "mbProject": null,
+   "scope": "HTML pages, forms, links, buttons, lists, tables and locators", "sources": ["EX §28"], "topics": ["s04-inspect-and-choose-locators"]},
+  {"id": "p02-interactive-elements-app", "n": 2, "title": "Interactive Elements application", "phase": 4, "depthTarget": "hands-on", "mbProject": null,
+   "scope": "All dropdown, calendar, iframe, dialog, form, file, table, menu, shadow DOM and dynamic element categories", "sources": ["EX §28", "EX §12"], "topics": ["s08-popup-iframe-context-workflow"]},
+  {"id": "p03-ecommerce-ui", "n": 3, "title": "E-commerce UI automation", "phase": 6, "depthTarget": "hands-on", "mbProject": 1,
+   "scope": "Registration, login, search, filters, product, cart, checkout, address, order confirmation and history", "sources": ["EX §28", "MB L21"], "topics": ["s12-mini-project-login-account"]},
+  {"id": "p04-api-testing", "n": 4, "title": "API testing project", "phase": 4, "depthTarget": "hands-on", "mbProject": null,
+   "scope": "Authentication, CRUD, validation, negative tests, pagination, reusable helpers, cleanup", "sources": ["EX §28", "EX §22"], "topics": ["s18-api-projects"]},
+  {"id": "p05-network-mocking", "n": 5, "title": "Network mocking project", "phase": 4, "depthTarget": "hands-on", "mbProject": null,
+   "scope": "Success, empty, server errors, slow response, expired session, retry and failure simulation", "sources": ["EX §28", "EX §23"], "topics": ["s19-network-lab-apps"]},
+  {"id": "p06-banking-workflow", "n": 6, "title": "Banking-style synthetic workflow", "phase": 6, "depthTarget": "hands-on", "mbProject": 2,
+   "scope": "Fake accounts, login, roles, beneficiaries, simulated transfers, history, API/UI checks, audit-style display. Fake money only", "sources": ["EX §28", "MB L21"], "topics": ["s18-api-projects"], "note": "If time-boxed, mark depth honestly (content/outline) rather than hide"},
+  {"id": "p07-crm", "n": 7, "title": "CRM", "phase": 6, "depthTarget": "hands-on", "mbProject": 3,
+   "scope": "Customer CRUD, search, filters, pagination, roles, API/UI validation, data cleanup", "sources": ["EX §28", "MB L21"], "topics": ["s18-api-projects"]},
+  {"id": "p08-insurance-workflow", "n": 8, "title": "Insurance-style workflow", "phase": 6, "depthTarget": "hands-on", "mbProject": 5,
+   "scope": "Synthetic onboarding, policy details, dummy document upload, simulated claims, status tracking and audit history", "sources": ["EX §28", "MB L21"], "topics": ["s18-api-projects"]},
+  {"id": "p09-enterprise-framework", "n": 9, "title": "Enterprise Playwright framework", "phase": 6, "depthTarget": "hands-on", "mbProject": 4,
+   "scope": "JS and TS, config, environments, POM, components, fixtures, API helpers, factories, auth, logs, reporting, traces, parallelism, CI example, documentation", "sources": ["EX §28", "MB L21"], "topics": ["s12-framework-structure", "s16-github-actions-pipeline"]},
+  {"id": "p10-sdet-capstone", "n": 10, "title": "SDET capstone", "phase": 6, "depthTarget": "hands-on", "mbProject": null,
+   "scope": "Requirements analysis, risk/test strategy, UI/API tests, data setup/cleanup, network mocks, deliberate debugging, cross-browser/parallel execution, reporting, architecture explanation, limitations", "sources": ["EX §28", "MB §9.1"], "topics": ["s20-test-strategy", "s14-flaky-diagnosis"]}
+]

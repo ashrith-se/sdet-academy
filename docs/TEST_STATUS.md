@@ -21,6 +21,11 @@ Rule: only record results that were actually executed. Update after every run th
 | 2026-11-22 | `npx playwright test -c tests/e2e/playwright.config.ts` | 3 passed, 2.1 min (learner journey, invalid id rejected, reset needs confirmation) |
 | 2026-11-22 | netstat after runs: no LISTEN sockets, only 127.0.0.1 TIME_WAIT; `.runtime/ws` empty; no leftover node processes | OK |
 
+| 2026-11-22 | After baseline: `npx tsc --noEmit`, `npx eslint src tests scripts` | no errors |
+| 2026-11-22 | `npx vitest run tests/content/inventory.test.ts` | 5 passed (consistency, UI section ids, JS/TS tracks, governance terms, generated doc up to date) |
+| 2026-11-22 | Negative check: removed `s13-database-sql` and all Stage 19 topics in memory | `checkInventory` reported 8 problems (guard works) |
+| 2026-11-22 | Full `npx vitest run` and e2e were NOT re-run after the baseline commit (only added files; no runtime code changed) | not run |
+
 ## Not yet run (no result exists)
 (Earlier entries below this line are superseded by the Phase 1 results above, except: `npm start` production path and a manual browser smoke test have not been run.)
 - Unit/integration tests of runtime; the UI has never been opened in a browser against the live API. These were written by background agents that had not reported.
