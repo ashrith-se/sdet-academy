@@ -10,7 +10,7 @@ import {
   skillsNeedingPractice,
   suggestNext,
 } from '../progress.js';
-import { SECTIONS, sectionLabel } from '../sections.js';
+import { SECTIONS, navIdForLesson, sectionLabel } from '../sections.js';
 import { EngagementOverview } from '../components/Engagement.js';
 
 export function Dashboard() {
@@ -40,13 +40,15 @@ export function Dashboard() {
   const next = suggestNext(L, P, language);
   const cont = continueLearning(L, P, language);
   const sections = sectionProgress(L, P, language);
+  const byLang = { js: sectionProgress(L, P, 'js'), ts: sectionProgress(L, P, 'ts') };
+  const progressFor = (s: (typeof SECTIONS)[number]) => (s.language ? byLang[s.language] : sections).find((x) => x.section === (s.dataSection ?? s.id));
   const recent = recentAttempts(P);
   const title = (id: string) => L.find((l) => l.id === id)?.title;
   const lessonOfExercise = (ex: string) => L.find((l) => l.exerciseIds.includes(ex));
 
   return (
     <>
-      <PageHeader title="Dashboard" subtitle={`Your ${language === 'js' ? 'JavaScript' : 'TypeScript'} path, computed from your real evidence.`} />
+      <PageHeader title="Dashboard" subtitle={`Showing your ${language === 'js' ? 'JavaScript' : 'TypeScript'} path, computed from your real evidence. Open JS or TS Programming Foundation in the menu to switch.`} />
       {L.length === 0 ? (
         <Empty title="No lessons found">The curriculum is empty. Content is still being written.</Empty>
       ) : (
@@ -57,7 +59,7 @@ export function Dashboard() {
             {cont ? (
               <>
                 <p className="font-semibold">{cont.title}</p>
-                <p className="text-sm text-muted mb-3">{sectionLabel(cont.section)}</p>
+                <p className="text-sm text-muted mb-3">{sectionLabel(navIdForLesson(cont.section, cont.languages))}</p>
                 <Link className="btn btn-primary" to={`/lesson/${cont.id}`}>Resume lesson</Link>
               </>
             ) : (
@@ -70,7 +72,7 @@ export function Dashboard() {
               <>
                 <p className="font-semibold">{next.title}</p>
                 <p className="text-sm text-muted mb-3">
-                  {sectionLabel(next.section)} - about {next.minutes} min - prerequisites complete
+                  {sectionLabel(navIdForLesson(next.section, next.languages))} - about {next.minutes} min - prerequisites complete
                 </p>
                 <Link className="btn btn-primary" to={`/lesson/${next.id}`}>Start lesson</Link>
               </>
@@ -85,8 +87,8 @@ export function Dashboard() {
           <section className="card col-span-2" aria-labelledby="prog-h">
             <h2 id="prog-h" className="font-bold mb-3">Progress by section</h2>
             <ul className="grid grid-cols-2 gap-x-8 gap-y-3">
-              {SECTIONS.filter((s) => sections.some((p) => p.section === s.id)).map((s) => {
-                const p = sections.find((x) => x.section === s.id)!;
+              {SECTIONS.filter((s) => progressFor(s)).map((s) => {
+                const p = progressFor(s)!;
                 return (
                   <li key={s.id}>
                     <div className="flex justify-between text-sm mb-1">

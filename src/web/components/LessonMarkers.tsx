@@ -33,7 +33,7 @@ export function TryItCard({ exerciseId }: { exerciseId: string }) {
   if (!ctx.available) {
     return (
       <aside role="note" className="callout callout-interview" aria-label="Exercise not available on this path">
-        <p><span className="callout-label">Try it</span> The exercise "{exerciseId}" is not available on the {ctx.language.toUpperCase()} path. Switch language in the header to practise it.</p>
+        <p><span className="callout-label">Try it</span> The exercise "{exerciseId}" is not available on the {ctx.language.toUpperCase()} path. Switch to the other language path (Dashboard, or the tabs on the lesson) to practise it.</p>
       </aside>
     );
   }

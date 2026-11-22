@@ -78,45 +78,69 @@ test('quiz: answer every question, get explanations, final score recorded', asyn
   await expect(page.getByRole('status').filter({ hasText: quizTaker }).first()).toBeVisible({ timeout: 15_000 });
 });
 
-// ---- course layout: chapters, separate JS and TS courses, shared lessons on both paths ----
+// ---- course layout: JS and TS are separate sidebar entries, each a chaptered course ----
 const frag = (n: string) => JSON.parse(fs.readFileSync(path.resolve('content/curriculum.d', n), 'utf8')) as { lessons: { id: string; title: string }[] };
 const firstSharedTitle = frag('author-a.json').lessons[0]!.title;
+const sidebar = (page: Page) => page.getByRole('navigation', { name: 'Sections' });
 
-test('Programming Foundations has separate JavaScript and TypeScript tabs, each a chaptered course', async ({ page }) => {
-  await page.goto('/section/programming-foundations');
-  const tabs = page.getByRole('tablist', { name: 'Language course' });
-  await expect(tabs.getByRole('tab')).toHaveText(['JavaScript', 'TypeScript']);
+test('the sidebar has separate JS and TS Programming Foundation entries, in order, and no header language switch', async ({ page }) => {
+  await page.goto('/');
+  const links = await sidebar(page).getByRole('link').allInnerTexts();
+  const names = links.map((t) => t.trim());
+  expect(names.slice(0, 5)).toEqual(['Dashboard', 'Getting Started', 'JS Programming Foundation', 'TS Programming Foundation', 'Web Foundations']);
+  expect(names).not.toContain('Programming Foundations');
+  // the old header switch and any dashboard path box are gone
+  await expect(page.getByRole('radiogroup', { name: 'Learning path language' })).toHaveCount(0);
+  await expect(page.locator('header').getByRole('button', { name: /^(JavaScript|TypeScript)$/ })).toHaveCount(0);
+});
 
-  await tabs.getByRole('tab', { name: 'JavaScript' }).click();
-  await expect(tabs.getByRole('tab', { name: 'JavaScript' })).toHaveAttribute('aria-selected', 'true');
+test('JS Programming Foundation and TS Programming Foundation are separate chaptered courses', async ({ page }) => {
+  await page.goto('/');
+  await sidebar(page).getByRole('link', { name: 'JS Programming Foundation' }).click();
+  await expect(page.getByRole('heading', { name: 'JS Programming Foundation', level: 1 })).toBeVisible();
   await expect(page.getByRole('region', { name: /Course: JavaScript foundations/ })).toBeVisible();
   await expect(page.getByRole('region', { name: /Course: TypeScript foundations/ })).toHaveCount(0);
-  await expect(page.getByText(/^Chapter 1./).first()).toBeVisible();
+  await expect(page.getByText(/^Chapter 1\./).first()).toBeVisible();
 
-  await tabs.getByRole('tab', { name: 'TypeScript' }).click();
-  await expect(tabs.getByRole('tab', { name: 'TypeScript' })).toHaveAttribute('aria-selected', 'true');
+  await sidebar(page).getByRole('link', { name: 'TS Programming Foundation' }).click();
+  await expect(page.getByRole('heading', { name: 'TS Programming Foundation', level: 1 })).toBeVisible();
   await expect(page.getByRole('region', { name: /Course: TypeScript foundations/ })).toBeVisible();
   await expect(page.getByRole('region', { name: /Course: JavaScript foundations/ })).toHaveCount(0);
-  await expect(page.getByText(/^Chapter 1./).first()).toBeVisible();
+  await expect(page.getByText(/^Chapter 1\./).first()).toBeVisible();
 
-  // the tab choice is the same language path as the header switch (one source of truth)
-  await expect(page.getByRole('radiogroup', { name: 'Learning path language' }).getByRole('radio', { name: 'TypeScript' })).toHaveAttribute('aria-checked', 'true');
-
-  // sections that are the same for both languages do not get tabs
-  await page.goto('/section/getting-started');
-  await expect(page.getByRole('tablist', { name: 'Language course' })).toHaveCount(0);
+  // old bookmarks to the combined section still land somewhere sensible
+  await page.goto('/section/programming-foundations');
+  await expect(page).toHaveURL(/section\/(js|ts)-foundations/);
 });
 
 test('language-neutral courses (Getting Started) work on the TypeScript path too, and later chapters are shown as planned, not faked', async ({ page }) => {
-  await page.goto('/section/getting-started');
-  await page.getByRole('radiogroup', { name: 'Learning path language' }).getByRole('radio', { name: 'TypeScript' }).click();
+  await page.goto('/');
+  await sidebar(page).getByRole('link', { name: 'TS Programming Foundation' }).click();
+  await expect(page.getByRole('region', { name: /Course: TypeScript foundations/ })).toBeVisible();
+  await sidebar(page).getByRole('link', { name: 'Getting Started' }).click();
   await expect(page.getByRole('link', { name: new RegExp(firstSharedTitle.slice(0, 20)) }).first()).toBeVisible();
   await page.getByRole('link', { name: new RegExp(firstSharedTitle.slice(0, 20)) }).first().click();
-  await expect(page.getByText(/not available on the TS path/i)).toHaveCount(0);
+  await expect(page.getByText(/belongs to the/i)).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Open exercise/ }).first()).toBeVisible();
 
   // a section whose content is not built yet lists its planned chapters honestly
-  await page.goto('/section/api-testing');
+  await sidebar(page).getByRole('link', { name: 'API Testing Academy' }).click();
   await expect(page.getByText('Coming later')).toBeVisible();
   await expect(page.getByText(/Planned: Phase 4, not built yet/).first()).toBeVisible();
+});
+
+test('a lesson written for one language opens in that language by itself; a two-language lesson has its own tabs', async ({ page }) => {
+  // on the TS path, opening a JS lesson switches to JS: no dead end
+  await page.goto('/');
+  await sidebar(page).getByRole('link', { name: 'TS Programming Foundation' }).click();
+  await page.goto('/lesson/s02-values-variables');
+  await expect(page.getByRole('link', { name: 'JS Programming Foundation' }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /Open exercise/ }).first()).toBeVisible();
+
+  // a lesson that has both JavaScript and TypeScript exercises offers tabs inside the lesson
+  await page.goto('/lesson/s05-mini-project-shop-inspector');
+  const tabs = page.getByRole('tablist', { name: 'Practise in' });
+  await expect(tabs.getByRole('tab')).toHaveText(['JavaScript', 'TypeScript']);
+  await tabs.getByRole('tab', { name: 'TypeScript' }).click();
+  await expect(tabs.getByRole('tab', { name: 'TypeScript' })).toHaveAttribute('aria-selected', 'true');
 });

@@ -1,13 +1,20 @@
+import type { Language } from '../shared/schemas.js';
+
 export interface NavSection {
   id: string;
   label: string;
   hint: string;
+  /** LessonMeta.section this entry shows (defaults to id). Lets one data section be presented as separate courses. */
+  dataSection?: string;
+  /** Opening this entry selects this language path. */
+  language?: Language;
 }
 
 /** Sections backed by LessonMeta.section ids. */
 export const SECTIONS: NavSection[] = [
   { id: 'getting-started', label: 'Getting Started', hint: 'Set up and learn how the academy works' },
-  { id: 'programming-foundations', label: 'Programming Foundations', hint: 'JavaScript and TypeScript essentials' },
+  { id: 'js-foundations', label: 'JS Programming Foundation', hint: 'JavaScript from variables to async/await', dataSection: 'programming-foundations', language: 'js' },
+  { id: 'ts-foundations', label: 'TS Programming Foundation', hint: 'TypeScript types, generics and strict mode', dataSection: 'programming-foundations', language: 'ts' },
   { id: 'web-foundations', label: 'Web Foundations', hint: 'HTML, CSS, DOM, HTTP and browsers' },
   { id: 'testing-foundations', label: 'Testing & SDET Foundations', hint: 'Test design, risk and the testing mindset' },
   { id: 'playwright-academy', label: 'Playwright Academy', hint: 'Locators, assertions, waiting and fixtures' },
@@ -25,4 +32,12 @@ export const SECTIONS: NavSection[] = [
 
 export function sectionLabel(id: string): string {
   return SECTIONS.find((s) => s.id === id)?.label ?? id;
+}
+
+/** The sidebar entry that presents a lesson: JS-only lessons live under the JS entry, TS-only under TS. */
+export function navIdForLesson(section: string, languages: Language[]): string {
+  const entries = SECTIONS.filter((s) => (s.dataSection ?? s.id) === section);
+  if (entries.length <= 1) return entries[0]?.id ?? section;
+  const lang = languages.length === 1 ? languages[0] : undefined;
+  return (entries.find((e) => e.language === lang) ?? entries[0]!).id;
 }

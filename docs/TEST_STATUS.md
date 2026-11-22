@@ -39,6 +39,10 @@ Defects found and fixed during Phase 2 integration (found by these checks): mast
 
 Defect found by this change and fixed: on the TypeScript path, all language-neutral lessons (Getting Started, Web, Testing, Git, about 56 lessons) were hidden or showed "not available". They are now offered on both paths (run their JavaScript exercises; completion counts for both).
 
+| 2026-11-22 | After sidebar change (separate JS and TS Programming Foundation entries): full e2e `npx playwright test -c tests/e2e/playwright.config.ts` | **10 passed**, 2.4 min |
+| 2026-11-22 | After sidebar change: `npx vitest run --exclude tests/content/exercises.test.ts` | 664 passed, 1 flaky failure (persistence JSON store rename EPERM on Windows), fixed with a retry; `tests/persistence` then 5 of 5 runs green (15 tests each) |
+| 2026-11-22 | After sidebar change: `npx tsc --noEmit`, `npx eslint src tests scripts` | no errors; screenshot of the new menu checked by eye |
+
 ## Not yet run (no result exists)
 - A human walk-through of the UI in a browser (the user review). The quiz, inline-challenge, diagram, toast and achievements screens have automated checks only.
 - Cross-browser (only Chromium), responsive/mobile layout, screen-reader pass.

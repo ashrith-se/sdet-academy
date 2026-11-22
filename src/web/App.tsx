@@ -15,25 +15,6 @@ const navCls = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'bg-(--sidebar-active) text-white font-semibold' : 'text-(--sidebar-fg) hover:bg-(--sidebar-active)/60'
   }`;
 
-function LanguageSelector() {
-  const { language, setLanguage } = useApp();
-  return (
-    <div role="radiogroup" aria-label="Learning path language" className="inline-flex rounded-lg border border-line overflow-hidden">
-      {(['js', 'ts'] as const).map((l) => (
-        <button
-          key={l}
-          role="radio"
-          aria-checked={language === l}
-          onClick={() => setLanguage(l)}
-          className={`px-3 py-1 text-sm font-semibold ${language === l ? 'bg-accent text-accentfg' : 'bg-surface hover:bg-surface2'}`}
-        >
-          {l === 'js' ? 'JavaScript' : 'TypeScript'}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export function App() {
   const { theme, toggleTheme, health } = useApp();
   return (
@@ -65,8 +46,6 @@ export function App() {
       </aside>
       <div className="flex-1 flex flex-col min-w-0">
         <header className="flex items-center gap-4 px-6 py-2.5 border-b border-line bg-surface">
-          <LanguageSelector />
-          <span className="text-xs text-muted">Path filters lessons and sets the editor language</span>
           <div className="ml-auto flex items-center gap-3">
             <EngagementChip />
             <span

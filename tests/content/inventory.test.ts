@@ -15,7 +15,7 @@ describe('master curriculum inventory (baseline)', () => {
   });
 
   it('maps every stage to a navigation section that the UI really has', () => {
-    const navIds = new Set(SECTIONS.map((s) => s.id));
+    const navIds = new Set(SECTIONS.map((s) => s.dataSection ?? s.id)); // a data section may be presented as several sidebar entries (JS and TS foundations)
     for (const st of inv.stages) expect(navIds.has(st.section), `stage ${st.stage} section ${st.section}`).toBe(true);
   });
 

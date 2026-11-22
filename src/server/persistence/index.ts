@@ -265,7 +265,23 @@ function openJson(filePath: string): Store {
     if (memory) return;
     const tmp = `${filePath}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(state));
-    fs.renameSync(tmp, filePath);
+    // On Windows an antivirus scan or indexer can briefly lock the target, making rename fail with EPERM/EBUSY.
+    // The write is still atomic: retry the rename a few times, and only then fail loudly (never drop data silently).
+    let lastErr: unknown;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      try {
+        fs.renameSync(tmp, filePath);
+        return;
+      } catch (e) {
+        lastErr = e;
+        const code = (e as NodeJS.ErrnoException).code;
+        if (code !== 'EPERM' && code !== 'EBUSY' && code !== 'EACCES') break;
+        const until = Date.now() + 25 * (attempt + 1);
+        while (Date.now() < until) { /* brief synchronous back-off */ }
+      }
+    }
+    try { fs.rmSync(tmp, { force: true }); } catch { /* best effort */ }
+    throw lastErr;
   };
   const list = (): StoredEvent[] => state.events.map((r) => ({ ...r.event, at: r.at, id: r.id }));
   return {

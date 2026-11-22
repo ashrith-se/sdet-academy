@@ -9,11 +9,12 @@ import { PracticePanel } from '../components/PracticePanel.js';
 import { QuizPanel } from '../components/Quiz.js';
 import { LessonMarkersProvider, type LessonMarkerContext } from '../components/LessonMarkers.js';
 import { canCompleteLesson, lessonLanguage, lessonStatus } from '../progress.js';
-import { sectionLabel } from '../sections.js';
+import { LanguageTabs } from '../components/LanguagePaths.js';
+import { navIdForLesson, sectionLabel } from '../sections.js';
 
 export function LessonPage() {
   const { id = '' } = useParams();
-  const { language, health, progress, refreshEngagement } = useApp();
+  const { language, setLanguage, health, progress, refreshEngagement } = useApp();
   const lesson = useAsync(() => api.lesson(id), [id]);
   const effLang: Language | null = lesson.data ? lessonLanguage(lesson.data.meta, language) : language;
   const supported = effLang !== null;
@@ -29,6 +30,11 @@ export function LessonPage() {
   const viewedFor = useRef<string>('');
 
   useEffect(() => setTab(0), [id, language]);
+
+  // A lesson written for one language opens in that language: no dead end, no manual switch
+  useEffect(() => {
+    if (lesson.data && !supported && lesson.data.meta.languages.length > 0) setLanguage(lesson.data.meta.languages[0]!);
+  }, [lesson.data, supported, setLanguage]);
 
   // record that the lesson was opened (once per lesson+language)
   useEffect(() => {
@@ -91,7 +97,7 @@ export function LessonPage() {
     <LessonMarkersProvider value={markers}>
     <article>
       <p className="text-sm mb-2">
-        <Link className="text-info hover:underline" to={`/section/${meta.section}`}>{sectionLabel(meta.section)}</Link>
+        <Link className="text-info hover:underline" to={`/section/${navIdForLesson(meta.section, meta.languages)}`}>{sectionLabel(navIdForLesson(meta.section, meta.languages))}</Link>
       </p>
       <PageHeader
         title={meta.title}
@@ -104,9 +110,18 @@ export function LessonPage() {
         }
       />
       {!supported && (
-        <p role="status" className="card mb-4 text-sm">
-          This lesson is not available on the {language.toUpperCase()} path. Switch language in the header to practise it.
-        </p>
+        <div role="status" className="card mb-4 text-sm flex flex-wrap items-center gap-3">
+          <span>This lesson belongs to the {meta.languages.map((l) => (l === 'js' ? 'JavaScript' : 'TypeScript')).join(' / ')} path, and you are on the {language === 'js' ? 'JavaScript' : 'TypeScript'} path.</span>
+          <button className="btn btn-primary" onClick={() => setLanguage(meta.languages[0]!)}>
+            Switch to {meta.languages[0] === 'js' ? 'JavaScript' : 'TypeScript'}
+          </button>
+        </div>
+      )}
+      {supported && meta.languages.length > 1 && (
+        <div className="mb-2">
+          <p className="text-sm text-muted mb-1">This lesson has separate JavaScript and TypeScript exercises. Practise in:</p>
+          <LanguageTabs language={language} onChange={setLanguage} label="Practise in" />
+        </div>
       )}
       {meta.depth === 'outline' && (
         <p role="status" className="card mb-4 text-sm">Outline only: full content for this lesson is not written yet.</p>
