@@ -17,12 +17,11 @@ const TRACK_LABEL: Record<OutlineStage['tracks'], string> = {
 
 export function SectionPage() {
   const { id = '' } = useParams();
-  const { language, lessons, progress } = useApp();
+  const { language, setLanguage, lessons, progress } = useApp();
   const outline = useAsync(api.outline, []);
   const [q, setQ] = useState('');
   const [depth, setDepth] = useState('all');
   const [status, setStatus] = useState<'all' | LessonStatus>('all');
-  const [allLangs, setAllLangs] = useState(false);
 
   const section = SECTIONS.find((s) => s.id === id);
   const byId = useMemo(() => new Map((lessons.data ?? []).map((l) => [l.id, l])), [lessons.data]);
@@ -60,11 +59,13 @@ export function SectionPage() {
   const needle = q.trim().toLowerCase();
   const filtersActive = needle !== '' || depth !== 'all' || status !== 'all';
   const lessonVisible = (l: LessonMeta) =>
-    (allLangs || lessonLanguage(l, language) !== null) &&
+    lessonLanguage(l, language) !== null &&
     (!needle || l.title.toLowerCase().includes(needle) || l.id.includes(needle) || l.skills.some((s) => s.toLowerCase().includes(needle))) &&
     (depth === 'all' || l.depth === depth) &&
     (status === 'all' || lessonStatus(l, P, language) === status);
-  const stageVisible = (st: OutlineStage) => allLangs || st.tracks === 'shared' || st.tracks === 'both' || st.tracks === language;
+  const stageVisible = (st: OutlineStage) => st.tracks === 'shared' || st.tracks === 'both' || st.tracks === language;
+  // Language tabs only where the courses actually differ by language (e.g. JavaScript vs TypeScript foundations)
+  const hasLanguageTabs = stages.some((st) => st.tracks !== 'shared');
 
   const shownStages = stages.filter(stageVisible);
   const total = shownStages.reduce((n, s) => n + s.chapters.reduce((m, c) => m + c.lessonIds.filter((i) => byId.has(i)).length, 0), 0);
@@ -76,6 +77,7 @@ export function SectionPage() {
   return (
     <>
       <PageHeader title={section.label} subtitle={section.hint} />
+      {hasLanguageTabs && <LanguageTabs language={language} onChange={setLanguage} />}
       <div className="flex flex-wrap items-center gap-3 mb-4" role="search">
         <input className="input w-64" type="search" placeholder="Search lessons or skills" aria-label="Search lessons" value={q} onChange={(e) => setQ(e.target.value)} />
         <label className="text-sm flex items-center gap-1">
@@ -96,21 +98,47 @@ export function SectionPage() {
             <option value="complete">Complete</option>
           </select>
         </label>
-        <label className="text-sm flex items-center gap-1">
-          <input type="checkbox" checked={allLangs} onChange={(e) => setAllLangs(e.target.checked)} />
-          Show both languages
-        </label>
         <span className="text-sm text-muted ml-auto" aria-live="polite">{shown} of {total} lessons</span>
       </div>
 
       {shown === 0 ? (
-        <Empty title="No lessons match">Try clearing filters{allLangs ? '' : ' or enabling both languages'}.</Empty>
+        <Empty title="No lessons match">Try clearing the filters.</Empty>
       ) : (
         shownStages.map((st) => (
           <CourseStage key={st.stage} stage={st} byId={byId} P={P} language={language} visible={lessonVisible} filtersActive={filtersActive} />
         ))
       )}
     </>
+  );
+}
+
+function LanguageTabs({ language, onChange }: { language: 'js' | 'ts'; onChange: (l: 'js' | 'ts') => void }) {
+  const tabs = [
+    { id: 'js' as const, label: 'JavaScript' },
+    { id: 'ts' as const, label: 'TypeScript' },
+  ];
+  function onKey(e: React.KeyboardEvent) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const next = language === 'js' ? 'ts' : 'js';
+    onChange(next);
+    document.getElementById(`lang-tab-${next}`)?.focus();
+  }
+  return (
+    <div role="tablist" aria-label="Language course" className="flex gap-1 border-b border-line mb-4" onKeyDown={onKey}>
+      {tabs.map((t) => (
+        <button
+          key={t.id}
+          id={`lang-tab-${t.id}`}
+          role="tab"
+          aria-selected={language === t.id}
+          tabIndex={language === t.id ? 0 : -1}
+          onClick={() => onChange(t.id)}
+          className={`px-5 py-2 text-base font-bold -mb-px border-b-4 ${language === t.id ? 'border-accent text-accent' : 'border-transparent text-muted hover:text-fg'}`}
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
   );
 }
 

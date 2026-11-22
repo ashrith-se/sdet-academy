@@ -82,23 +82,29 @@ test('quiz: answer every question, get explanations, final score recorded', asyn
 const frag = (n: string) => JSON.parse(fs.readFileSync(path.resolve('content/curriculum.d', n), 'utf8')) as { lessons: { id: string; title: string }[] };
 const firstSharedTitle = frag('author-a.json').lessons[0]!.title;
 
-test('Programming Foundations is two separate chaptered courses: JavaScript path vs TypeScript path', async ({ page }) => {
+test('Programming Foundations has separate JavaScript and TypeScript tabs, each a chaptered course', async ({ page }) => {
   await page.goto('/section/programming-foundations');
-  const nav = page.getByRole('radiogroup', { name: 'Learning path language' });
-  await nav.getByRole('radio', { name: 'JavaScript' }).click();
+  const tabs = page.getByRole('tablist', { name: 'Language course' });
+  await expect(tabs.getByRole('tab')).toHaveText(['JavaScript', 'TypeScript']);
+
+  await tabs.getByRole('tab', { name: 'JavaScript' }).click();
+  await expect(tabs.getByRole('tab', { name: 'JavaScript' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('region', { name: /Course: JavaScript foundations/ })).toBeVisible();
   await expect(page.getByRole('region', { name: /Course: TypeScript foundations/ })).toHaveCount(0);
-  await expect(page.getByText(/^Chapter 1\./).first()).toBeVisible();
+  await expect(page.getByText(/^Chapter 1./).first()).toBeVisible();
 
-  await nav.getByRole('radio', { name: 'TypeScript' }).click();
+  await tabs.getByRole('tab', { name: 'TypeScript' }).click();
+  await expect(tabs.getByRole('tab', { name: 'TypeScript' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('region', { name: /Course: TypeScript foundations/ })).toBeVisible();
   await expect(page.getByRole('region', { name: /Course: JavaScript foundations/ })).toHaveCount(0);
-  await expect(page.getByText(/^Chapter 1\./).first()).toBeVisible();
+  await expect(page.getByText(/^Chapter 1./).first()).toBeVisible();
 
-  // "Show both languages" lists the two courses together
-  await page.getByLabel('Show both languages').check();
-  await expect(page.getByRole('region', { name: /Course: JavaScript foundations/ })).toBeVisible();
-  await expect(page.getByRole('region', { name: /Course: TypeScript foundations/ })).toBeVisible();
+  // the tab choice is the same language path as the header switch (one source of truth)
+  await expect(page.getByRole('radiogroup', { name: 'Learning path language' }).getByRole('radio', { name: 'TypeScript' })).toHaveAttribute('aria-checked', 'true');
+
+  // sections that are the same for both languages do not get tabs
+  await page.goto('/section/getting-started');
+  await expect(page.getByRole('tablist', { name: 'Language course' })).toHaveCount(0);
 });
 
 test('language-neutral courses (Getting Started) work on the TypeScript path too, and later chapters are shown as planned, not faked', async ({ page }) => {
