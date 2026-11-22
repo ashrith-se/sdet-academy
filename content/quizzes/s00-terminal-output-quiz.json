@@ -1,0 +1,114 @@
+{
+  "id": "s00-terminal-output-quiz",
+  "lessonId": "s00-terminal-output",
+  "title": "Check yourself: output and exit codes",
+  "skills": [
+    "terminal-shell"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A build prints this and exits with code 0:\n\n```\nWARN  deprecated package left-pad@1.0.0\nBuild complete.\n```\n(the WARN line went to stderr). Did the build succeed?",
+      "options": [
+        "No: anything on stderr means failure.",
+        "Yes: exit code 0 means success; stderr is just a channel, often used for warnings and progress.",
+        "Only if you also see \"Build complete\" twice.",
+        "It is impossible to tell."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Pass or fail comes from the exit code. This is exactly how the academy decides if your code passed: by the real exit code of the process, never by guessing from text.",
+      "optionNotes": {
+        "0": "stderr is for diagnostics, not a verdict."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "In bash you run a command, then type `echo $?`. It prints `127`. What happened?",
+      "options": [
+        "The command succeeded 127 times.",
+        "The shell could not find the command (not on PATH, or a typo).",
+        "The command timed out.",
+        "The file was hidden."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`$?` is the exit code of the last command. 127 is the shell's \"command not found\". PowerShell uses `$LASTEXITCODE` for programs, and cmd `%ERRORLEVEL%`."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You want to save a program's normal output to `out.txt` and its errors to `err.txt` (bash, and also PowerShell for native programs). Which is correct?",
+      "options": [
+        "`program > out.txt 2> err.txt`",
+        "`program < out.txt > err.txt`",
+        "`program 1> err.txt 2> out.txt`",
+        "`program | out.txt`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`>` redirects stdout (stream 1), `2>` redirects stderr (stream 2). Careful: `>` **overwrites** an existing file; `>>` appends. Redirecting onto a file you care about is a destructive act.",
+      "optionNotes": {
+        "2": "The numbers are swapped: 1 is stdout, 2 is stderr."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A long-running server prints logs forever and you want it to stop. What do you press in its terminal?",
+      "options": [
+        "Ctrl+C",
+        "Ctrl+V",
+        "Esc",
+        "Close the laptop lid"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Ctrl+C sends an interrupt, which most programs treat as \"please finish\". The exit code you may then see is 130 in bash. Closing the window also stops it but without clean-up."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You see:\n\n```\nPS C:\\work> npm run test\nnpm : The term 'npm' is not recognized as the name of a cmdlet...\n```\n\nBest first step?",
+      "options": [
+        "Reinstall Windows.",
+        "Check that Node.js is installed and its folder is on PATH, then open a NEW terminal and run `node --version`.",
+        "Delete node_modules.",
+        "Run PowerShell as administrator."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "This is the PATH situation from the earlier lesson. `node --version` is the classic first probe: if it fails the same way, PATH or installation is the issue, not your project.",
+      "optionNotes": {
+        "3": "Elevated rights do not change PATH lookup."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which are read-only (safe to run to investigate)?",
+      "options": [
+        "`pwd` / `Get-Location`",
+        "`echo $?` / `$LASTEXITCODE`",
+        "`rm old.log`",
+        "`node --version`"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Investigation commands only report. `rm` changes things. Develop the habit: look first with read-only commands, change second.",
+      "optionNotes": {
+        "2": "Deletes a file."
+      }
+    }
+  ]
+}

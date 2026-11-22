@@ -1,0 +1,24 @@
+{
+  "id": "s03-tsconfig-strict-flags",
+  "title": "Flip the strict switches, one by one",
+  "kind": "guided",
+  "lessonId": "s03-tsconfig-strict",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "`strict: true` is a bundle of switches. Each broken function below trips exactly one of them. Read the compiler message, name the switch, fix the code:\n\n1. `shout(text)`: `noImplicitAny`. Annotate the parameter and return types. Returns the text upper-cased plus `\"!\"`.\n2. `firstChar(s)`: `strictNullChecks`. Return `\"\"` for `undefined`, otherwise the first character.\n3. `Counter`: `strictPropertyInitialization`. A field needs a value by the end of the constructor: start `count` at `0`.\n4. `safeRun(fn)`: `useUnknownInCatchVariables`. In a `catch`, `e` is `unknown`. Return `\"ok\"` if `fn` does not throw, otherwise the message of the Error (or `String(e)` for other throws).\n5. `readCount(this: Counter)`: `noImplicitThis`. Already fixed to show you the trick: a fake first parameter named `this` that types it (erased at runtime).\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`function shout(text: string): string`.",
+    "`s === undefined ? \"\" : s.charAt(0)`.",
+    "`e instanceof Error ? e.message : String(e)`."
+  ],
+  "learnerFile": {
+    "ts": "strictflags.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

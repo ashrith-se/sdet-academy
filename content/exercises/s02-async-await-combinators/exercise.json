@@ -1,0 +1,25 @@
+{
+  "id": "s02-async-await-combinators",
+  "title": "allSettled, race and any",
+  "kind": "guided",
+  "lessonId": "s02-async-await",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export three functions that take an array of promises:\n\n- `report(promises)` waits for all of them and returns `{ values: [...], errors: [...] }`: the values of the fulfilled ones and the **messages** of the rejected ones (each array in input order). Use `Promise.allSettled`.\n- `fastest(promises)` returns the value of whichever promise **fulfils first**, ignoring failures (use `Promise.any`).\n- `firstSettled(promises)` settles exactly like the first promise that settles, success or failure (use `Promise.race`).",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`allSettled` gives objects `{ status: \"fulfilled\", value }` or `{ status: \"rejected\", reason }`.",
+    "Filter by `status`, then map to `value` or `reason.message`.",
+    "`fastest` is just `Promise.any(promises)`.",
+    "`firstSettled` is just `Promise.race(promises)`."
+  ],
+  "learnerFile": {
+    "js": "combinators.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

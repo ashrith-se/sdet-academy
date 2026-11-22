@@ -1,0 +1,25 @@
+{
+  "id": "s02-modules-json-exports",
+  "title": "Open the shop counter",
+  "kind": "guided",
+  "lessonId": "s02-modules-json",
+  "languages": [
+    "js"
+  ],
+  "instructions": "This file has useful helpers, but nothing is shared yet. Make the file a proper module:\n\n- export `slugify` and `add` as **named** exports\n- export `formatTitle` as the **default** export\n- keep `INTERNAL_KEY` private (do NOT export it)",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Put the word `export` in front of the declaration: `export function add...`.",
+    "For the default: `export default function formatTitle...`.",
+    "Leave `INTERNAL_KEY` without any `export`.",
+    "A file may have many named exports but only one default."
+  ],
+  "learnerFile": {
+    "js": "toolbox.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

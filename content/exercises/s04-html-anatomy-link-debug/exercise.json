@@ -1,0 +1,25 @@
+{
+  "id": "s04-html-anatomy-link-debug",
+  "title": "Debug mission: the link that swallowed the page",
+  "kind": "debug",
+  "lessonId": "s04-html-anatomy",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A teammate wrote `link(href, text)` to generate navigation links. On the live page the whole footer became one giant clickable link. Run it, read the failing checks, and find what is wrong with the HTML it produces.\n\nDone looks like: `link('/docs', 'Docs')` returns a well-formed `<a href=\"/docs\">Docs</a>`.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Print the output with `console.log(link('/docs','Docs'))` and read it like a browser would, tag by tag.",
+    "Count the opening and closing tags. Does every `<a>` get closed?",
+    "A closing tag starts with a slash. Also check the quotes around the attribute value.",
+    "Template: `<a href=\"${href}\">${text}</a>`"
+  ],
+  "learnerFile": {
+    "js": "link.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

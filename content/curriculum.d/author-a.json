@@ -1,0 +1,292 @@
+{
+  "lessons": [
+    {
+      "id": "s00-os-files-basics",
+      "title": "Your computer, the OS and the files on it",
+      "topic": "s00-computer-os-files",
+      "stage": 0,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [],
+      "skills": [
+        "computer-os-files"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-os-files-basics-kinds",
+        "s00-os-files-basics-extension-debug",
+        "s00-os-files-basics-mode",
+        "s00-os-files-basics-boss"
+      ],
+      "quizId": "s00-os-files-basics-quiz"
+    },
+    {
+      "id": "s00-paths-cwd",
+      "title": "Paths and the current working directory",
+      "topic": "s00-computer-os-files",
+      "stage": 0,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-os-files-basics"
+      ],
+      "skills": [
+        "computer-os-files"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-paths-cwd-describe",
+        "s00-paths-cwd-resolve",
+        "s00-paths-cwd-cd-debug",
+        "s00-paths-cwd-boss"
+      ],
+      "quizId": "s00-paths-cwd-quiz"
+    },
+    {
+      "id": "s00-processes-ports",
+      "title": "Processes, ports and localhost",
+      "topic": "s00-processes-ports-env",
+      "stage": 0,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-paths-cwd"
+      ],
+      "skills": [
+        "computer-os-files",
+        "terminal-shell"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-processes-ports-address",
+        "s00-processes-ports-loopback-debug",
+        "s00-processes-ports-owner",
+        "s00-processes-ports-boss"
+      ],
+      "quizId": "s00-processes-ports-quiz"
+    },
+    {
+      "id": "s00-env-path",
+      "title": "Environment variables and PATH: why commands are \"not found\"",
+      "topic": "s00-processes-ports-env",
+      "stage": 0,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-processes-ports"
+      ],
+      "skills": [
+        "computer-os-files",
+        "terminal-shell"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-env-path-split",
+        "s00-env-path-expand",
+        "s00-env-path-order-debug",
+        "s00-env-path-boss"
+      ],
+      "quizId": "s00-env-path-quiz"
+    },
+    {
+      "id": "s00-terminal-basics",
+      "title": "The terminal: shell, commands, arguments and flags",
+      "topic": "s00-terminal-shell",
+      "stage": 0,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-env-path"
+      ],
+      "skills": [
+        "terminal-shell"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-terminal-basics-tokenize",
+        "s00-terminal-basics-anatomy",
+        "s00-terminal-basics-spaces-debug",
+        "s00-terminal-basics-boss"
+      ],
+      "quizId": "s00-terminal-basics-quiz"
+    },
+    {
+      "id": "s00-terminal-output",
+      "title": "What commands answer: stdout, stderr and exit codes",
+      "topic": "s00-terminal-shell",
+      "stage": 0,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-terminal-basics"
+      ],
+      "skills": [
+        "terminal-shell"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-terminal-output-streams",
+        "s00-terminal-output-exitcode",
+        "s00-terminal-output-verdict-debug",
+        "s00-terminal-output-boss"
+      ],
+      "quizId": "s00-terminal-output-quiz"
+    },
+    {
+      "id": "s00-web-urls",
+      "title": "The web in one picture: clients, servers and URLs",
+      "topic": "s00-web-big-picture",
+      "stage": 0,
+      "legacyLevel": 4,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-terminal-output"
+      ],
+      "skills": [
+        "web-http"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-web-urls-dissect",
+        "s00-web-urls-secure-debug",
+        "s00-web-urls-dns",
+        "s00-web-urls-boss"
+      ],
+      "quizId": "s00-web-urls-quiz"
+    },
+    {
+      "id": "s00-web-http",
+      "title": "Request, response and the life of a page load",
+      "topic": "s00-web-big-picture",
+      "stage": 0,
+      "legacyLevel": 4,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-web-urls"
+      ],
+      "skills": [
+        "web-http"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-web-http-response",
+        "s00-web-http-status-debug",
+        "s00-web-http-probe",
+        "s00-web-http-boss"
+      ],
+      "quizId": "s00-web-http-quiz"
+    },
+    {
+      "id": "s00-devtools-ide",
+      "title": "DevTools and your editor: seeing inside the page",
+      "topic": "s00-devtools-ide",
+      "stage": 0,
+      "legacyLevel": 4,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-web-http"
+      ],
+      "skills": [
+        "html-css-dom",
+        "web-http"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-devtools-ide-ids",
+        "s00-devtools-ide-count-debug",
+        "s00-devtools-ide-network",
+        "s00-devtools-ide-boss"
+      ],
+      "quizId": "s00-devtools-ide-quiz"
+    },
+    {
+      "id": "s01-node-run",
+      "title": "Node.js: what it is and how to run code",
+      "topic": "s01-node-runtime",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-devtools-ide"
+      ],
+      "skills": [
+        "nodejs"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-node-run-version",
+        "s01-node-run-where",
+        "s01-node-run-document-debug",
+        "s01-node-run-boss"
+      ],
+      "quizId": "s01-node-run-quiz"
+    },
+    {
+      "id": "s01-node-modules-async",
+      "title": "Built-in modules, async code and local servers",
+      "topic": "s01-node-runtime",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s01-node-run"
+      ],
+      "skills": [
+        "nodejs"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-node-modules-async-path",
+        "s01-node-modules-async-lines",
+        "s01-node-modules-async-delay",
+        "s01-node-modules-async-await-debug",
+        "s01-node-modules-async-boss"
+      ],
+      "quizId": "s01-node-modules-async-quiz"
+    }
+  ]
+}

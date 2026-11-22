@@ -1,0 +1,25 @@
+{
+  "id": "s02-async-await-parallel",
+  "title": "Start them all at once",
+  "kind": "guided",
+  "lessonId": "s02-async-await",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The provided `getPrice(id)` takes a little time and records events in the exported `events` array (`\"start 1\"`, `\"end 1\"`, ...).\n\nWrite `loadPrices(ids)` that returns the array of prices **in the same order as `ids`**, running all lookups **in parallel** (all of them must start before the first one ends). Use `Promise.all`.\n\nAlso write `loadPricesSequentially(ids)` that does the same one after another (each lookup starts only after the previous one ended).",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Parallel: `Promise.all(ids.map((id) => getPrice(id)))`. `map` starts every lookup immediately.",
+    "Sequential: a `for...of` loop with `await` inside, pushing each result into an array.",
+    "Both return arrays in the input order.",
+    "Both functions are `async` or return a promise."
+  ],
+  "learnerFile": {
+    "js": "parallel.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

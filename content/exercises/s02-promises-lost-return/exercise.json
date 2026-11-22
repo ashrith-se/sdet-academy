@@ -1,0 +1,25 @@
+{
+  "id": "s02-promises-lost-return",
+  "title": "Debug: the baton that was dropped",
+  "kind": "debug",
+  "lessonId": "s02-promises",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`orderCount(userId)` should fulfil with how many orders the user has: it finds the user, then asks for the orders of that user. Run it. It fails with a TypeError about `undefined` instead. Find the dropped baton and fix it.\n\nDone looks like: `await orderCount(1)` is `2`, and `await orderCount(2)` is `0`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Which value does the second `.then` receive? Print it mentally.",
+    "The first `then` callback uses braces `{ }` but never `return`s anything.",
+    "Without `return`, the next step gets `undefined` and does not wait for the inner promise.",
+    "Add `return` before `getOrders(user.id)`."
+  ],
+  "learnerFile": {
+    "js": "orders.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

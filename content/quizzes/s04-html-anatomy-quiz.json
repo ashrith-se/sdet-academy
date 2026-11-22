@@ -1,0 +1,96 @@
+{
+  "id": "s04-html-anatomy-quiz",
+  "lessonId": "s04-html-anatomy",
+  "title": "Check yourself: HTML anatomy and the family tree",
+  "skills": [
+    "html-css-dom"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which part of `<a href=\"/docs\" class=\"nav\">Docs</a>` is an **attribute**?",
+      "options": [
+        "`<a>`",
+        "`Docs`",
+        "`href=\"/docs\"`",
+        "`</a>`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "An attribute is a name=\"value\" pair inside the opening tag. `<a>` is the opening tag, `Docs` is the text content, `</a>` is the closing tag.",
+      "optionNotes": {
+        "0": "The opening tag holds the attributes, but is not one itself."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Look at this HTML. How many **children** does the `ul` have?\n\n```html\n<ul>\n  <li>Tea</li>\n  <li>Coffee <b>(hot)</b></li>\n  <li>Cake</li>\n</ul>\n```",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "1"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Children are the elements directly inside. The ul has three li children. The b is a child of the second li, so it is the ul's grandchild.",
+      "optionNotes": {
+        "0": "You counted the b. It lives one level deeper, so it is a grandchild."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "In the same list, the `<li>Tea</li>` and `<li>Cake</li>` are...",
+      "options": [
+        "parent and child",
+        "siblings",
+        "the same element",
+        "not related, because Coffee is in between"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Siblings share the same parent. Being separated by another sibling does not matter."
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which of these are **void elements** (no closing tag, no text)? Select all that apply.",
+      "options": [
+        "`<img>`",
+        "`<p>`",
+        "`<input>`",
+        "`<br>`"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "img, input and br never wrap content, so they have no closing tag. p wraps text and needs `</p>`."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A page shows the footer text as one big blue link. The HTML contains `<a href=\"/help\">Help<a>`. What is the most likely cause?",
+      "options": [
+        "The href is wrong",
+        "The closing tag is missing its slash, so a second link opens and never closes",
+        "Links cannot contain text",
+        "CSS is broken"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`<a>` opens a new link; the closer must be `</a>`. The browser keeps the link open and turns what follows into link content. ",
+      "optionNotes": {
+        "3": "CSS could change colours, but the structure error is in the HTML itself."
+      }
+    }
+  ]
+}

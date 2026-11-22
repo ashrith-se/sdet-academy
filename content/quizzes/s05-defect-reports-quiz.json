@@ -1,0 +1,92 @@
+{
+  "id": "s05-defect-reports-quiz",
+  "lessonId": "s05-defect-reports",
+  "title": "Check yourself: defect reports and coverage",
+  "skills": [
+    "testing-test-design",
+    "interview-communication"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which title is best for a defect report?",
+      "options": [
+        "Search is broken",
+        "URGENT!!! Please fix the shop NOW",
+        "Product search ignores the term and returns all 24 products",
+        "The developer made a mistake in the search code"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A good title says what is wrong and where, in one line, so a developer can recognise it in a list of 200.",
+      "optionNotes": {
+        "0": "Where? How? Nobody can triage this.",
+        "1": "Urgency belongs in priority; the title must describe the problem.",
+        "3": "A report states observable facts, not guesses or blame."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "prompt": "A test suite reports 100% line coverage. Which conclusions are justified? (Select all that apply.)",
+      "options": [
+        "Every line of the code ran at least once during the tests.",
+        "The tests could still have weak or missing assertions, so bugs can remain.",
+        "There are no defects.",
+        "Requirements that were never implemented are covered too."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Coverage finds untested code; it cannot judge test quality or missing requirements. Combine it with risk-based thinking and tests that are proven able to fail.",
+      "optionNotes": {
+        "2": "Coverage measures what ran, not whether results were checked.",
+        "3": "There is no code for a missing feature, so coverage cannot see the gap."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A developer cannot reproduce your cart bug. What is the best next step?",
+      "options": [
+        "Argue that the developer should try harder.",
+        "Close the defect yourself.",
+        "Re-run it yourself, find the missing detail (user, data, build, order of steps, environment), update the report, and say how often it happens.",
+        "Delete the report and write a vaguer one."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "\"Cannot reproduce\" almost always means something silent was missing from the report: a precondition, specific data, or the exact environment. A good tester investigates what was different.",
+      "optionNotes": {
+        "0": "Unhelpful, and the report is yours to improve.",
+        "1": "The bug has not gone away.",
+        "3": "Vague reports are the cause of the problem."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Your report says: \"Expected: it should work. Actual: it doesn't.\" What is wrong?",
+      "options": [
+        "Neither result is specific, so nobody can tell what \"work\" means or what happened.",
+        "It is too short.",
+        "It should not mention results at all.",
+        "It should include the developer's name."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Expected and actual results need exact values: \"status 401 and text 'Invalid email or password'\" versus \"status 401 and text 'Something went wrong'\".",
+      "optionNotes": {
+        "0": "Specific values or texts are what make it checkable.",
+        "1": "Length does not matter; precision does.",
+        "2": "Expected and actual are the heart of a report.",
+        "3": "Not relevant to reproducibility."
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Language, LessonMeta } from '../shared/schemas.js';
+import type { AchievementStatus, EngagementSummary } from '../shared/engagement.js';
+import { levelUp, newlyEarned, tzOffsetMinutes } from './engagement.js';
 import { api, ApiError, type Health } from './api.js';
 import type { ProgressData } from './progress.js';
 
@@ -61,6 +63,11 @@ function readTheme(): Theme {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+export interface Notice {
+  achievements: AchievementStatus[];
+  level: number | null;
+}
+
 interface AppCtx {
   language: Language;
   setLanguage: (l: Language) => void;
@@ -69,6 +76,11 @@ interface AppCtx {
   health: Async<Health>;
   lessons: Async<LessonMeta[]>;
   progress: Async<ProgressData>;
+  engagement: Async<EngagementSummary>;
+  /** Re-reads engagement after real evidence is recorded; announces newly earned achievements. */
+  refreshEngagement: () => Promise<void>;
+  notice: Notice | null;
+  dismissNotice: () => void;
 }
 
 const Ctx = createContext<AppCtx | null>(null);
@@ -82,6 +94,35 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const lessons = useMemo<Async<LessonMeta[]>>(
     () => ({ ...curriculum, data: curriculum.data ? curriculum.data.lessons : null }),
     [curriculum],
+  );
+
+  const [eng, setEng] = useState<EngagementSummary | null>(null);
+  const [engError, setEngError] = useState<Error | null>(null);
+  const [engLoading, setEngLoading] = useState(true);
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const prevEng = useRef<EngagementSummary | null>(null);
+  const refreshEngagement = useCallback(async () => {
+    try {
+      const next = await api.engagement(tzOffsetMinutes());
+      const prev = prevEng.current; // null on the first load: never announce history as new
+      const earned = newlyEarned(prev, next);
+      const lvl = levelUp(prev, next);
+      prevEng.current = next;
+      setEng(next);
+      setEngError(null);
+      if (earned.length > 0 || lvl !== null) setNotice({ achievements: earned, level: lvl });
+    } catch (e) {
+      setEngError(e instanceof Error ? e : new Error(String(e)));
+    } finally {
+      setEngLoading(false);
+    }
+  }, []);
+  useEffect(() => {
+    void refreshEngagement();
+  }, [refreshEngagement]);
+  const engagement = useMemo<Async<EngagementSummary>>(
+    () => ({ data: eng, error: engError, loading: engLoading, reload: () => void refreshEngagement() }),
+    [eng, engError, engLoading, refreshEngagement],
   );
 
   useEffect(() => {
@@ -111,6 +152,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     health,
     lessons,
     progress,
+    engagement,
+    refreshEngagement,
+    notice,
+    dismissNotice: () => setNotice(null),
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

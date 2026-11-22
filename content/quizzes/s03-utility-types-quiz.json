@@ -1,0 +1,85 @@
+{
+  "id": "s03-utility-types-quiz",
+  "lessonId": "s03-utility-types",
+  "title": "Check yourself: utility types and type operators",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which type describes \"a User where every field may be missing\", ideal for override arguments?",
+      "options": [
+        "`Readonly<User>`",
+        "`Required<User>`",
+        "`Partial<User>`",
+        "`Pick<User, \"id\">`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`Partial<T>` makes every property optional. It is the standard type for \"some fields to change\" and for builders' overrides."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Given `interface User { id: number; email: string; name: string }`, what is `Omit<User, \"id\">`?",
+      "options": [
+        "`{ id: number }`",
+        "`{ email: string; name: string }`",
+        "`{ id: number; email: string; name: string }`",
+        "`never`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`Pick` keeps the listed keys, `Omit` removes them. `Omit<User, \"id\">` is the shape of a user who has not been saved yet."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What is the type of `r`?\n\n```ts\ntype Status = \"pass\" | \"fail\";\nconst r: Record<Status, number> = { pass: 1 };\n```",
+      "options": [
+        "It is fine: missing keys default to 0.",
+        "A compile error: `Property 'fail' is missing`.",
+        "`number[]`",
+        "`Partial<Status>`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`Record<Status, number>` requires every key of the union. Adding a new status later makes every incomplete table fail to compile, which is the point."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does `keyof { id: number; email: string }` produce?",
+      "options": [
+        "`number | string`",
+        "`\"id\" | \"email\"`",
+        "`string[]`",
+        "`[\"id\", \"email\"]`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`keyof` gives a union of the property names as literal types. Combined with `T[K]` (indexed access) and a generic `K extends keyof T`, you get typo-proof property access."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which line derives a type from an existing runtime value, avoiding a second copy of the shape?",
+      "options": [
+        "`type Config = keyof config;`",
+        "`type Config = typeof config;`",
+        "`type Config = config[number];`",
+        "`type Config = Partial<config>;`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "In a type position `typeof value` means \"the type of that value\". Combined with `keyof typeof obj` you get a union of the object's key names."
+    }
+  ]
+}

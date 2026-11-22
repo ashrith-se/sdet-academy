@@ -1,0 +1,25 @@
+{
+  "id": "s02-async-await-convert",
+  "title": "Flatten it with async/await",
+  "kind": "guided",
+  "lessonId": "s02-async-await",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Two fake async helpers are provided (`getUser`, `getOrders`). Write, using `async/await` (no `.then`):\n\n- `userSummary(id)` returns `\"<name> has <n> orders\"`, for example `\"Ada has 2 orders\"`.\n- `safeSummary(id)` returns `userSummary(id)`'s text, but returns `\"unknown user\"` when the lookup fails (unknown id), using `try/catch`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Mark the function `async` and put `await` in front of each helper call.",
+    "`const user = await getUser(id); const orders = await getOrders(user.id);`",
+    "For `safeSummary`: `try { return await userSummary(id); } catch { return \"unknown user\"; }`",
+    "The `await` after `return` matters: without it the catch cannot see the rejection."
+  ],
+  "learnerFile": {
+    "js": "summary.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

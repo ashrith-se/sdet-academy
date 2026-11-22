@@ -1,0 +1,26 @@
+{
+  "id": "s02-errors-boss",
+  "title": "Boss: retry with honest errors",
+  "kind": "challenge",
+  "lessonId": "s02-errors",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `retry(fn, attempts)`.\n\n- Calls `fn(attemptNumber)` (numbers start at 1) until it returns without throwing, then returns its result.\n- It never calls `fn` more than `attempts` times and stops at the first success.\n- If every attempt throws, throw `new Error(\"Failed after N attempts: <last message>\")` with `cause` set to the LAST thrown error.\n- `attempts` must be an integer >= 1, otherwise throw a `RangeError` immediately (without calling `fn`).\n- If something that is not an `Error` is thrown (a string, say), use `String(value)` as its message.",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Validate `attempts` first with `Number.isInteger(attempts) && attempts >= 1`.",
+    "Loop from 1 to attempts; `try { return fn(i); } catch (e) { lastError = e; }`.",
+    "After the loop, throw the summary error.",
+    "Message: use `lastError instanceof Error ? lastError.message : String(lastError)`."
+  ],
+  "learnerFile": {
+    "js": "retry.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

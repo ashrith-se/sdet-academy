@@ -1,0 +1,25 @@
+{
+  "id": "s05-test-types-classify",
+  "title": "Positive, negative or boundary? Sort the test ideas",
+  "kind": "guided",
+  "lessonId": "s05-test-types",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The shop accepts a cart quantity from **1 to 99** (whole numbers). Classify each test idea with one of three words:\n\n- `'positive'`: a typical **valid** input; the happy path;\n- `'negative'`: a clearly **invalid** input (wrong type, far outside the range) that must be rejected;\n- `'boundary'`: a value **exactly on or right next to an edge** of the allowed range.\n\nFill in `answers`:\n- `a1`: add 5 items\n- `a2`: add the text \"banana\" as the quantity\n- `a3`: add exactly 1 item (the minimum)\n- `a4`: add 100 items (just above the maximum)\n- `a5`: add -50 items\n- `a6`: add 20 items\n\n**Done looks like:** all six correct; each wrong answer explains why.",
+  "skills": [
+    "testing-test-design"
+  ],
+  "hints": [
+    "Ask of each: is it typical and valid, clearly nonsense, or sitting at an edge (min, max, one beyond)?",
+    "1 and 99 are the edges; 0 and 100 are right next to them (just outside).",
+    "5 and 20 are comfortable middle values. \"banana\" and -50 are nowhere near an edge.",
+    "positive: a1, a6. negative: a2, a5. boundary: a3, a4."
+  ],
+  "learnerFile": {
+    "js": "kinds.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

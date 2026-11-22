@@ -1,0 +1,25 @@
+{
+  "id": "s02-control-flow-classify",
+  "title": "Label that status code",
+  "kind": "guided",
+  "lessonId": "s02-control-flow",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `classifyStatus(code)` that returns a label for an HTTP status code:\n\n- 200 to 299: `\"success\"`\n- 300 to 399: `\"redirect\"`\n- 400 to 499: `\"client-error\"`\n- 500 to 599: `\"server-error\"`\n- anything else: `\"unknown\"`",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Build an `if / else if / else` chain from the lowest range to the highest.",
+    "Each range needs two checks: `code >= 200 && code < 300`.",
+    "The final `else` handles everything else (100, 0, 600...).",
+    "Use `return` inside each branch; a returned value ends the function."
+  ],
+  "learnerFile": {
+    "js": "classify.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

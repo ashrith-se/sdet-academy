@@ -1,0 +1,25 @@
+{
+  "id": "s05-equivalence-boundaries-edges",
+  "title": "The edges of the swimming pool: boundary values",
+  "kind": "guided",
+  "lessonId": "s05-equivalence-boundaries",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Same bulk discount rule as before: whole numbers 1-99 are valid; **1-9 gets 0%, 10-49 gets 5%, 50-99 gets 10%**; anything else is invalid.\n\nThis time every bug is an **off-by-one** (a `>` that should be `>=`, a `<` that should be `<=`). The middle of a class cannot see those. The edges can.\n\nWrite `boundaries()` returning the quantities that sit exactly **on and just outside each edge** of the rule: the classic *min-1, min, max, max+1* idea, applied to every band.\n\n**Done looks like:** at most 10 values, and each of eight off-by-one bugs is caught by at least one of them.",
+  "skills": [
+    "testing-test-design"
+  ],
+  "hints": [
+    "Walk along the number line and mark every place where the rule's answer changes. Each such place has two values: the last one before the change and the first one after it.",
+    "The answer changes at 1 (invalid to 0%), 10 (0% to 5%) and 50 (5% to 10%), and again after 99 (10% to invalid).",
+    "So the edges are 0 and 1, 9 and 10, 49 and 50, 99 and 100.",
+    "return [0, 1, 9, 10, 49, 50, 99, 100];"
+  ],
+  "learnerFile": {
+    "js": "boundaries.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

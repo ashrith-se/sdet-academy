@@ -1,0 +1,25 @@
+{
+  "id": "s04-html-anatomy-tag-builder",
+  "title": "Build a tag by hand",
+  "kind": "guided",
+  "lessonId": "s04-html-anatomy",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Time to write HTML the way a browser reads it. Finish the function `tag(name, text, attrs)` so it returns one HTML element as a string.\n\n- `tag('p', 'Hello')` returns `<p>Hello</p>`\n- `tag('a', 'Docs', { href: '/docs' })` returns `<a href=\"/docs\">Docs</a>`\n- Several attributes keep the order you give them: `<a href=\"/docs\" class=\"big\">Docs</a>`\n- Attribute values always go inside double quotes.\n- **Void elements** (`img`, `input`, `br`) never have text or a closing tag: `tag('img', '', { src: 'a.png', alt: 'Logo' })` returns `<img src=\"a.png\" alt=\"Logo\">`\n\nDone looks like: all checks pass and the run shows as validated.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Build the attribute text first: loop over `Object.entries(attrs)` and make `name=\"value\"` pieces, each with a space in front.",
+    "No attributes means no extra space: `<p>`, not `<p >`. Put the space only in front of each attribute.",
+    "Void elements: check `['img','input','br'].includes(name)` and return just the opening tag.",
+    "attrText = Object.entries(attrs).map(([k, v]) => ` ${k}=\"${v}\"`).join(''); opening = `<${name}${attrText}>`; void returns opening, otherwise `${opening}${text}</${name}>`."
+  ],
+  "learnerFile": {
+    "js": "tag.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

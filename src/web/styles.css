@@ -167,3 +167,56 @@ body {
 .md th, .md td { border: 1px solid var(--border); padding: 0.4rem 0.7rem; text-align: left; vertical-align: top; }
 .md th { background: var(--surface-2); }
 .md hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+/* lesson callouts (text label, no icons) */
+.md .callout { border: 1px solid var(--border); border-left-width: 4px; border-radius: 8px; padding: 0.55rem 1rem; margin: 0.9rem 0; background: var(--surface-2); color: var(--fg); }
+.md .callout p { margin: 0; }
+.callout-label { font-weight: 700; margin-right: 0.35rem; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; }
+.callout-mission { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout-mission .callout-label { color: var(--accent); }
+.callout-analogy { border-left-color: var(--info); background: var(--info-soft); }
+.callout-analogy .callout-label { color: var(--info); }
+.callout-mistake { border-left-color: var(--warn); background: var(--warn-soft); }
+.callout-mistake .callout-label { color: var(--warn); }
+.callout-interview { border-left-color: var(--muted); }
+.callout-interview .callout-label { color: var(--muted); }
+.callout-try { border-left-color: var(--good); background: var(--good-soft); }
+.callout-try .callout-label { color: var(--good); }
+aside.callout { border: 1px solid var(--border); border-left-width: 4px; border-radius: 8px; padding: 0.55rem 1rem; margin: 0.9rem 0; background: var(--surface-2); }
+aside.callout.callout-mistake { border-left-color: var(--warn); background: var(--warn-soft); }
+aside.callout.callout-interview { border-left-color: var(--muted); }
+
+/* diagram card */
+.md .diagram { margin: 0.9rem 0; border: 1px dashed var(--border); border-radius: 10px; background: var(--surface-2); }
+.md .diagram pre { border: 0; background: none; margin: 0; overflow-x: auto; white-space: pre; }
+.md .diagram code { font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.35; }
+
+/* inline "Try it" card */
+.tryit { border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0.9rem 0; }
+
+/* quiz options */
+.quiz-option { display: flex; align-items: center; gap: 0.6rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.8rem; cursor: pointer; background: var(--surface); }
+.quiz-option:hover { background: var(--surface-2); }
+.quiz-option.is-chosen { border-color: var(--accent); }
+.quiz-option.is-right { border-color: var(--good); background: var(--good-soft); }
+.quiz-option.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.quiz-option:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.quiz-option input { accent-color: var(--accent); }
+
+/* coach feedback (above real output) */
+.coach { border: 1px solid var(--border); border-left-width: 4px; border-radius: 10px; padding: 0.7rem 1rem; display: grid; gap: 0.3rem; background: var(--surface-2); }
+.coach:focus { outline: none; }
+.coach-headline { font-weight: 700; }
+.coach-success { border-left-color: var(--good); background: var(--good-soft); }
+.coach-teach { border-left-color: var(--warn); background: var(--warn-soft); }
+.coach-error { border-left-color: var(--bad); background: var(--bad-soft); }
+.coach-info { border-left-color: var(--info); background: var(--info-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-pop { animation: quiz-pop 0.35s ease-out; }
+  @keyframes quiz-pop { from { transform: scale(0.97); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
+}
+
+/* achievements */
+.achievement.is-earned { border-color: var(--accent); }
+.achievement.is-locked { opacity: 0.92; }
+.toast { position: fixed; right: 1.25rem; bottom: 1.25rem; max-width: 24rem; z-index: 40; background: var(--surface); border: 1px solid var(--accent); border-left-width: 4px; border-radius: 12px; padding: 0.8rem 1rem; box-shadow: 0 6px 24px rgb(0 0 0 / 0.25); }

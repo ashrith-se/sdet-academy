@@ -1,0 +1,26 @@
+{
+  "id": "s00-processes-ports-owner",
+  "title": "Who owns port 4320?",
+  "kind": "guided",
+  "lessonId": "s00-processes-ports",
+  "languages": [
+    "js"
+  ],
+  "instructions": "You ran `netstat -ano` on Windows and got lines like these (columns: protocol, local address, foreign address, state, PID):\n\n```\n  TCP    127.0.0.1:4320     0.0.0.0:0          LISTENING       12345\n  TCP    127.0.0.1:4320     127.0.0.1:50211    ESTABLISHED     12345\n  UDP    0.0.0.0:5353       *:*                                1111\n```\n\nExport `findListener(lines, port)` that returns the **PID (a number)** of the process **LISTENING** on that exact local port, or `null` when nobody is.\n\nCareful: port `432` is not `4320`, only TCP lines in the LISTENING state count, and IPv6 lines like `[::1]:4320` count as well.",
+  "skills": [
+    "computer-os-files",
+    "terminal-shell"
+  ],
+  "hints": [
+    "Split each line on whitespace: `line.trim().split(/\\s+/)`.",
+    "Columns: [0] protocol, [1] local address, [3] state, [4] PID. UDP lines have fewer columns: skip them.",
+    "The local port is after the last colon of column [1].",
+    "if (c[0] === \"TCP\" && c[3] === \"LISTENING\" && Number(c[1].slice(c[1].lastIndexOf(\":\") + 1)) === port) return Number(c[4]);"
+  ],
+  "learnerFile": {
+    "js": "owner.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

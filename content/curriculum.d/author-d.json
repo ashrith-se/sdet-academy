@@ -1,0 +1,53 @@
+{
+  "lessons": [
+    {
+      "id": "s04-html-anatomy",
+      "title": "HTML anatomy: tags, attributes and the family tree",
+      "topic": "s04-html-structure-forms",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [],
+      "skills": [
+        "html-css-dom"
+      ],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-html-anatomy-tag-builder",
+        "s04-html-anatomy-family",
+        "s04-html-anatomy-link-debug",
+        "s04-html-anatomy-inspector"
+      ],
+      "quizId": "s04-html-anatomy-quiz"
+    },
+    {
+      "id": "s04-html-forms-semantic",
+      "title": "Forms, tables, lists and semantic HTML",
+      "topic": "s04-html-structure-forms",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-html-anatomy"
+      ],
+      "skills": [
+        "html-css-dom"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-html-forms-login-form",
+        "s04-html-forms-label-debug",
+        "s04-html-forms-tables-boss"
+      ],
+      "quizId": "s04-html-forms-semantic-quiz"
+    }
+  ]
+}

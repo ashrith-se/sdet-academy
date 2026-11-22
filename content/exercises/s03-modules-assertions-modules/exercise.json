@@ -1,0 +1,24 @@
+{
+  "id": "s03-modules-assertions-modules",
+  "title": "Modules: what you export is your public API",
+  "kind": "guided",
+  "lessonId": "s03-modules-assertions",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A **module** is a file with `import` and `export`. Only what you `export` can be used elsewhere: everything else is private to the file. The hidden test imports `fileInfo`, `FileInfo` (a type) and `Format` from your file, and your file imports two helpers from Node's built-in `path` module.\n\n1. Add the missing `export` keywords so the test can see `fileInfo` and `Format`.\n2. `fileInfo(p)` returns `{ name, ext }`: the file name without its extension (`\"report.final.json\"` gives `\"report.final\"`) and the extension without the dot (`\"json\"`; `\"\"` when there is none).\n3. `Format` is the modern replacement for a `namespace`: a plain object grouping related functions. Give it two functions: `upper(text)` and `kebab(text)` (lower case, spaces replaced by `-`).\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`export function ...`, `export interface ...`, `export const ...`.",
+    "`extname(\"a.json\")` is `\".json\"`; `basename(p, ext)` removes a given ending.",
+    "`kebab`: `text.trim().toLowerCase().split(/\\s+/).join(\"-\")`"
+  ],
+  "learnerFile": {
+    "ts": "fileutils.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

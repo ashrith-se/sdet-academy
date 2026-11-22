@@ -1,0 +1,25 @@
+{
+  "id": "s05-requirements-cases-table",
+  "title": "From requirement to expected results",
+  "kind": "guided",
+  "lessonId": "s05-requirements-cases",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The requirement, as the product owner wrote it:\n\n> Orders of $50 or more ship free. Smaller orders pay a flat $4.99 shipping fee. An order total must be more than $0; otherwise the order is rejected.\n\nTurn it into **acceptance criteria** you can check. In `rows`, each entry has the **test data** (`total`) and the **expected result**: the shipping fee as a number (`0` for free), or the text `'rejected'`.\n\nFill in every `expected` (the starter has `null` placeholders). Read the requirement slowly: what does \"$50 or more\" say about exactly $50? And about $49.99?\n\n**Done looks like:** all six expectations match the requirement.",
+  "skills": [
+    "testing-test-design"
+  ],
+  "hints": [
+    "Start with the rejected group: the total must be more than 0, so what about exactly 0?",
+    "The smallest valid total is 0.01: it is a small order, so it pays the flat fee.",
+    "\"$50 or more\" includes 50. 49.99 is below 50.",
+    "Expected, in order: 0 -> 'rejected', 0.01 -> 4.99, 49.99 -> 4.99, 50 -> 0, 50.01 -> 0, 120 -> 0."
+  ],
+  "learnerFile": {
+    "js": "expected.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

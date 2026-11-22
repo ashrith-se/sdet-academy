@@ -1,0 +1,25 @@
+{
+  "id": "s05-decisions-states-table",
+  "title": "Fill the decision table: every combination, no gaps",
+  "kind": "guided",
+  "lessonId": "s05-decisions-states",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The shipping-fee requirement has THREE yes/no conditions:\n\n- **member**: is the customer a member?\n- **coupon**: did they apply a valid free-shipping coupon?\n- **big**: is the order total $50 or more?\n\nAnd these rules: a valid coupon always means **0** (free shipping). Without a coupon, a member pays **0** on a big order and **2.99** on a small one; a non-member always pays **4.99**.\n\nComplete `rows()` so it lists **every one of the 8 combinations exactly once** with the correct `fee`. The starter has the first rows done.\n\n**Done looks like:** 8 distinct combinations (2 x 2 x 2), each with the right fee. The test names the first combination you got wrong or forgot.",
+  "skills": [
+    "testing-test-design"
+  ],
+  "hints": [
+    "Three yes/no conditions give 2 x 2 x 2 = 8 rows. List them systematically (like counting in binary) so none is forgotten.",
+    "Coupon true -> fee 0, whatever the other two conditions are. That settles 4 rows.",
+    "Coupon false, member true: big -> 0, small -> 2.99. Coupon false, member false: 4.99 for both sizes.",
+    "The 4 rows missing from the starter are: member false/coupon true (2 rows: fee 0), and the two coupon false/member false rows (fee 4.99)."
+  ],
+  "learnerFile": {
+    "js": "decisionTable.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

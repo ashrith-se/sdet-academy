@@ -1,0 +1,318 @@
+{
+  "lessons": [
+    {
+      "id": "s05-what-is-testing",
+      "title": "What testing really is: QA, QC and the lifecycle",
+      "topic": "s05-testing-fundamentals",
+      "stage": 5,
+      "legacyLevel": 16,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [],
+      "skills": [
+        "testing-test-design"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-what-is-testing-qaqc",
+        "s05-what-is-testing-debug",
+        "s05-what-is-testing-boss"
+      ],
+      "quizId": "s05-what-is-testing-quiz"
+    },
+    {
+      "id": "s05-requirements-cases",
+      "title": "From requirement to test case: acceptance criteria that bite",
+      "topic": "s05-testing-fundamentals",
+      "stage": 5,
+      "legacyLevel": 16,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-what-is-testing"
+      ],
+      "skills": [
+        "testing-test-design"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-requirements-cases-table",
+        "s05-requirements-cases-debug",
+        "s05-requirements-cases-boss"
+      ],
+      "quizId": "s05-requirements-cases-quiz"
+    },
+    {
+      "id": "s05-test-types",
+      "title": "Kinds of tests: positive, negative, boundary, smoke, sanity, regression",
+      "topic": "s05-test-types-levels",
+      "stage": 5,
+      "legacyLevel": 16,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-requirements-cases"
+      ],
+      "skills": [
+        "testing-test-design",
+        "risk-test-strategy"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-test-types-classify",
+        "s05-test-types-debug",
+        "s05-test-types-boss"
+      ],
+      "quizId": "s05-test-types-quiz"
+    },
+    {
+      "id": "s05-test-levels",
+      "title": "Test levels, the pyramid and shift-left",
+      "topic": "s05-test-types-levels",
+      "stage": 5,
+      "legacyLevel": 16,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-test-types"
+      ],
+      "skills": [
+        "testing-test-design",
+        "risk-test-strategy"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-test-levels-classify",
+        "s05-test-levels-debug",
+        "s05-test-levels-boss"
+      ],
+      "quizId": "s05-test-levels-quiz"
+    },
+    {
+      "id": "s05-equivalence-boundaries",
+      "title": "Equivalence classes and boundary values: test smarter, not more",
+      "topic": "s05-test-design-techniques",
+      "stage": 5,
+      "legacyLevel": 16,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-requirements-cases"
+      ],
+      "skills": [
+        "testing-test-design",
+        "risk-test-strategy"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-equivalence-boundaries-partitions",
+        "s05-equivalence-boundaries-edges",
+        "s05-equivalence-boundaries-debug",
+        "s05-equivalence-boundaries-boss"
+      ],
+      "quizId": "s05-equivalence-boundaries-quiz"
+    },
+    {
+      "id": "s05-decisions-states",
+      "title": "Decision tables and state transitions",
+      "topic": "s05-test-design-techniques",
+      "stage": 5,
+      "legacyLevel": 16,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-equivalence-boundaries"
+      ],
+      "skills": [
+        "testing-test-design",
+        "risk-test-strategy"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-decisions-states-table",
+        "s05-decisions-states-debug",
+        "s05-decisions-states-boss"
+      ],
+      "quizId": "s05-decisions-states-quiz"
+    },
+    {
+      "id": "s05-explore-risk-pairwise",
+      "title": "Risk, pairwise and exploratory testing: too many things to test",
+      "topic": "s05-test-design-techniques",
+      "stage": 5,
+      "legacyLevel": 16,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-decisions-states"
+      ],
+      "skills": [
+        "testing-test-design",
+        "risk-test-strategy"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-explore-risk-pairwise-risk",
+        "s05-explore-risk-pairwise-pairs",
+        "s05-explore-risk-pairwise-debug",
+        "s05-explore-risk-pairwise-boss"
+      ],
+      "quizId": "s05-explore-risk-pairwise-quiz"
+    },
+    {
+      "id": "s05-defect-triage",
+      "title": "Defect lifecycle, severity and priority",
+      "topic": "s05-defects-reporting",
+      "stage": 5,
+      "legacyLevel": 16,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-requirements-cases"
+      ],
+      "skills": [
+        "testing-test-design",
+        "interview-communication"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-defect-triage-debug",
+        "s05-defect-triage-sevprio",
+        "s05-defect-triage-boss"
+      ],
+      "quizId": "s05-defect-triage-quiz"
+    },
+    {
+      "id": "s05-defect-reports",
+      "title": "Reproducible defect reports and the limits of coverage",
+      "topic": "s05-defects-reporting",
+      "stage": 5,
+      "legacyLevel": 16,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-defect-triage"
+      ],
+      "skills": [
+        "testing-test-design",
+        "interview-communication"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-defect-reports-search",
+        "s05-defect-reports-debug",
+        "s05-defect-reports-boss"
+      ],
+      "quizId": "s05-defect-reports-quiz"
+    },
+    {
+      "id": "s05-design-practice",
+      "title": "Test design practice: from requirement to automation decision",
+      "topic": "s05-test-design-practice",
+      "stage": 5,
+      "legacyLevel": 16,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-test-levels",
+        "s05-explore-risk-pairwise",
+        "s05-defect-reports"
+      ],
+      "skills": [
+        "testing-test-design",
+        "risk-test-strategy"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-design-practice-automate",
+        "s05-design-practice-debug",
+        "s05-design-practice-boss"
+      ],
+      "quizId": "s05-design-practice-quiz"
+    },
+    {
+      "id": "s05-quality-awareness",
+      "title": "Beyond features: accessibility, performance, security, compatibility, reliability",
+      "topic": "s05-quality-awareness-intro",
+      "stage": 5,
+      "legacyLevel": 19,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-test-levels"
+      ],
+      "skills": [
+        "a11y-compat",
+        "performance-awareness",
+        "security-test-data"
+      ],
+      "minutes": 25,
+      "depth": "content",
+      "exerciseIds": [],
+      "quizId": "s05-quality-awareness-quiz"
+    },
+    {
+      "id": "s05-mini-project-shop-inspector",
+      "title": "Mini-project: Shop Inspector, build a tiny test robot",
+      "topic": "s05-mini-project-shop-inspector",
+      "stage": 5,
+      "legacyLevel": 21,
+      "section": "testing-foundations",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s05-equivalence-boundaries",
+        "s05-defect-reports"
+      ],
+      "skills": [
+        "integrated-projects",
+        "testing-test-design",
+        "javascript",
+        "typescript"
+      ],
+      "minutes": 55,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-mini-project-shop-inspector-login",
+        "s05-mini-project-shop-inspector-search",
+        "s05-mini-project-shop-inspector-cart",
+        "s05-mini-project-shop-inspector-all"
+      ],
+      "quizId": "s05-mini-project-shop-inspector-quiz"
+    }
+  ]
+}

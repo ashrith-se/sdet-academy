@@ -1,0 +1,26 @@
+{
+  "id": "s02-stack-traces-trace",
+  "title": "Find the function that crashed",
+  "kind": "guided",
+  "lessonId": "s02-stack-traces",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Every error has a `stack` string. Export `topFunction(error)` that returns the **name of the function in the first `at` line** of `error.stack` (the one that threw), or `null` if that frame has no function name (for example `at file:///...:10:5`).\n\nExample: for a stack starting `Error: boom\\n    at price (file:///x/shop.js:3:37)\\n    at total (...)` the answer is `\"price\"`.",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "hints": [
+    "`error.stack.split(\"\\n\")` gives the lines. The first line is the message; the first line starting with `at` is the frame.",
+    "A named frame looks like `at name (location)`; an anonymous one is `at location` with no parentheses.",
+    "A regular expression can do it: `/^\\s*at (?:async )?([^\\s(]+) \\(/m`.",
+    "`const match = regex.exec(error.stack); return match ? match[1] : null;`"
+  ],
+  "learnerFile": {
+    "js": "trace.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

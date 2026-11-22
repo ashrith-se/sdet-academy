@@ -1,0 +1,24 @@
+{
+  "id": "s03-utility-types-debug",
+  "title": "Debug: four type-level slips",
+  "kind": "debug",
+  "lessonId": "s03-utility-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "This roster helper has four compiler errors that all come from the same family: type operators used slightly wrong.\n\n- `Pick<User, \"mail\">`: the compiler says `Type '\"mail\"' does not satisfy the constraint 'keyof User'`.\n- `Readonly` hides an accidental write: `team.name = ...`.\n- `updateUser` returns a `Partial<User>` where a full `User` was promised.\n- `defaults` is missing a role in a `Record`.\n\nFix the **code** so that tests pass with zero type errors. Do not change the `User` interface or the `Role` type.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Read each message: the first names the key that is not in `User`.",
+    "An object spread of the original and the changes is a complete `User` again: `{ ...u, ...changes }`.",
+    "Build a new team object instead of assigning to a readonly property, and add every role to `defaults`."
+  ],
+  "learnerFile": {
+    "ts": "roster.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

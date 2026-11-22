@@ -1,0 +1,25 @@
+{
+  "id": "s05-equivalence-boundaries-debug",
+  "title": "Debug mission: the test list that let three bugs escape",
+  "kind": "debug",
+  "lessonId": "s05-equivalence-boundaries",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**The mystery.** The cinema's ticket rule: ages 0 to 12 pay the *child* price, 13 to 64 the *adult* price, 65 to 120 the *senior* price. Any other age is invalid.\n\nA teammate wrote the input list below, ran it, saw everything green, and shipped. Three days later customers aged 13 and 65 were charged the wrong price, and a booking for age 121 went through.\n\nTheir list: `[6, 38, 90, -5, 150]`. Every value is a perfectly sensible *middle-of-a-class* value. So why did the bugs escape?\n\nFix `ageTests()` so it catches every defect below. **Done looks like:** at most 10 ages and no surviving bug.",
+  "skills": [
+    "testing-test-design"
+  ],
+  "hints": [
+    "Which ages did the teammate NOT try? The ones where the price changes.",
+    "The price changes between 12 and 13, and between 64 and 65. The valid range starts at 0 and ends at 120.",
+    "The invalid ages that matter most are the ones right next to the valid range: -1 and 121, not -5 and 150.",
+    "return [-1, 0, 12, 13, 64, 65, 120, 121];"
+  ],
+  "learnerFile": {
+    "js": "ageTests.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

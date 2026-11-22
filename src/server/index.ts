@@ -8,6 +8,7 @@ import { createRunner, ExecError } from './execution/index.js';
 import { openStore } from './persistence/index.js';
 import { progressRouter } from './routes/progress.js';
 import { quizRouter } from './routes/quizzes.js';
+import { engagementRouter, loadAchievements } from './routes/engagement.js';
 import { startPracticeApp } from '../practice-app/index.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -80,6 +81,7 @@ export async function startServer(opts: StartOptions = {}) {
     }
   });
   app.use('/api', quizRouter({ store, getQuiz: (id) => content.quiz(id), getPublic: (id) => content.quizPublic(id) }));
+  app.use('/api', engagementRouter({ store, getSkills: () => content.skills, getLessons: () => content.curriculum.lessons, getExercises: () => content.exercises, getAchievements: () => loadAchievements(path.join(contentDir, 'achievements.json')) }));
   app.use(
     '/api',
     progressRouter({

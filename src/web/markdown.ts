@@ -9,12 +9,28 @@ export type Inline =
   | { t: 'em'; c: Inline[] }
   | { t: 'link'; href: string; c: Inline[] };
 
+export type CalloutKind = 'mission' | 'analogy' | 'mistake' | 'interview' | 'try';
+export const CALLOUTS: Record<string, { kind: CalloutKind; label: string }> = {
+  mission: { kind: 'mission', label: 'Mission' },
+  analogy: { kind: 'analogy', label: 'Analogy' },
+  'common mistake': { kind: 'mistake', label: 'Common mistake' },
+  'interview connection': { kind: 'interview', label: 'Interview connection' },
+  'try this': { kind: 'try', label: 'Try this' },
+};
+const CALLOUT_RE = /^\*\*(Mission|Analogy|Common mistake|Interview connection|Try this)\s*:?\*\*\s*:?\s*/i;
+const EXERCISE_MARKER = /^\s*\{\{exercise:([a-z0-9-]+)\}\}\s*$/;
+const CHECK_MARKER = /^\s*\{\{check:([a-z0-9-]+):([a-z0-9-]+)\}\}\s*$/;
+
 export type Block =
   | { t: 'heading'; level: number; c: Inline[] }
   | { t: 'para'; c: Inline[] }
   | { t: 'code'; lang: string; v: string }
   | { t: 'list'; ordered: boolean; items: Inline[][] }
   | { t: 'quote'; c: Inline[] }
+  | { t: 'callout'; kind: CalloutKind; label: string; c: Inline[] }
+  | { t: 'diagram'; v: string }
+  | { t: 'exercise-marker'; exerciseId: string }
+  | { t: 'check-marker'; quizId: string; questionId: string }
   | { t: 'table'; head: Inline[][]; rows: Inline[][][] }
   | { t: 'hr' };
 
@@ -121,7 +137,20 @@ export function parseMarkdown(src: string): Block[] {
       i++;
       while (i < lines.length && !lines[i]!.trim().startsWith(marker)) body.push(lines[i++]!);
       i++; // closing fence (or EOF)
-      blocks.push({ t: 'code', lang: fence[2] ?? '', v: body.join('\n') });
+      const lang = fence[2] ?? '';
+      blocks.push(lang === 'diagram' ? { t: 'diagram', v: body.join('\n') } : { t: 'code', lang, v: body.join('\n') });
+      continue;
+    }
+    const ex = EXERCISE_MARKER.exec(line);
+    if (ex) {
+      blocks.push({ t: 'exercise-marker', exerciseId: ex[1]! });
+      i++;
+      continue;
+    }
+    const ck = CHECK_MARKER.exec(line);
+    if (ck) {
+      blocks.push({ t: 'check-marker', quizId: ck[1]!, questionId: ck[2]! });
+      i++;
       continue;
     }
     const h = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line);
@@ -166,7 +195,12 @@ export function parseMarkdown(src: string): Block[] {
     if (/^\s*>/.test(line)) {
       const q: string[] = [];
       while (i < lines.length && /^\s*>/.test(lines[i]!)) q.push(lines[i++]!.replace(/^\s*>\s?/, ''));
-      blocks.push({ t: 'quote', c: parseInline(q.join(' ')) });
+      const text = q.join(' ');
+      const co = CALLOUT_RE.exec(text);
+      if (co) {
+        const meta = CALLOUTS[co[1]!.toLowerCase()]!;
+        blocks.push({ t: 'callout', kind: meta.kind, label: meta.label, c: parseInline(text.slice(co[0].length)) });
+      } else blocks.push({ t: 'quote', c: parseInline(text) });
       continue;
     }
     const para: string[] = [];
@@ -174,6 +208,8 @@ export function parseMarkdown(src: string): Block[] {
       i < lines.length &&
       lines[i]!.trim() &&
       !/^\s*(```|~~~|#{1,6}\s|>)/.test(lines[i]!) &&
+      !EXERCISE_MARKER.test(lines[i]!) &&
+      !CHECK_MARKER.test(lines[i]!) &&
       !LIST_RE.test(lines[i]!)
     ) {
       para.push(lines[i++]!.trim());

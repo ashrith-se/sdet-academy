@@ -1,0 +1,24 @@
+{
+  "id": "s03-utility-types-boss",
+  "title": "Boss: a typed data-builder kit",
+  "kind": "challenge",
+  "lessonId": "s03-utility-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Create a small, fully typed test-data kit in `builders.ts`. **Export**:\n\n- `createBuilder<T>(defaults: T): (overrides?: Partial<T>) => T`: returns a function that creates a **new** object each time (defaults plus overrides; never mutate the defaults).\n- `buildMany<T>(build: (overrides?: Partial<T>) => T, count: number, vary: (index: number) => Partial<T>): T[]`: `count` objects, object `i` built with `vary(i)`.\n- `pluckAll<T, K extends keyof T>(items: T[], key: K): T[K][]`: the values of one property from every item.\n- `indexBy<T, K extends keyof T>(items: T[], key: K): Record<string, T>`: a lookup keyed by `String(item[key])` (later items win on duplicates).\n\nKeep the type tests at the bottom: they prove your types are right (they fail with `any`). **Done:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`createBuilder`: return `(overrides = {}) => ({ ...defaults, ...overrides })`. A fresh object each call keeps the defaults safe.",
+    "`buildMany`: `Array.from({ length: count }, (_, i) => build(vary(i)))`.",
+    "`indexBy`: build `const out: Record<string, T> = {}` and fill it in a loop."
+  ],
+  "learnerFile": {
+    "ts": "builders.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

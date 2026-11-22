@@ -1,0 +1,26 @@
+{
+  "id": "s05-defect-triage-boss",
+  "title": "Boss challenge: audit a defect's history",
+  "kind": "challenge",
+  "lessonId": "s05-defect-triage",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Audit time. Write `auditHistory(history)`: `history` is the list of statuses a defect went through (e.g. `['new', 'assigned', 'in-progress', 'fixed', 'retest', 'closed']`).\n\nLifecycle (where each status may move next):\n\n```\nnew -> assigned, rejected, duplicate, deferred      assigned -> in-progress, deferred\nin-progress -> fixed      fixed -> retest      retest -> closed, reopened\nreopened -> assigned      deferred -> assigned      closed / rejected / duplicate -> final\n```\n\nReturn `{ ok: true }` for a valid history. Otherwise return `{ ok: false, at, reason }` where `at` is the **index of the first bad status** and `reason` is a sentence naming the bad move (for example `\"fixed -> closed is not allowed\"`).\n\nRules: the first status must be `new` (`at: 0` otherwise); an unknown status is bad at its index; an **empty history is invalid** with `at: 0`; a history may stop at any status (a defect can still be open).\n\n**Done looks like:** the hidden tests try valid histories, jumps, reopen loops, unknown statuses, a wrong start and an empty list.",
+  "skills": [
+    "testing-test-design",
+    "javascript"
+  ],
+  "hints": [
+    "Define the table of allowed moves as an object of arrays, then loop over the history comparing each status with the one before.",
+    "Check index 0 separately: it must equal 'new'. For i >= 1 ask whether `table[history[i-1]]` includes `history[i]`.",
+    "An unknown status has no entry in the table: guard with `Object.hasOwn(table, status)` so you do not crash.",
+    "Stop at the FIRST problem and return its index in `at`. Build the reason with a template string: `${prev} -> ${current} is not allowed`."
+  ],
+  "learnerFile": {
+    "js": "audit.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

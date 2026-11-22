@@ -1,0 +1,88 @@
+{
+  "id": "s03-classes-quiz",
+  "lessonId": "s03-classes",
+  "title": "Check yourself: classes",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is wrong here?\n\n```ts\nclass Account {\n  private balance = 0;\n}\nconst a = new Account();\nconsole.log(a.balance);\n```",
+      "options": [
+        "Nothing: `private` only hides the field in editors.",
+        "Compile error: `balance` is private and only accessible inside `Account`.",
+        "Runtime error: `balance` is undefined.",
+        "It prints `0` and warns."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`private` and `protected` are checked by the compiler only. For privacy that exists at runtime too, JavaScript has `#balance` private fields.",
+      "optionNotes": {
+        "2": "The error comes from the compiler, not the running program. After type stripping `balance` is a normal property (use `#balance` for true runtime privacy)."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which sentence about `protected` is true?",
+      "options": [
+        "Anyone can read it.",
+        "Only the class itself can read it.",
+        "The class and its subclasses can use it; outside code cannot.",
+        "It makes the field readonly."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`public` is open to all, `protected` to the class and its subclasses, `private` to the class only. `readonly` is a separate modifier about reassignment."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A page object `LoginPage` needs to type into fields. Which design is composition?",
+      "options": [
+        "`class LoginPage extends TextField`",
+        "`class LoginPage { private email: TextField; ... }`: the page has fields as parts.",
+        "`abstract class LoginPage`",
+        "`class LoginPage implements Page`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Inheritance models \"is a\"; composition models \"has a\". A login page is not a text field, it has text fields. Prefer composition for parts, inheritance for a true shared base."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does `static` mean on a class member?",
+      "options": [
+        "It cannot be changed.",
+        "It is private.",
+        "It belongs to the class itself and is accessed as `ClassName.member`, not through instances.",
+        "It is created once per instance."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Static members are shared by the whole class, like `Page.pagesCreated` or `LoginPage.selectors`. Accessing them through an instance gives a compile error that suggests the correct form."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Why can't Node's built-in type stripping run `constructor(private email: string) {}` (a \"parameter property\")?",
+      "options": [
+        "Private fields are not allowed in Node.",
+        "It is deprecated in every runtime.",
+        "It needs generated code (declaring and assigning the field) rather than just erasing types, which the stripper does not do; the explicit field-plus-assignment style works everywhere.",
+        "It only works with `readonly`."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The shorthand is a convenient TypeScript feature compiled by `tsc` or Playwright's transpiler, but Node only erases types. Declare the field and assign it in the constructor and your code runs in both worlds."
+    }
+  ]
+}

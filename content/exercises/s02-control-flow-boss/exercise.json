@@ -1,0 +1,25 @@
+{
+  "id": "s02-control-flow-boss",
+  "title": "Boss: longest pass streak",
+  "kind": "challenge",
+  "lessonId": "s02-control-flow",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `longestPassStreak(results)`. The input is an array of `\"pass\"` / `\"fail\"` / `\"skip\"` strings. Return the length of the longest run of **consecutive** `\"pass\"` entries. Any other value breaks the run.\n\nExamples: `[\"pass\",\"pass\",\"fail\",\"pass\"]` gives `2`; `[]` gives `0`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "You need two numbers while looping: the current streak and the best streak so far.",
+    "On `\"pass\"` add one to current; otherwise reset current to 0.",
+    "Update best every time current grows (not only when the streak ends).",
+    "`best = Math.max(best, current)` right after incrementing."
+  ],
+  "learnerFile": {
+    "js": "streak.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

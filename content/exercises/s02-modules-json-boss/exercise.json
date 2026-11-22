@@ -1,0 +1,25 @@
+{
+  "id": "s02-modules-json-boss",
+  "title": "Boss: save and load results",
+  "kind": "challenge",
+  "lessonId": "s02-modules-json",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions.\n\n`exportResults(results)` returns JSON text for an array of result objects such as `{ name, at: Date, token?, password? }`. Any property named `token` or `password` (at any depth) must be left out. Dates become ISO strings automatically.\n\n`importResults(text)` parses the text and returns an array of results. The `at` property of each result must come back as a real `Date` object. If the text is not valid JSON, or the JSON is not an array, return `[]`.\n\nDone: `importResults(exportResults(list))` gives back the list without secrets, dates intact.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "The second argument of `JSON.stringify` can be a function `(key, value) => ...`. Returning `undefined` drops the property.",
+    "For the import, wrap `JSON.parse` in try/catch, then check `Array.isArray`.",
+    "After parsing, map over the array and replace `at` with `new Date(at)` (only when `at` exists).",
+    "Do not mutate shared objects: `{ ...r, at: new Date(r.at) }`."
+  ],
+  "learnerFile": {
+    "js": "results-store.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

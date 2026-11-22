@@ -1,0 +1,24 @@
+{
+  "id": "s03-advanced-types-debug",
+  "title": "Debug: three type-level typos",
+  "kind": "debug",
+  "lessonId": "s03-advanced-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Three compiler errors in type-level code. Read each one:\n\n1. `Optionalise<T>` should make every property of `T` optional, but it loops `in T` instead of over the **keys** of `T` (`Type 'T' is not assignable to type 'string | number | symbol'`).\n2. `Url` mentions a type that does not exist (`Cannot find name ...`; the compiler even offers a suggestion).\n3. `isList` is typed `IsArray<number[]>`, which is `true`, but the value says `false`. The value is wrong, not the type.\n\nFix the code. **Done looks like:** tests pass, zero type errors. `Url` must be `` `https://example.test${Route}` `` for the two routes, and `url` must be `\"https://example.test/cart\"`.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Loop over keys: `[K in keyof T]?: T[K]`.",
+    "The route union is called `Routes` (plural) in this file. Use that name.",
+    "A list of numbers is an array, so the value is `true`."
+  ],
+  "learnerFile": {
+    "ts": "typelevel.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

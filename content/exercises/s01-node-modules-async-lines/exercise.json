@@ -1,0 +1,25 @@
+{
+  "id": "s01-node-modules-async-lines",
+  "title": "Read a file with node:fs",
+  "kind": "guided",
+  "lessonId": "s01-node-modules-async",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `async function countLines(file)` that reads a text file with the built-in `node:fs/promises` module and returns how many lines it has.\n\n- `\"a\\nb\\n\"` has **2** lines (a final newline does not start a new line)\n- `\"a\\nb\"` also has 2\n- an empty file has 0 lines; `\"\\n\"` has 1 (one empty line)\n- Windows line endings `\\r\\n` count the same\n- if the file does not exist, let the error through: the promise should reject (do not catch it).",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "`import { readFile } from \"node:fs/promises\";` and `const text = await readFile(file, \"utf8\");`",
+    "Split on `/\\r?\\n/`.",
+    "If the text is empty return 0. If it ends with a newline, the last piece after the split is an empty string: do not count it.",
+    "const parts = text.split(/\\r?\\n/); if (parts.at(-1) === \"\") parts.pop(); return parts.length;"
+  ],
+  "learnerFile": {
+    "js": "lines.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

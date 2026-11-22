@@ -1,0 +1,91 @@
+{
+  "id": "s05-what-is-testing-quiz",
+  "lessonId": "s05-what-is-testing",
+  "title": "Check yourself: testing, QA, QC and the lifecycle",
+  "skills": [
+    "testing-test-design"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A team introduces a mandatory code review checklist and a \"definition of ready\" for every ticket. Which description is best?",
+      "options": [
+        "QA: it improves the process so fewer defects are created",
+        "QC: it finds defects in the delivered product",
+        "Testing: it runs the application",
+        "None: process rules are not related to quality"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Checklists and readiness rules are process improvements that prevent defects: QA. Running the product to find defects is QC (testing).",
+      "optionNotes": {
+        "0": "Correct choice: the focus is how the team works, not a particular build.",
+        "1": "QC examines the product itself, for example by running tests.",
+        "2": "Nothing is being run in a review checklist.",
+        "3": "Process is exactly where prevention happens."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A tester reads a new requirement (\"users can reset their password\") and asks: \"How long is the reset link valid? What if the email is unknown?\" Which STLC phase is this, and why does it matter?",
+      "options": [
+        "Test execution: they are checking the product",
+        "Requirement analysis: finding ambiguities before code exists is the cheapest time to fix them",
+        "Test closure: they are reporting",
+        "Environment setup"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Questions at requirement time cost minutes; the same misunderstanding found in production costs days. This is shift-left in action.",
+      "optionNotes": {
+        "0": "No product is being run: they are reading a requirement.",
+        "2": "Closure happens at the end.",
+        "3": "No environment is involved yet."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test suite has 500 green tests. Which conclusion is justified?",
+      "options": [
+        "The software has no defects.",
+        "Those 500 checks found no failures; defects outside what they check may still exist.",
+        "The software is ready to release.",
+        "Adding more tests is pointless."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Passing tests are evidence, not proof. Always ask what the tests do NOT cover.",
+      "optionNotes": {
+        "0": "Testing can show the presence of defects, never their absence.",
+        "2": "Release readiness also depends on risk, coverage and what was not tested.",
+        "3": "Different tests can find different problems."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which of these is testing activity that belongs mainly to QC? (Select all that apply.)",
+      "options": [
+        "Running the regression suite on build 87",
+        "Exploring the new checkout page for an hour with a charter",
+        "Writing a team guideline that every ticket needs acceptance criteria",
+        "Running a training session on writing clear requirements"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "QC looks at the built product for defects. Guidelines and training change how the product gets built: QA.",
+      "optionNotes": {
+        "2": "That prevents defects by changing the process: QA.",
+        "3": "Also process improvement: QA."
+      }
+    }
+  ]
+}

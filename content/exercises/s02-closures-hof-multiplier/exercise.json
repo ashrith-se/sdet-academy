@@ -1,0 +1,25 @@
+{
+  "id": "s02-closures-hof-multiplier",
+  "title": "Machines that build machines",
+  "kind": "guided",
+  "lessonId": "s02-closures-hof",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two higher-order functions:\n\n- `makeMultiplier(factor)` returns a function that multiplies its argument by `factor`.\n- `applyTwice(fn, x)` calls `fn` on `x`, then calls `fn` again on that result, and returns it.\n\nDone looks like: `makeMultiplier(3)(5)` is `15`; `applyTwice(makeMultiplier(3), 2)` is `18`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`makeMultiplier` returns a function, so it has two arrows: `(factor) => (n) => ...`.",
+    "The inner function can use `factor` (closure!).",
+    "`applyTwice` is just `fn(fn(x))`.",
+    "`export const makeMultiplier = (factor) => (n) => n * factor;`"
+  ],
+  "learnerFile": {
+    "js": "multiplier.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

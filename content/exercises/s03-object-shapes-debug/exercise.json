@@ -1,0 +1,24 @@
+{
+  "id": "s03-object-shapes-debug",
+  "title": "Debug: the user the API would never send",
+  "kind": "debug",
+  "lessonId": "s03-object-shapes",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Three compiler errors, each guarding against a real test-data bug:\n\n- one object has a property the type does not know (a typo that would be silently ignored),\n- one object is missing a required property,\n- `displayName` crashes for users without a nickname.\n\nMake `fromApi.nickname` equal `\"ada\"`, make `draft` a valid user (its email is `\"draft@example.test\"`), and make `displayName` return the nickname in upper case, or the part of the email before the `@` when there is no nickname. **Done looks like:** tests pass, zero type errors. Change the code, not the `ApiUser` interface.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "\"Object literal may only specify known properties\": compare the spelling and capitalisation with the interface.",
+    "\"Property 'email' is missing\": add it.",
+    "`u.nickname` may be `undefined`: use `u.nickname ?? u.email.split(\"@\")[0]` before `toUpperCase()`."
+  ],
+  "learnerFile": {
+    "ts": "apiuser.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

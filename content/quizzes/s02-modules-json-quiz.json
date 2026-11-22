@@ -1,0 +1,105 @@
+{
+  "id": "s02-modules-json-quiz",
+  "lessonId": "s02-modules-json",
+  "title": "Check yourself: modules and JSON",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which line imports a NAMED export called `add`?",
+      "options": [
+        "`import add from \"./math.js\"`",
+        "`import { add } from \"./math.js\"`",
+        "`import \"./math.js\" as add`",
+        "`const add = import(\"./math.js\")`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Named exports go in braces. Without braces you ask for the default export.",
+      "optionNotes": {
+        "0": "That requests the default export, which may not exist."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which statement is true?",
+      "options": [
+        "`require` works inside ES modules",
+        "`import` works in any `.js` file with no setup",
+        "A `.js` file is ES module or CommonJS depending on the nearest package.json \"type\"",
+        "ES modules cannot use `export default`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`\"type\": \"module\"` makes `.js` files ESM; otherwise they are CommonJS. `.mjs` and `.cjs` force one or the other."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does `JSON.stringify({ a: undefined, b: 2, c: () => 1 })` return?",
+      "options": [
+        "'{\"a\":null,\"b\":2,\"c\":null}'",
+        "'{\"b\":2}'",
+        "'{\"a\":undefined,\"b\":2}'",
+        "It throws"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`undefined` and functions are not representable in JSON, so object properties holding them are dropped."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "After `JSON.parse(JSON.stringify({ at: new Date(0) }))`, what is `typeof result.at`?",
+      "options": [
+        "\"object\"",
+        "\"string\"",
+        "\"number\"",
+        "\"date\""
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "JSON has no date type. The Date became an ISO string; rebuild it with `new Date(text)`."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which text is valid JSON?",
+      "options": [
+        "`{ name: \"Ada\" }`",
+        "`{ 'name': 'Ada' }`",
+        "`{ \"name\": \"Ada\", }`",
+        "`{ \"name\": \"Ada\" }`"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "JSON requires double-quoted keys and strings, and forbids trailing commas."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Select ALL that are true about ES modules.",
+      "options": [
+        "Anything not exported stays private to the file",
+        "Relative import paths need a `./` or `../` prefix",
+        "A file may have several default exports",
+        "`import * as m from \"./x.js\"` collects all exports into one object"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A module has at most one default export but many named ones."
+    }
+  ]
+}

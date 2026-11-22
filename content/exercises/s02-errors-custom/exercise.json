@@ -1,0 +1,26 @@
+{
+  "id": "s02-errors-custom",
+  "title": "Design an error type",
+  "kind": "guided",
+  "lessonId": "s02-errors",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export a class `ValidationError` that extends `Error` and has a `field` property (constructor `(message, field)`) and `name` equal to `\"ValidationError\"`.\n\nExport `validateUser({ email, age })` which throws a `ValidationError` for the first problem it finds, and returns `true` when the user is fine:\n\n- email missing, not a string, or without an `@`: field `\"email\"`\n- age not an integer between 0 and 150 inclusive: field `\"age\"`",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "hints": [
+    "`class ValidationError extends Error { constructor(message, field) { super(message); ... } }`",
+    "Set `this.name = \"ValidationError\"` and `this.field = field` in the constructor, after `super(message)`.",
+    "Validate email first, then age (that decides which error comes first).",
+    "`Number.isInteger(age)` rejects 3.5 and \"3\"."
+  ],
+  "learnerFile": {
+    "js": "validation.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

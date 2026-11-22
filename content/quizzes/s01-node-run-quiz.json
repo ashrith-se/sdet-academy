@@ -1,0 +1,114 @@
+{
+  "id": "s01-node-run-quiz",
+  "lessonId": "s01-node-run",
+  "title": "Check yourself: Node.js basics",
+  "skills": [
+    "nodejs"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which statement is the most accurate?",
+      "options": [
+        "JavaScript only works inside browsers.",
+        "Node.js is a program (a runtime) that runs JavaScript outside the browser, on your computer.",
+        "Node.js is a different language from JavaScript.",
+        "Node.js is a browser."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A **runtime** is the environment that actually executes a language: it provides the engine plus the objects and tools around it. Node uses Chrome's V8 engine and adds files, networking, processes. Playwright runs on Node, which is why you need it."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You save `hello.js` containing `console.log(\"Hi \" + 2 + 3)` and run `node hello.js`. What appears?",
+      "options": [
+        "Hi 5",
+        "Hi 23",
+        "Hi 2 3",
+        "An error"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The `+` joins text and numbers from left to right: \"Hi \" + 2 gives \"Hi 2\", then + 3 gives \"Hi 23\". Expect surprises like this and test small pieces. The exit code is 0.",
+      "optionNotes": {
+        "0": "That would be \"Hi \" + (2 + 3)."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A script does `console.error(\"Warning!\")` and finishes normally. What is its exit code, and where did the message go?",
+      "options": [
+        "Exit code 1; stdout",
+        "Exit code 0; stderr",
+        "Exit code 0; stdout",
+        "Exit code 1; stderr"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`console.error` only writes to stderr; it does not change the exit code. A script fails (exit code 1) when an error is thrown and not caught, or when it sets `process.exitCode` / calls `process.exit(n)`.",
+      "optionNotes": {
+        "3": "Writing to stderr does not mean failure."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You run `node app.js` and see:\n\n```\nReferenceError: require is not defined in ES module scope, you can use import instead\n```\n\nWhat is happening?",
+      "options": [
+        "Node is not installed.",
+        "The file is treated as an ES module (because package.json says \"type\": \"module\" or the file is .mjs), where `import` is used instead of `require`.",
+        "The file is empty.",
+        "The port is busy."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Node has two module systems: CommonJS (`require`, `module.exports`) and ES modules (`import`, `export`). Which applies depends on the file extension and the package.json \"type\" field. This academy and modern Playwright projects use ES module syntax (`import`).",
+      "optionNotes": {
+        "0": "The error comes from Node itself, so it is installed."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are differences between JavaScript in a browser and in Node.js?",
+      "options": [
+        "Browser: `window` and `document` exist; Node: they do not.",
+        "Node: you can read and write files with `node:fs`; browser pages cannot touch your files freely.",
+        "Node: `process` gives the command-line arguments and exit control.",
+        "Only the browser understands `console.log`."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Same language, different surroundings. `console.log` works in both.",
+      "optionNotes": {
+        "3": "console.log exists in both environments."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Your Playwright test file needs Node 20 or newer, and `node --version` prints `v18.19.0`. What should you do?",
+      "options": [
+        "Ignore it; the tests will adapt.",
+        "Upgrade Node (using your approved installer or version manager), then open a NEW terminal and re-check the version.",
+        "Delete package.json.",
+        "Edit the version number in the file."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Versions are checked before anything else when \"weird\" errors appear. Install changes only apply to newly opened terminals (PATH is read at start)."
+    }
+  ]
+}

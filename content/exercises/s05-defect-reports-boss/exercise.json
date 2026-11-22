@@ -1,0 +1,28 @@
+{
+  "id": "s05-defect-reports-boss",
+  "title": "Boss challenge: report the wrong error message",
+  "kind": "challenge",
+  "lessonId": "s05-defect-reports",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A tester noticed that when a login fails, the shop's message feels generic. The requirement says a failed login answers `401` with the exact error text `Invalid email or password`. Her notes from the buggy build say: *wrong password -> status 401, error text \"Something went wrong\"*.\n\nTurn her notes into the report: `title`, `environment`, `stepsToReproduce` (3+), `requests`, `expected`, `actual` (with the exact texts), `severity` (`minor` or `trivial`), `severityReason`, `priority` (`high`, `medium` or `low`).\n\n**Done looks like:** the checker replays your requests on the healthy shop (must give your `expected`) and with the wrong-error-text bug on (must give your `actual`). The exact wording is your evidence.",
+  "skills": [
+    "testing-test-design",
+    "interview-communication"
+  ],
+  "hints": [
+    "Use a failing login: POST /api/login with the right email and a wrong password.",
+    "The answer has `status: 401` and an `error` text. With the bug on, the text is different from the requirement.",
+    "expected: { status: 401, error: 'Invalid email or password' }. For actual you need the wrong text the bug produces: `Something went wrong`.",
+    "Severity: the login still refuses wrong passwords correctly, only the wording is off: minor or trivial."
+  ],
+  "learnerFile": {
+    "js": "report.js"
+  },
+  "mutants": [
+    "login-wrong-error-text"
+  ],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

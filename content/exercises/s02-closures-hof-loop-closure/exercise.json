@@ -1,0 +1,25 @@
+{
+  "id": "s02-closures-hof-loop-closure",
+  "title": "Debug: every getter says undefined",
+  "kind": "debug",
+  "lessonId": "s02-closures-hof",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`makeGetters(names)` should return an array of functions; calling getter number `i` returns `names[i]`. At the moment every getter returns `undefined`. Work out why (think about how many variables `i` exist) and fix it with the smallest change.\n\nDone looks like: `makeGetters([\"a\",\"b\",\"c\"]).map((g) => g())` is `[\"a\",\"b\",\"c\"]`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Which keyword declares `i`? How many separate `i` variables exist after the loop?",
+    "With `var`, all three getters share the same `i`, which ends at 3.",
+    "`names[3]` is `undefined`.",
+    "Declare the loop variable with `let` instead of `var`."
+  ],
+  "learnerFile": {
+    "js": "getters.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

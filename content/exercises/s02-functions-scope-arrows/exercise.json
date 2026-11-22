@@ -1,0 +1,25 @@
+{
+  "id": "s02-functions-scope-arrows",
+  "title": "Arrow function workout",
+  "kind": "guided",
+  "lessonId": "s02-functions-scope",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export four arrow functions (use `export const`):\n\n- `double(n)` returns `n * 2`\n- `fullName(first, last)` returns `\"first last\"` (separated by one space)\n- `makeUser(name)` returns an object `{ name, active: true }`\n- `greet(name = \"stranger\")` returns `\"Hello, <name>!\"`, so `greet()` is `\"Hello, stranger!\"`",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "One-expression arrows return automatically: `export const double = (n) => n * 2;`",
+    "`fullName` can use a template literal: `` `${first} ${last}` ``",
+    "To return an object from an arrow, wrap the braces in parentheses: `(name) => ({ name, active: true })`",
+    "The default goes in the parameter: `(name = \"stranger\") => ...`"
+  ],
+  "learnerFile": {
+    "js": "arrows.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s04-html-anatomy-family",
+  "title": "Meet the family: parents, children, siblings",
+  "kind": "guided",
+  "lessonId": "s04-html-anatomy",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Here is the page (the browser will load exactly this):\n\n```html\n<main id=\"shop\">\n  <h1>Shop</h1>\n  <ul id=\"menu\"><li>Tea</li><li>Coffee</li><li>Cake</li></ul>\n  <p id=\"note\">Open <b>daily</b></p>\n</main>\n```\n\nFill in `answers.js`. The academy loads the page in a real browser and checks each answer against what the browser sees. Tag names are lowercase (`'ul'`, not `'UL'`).\n\nDone looks like: every answer matches the real DOM tree.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Draw the tree on paper: `main` at the top; its children are `h1`, `ul`, `p`. Only direct children count as children.",
+    "`menuChildren` counts the `li` elements directly inside the `ul`. The text inside `p` is not an element.",
+    "A sibling shares the same parent. Look at what comes right after `h1` inside `main`.",
+    "menuChildren: 3, secondItemText: 'Coffee', childrenOfMain: 3, parentOfBold: 'p', parentOfNote: 'main', nextSiblingOfH1: 'ul'"
+  ],
+  "learnerFile": {
+    "js": "answers.js"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

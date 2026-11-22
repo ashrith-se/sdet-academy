@@ -1,0 +1,24 @@
+{
+  "id": "s03-modules-assertions-assertions",
+  "title": "Safer than \"as\": satisfies and assertion functions",
+  "kind": "guided",
+  "lessonId": "s03-modules-assertions",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A type assertion (`value as Type`) says \"trust me, compiler\". Three safer tools:\n\n1. **`satisfies`**: checks a value against a shape **without** widening it. `endpoints` is declared `as const satisfies Record<string, string>`; the compiler found `me: 42`, a number. Fix the value (`\"/api/me\"`). Then `loginPath` can be the exact literal type `\"/api/login\"`.\n2. **Assertion function**: a function whose signature `asserts value is T` tells the compiler \"if I return, the value is T\". Finish `assertDefined`: throw an Error whose message is \"<name> is not defined\" when the value is `undefined`, and give it the signature `asserts value is T`.\n3. With that in place, `emailOf` compiles without a risky `!`.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`me: \"/api/me\"`.",
+    "Signature: `function assertDefined<T>(value: T | undefined, name: string): asserts value is T`.",
+    "Body: `if (value === undefined) throw new Error(name + \" is not defined\");`"
+  ],
+  "learnerFile": {
+    "ts": "safer.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

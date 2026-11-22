@@ -1,0 +1,24 @@
+{
+  "id": "s03-types-annotations-maybe",
+  "title": "Handle \"maybe nothing\" (null and undefined)",
+  "kind": "guided",
+  "lessonId": "s03-types-annotations",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "`find` returns **either a string or `undefined`** (when nothing matches). Strict mode will not let you call `.toUpperCase()` on something that might be `undefined`: that is the classic \"cannot read properties of undefined\" crash, caught before running.\n\nFix `shout` so it returns the matching name in UPPER CASE, or `\"(none)\"` when no name starts with the prefix.\n\n**Done looks like:** tests pass and zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Read the error: `'hit' is possibly 'undefined'`. Check for it before using it.",
+    "`if (hit === undefined) return \"(none)\";`",
+    "After that `if`, TypeScript knows `hit` is a string, so `hit.toUpperCase()` is allowed."
+  ],
+  "learnerFile": {
+    "ts": "maybe.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

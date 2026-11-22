@@ -1,0 +1,25 @@
+{
+  "id": "s02-closures-hof-counter",
+  "title": "Build a closure counter",
+  "kind": "guided",
+  "lessonId": "s02-closures-hof",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `makeCounter(start = 0)` that returns a function. Each call of the returned function adds 1 and returns the new value. Two counters must not share state.\n\nDone looks like: `const c = makeCounter(); c()` is `1`, then `c()` is `2`; `makeCounter(10)()` is `11`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "The count must live in the OUTER function, so it survives between calls.",
+    "`let count = start;` inside `makeCounter`, before the `return`.",
+    "The returned function does `count = count + 1; return count;`.",
+    "`return () => ++count;` is the short version."
+  ],
+  "learnerFile": {
+    "js": "counter.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

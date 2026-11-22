@@ -1,0 +1,25 @@
+{
+  "id": "s01-node-run-where",
+  "title": "Browser or Node?",
+  "kind": "guided",
+  "lessonId": "s01-node-run",
+  "languages": [
+    "js"
+  ],
+  "instructions": "JavaScript is a **language**. Where it runs decides which objects exist. In a **browser** you get `window` and `document`. In **Node.js** you get `process` (with `process.versions.node`) and neither `window` nor `document`.\n\nExport `whereAmI(globals)`, which looks at an object of globals (pass `globalThis` in real life, a fake object in tests) and returns:\n\n- `\"node\"` when `globals.process.versions.node` exists\n- otherwise `\"browser\"` when both `globals.window` and `globals.document` exist\n- otherwise `\"unknown\"`\n\nNever crash when something is missing.",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "Optional chaining helps: `globals.process?.versions?.node`.",
+    "Check node first, then the browser pair.",
+    "Use `Boolean(...)` or plain truthiness in the `if`.",
+    "if (globals.process?.versions?.node) return \"node\"; if (globals.window && globals.document) return \"browser\"; return \"unknown\";"
+  ],
+  "learnerFile": {
+    "js": "where.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

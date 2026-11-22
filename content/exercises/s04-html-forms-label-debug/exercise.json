@@ -1,0 +1,25 @@
+{
+  "id": "s04-html-forms-label-debug",
+  "title": "Debug mission: the form nobody can find",
+  "kind": "debug",
+  "lessonId": "s04-html-forms-semantic",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A teammate's sign-up form looks perfect in the browser, but the test engineer says: \"I cannot find the fields by label, the button is invisible to my tool, and the password shows as plain text.\" There are several defects hiding in `broken-form.js`. Find them all and fix the HTML.\n\nThe page must offer: an **Email** field (type email), a **Password** field (type password), and a submit button named `Create account`.\n\nDone looks like: the browser finds Email and Password by label, the password is hidden, and a real button named `Create account` exists.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Look at each `<label>`: does its `for` match the `id` of the input it describes? Clicking a connected label focuses its input.",
+    "One of the labels has no `for` at all. Add it, and add the matching `id` on the input.",
+    "That grey rectangle that says \"Create account\" is a `<div>`. A div has no button behaviour and no button role. What element should it be?",
+    "Fix: `for=\"email\"` with `id=\"email\"`, `for=\"password\"` with `id=\"password\"`, type=\"password\" on the password input, `<button type=\"submit\">Create account</button>`."
+  ],
+  "learnerFile": {
+    "js": "broken-form.js"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

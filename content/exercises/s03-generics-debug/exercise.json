@@ -1,0 +1,24 @@
+{
+  "id": "s03-generics-debug",
+  "title": "Debug: the stack that forgot about nothing",
+  "kind": "debug",
+  "lessonId": "s03-generics",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Three compiler errors in a generic helper kit; each message is a clue:\n\n- `longest`: `Property 'length' does not exist on type 'T'`. T could be anything, even a number. Constrain it.\n- `createStack().pop()`: `Type 'T | undefined' is not assignable to type 'T'`. An empty stack has nothing to pop. Fix the return type.\n- `nums.push(\"7\")`: a stack of numbers must be fed numbers. Fix the call so the stack ends up with the number 7 in it.\n\n**Done looks like:** tests pass, zero type errors, and no `any`.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Constraint syntax: `<T extends { length: number }>`.",
+    "`pop()` returns `items.pop()`, which is `T | undefined`; say so in the return type.",
+    "The call should push the number `7`, not the text `\"7\"`."
+  ],
+  "learnerFile": {
+    "ts": "stack.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

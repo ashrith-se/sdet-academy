@@ -1,0 +1,104 @@
+{
+  "id": "s02-control-flow-quiz",
+  "lessonId": "s02-control-flow",
+  "title": "Check yourself: conditions and loops",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this return for `label(450)`?\n\n```js\nfunction label(code) {\n  if (code >= 400) return \"client\";\n  if (code >= 500) return \"server\";\n  return \"ok\";\n}\n```",
+      "options": [
+        "\"server\"",
+        "\"client\"",
+        "\"ok\"",
+        "undefined"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The first matching branch wins and returns. 450 is >= 400, so the `>= 500` line is never reached. For 500 it would be wrong too: order the narrowest check first."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What happens without `break` or `return` at the end of a `switch` case?",
+      "options": [
+        "A syntax error",
+        "Nothing, the switch exits",
+        "Execution falls through into the next case",
+        "The default case is skipped"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Fall-through is deliberate when stacking cases (`case \"a\": case \"b\":`) but a bug when you forget a `break`."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "How many times does `for (let i = 0; i < 3; i++)` run its body?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "Forever"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`i` is 0, 1, 2. At 3 the test `i < 3` is false and the loop stops."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which loop is the best fit for \"keep polling until the page is ready\"?",
+      "options": [
+        "for...of over an array",
+        "while",
+        "switch",
+        "if"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "We do not know in advance how many rounds are needed, so a condition-driven `while` loop (with a limit!) fits."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What does `continue` do inside a loop?",
+      "options": [
+        "Leaves the loop entirely",
+        "Skips the rest of this round and starts the next one",
+        "Restarts the loop from the beginning",
+        "Pauses the loop"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`break` leaves the loop; `continue` jumps to the next iteration.",
+      "optionNotes": {
+        "0": "That is `break`."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which cause(s) can create an infinite loop?",
+      "options": [
+        "`while (true)` with no `break` or `return`",
+        "A `while (n > 0)` loop that forgets to decrease `n`",
+        "A `for...of` loop over a finite array",
+        "`for (let i = 0; i < 3; i++)`"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "If nothing inside the loop ever makes the condition false, it never ends. A `for...of` over a finite array ends by itself."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s03-narrowing-guards-guard",
+  "title": "Write your own type guard",
+  "kind": "guided",
+  "lessonId": "s03-narrowing-guards",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A **type guard** is a function whose return type is a **type predicate**: `x is User`. When it returns `true`, TypeScript treats the argument as a `User` from then on.\n\nThe starter's `isUser` returns a plain `boolean`, so TypeScript learns nothing and `greeting` fails with `'raw' is of type 'unknown'`/missing properties. Change the signature to a predicate and make the check real: a `User` is a non-null object with a **number** `id` and a **string** `email`.\n\n`greeting(raw: unknown)` should return `\"Hello, <email>\"` for a user and `\"Hello, stranger\"` for anything else. **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Signature: `function isUser(x: unknown): x is User`.",
+    "Inside, prove it is an object (`typeof x === \"object\" && x !== null`) before using `in`.",
+    "Then check `\"id\" in x && typeof x.id === \"number\" && \"email\" in x && typeof x.email === \"string\"`."
+  ],
+  "learnerFile": {
+    "ts": "guard.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

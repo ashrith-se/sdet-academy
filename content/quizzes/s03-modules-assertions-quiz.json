@@ -1,0 +1,88 @@
+{
+  "id": "s03-modules-assertions-quiz",
+  "lessonId": "s03-modules-assertions",
+  "title": "Check yourself: modules and assertions",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Why can this academy not run `enum` or `namespace` directly, yet your real projects can?",
+      "options": [
+        "They were removed from TypeScript.",
+        "They need generated JavaScript, but Node only erases types; `tsc` or Playwright's transpiler generate it.",
+        "They are only allowed in classes.",
+        "They run, but slower."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Syntax that is erasable (types, interfaces, modifiers) works with Node's type stripping. `enum`, `namespace` and constructor parameter properties produce extra code, so they need a real compile step."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is the modern replacement for a `namespace` that groups helpers?",
+      "options": [
+        "A global variable.",
+        "A module with named exports, or a plain object like `export const Format = { ... }`.",
+        "A class with only static `any` members.",
+        "An `enum`."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ES modules already give every file its own scope. Namespaces are a legacy feature; modules or plain objects are the standard answer."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does `const el = response as User` do?",
+      "options": [
+        "Checks at runtime that `response` is a `User`.",
+        "Converts `response` into a `User`.",
+        "Nothing at runtime: it only tells the compiler to treat `response` as a `User`, even if it is wrong.",
+        "Throws if `response` is not a `User`."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A type assertion is a promise from you, not a check. If the data is different, the bug appears later, far from the cause. Prefer a type guard or validation.",
+      "optionNotes": {
+        "0": "Assertions are erased. There is no check and no conversion."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which tool lets you check a value against a shape while keeping its exact inferred type?",
+      "options": [
+        "`as`",
+        "`!`",
+        "`satisfies`",
+        "`any`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`satisfies` validates the value against a type without widening it, so `endpoints.login` stays the literal `\"/api/login\"`, and a typo like `me: 42` is still caught."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which of these is a legitimate use of `as const`?",
+      "options": [
+        "`const modes = [\"fast\", \"slow\"] as const` to get the literal tuple type `readonly [\"fast\", \"slow\"]`.",
+        "Forcing an `unknown` value to be a `string`.",
+        "Silencing a compile error you do not understand.",
+        "Making a function run faster."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`as const` is a special assertion that only narrows the type of a literal expression you wrote yourself; it cannot lie about data from outside. It is safe, unlike casting an `unknown` to a type."
+    }
+  ]
+}

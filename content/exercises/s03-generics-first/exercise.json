@@ -1,0 +1,24 @@
+{
+  "id": "s03-generics-first",
+  "title": "Your first generic: first, last and pair",
+  "kind": "guided",
+  "lessonId": "s03-generics",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "`first` and `last` should work for arrays of **anything** and remember what they were given: `first([1, 2])` is a `number | undefined`, `first([\"a\"])` is a `string | undefined`. A single type variable `T` does that.\n\nWrite:\n- `first<T>(items: T[]): T | undefined`\n- `last<T>(items: T[]): T | undefined`\n- `pair<A, B>(a: A, b: B): [A, B]`\n\nThe lines at the bottom are **type tests**: do not delete them. `// @ts-expect-error` means \"the next line MUST be a type error\"; if you use `any` the error vanishes and the compiler complains `Unused '@ts-expect-error' directive`. So `any` cannot pass here.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`function first<T>(items: T[]): T | undefined { return items[0]; }`: the `<T>` introduces the placeholder.",
+    "`last` is the same with `items[items.length - 1]` (empty arrays give `undefined`).",
+    "`pair<A, B>(a: A, b: B): [A, B] { return [a, b]; }`"
+  ],
+  "learnerFile": {
+    "ts": "pick.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

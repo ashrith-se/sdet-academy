@@ -1,0 +1,25 @@
+{
+  "id": "s01-node-run-version",
+  "title": "Read the output of node --version",
+  "kind": "guided",
+  "lessonId": "s01-node-run",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Running `node --version` prints something like `v24.22.1`: **major.minor.patch** (a convention called semantic versioning). Tools often need \"Node 20 or newer\".\n\nExport two functions:\n\n- `parseNodeVersion(text)` returns `{ major, minor, patch }` as numbers. It accepts a leading `v`, surrounding whitespace or a trailing newline, and ignores anything after the patch number (`v25.0.0-nightly2025` is fine). Anything else throws an `Error`.\n- `isAtLeast(version, required)` takes two version strings (like `\"v24.22.1\"` and `\"20.0.0\"`) and returns `true` when `version` is the same or newer than `required`. Compare major first, then minor, then patch.",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "A regular expression can extract three groups of digits: /^v?(\\d+)\\.(\\d+)\\.(\\d+)/ on the trimmed text.",
+    "Convert each captured group with `Number`.",
+    "For `isAtLeast`, parse both and compare piece by piece: if majors differ the answer is decided.",
+    "Loop over [\"major\", \"minor\", \"patch\"]: if a[k] !== b[k] return a[k] > b[k]; after the loop return true."
+  ],
+  "learnerFile": {
+    "js": "version.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

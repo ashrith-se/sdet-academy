@@ -1,0 +1,91 @@
+{
+  "id": "s05-test-types-quiz",
+  "lessonId": "s05-test-types",
+  "title": "Check yourself: kinds of tests",
+  "skills": [
+    "testing-test-design",
+    "risk-test-strategy"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A date field accepts years 2000 to 2100. Which test is a BOUNDARY test?",
+      "options": [
+        "Year 2050",
+        "Year \"abc\"",
+        "Year 2101",
+        "Year 5000"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "2101 sits right next to the maximum (2100), which is where `<=` versus `<` mistakes are found.",
+      "optionNotes": {
+        "0": "A typical valid value: positive.",
+        "1": "Wrong type, nowhere near an edge: negative.",
+        "3": "Invalid and far from the edge: negative."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A one-line fix corrects the cart total. Which tests do you run FIRST and why?",
+      "options": [
+        "The full regression suite, because it is the most thorough.",
+        "Smoke (is the build alive?) then sanity on the cart (did the fix work?), then regression before release.",
+        "Nothing: one-line fixes are always safe.",
+        "Only exploratory testing."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Cheap and informative first (smoke, sanity), expensive and broad later (regression). Each stage can stop the process early.",
+      "optionNotes": {
+        "0": "Thorough but slow. Sanity gives an answer in minutes.",
+        "2": "Famous last words: small changes break old behaviour all the time.",
+        "3": "Valuable, but you also want fast repeatable checks."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Match the purpose: which statements are correct? (Select all that apply.)",
+      "options": [
+        "Integration testing checks that parts work together, for example a service with its real database.",
+        "Acceptance testing asks whether the product meets the business need.",
+        "Functional testing measures how fast the system responds.",
+        "A regression test only ever checks new features."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Functional = what it does; non-functional = how well; integration = how parts fit; acceptance = does it satisfy the customer; regression = nothing old broke.",
+      "optionNotes": {
+        "2": "Speed is a non-functional (performance) concern.",
+        "3": "Regression checks that OLD behaviour still works after a change."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A shopper adds an item, but the badge shows 2 instead of 1. A teammate says \"that is a smoke test failure\". What is the best reply?",
+      "options": [
+        "Agreed: every defect is a smoke failure.",
+        "Probably not: smoke checks only that critical paths work at all. This is a functional defect that a regression or cart-specific test should catch (and we should add one).",
+        "It must be a negative test.",
+        "It cannot be tested."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Use the vocabulary precisely: smoke = broad, shallow, critical. A wrong count is a functional defect, and the answer to \"why did no test catch it?\" is a missing regression test.",
+      "optionNotes": {
+        "0": "Smoke tests are limited to a small set of critical checks.",
+        "2": "A negative test uses invalid input; no invalid input is mentioned here.",
+        "3": "It can: add an item and compare the badge to 1."
+      }
+    }
+  ]
+}

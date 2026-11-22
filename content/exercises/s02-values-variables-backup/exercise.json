@@ -1,0 +1,25 @@
+{
+  "id": "s02-values-variables-backup",
+  "title": "Make your own copy",
+  "kind": "guided",
+  "lessonId": "s02-values-variables",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `makeBackup(list)` that returns a **new array** with the same items, so that changing the original later never changes the backup.\n\nDone looks like: after `const b = makeBackup(a); a.push(99);` the backup `b` does not contain `99`, and `b !== a`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Assigning (`return list`) hands back the same shared array. You need a copy.",
+    "`[...list]` builds a brand-new array from the items of `list`.",
+    "`list.slice()` does the same job.",
+    "`return [...list];`"
+  ],
+  "learnerFile": {
+    "js": "backup.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

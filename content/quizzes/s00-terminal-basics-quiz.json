@@ -1,0 +1,108 @@
+{
+  "id": "s00-terminal-basics-quiz",
+  "lessonId": "s00-terminal-basics",
+  "title": "Check yourself: the terminal basics",
+  "skills": [
+    "terminal-shell"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which statement correctly relates the terms?",
+      "options": [
+        "The shell is the window; the terminal is the language.",
+        "The terminal is the window you type in; the shell is the program inside it that reads and runs your commands.",
+        "Terminal and shell are two names for Node.js.",
+        "The shell only exists on Linux."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The terminal (Windows Terminal, macOS Terminal, VS Code panel) displays text and takes keys. The shell (PowerShell, bash, zsh, cmd) interprets what you typed. You can run different shells in the same terminal window."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "In `npm install --save-dev vitest`, what is `--save-dev`?",
+      "options": [
+        "The command",
+        "A flag (option) that changes what install does",
+        "A file",
+        "An environment variable"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "npm is the command, `install` and `vitest` are arguments, `--save-dev` is a flag. Flags modify behaviour; arguments say what to act on."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You want a terminal that already sits in your project folder. Which is the safest, simplest way?",
+      "options": [
+        "Open the folder in VS Code and use its built-in terminal (Terminal menu, New Terminal).",
+        "Open any terminal and search the whole disk.",
+        "Run everything as administrator.",
+        "Copy the project into the system folder."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "VS Code opens its integrated terminal in the folder you opened. In Windows Explorer you can also type `powershell` in the address bar of the folder, and macOS Terminal offers \"New Terminal at Folder\". Never use administrator rights for normal project work.",
+      "optionNotes": {
+        "2": "Elevated rights are never needed to run a project, and make mistakes more costly."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You run `cd My Documents` in PowerShell and get an error about a path that does not exist. What fixes it?",
+      "options": [
+        "`cd \"My Documents\"`",
+        "`cd My-Documents`",
+        "`cd /administrator`",
+        "Restart the computer"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Without quotes the shell passes two arguments, `My` and `Documents`. Quotes make it one. (Tab completion adds quotes for you.)"
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which commands are DESTRUCTIVE (they can lose data and deserve an \"explain before use\" pause)?",
+      "options": [
+        "`Remove-Item old.log` / `rm old.log`",
+        "`Get-ChildItem` / `ls`",
+        "`Move-Item a.txt b.txt` onto an existing b.txt",
+        "`cat README.md` / `Get-Content README.md`"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "Deleting is permanent: there is no recycle bin in the terminal. Moving or copying onto an existing file silently replaces it. Listing and viewing are read-only. Recursive deletes (`rm -r`, `Remove-Item -Recurse`) and anything with `sudo`/administrator rights are on a different level of danger: the academy never asks you to run them.",
+      "optionNotes": {
+        "1": "Read-only: only shows names.",
+        "3": "Read-only: only shows content."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What is the bash equivalent of PowerShell `Get-ChildItem`?",
+      "options": [
+        "`cd`",
+        "`ls`",
+        "`mv`",
+        "`cat`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ls lists a folder. PowerShell also lets you type `ls` and `dir` as aliases for Get-ChildItem, which is why beginners think the shells are identical. They are not: options differ (`ls -la` has no meaning for Get-ChildItem)."
+    }
+  ]
+}

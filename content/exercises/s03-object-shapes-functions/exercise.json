@@ -1,0 +1,24 @@
+{
+  "id": "s03-object-shapes-functions",
+  "title": "Typing functions: validators",
+  "kind": "guided",
+  "lessonId": "s03-object-shapes",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A `Validator` is a function type: text in, `true`/`false` out. Three jobs:\n\n1. `minLength(n)` returns a Validator that is true when the text has at least `n` characters. The compiler says the inner `value` has an implicit `any` type: give `minLength` the return type `Validator` and TypeScript will type `value` for you.\n2. Write `startsWith(prefix: string): Validator`.\n3. Write `allPass(validators, value)`: true only when **every** validator accepts the value (an empty list passes).\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Annotate the return type of `minLength` as `Validator`, not the inner parameter.",
+    "`startsWith` returns another arrow function: `(value) => value.startsWith(prefix)`.",
+    "`validators.every((v) => v(value))`."
+  ],
+  "learnerFile": {
+    "ts": "validators.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

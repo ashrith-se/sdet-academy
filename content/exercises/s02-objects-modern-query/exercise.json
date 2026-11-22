@@ -1,0 +1,25 @@
+{
+  "id": "s02-objects-modern-query",
+  "title": "Build a query string",
+  "kind": "guided",
+  "lessonId": "s02-objects-modern",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `buildQuery(params)` that turns an object into a URL query string such as `\"q=shoes&page=2\"`.\n\n- Keys keep their order.\n- Encode every value with `encodeURIComponent` (so `\"red shoes\"` becomes `red%20shoes`).\n- An empty object gives `\"\"`.\n- Skip properties whose value is `undefined`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`Object.entries(params)` gives `[key, value]` pairs.",
+    "`.filter(([, value]) => value !== undefined)` drops the missing ones. (Destructuring in the callback parameter!)",
+    "`.map(([key, value]) => `${key}=${encodeURIComponent(value)}`)`",
+    "Finish with `.join(\"&\")`."
+  ],
+  "learnerFile": {
+    "js": "query.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

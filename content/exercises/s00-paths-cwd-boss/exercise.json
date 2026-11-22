@@ -1,0 +1,25 @@
+{
+  "id": "s00-paths-cwd-boss",
+  "title": "Boss: simulate a whole terminal session",
+  "kind": "challenge",
+  "lessonId": "s00-paths-cwd",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `runCds(home, start, commands)` that simulates a series of `cd` arguments in a bash/zsh style shell and returns `{ cwd, history }`: the final folder, and an array of every folder you stood in after each command (not including the start).\n\nRules for each argument:\n- `\"\"` (just `cd`) goes to `home`.\n- `\"~\"` is home; `\"~/x\"` is `x` inside home.\n- `\"-\"` goes back to the previous folder (the one before the last change; at the start the previous folder is `start`). Swapping works repeatedly.\n- otherwise resolve it against the current folder (absolute args win, `..` and `.` work).\n\nAll paths are POSIX style. `commands` is an array of strings; `commands` may be empty.",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Keep two variables: `cwd` and `previous`.",
+    "For each command compute `next`: handle \"\", \"~\", \"~/...\" and \"-\" first, then fall back to `path.posix.resolve(cwd, arg)`.",
+    "After computing `next`, do `previous = cwd; cwd = next; history.push(cwd);`",
+    "Handle `~/x` with `path.posix.join(home, arg.slice(2))`."
+  ],
+  "learnerFile": {
+    "js": "session.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

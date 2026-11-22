@@ -1,0 +1,25 @@
+{
+  "id": "s02-arrays-boss",
+  "title": "Boss: summarise a test run",
+  "kind": "challenge",
+  "lessonId": "s02-arrays",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `summarizeRun(tests)`. Each test is `{ name, status, ms }` where status is `\"pass\"`, `\"fail\"` or `\"skip\"`.\n\nReturn an object:\n\n- `total`: how many tests\n- `passed`, `failed`, `skipped`: counts per status\n- `avgMs`: average duration, rounded to a whole number (0 for an empty run)\n- `slowest`: the `name` of the slowest test (the first one if tied), or `null` for an empty run\n- `failedNames`: names of failed tests sorted alphabetically\n\nThe input array must not be modified.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Compute each count with `filter(...).length`.",
+    "`avgMs`: guard against empty first, then `Math.round(sum / tests.length)`.",
+    "Slowest: a `reduce` that keeps the larger `ms`, using `>` (not `>=`) so the FIRST wins ties.",
+    "Sorting changes the array it is called on: the result of `filter` is already a copy, so it is safe to sort it."
+  ],
+  "learnerFile": {
+    "js": "summary.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

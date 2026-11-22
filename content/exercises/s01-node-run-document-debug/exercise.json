@@ -1,0 +1,25 @@
+{
+  "id": "s01-node-run-document-debug",
+  "title": "Debug mission: \"document is not defined\"",
+  "kind": "debug",
+  "lessonId": "s01-node-run",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A helper written for the browser is now used in a Node script too. Running it prints:\n\n```\nReferenceError: document is not defined\n```\n\n`getTitle()` should return `document.title` **when a global `document` exists** and the text `\"no document\"` otherwise (no crash).\n\nFix it so it works in both worlds.",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "Where in Node would a variable named `document` come from? Nowhere: it is not defined.",
+    "Referencing an undeclared variable throws, but `typeof` on it is always safe and returns `\"undefined\"`.",
+    "Check `typeof document !== \"undefined\"` before touching `document`.",
+    "return typeof document !== \"undefined\" ? document.title : \"no document\";"
+  ],
+  "learnerFile": {
+    "js": "title.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s02-promises-delay",
+  "title": "Make your first promises",
+  "kind": "guided",
+  "lessonId": "s02-promises",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions:\n\n- `delay(ms, value)` returns a promise that **fulfils with `value`** after `ms` milliseconds.\n- `failAfter(ms, message)` returns a promise that **rejects with `new Error(message)`** after `ms` milliseconds.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`new Promise((resolve, reject) => { ... })` gives you the two buttons.",
+    "Press a button from inside `setTimeout`: `setTimeout(() => resolve(value), ms)`.",
+    "For the failing one press `reject(new Error(message))`.",
+    "Both are one-liners built on `new Promise` and `setTimeout`."
+  ],
+  "learnerFile": {
+    "js": "delay.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

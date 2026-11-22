@@ -1,0 +1,24 @@
+{
+  "id": "s03-special-types-unknown",
+  "title": "Open the sealed parcel (unknown)",
+  "kind": "guided",
+  "lessonId": "s03-special-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "`describeValue` receives something from outside (a parsed response, say), so its parameter is `unknown`: \"a sealed parcel, contents not checked yet\". TypeScript refuses `input.toUpperCase()` until you prove what is inside.\n\nMake `describeValue` return:\n- for a string: `\"text of length N\"` (N = its length),\n- for a number: `\"number N\"`,\n- for anything else: `\"something else\"`.\n\n**Done looks like:** tests pass and zero type errors. Do not change the parameter type to `any`.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Error `'input' is of type 'unknown'` means: check first.",
+    "`typeof input === \"string\"` inside an `if` lets you use string methods and `.length`.",
+    "Three `if` blocks: string, number, then a final `return \"something else\"`."
+  ],
+  "learnerFile": {
+    "ts": "inspect.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s02-objects-modern-traps",
+  "title": "Debug: the tag that leaked",
+  "kind": "debug",
+  "lessonId": "s02-objects-modern",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Two bugs hide here.\n\n- `addTag(test, tag)` should return a **new** test object with the tag added to its `tags`, leaving the original test untouched. But after calling it, the original test has the new tag too!\n- `timeoutOf(options)` should use `options.timeout`, or `5000` when it is missing. A timeout of `0` (meaning \"no timeout\") must stay `0`.\n\nDone looks like: the original is unchanged after `addTag`, and `timeoutOf({ timeout: 0 })` is `0`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Spread copies only one level. `copy.tags` is still the same array as the original's.",
+    "Create a new array too: `tags: [...test.tags, tag]`.",
+    "For the timeout, `||` treats 0 as missing.",
+    "Use `??` instead."
+  ],
+  "learnerFile": {
+    "js": "traps.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

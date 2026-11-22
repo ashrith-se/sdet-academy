@@ -1,0 +1,92 @@
+{
+  "id": "s05-quality-awareness-quiz",
+  "lessonId": "s05-quality-awareness",
+  "title": "Check yourself: quality attributes",
+  "skills": [
+    "a11y-compat",
+    "performance-awareness",
+    "security-test-data"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A blind customer cannot tell which button submits the payment form: a screen reader announces it as just \"button\". Which quality attribute is affected, and what is a likely cause?",
+      "options": [
+        "Performance: the page is too slow.",
+        "Accessibility: the control has no accessible name (no visible text, label or aria-label)",
+        "Security: the form is not encrypted.",
+        "Compatibility: the browser is too old."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "An accessible name lets assistive technology describe a control. It is also what `getByRole('button', { name: ... })` in Playwright relies on, which is why role-based locators double as an early accessibility check.",
+      "optionNotes": {
+        "0": "Speed is unrelated to what a screen reader announces.",
+        "2": "Encryption is a separate concern.",
+        "3": "Possible in general, but nothing here points to it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "By changing the number in /orders/1042 to /orders/1043, a logged-in customer sees another customer's order. Which attribute and which first-line test fits?",
+      "options": [
+        "Performance: load the page 1000 times.",
+        "Compatibility: open it in Safari.",
+        "Security (broken access control): log in as user A, request user B's order by id, and expect it to be refused",
+        "Reliability: restart the server."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Authorisation tests check that a user can only reach their own data. They are a good example of a cheap functional-style test that guards a serious security risk, and also of why test data must stay synthetic.",
+      "optionNotes": {
+        "0": "Speed is not the problem.",
+        "1": "The browser is irrelevant.",
+        "3": "A restart will not fix an authorisation hole."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which statements about Playwright and quality attributes are accurate? (Select all that apply.)",
+      "options": [
+        "It can run the same test on Chromium, Firefox and WebKit, which helps with compatibility.",
+        "It can simulate a failing or slow request and check that the page shows a sensible message, which helps with reliability.",
+        "It replaces load-testing tools for simulating thousands of simultaneous users.",
+        "A passing Playwright suite proves the application is secure."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Use each tool for what it is good at, and be honest about the gaps.",
+      "optionNotes": {
+        "2": "Dedicated load tools do that job; Playwright drives real browsers, which is heavy.",
+        "3": "Functional checks catch some obvious access problems, but security needs specialised review."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Match the problem to the attribute: \"The report page works but takes 9 seconds when 500 users open it at 9 a.m.\" What is it, and what kind of tool fits?",
+      "options": [
+        "Accessibility: use a screen reader",
+        "Performance under load: use a load-testing tool, and measure on the real data volume",
+        "Security: run a vulnerability scanner",
+        "Compatibility: test more browsers"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Slowness that appears under many simultaneous users is a load/performance problem. A single browser test cannot reproduce it.",
+      "optionNotes": {
+        "0": "Not about assistive technology.",
+        "2": "Nothing here involves protection of data.",
+        "3": "The slowness is under load, not in a specific browser."
+      }
+    }
+  ]
+}

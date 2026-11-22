@@ -1,0 +1,25 @@
+{
+  "id": "s02-control-flow-off-by-one",
+  "title": "Debug: the loop that went one too far",
+  "kind": "debug",
+  "lessonId": "s02-control-flow",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`cleanNames(names)` should return the same names with surrounding spaces removed. Run it and read the error. It points at a line and tells you what was `undefined`. Find the cause and fix it.\n\nDone looks like: `cleanNames([\" Ada \", \"Bo\"])` is `[\"Ada\", \"Bo\"]`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Read the message: \"Cannot read properties of undefined (reading 'trim')\". Something was undefined where a string was expected.",
+    "How many times does the loop run for 2 names? List the values of `i`.",
+    "The array has indexes 0 and 1; `i <= names.length` also runs with `i = 2`.",
+    "Change `<=` to `<`."
+  ],
+  "learnerFile": {
+    "js": "clean-names.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

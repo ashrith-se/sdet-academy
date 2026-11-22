@@ -1,0 +1,23 @@
+export interface Events {
+  login: { user: string };
+  logout: { user: string };
+  error: { message: string };
+}
+
+// TODO: Handlers<E> with key remapping, and createRecorder()
+export type Handlers<E> = unknown;
+
+export function createRecorder(): { handlers: Handlers<Events>; lines: string[] } {
+  const lines: string[] = [];
+  return { handlers: {}, lines };
+}
+
+// ---- type tests: keep these lines (they are never executed) ----
+export function neverRuns(): void {
+  const { handlers } = createRecorder();
+  handlers.onLogin({ user: "ada" });
+  // @ts-expect-error user must be a string
+  handlers.onLogin({ user: 5 });
+  // @ts-expect-error there is no onBogus handler
+  handlers.onBogus({});
+}

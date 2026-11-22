@@ -1,0 +1,25 @@
+{
+  "id": "s00-os-files-basics-extension-debug",
+  "title": "Debug mission: the extension that lies",
+  "kind": "debug",
+  "lessonId": "s00-os-files-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Someone wrote `extensionOf(name)`, which should return the extension (text after the **last** dot, lowercase, no dot). A teammate says \"it works for `notes.txt`\" but the file-sorting tool puts some files in the wrong pile: pictures shout in capitals, `.tar.gz` backups look like `tar`, and `.gitignore` claims to have an extension.\n\nThe rule: no dot, a dot only at position 0 (hidden file) or nothing after the dot means the extension is an empty string.\n\nFind the bug(s) and fix them.",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Run a mental test with `archive.tar.gz`. What does `split(\".\")` give, and which element does the code pick?",
+    "You want the LAST dot: look at `lastIndexOf(\".\")`.",
+    "A dot at index 0 means a hidden file, not an extension. Also lowercase the result.",
+    "const dot = name.lastIndexOf(\".\"); if (dot <= 0) return \"\"; return name.slice(dot + 1).toLowerCase();"
+  ],
+  "learnerFile": {
+    "js": "extension.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

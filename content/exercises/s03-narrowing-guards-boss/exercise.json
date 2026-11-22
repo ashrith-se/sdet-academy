@@ -1,0 +1,24 @@
+{
+  "id": "s03-narrowing-guards-boss",
+  "title": "Boss: parse an API response you cannot trust",
+  "kind": "challenge",
+  "lessonId": "s03-narrowing-guards",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "An endpoint returns JSON that you receive as `unknown`. In `todos.ts` **export**:\n\n- `interface Todo { id: number; title: string; done: boolean }`\n- `isTodo(x: unknown): x is Todo`\n- `type TodoResult = { ok: true; todos: Todo[] } | { ok: false; error: string }`\n- `parseTodoResponse(raw: unknown): TodoResult`: `raw` must be an object with a `todos` array in which every item is a `Todo`.\n  - not an object (or null): `{ ok: false, error: \"response must be an object\" }`\n  - `todos` missing or not an array: `{ ok: false, error: \"todos must be an array\" }`\n  - first bad item at position `i`: `{ ok: false, error: \"invalid todo at index i\" }`\n  - otherwise `{ ok: true, todos }`\n- `countDone(result: TodoResult): number`: how many todos are done (0 for a failed result).\n\nNo `any` and no `as` assertions. **Done:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Write `isTodo` first, then lean on it with a loop or `findIndex`.",
+    "`Array.isArray(x.todos)` narrows an `unknown` to an array of `any`: loop and test each element with `isTodo`.",
+    "For `countDone`, check `result.ok` first; that narrows the union."
+  ],
+  "learnerFile": {
+    "ts": "todos.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

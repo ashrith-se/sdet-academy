@@ -1,0 +1,25 @@
+{
+  "id": "s02-arrays-wrong-method",
+  "title": "Debug: right idea, wrong method",
+  "kind": "debug",
+  "lessonId": "s02-arrays",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Two helpers return nonsense.\n\n- `titles(tests)` should return the upper-cased title of every test, e.g. `[\"LOGIN\", \"CART\"]`, but returns an array of `undefined`s.\n- `slowTests(tests, limit)` should return ALL tests whose `ms` is above `limit` (as an array), but returns just one object.\n\nDone looks like: both return the right arrays, including `[]` when nothing matches.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "For `titles`: a callback with curly braces needs an explicit `return`.",
+    "For `slowTests`: which method returns only the FIRST match?",
+    "`find` returns one item; `filter` returns every match as an array.",
+    "`tests.filter((t) => t.ms > limit)`"
+  ],
+  "learnerFile": {
+    "js": "wrong-method.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

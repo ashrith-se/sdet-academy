@@ -1,0 +1,109 @@
+{
+  "id": "s00-web-http-quiz",
+  "lessonId": "s00-web-http",
+  "title": "Check yourself: HTTP and page loads",
+  "skills": [
+    "web-http"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which line is the first line of an HTTP **request** for the shop page?",
+      "options": [
+        "`HTTP/1.1 200 OK`",
+        "`GET /shop.html HTTP/1.1`",
+        "`POST /login 404`",
+        "`<html>`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A request starts with the method, the path and the protocol version. A response starts with `HTTP/1.1` and a status code. GET asks for a resource without changing anything.",
+      "optionNotes": {
+        "0": "That is the first line of a response."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test calls an endpoint and receives status `401`. What does that tell you?",
+      "options": [
+        "The server crashed.",
+        "The request needs valid credentials (Unauthorized): you are not (or no longer) logged in.",
+        "The page does not exist.",
+        "The request was redirected."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "401 means \"I do not know who you are\". 403 Forbidden means \"I know you but you may not\". 404 is not found, 500 is a server bug. Knowing which family a status is in tells you whose fault to suspect first.",
+      "optionNotes": {
+        "2": "That is 404."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which statement about GET and POST is most accurate for a beginner?",
+      "options": [
+        "GET asks for data without changing the server; POST sends data to create or change something.",
+        "GET is for logging in only.",
+        "POST is faster than GET.",
+        "They are identical."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Other methods you will meet: PUT/PATCH (update), DELETE (remove). Safe, repeatable requests are GET; actions with side effects are POST/PUT/DELETE."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "The page `/login.html` loads but the page looks unstyled. In the browser's Network list you see `/style.css` with status `404`. What is the most likely cause?",
+      "options": [
+        "The HTML is invalid.",
+        "The stylesheet address in the HTML points to a file the server does not have, or the server is serving from the wrong folder.",
+        "DNS failed.",
+        "JavaScript is disabled in the server."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The HTML (phase 1) arrived fine; a sub-resource (phase 2) is missing. Always read the status of each request, not only the first."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "During one page load, which requests may the browser make?",
+      "options": [
+        "One for the HTML document.",
+        "Separate ones for CSS files.",
+        "Separate ones for JavaScript files.",
+        "Separate ones for images and fonts."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "A page is many requests: HTML first, then everything it references. A full page can issue dozens. JavaScript can start even more requests (API calls) after the page has loaded."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What does `Content-Type: application/json` in a response header tell the client?",
+      "options": [
+        "The body is HTML.",
+        "The body is JSON text that should be parsed as data.",
+        "The server uses JavaScript.",
+        "The request will be retried."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Headers describe the message. Content-Type says how to interpret the body. A test that calls an API should check both the status and the content type before trusting the body."
+    }
+  ]
+}

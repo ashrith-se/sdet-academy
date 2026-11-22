@@ -9,7 +9,10 @@ import type {
   RunResult,
   Skill,
   SkillStatus,
+  QuizCheckResult,
+  QuizPublic,
 } from '../shared/schemas.js';
+import type { EngagementSummary } from '../shared/engagement.js';
 import type { ProgressData } from './progress.js';
 
 export type ApiErrorKind = 'network' | 'http';
@@ -107,6 +110,10 @@ export const api = {
   progress: () => request<ProgressData & { attempts: AttemptRecord[] }>('/progress'),
   event: (e: EvidenceEvent) => request<void>('/progress/event', { method: 'POST', json: e }),
   mastery: () => request<SkillStatus[]>('/mastery'),
+  quiz: (id: string) => request<QuizPublic>(`/quizzes/${encodeURIComponent(id)}`),
+  checkQuiz: (id: string, answers: Record<string, number[]>, final = false) =>
+    request<QuizCheckResult>(`/quizzes/${encodeURIComponent(id)}/check`, { method: 'POST', json: { answers, final } }),
+  engagement: (tz: number) => request<EngagementSummary>('/engagement', { query: { tz: String(tz) } }),
   setRevision: (skillId: string, language: SkillStatus['language'], flag: boolean) =>
     request<void>('/mastery/revision', { method: 'POST', json: { skillId, language, flag } }),
   backup: () => request<unknown>('/backup'),

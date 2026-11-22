@@ -1,0 +1,105 @@
+{
+  "id": "s02-async-await-quiz",
+  "lessonId": "s02-async-await",
+  "title": "Check yourself: async/await and combinators",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nasync function f() { return 5; }\nconsole.log(f());\n```",
+      "options": [
+        "5",
+        "Promise { 5 }",
+        "undefined",
+        "It throws"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "An async function always returns a promise, even when you return a plain value. You need `await f()` (or `.then`) to get the 5.",
+      "optionNotes": {
+        "0": "`f()` is a promise for 5, not the 5 itself. This is the most common async confusion."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Three independent lookups each take 100 ms. About how long does `await Promise.all([a(), b(), c()])` take?",
+      "options": [
+        "300 ms",
+        "100 ms",
+        "0 ms",
+        "600 ms"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "They run at the same time, so the total is roughly the slowest one. Awaiting them one by one would take about 300 ms."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which combinator never rejects and reports every outcome?",
+      "options": [
+        "Promise.all",
+        "Promise.race",
+        "Promise.allSettled",
+        "Promise.any"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`allSettled` waits for everything and gives `{ status, value | reason }` for each."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "`Promise.all([p1, p2, p3])` where p2 rejects after 10 ms and p1, p3 would fulfil after 1000 ms. What happens?",
+      "options": [
+        "It waits 1000 ms and then rejects",
+        "It rejects after about 10 ms",
+        "It fulfils with two values",
+        "It never settles"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`Promise.all` fails fast on the first rejection. (The other promises keep running; their results are just ignored.)"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Why does this `catch` never run when `load()` rejects?\n\n```js\nasync function g() {\n  try { return load(); } catch { return \"fb\"; }\n}\n```",
+      "options": [
+        "catch only handles synchronous code in loops",
+        "load() is not async",
+        "The promise is returned without being awaited, so the rejection happens outside the try block",
+        "return is not allowed inside try"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Use `return await load()` inside a try so the failure is thrown where the catch can see it."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which statements are true about `await`?",
+      "options": [
+        "It only pauses the async function it is in",
+        "It unwraps a fulfilled promise to its value",
+        "It blocks the whole JavaScript program until the promise settles",
+        "A rejected promise becomes a thrown error at the `await`"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "The rest of the program continues while one async function waits. `await` throws the rejection reason so try/catch can handle it."
+    }
+  ]
+}

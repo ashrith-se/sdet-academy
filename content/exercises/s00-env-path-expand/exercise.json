@@ -1,0 +1,26 @@
+{
+  "id": "s00-env-path-expand",
+  "title": "Three shells, three ways to say \"the variable\"",
+  "kind": "guided",
+  "lessonId": "s00-env-path",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Each shell writes variables differently:\n\n| Shell | Syntax |\n|---|---|\n| bash / zsh | `$NAME` or `${NAME}` |\n| PowerShell | `$env:NAME` |\n| cmd | `%NAME%` |\n\nExport `expandVars(text, env)` which replaces **all four** forms inside `text` with the value from the `env` object. An unknown variable becomes an empty string.\n\nExample: `expandVars(\"Hi $USER, home is ${HOME}\", { USER: \"sam\", HOME: \"/h\" })` gives `Hi sam, home is /h`.\n\nTip: when two patterns could match, put the more specific one first (`$env:NAME` before `$NAME`).",
+  "skills": [
+    "computer-os-files",
+    "terminal-shell"
+  ],
+  "hints": [
+    "`text.replace(regex, (match, a, b, c, d) => ...)` can run code for each match.",
+    "One regex with alternatives: /\\$env:(\\w+)|\\$\\{(\\w+)\\}|\\$(\\w+)|%(\\w+)%/g",
+    "The callback receives one capture group per alternative; only one of them is defined.",
+    "const name = a ?? b ?? c ?? d; return env[name] ?? \"\";"
+  ],
+  "learnerFile": {
+    "js": "expand.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

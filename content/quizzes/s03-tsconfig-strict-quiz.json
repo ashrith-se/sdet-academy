@@ -1,0 +1,88 @@
+{
+  "id": "s03-tsconfig-strict-quiz",
+  "lessonId": "s03-tsconfig-strict",
+  "title": "Check yourself: tsconfig and strict",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is `tsconfig.json` for?",
+      "options": [
+        "It lists the npm packages a project depends on.",
+        "It tells the TypeScript compiler (and editors) which files to include and which options and strictness to use.",
+        "It configures Playwright browsers.",
+        "It is required for any `.ts` file to run in Node."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "One `tsconfig.json` at the project root is shared by `tsc`, your editor and many tools, so everybody sees the same errors. Node itself, when only stripping types, does not read it.",
+      "optionNotes": {
+        "3": "That is `package.json`. `tsconfig.json` configures the compiler, not dependencies."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which setting makes `tsc` check the code but not write any `.js` files?",
+      "options": [
+        "`\"strict\": true`",
+        "`\"skipLibCheck\": true`",
+        "`\"noEmit\": true`",
+        "`\"outDir\": \"dist\"`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`noEmit` means check only. It is a common choice when a bundler, Playwright or Node does the actual running and `tsc` is just the type-checker in CI (`tsc --noEmit`)."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which of these is NOT turned on by `strict: true`?",
+      "options": [
+        "`noImplicitAny`",
+        "`strictNullChecks`",
+        "`strictPropertyInitialization`",
+        "`noUncheckedIndexedAccess`"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "`strict` bundles a family of flags. Extras such as `noUncheckedIndexedAccess` (indexing gives `T | undefined`) and `noImplicitReturns` are separate opt-ins that many teams add on top."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "With `strict` on, why does this fail: `function f(x) { return x * 2; }`?",
+      "options": [
+        "Functions must be arrow functions.",
+        "`noImplicitAny`: the parameter has no type, so it would silently be `any`.",
+        "`x` must be named `value`.",
+        "`*` is not allowed."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Strict mode refuses to guess `any`: you must annotate, or let contextual typing supply the type."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Your CI runs `tsc --noEmit` and fails, but the tests run fine locally. Why might that happen?",
+      "options": [
+        "The tests run through a tool that strips types without checking, so type errors only surface when `tsc` checks them.",
+        "tsc cannot run in CI.",
+        "The tests are using the wrong Node version.",
+        "Type errors cannot exist if tests pass."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Running code and type-checking are separate jobs. That is exactly why this academy runs both: a run can behave correctly yet be \"not validated\" because of a type error."
+    }
+  ]
+}

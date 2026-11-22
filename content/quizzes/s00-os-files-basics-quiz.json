@@ -1,0 +1,99 @@
+{
+  "id": "s00-os-files-basics-quiz",
+  "lessonId": "s00-os-files-basics",
+  "title": "Check yourself: computers, operating systems and files",
+  "skills": [
+    "computer-os-files"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A learner says: \"Node.js runs my code, so Node.js is my operating system.\" What is the best correction?",
+      "options": [
+        "Right: Node.js manages files and memory, so it is the OS.",
+        "Node.js is a program that runs ON the operating system, which gives it files, memory and the CPU.",
+        "The browser is the operating system, Node.js is only a plugin.",
+        "There is no operating system on a laptop unless you install Linux."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The OS (Windows, macOS, Linux) shares the hardware between all programs and gives them files, memory and network. Node.js, a browser or VS Code are ordinary programs that ask the OS for those things.",
+      "optionNotes": {
+        "0": "Node.js uses the OS services; it does not provide them."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which file is a hidden file on macOS and Linux?",
+      "options": [
+        "`README.md`",
+        "`my.config.json`",
+        "`.env`",
+        "`env.txt`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "By convention, a name starting with a dot is hidden from normal listings (`ls` needs `-a`). Dots inside a name do not matter.",
+      "optionNotes": {
+        "1": "This has dots, but not at the START."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You see this line:\n\n```\n-rw-r--r--  1 sam staff  120 Jan 2 10:42 build.sh\n```\n\nRunning `./build.sh` gives `Permission denied`. Why?",
+      "options": [
+        "The file has no extension.",
+        "Nobody, including the owner, has the execute (x) bit.",
+        "The file is hidden.",
+        "Shell scripts cannot be run on macOS."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The mode `rw-r--r--` has no `x` anywhere, so the OS refuses to launch it. Granting execute on your own script (`chmod u+x build.sh`) fixes it. The error is the OS protecting you, not a bug in the script.",
+      "optionNotes": {
+        "0": "Extensions are only labels on macOS/Linux; the x bit decides."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Select every statement that is true.",
+      "options": [
+        "A `.zip` file must be extracted before you can run the project inside it.",
+        "A `.js` file is a text file you can open in any editor.",
+        "A project folder keeps related files together so tools can find them relative to each other.",
+        "A `.js` file is a compiled program that the OS runs directly."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "ZIP is a compressed container: extract it into a folder first. JavaScript files are plain text that Node reads and runs; they are not machine code. Keeping a project in one folder lets tools use relative locations.",
+      "optionNotes": {
+        "3": "Node (a program) reads the text and runs it; the OS does not run .js directly."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Why does the academy teach terminal skills with scenarios instead of giving you a real terminal in the browser page?",
+      "options": [
+        "Terminals are outdated.",
+        "A shell in a web page could run anything on your computer; scenarios teach the same reading and decision skills safely.",
+        "Because browsers cannot display text.",
+        "Because Windows has no terminal."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A browser page with a real shell would be a security hole. Scenario practice trains the skills that matter first: reading output, spotting the problem, choosing the safe command."
+    }
+  ]
+}

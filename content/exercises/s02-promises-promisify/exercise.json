@@ -1,0 +1,25 @@
+{
+  "id": "s02-promises-promisify",
+  "title": "Bridge from callbacks to promises",
+  "kind": "guided",
+  "lessonId": "s02-promises",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `promisify(fn)`. `fn` is an error-first callback function: `fn(...args, callback)` where `callback(error, result)`.\n\n`promisify(fn)` returns a NEW function. Calling it with the same `args` returns a promise that **fulfils with `result`** or **rejects with `error`**.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Return a function: `(...args) => new Promise((resolve, reject) => { ... })`.",
+    "Inside, call `fn(...args, callback)`.",
+    "In the callback: `if (error) reject(error); else resolve(result);`",
+    "Rest and spread (`...args`) forward any number of arguments."
+  ],
+  "learnerFile": {
+    "js": "promisify.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

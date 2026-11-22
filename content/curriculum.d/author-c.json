@@ -1,0 +1,343 @@
+{
+  "lessons": [
+    {
+      "id": "s03-ts-why-compiler",
+      "title": "TypeScript: JavaScript with a safety net",
+      "topic": "s03-ts-intro-compiler",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-ts-why-compiler-happy",
+        "s03-ts-why-compiler-diagnostics",
+        "s03-ts-why-compiler-boss"
+      ],
+      "quizId": "s03-ts-why-compiler-quiz"
+    },
+    {
+      "id": "s03-types-annotations",
+      "title": "Labels, inference and the basic types",
+      "topic": "s03-types-basics",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-ts-why-compiler"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-types-annotations-infer",
+        "s03-types-annotations-maybe",
+        "s03-types-annotations-tuples",
+        "s03-types-annotations-debug",
+        "s03-types-annotations-boss"
+      ],
+      "quizId": "s03-types-annotations-quiz"
+    },
+    {
+      "id": "s03-special-types",
+      "title": "any, unknown, never and void: the four special types",
+      "topic": "s03-types-basics",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-types-annotations"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-special-types-unknown",
+        "s03-special-types-voidnever",
+        "s03-special-types-debug",
+        "s03-special-types-boss"
+      ],
+      "quizId": "s03-special-types-quiz"
+    },
+    {
+      "id": "s03-object-shapes",
+      "title": "Object shapes: aliases, interfaces, optional and readonly",
+      "topic": "s03-object-types-unions",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-special-types"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-object-shapes-shape",
+        "s03-object-shapes-optional",
+        "s03-object-shapes-functions",
+        "s03-object-shapes-debug",
+        "s03-object-shapes-boss"
+      ],
+      "quizId": "s03-object-shapes-quiz"
+    },
+    {
+      "id": "s03-unions-literals",
+      "title": "Unions, literals, intersections and the enum question",
+      "topic": "s03-object-types-unions",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-object-shapes"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-unions-literals-union",
+        "s03-unions-literals-literal",
+        "s03-unions-literals-intersect",
+        "s03-unions-literals-debug",
+        "s03-unions-literals-boss"
+      ],
+      "quizId": "s03-unions-literals-quiz"
+    },
+    {
+      "id": "s03-narrowing-guards",
+      "title": "Narrowing and type guards: from \"maybe\" to \"definitely\"",
+      "topic": "s03-narrowing-guards",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-unions-literals"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-narrowing-guards-narrow",
+        "s03-narrowing-guards-variants",
+        "s03-narrowing-guards-guard",
+        "s03-narrowing-guards-debug",
+        "s03-narrowing-guards-boss"
+      ],
+      "quizId": "s03-narrowing-guards-quiz"
+    },
+    {
+      "id": "s03-generics",
+      "title": "Generics: reusable moulds",
+      "topic": "s03-generics-utility",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-narrowing-guards"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-generics-first",
+        "s03-generics-response",
+        "s03-generics-debug",
+        "s03-generics-boss"
+      ],
+      "quizId": "s03-generics-quiz"
+    },
+    {
+      "id": "s03-utility-types",
+      "title": "Utility types and type operators: keyof, typeof, indexed access",
+      "topic": "s03-generics-utility",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-generics"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-utility-types-builder",
+        "s03-utility-types-record",
+        "s03-utility-types-operators",
+        "s03-utility-types-debug",
+        "s03-utility-types-boss"
+      ],
+      "quizId": "s03-utility-types-quiz"
+    },
+    {
+      "id": "s03-advanced-types",
+      "title": "Peek under the hood: mapped, conditional and template literal types",
+      "topic": "s03-generics-utility",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-utility-types"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-advanced-types-mapped",
+        "s03-advanced-types-conditional",
+        "s03-advanced-types-debug",
+        "s03-advanced-types-boss"
+      ],
+      "quizId": "s03-advanced-types-quiz"
+    },
+    {
+      "id": "s03-classes",
+      "title": "Classes: blueprints, access modifiers, inheritance and page objects",
+      "topic": "s03-classes-modules",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-narrowing-guards"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-classes-tracker",
+        "s03-classes-pages",
+        "s03-classes-debug",
+        "s03-classes-boss"
+      ],
+      "quizId": "s03-classes-quiz"
+    },
+    {
+      "id": "s03-modules-assertions",
+      "title": "Modules, namespaces and type assertions",
+      "topic": "s03-classes-modules",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-classes"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-modules-assertions-modules",
+        "s03-modules-assertions-assertions",
+        "s03-modules-assertions-debug",
+        "s03-modules-assertions-boss"
+      ],
+      "quizId": "s03-modules-assertions-quiz"
+    },
+    {
+      "id": "s03-tsconfig-strict",
+      "title": "tsconfig.json and strict mode: the compiler's control panel",
+      "topic": "s03-tsconfig-strict",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-modules-assertions"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-tsconfig-strict-config",
+        "s03-tsconfig-strict-flags",
+        "s03-tsconfig-strict-debug",
+        "s03-tsconfig-strict-boss"
+      ],
+      "quizId": "s03-tsconfig-strict-quiz"
+    },
+    {
+      "id": "s03-compiler-errors",
+      "title": "The compiler error clinic: read it, fix it, move on",
+      "topic": "s03-tsconfig-strict",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-tsconfig-strict"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-compiler-errors-clinic",
+        "s03-compiler-errors-debug",
+        "s03-compiler-errors-boss"
+      ],
+      "quizId": "s03-compiler-errors-quiz"
+    }
+  ]
+}

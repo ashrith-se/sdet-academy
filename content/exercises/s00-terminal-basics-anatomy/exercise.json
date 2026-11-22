@@ -1,0 +1,25 @@
+{
+  "id": "s00-terminal-basics-anatomy",
+  "title": "Command, flags, arguments",
+  "kind": "guided",
+  "lessonId": "s00-terminal-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Every command line has parts: the **command** (what to run), **flags** (options, starting with `-` or `--`) and **arguments** (what to act on). Example: `git commit -m \"fix typo\"` has command `git`, argument `commit`, flag `-m` and argument `fix typo`.\n\nThe starter includes a ready-made `tokenize` (from the last exercise). Write `parseCommand(line)` returning `{ command, flags, args }`:\n\n- `command` is the first token (`\"\"` for an empty line)\n- `flags` are the tokens starting with `-` (but a lone `-` is an argument)\n- `args` are all other tokens, in order\n- a bare `--` means \"no more flags\": everything after it is an argument, even if it starts with `-`. The `--` itself is dropped.",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "Call `tokenize(line)` first. The first token is the command; look at the rest.",
+    "Keep a boolean `flagsAllowed = true`. When you meet \"--\", set it to false and skip that token.",
+    "A token is a flag when `flagsAllowed && token.length > 1 && token.startsWith(\"-\")`.",
+    "Push flags into `flags`, everything else into `args`."
+  ],
+  "learnerFile": {
+    "js": "anatomy.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

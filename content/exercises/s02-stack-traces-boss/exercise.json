@@ -1,0 +1,26 @@
+{
+  "id": "s02-stack-traces-boss",
+  "title": "Boss: the error reporter",
+  "kind": "challenge",
+  "lessonId": "s02-stack-traces",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `captureError(fn)`. It calls `fn()`:\n\n- if `fn` does not throw, return `null`\n- if it throws an `Error`, return `{ name, message, frames }`, where `frames` is the array of function names from the stack, innermost first, **skipping frames that have no function name**\n- if it throws something that is not an `Error` (a string, a number, an object, `null`), return `{ name: \"NonError\", message: String(value), frames: [] }`\n- `captureError` must never throw itself, even for weird thrown values",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Wrap `fn()` in try/catch; `return null` after the try block.",
+    "Use `value instanceof Error` to tell errors from other thrown values.",
+    "Reuse the regex idea: `/^\\s*at (?:async )?([^\\s(]+) \\(/` on each line of `error.stack`.",
+    "`String(null)` is \"null\", but make sure that nothing inside your catch can throw (objects with a broken toString are rare; keep it simple)."
+  ],
+  "learnerFile": {
+    "js": "reporter.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

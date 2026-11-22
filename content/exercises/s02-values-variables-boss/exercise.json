@@ -1,0 +1,25 @@
+{
+  "id": "s02-values-variables-boss",
+  "title": "Boss: describe any value",
+  "kind": "challenge",
+  "lessonId": "s02-values-variables",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `describe(value)` that returns a one-line string for a test report:\n\n- numbers: `\"number: 42\"`\n- strings: `'string: \"hi\"'` (the text wrapped in double quotes)\n- booleans: `\"boolean: true\"`\n- `null`: `\"null\"` and `undefined`: `\"undefined\"`\n- arrays: `\"array of 3\"` (the length; `\"array of 0\"` when empty)\n- plain objects: `\"object\"`\n- functions: `\"function\"`",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Decide the order of your checks: null and arrays must be tested before the generic object case.",
+    "Template literals (backticks) make the strings easy: `` `number: ${value}` ``.",
+    "For strings the quotes are part of the output: `` `string: \"${value}\"` ``.",
+    "Handle `null`, `undefined`, arrays, then switch on `typeof`."
+  ],
+  "learnerFile": {
+    "js": "describe.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

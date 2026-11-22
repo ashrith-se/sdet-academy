@@ -1,0 +1,24 @@
+{
+  "id": "s03-object-shapes-optional",
+  "title": "Optional and readonly fields",
+  "kind": "guided",
+  "lessonId": "s03-object-shapes",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "`Credentials` has a **readonly** email and password (set once, never changed) and an **optional** `rememberMe` flag. Two compiler errors in the starter point at real design bugs:\n\n1. `withEmail` mutates its input; the compiler forbids assigning to a readonly property. Make it return a **new** object with the new email and leave the original untouched.\n2. `isRemembered` promises a boolean, but an optional field may be `undefined`. Return `true` only when `rememberMe` is exactly `true`, otherwise `false`.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Spread copies an object: `{ ...c, email }` is a copy with the email replaced.",
+    "Optional fields have type `boolean | undefined`; compare with `=== true`.",
+    "`return { ...c, email };` and `return c.rememberMe === true;`"
+  ],
+  "learnerFile": {
+    "ts": "creds.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

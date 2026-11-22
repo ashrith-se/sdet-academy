@@ -1,0 +1,24 @@
+{
+  "id": "s03-classes-pages",
+  "title": "Inheritance, abstract and static",
+  "kind": "guided",
+  "lessonId": "s03-classes",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "`Page` is an **abstract** class: a partly finished blueprint that cannot be created directly (`Cannot create an instance of an abstract class`) and forces each subclass to fill in the missing parts (`path` and `title()`). `Page.pagesCreated` is **static**: it belongs to the class itself, not to each object.\n\n1. `CartPage extends Page` is empty. The compiler lists what it is missing. Give it `path` = `\"/cart.html\"` and `title()` = `\"Your cart\"`.\n2. `page` tries `new Page(...)`. Create a `CartPage` instead.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Read the error: \"Non-abstract class 'CartPage' is missing implementations for the following members: 'path', 'title'\".",
+    "`readonly path = \"/cart.html\";` and `title(): string { return \"Your cart\"; }`",
+    "`export const page = new CartPage(\"http://localhost:4320\");`"
+  ],
+  "learnerFile": {
+    "ts": "pages.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

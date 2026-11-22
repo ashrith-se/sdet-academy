@@ -1,0 +1,25 @@
+{
+  "id": "s02-values-variables-typename",
+  "title": "Honest type detective",
+  "kind": "guided",
+  "lessonId": "s02-values-variables",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export a function `typeName(value)` that returns the type of `value` as a lowercase string, with two upgrades over plain `typeof`:\n\n- `null` gives `\"null\"`\n- an array gives `\"array\"`\n- everything else gives exactly what `typeof` gives (`\"number\"`, `\"string\"`, `\"undefined\"`, ...)\n\nDone looks like: `typeName(null)` is `\"null\"`, `typeName([1])` is `\"array\"`, `typeName(42)` is `\"number\"`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`typeof value` gives you the default answer. Start by returning that.",
+    "Check the special cases first with `if` and return early: `if (value === null) return \"null\";`",
+    "Arrays are detected with `Array.isArray(value)`.",
+    "Full shape: two `if` lines for null and arrays, then `return typeof value;`."
+  ],
+  "learnerFile": {
+    "js": "typename.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

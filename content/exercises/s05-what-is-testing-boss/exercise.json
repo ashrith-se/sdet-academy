@@ -1,0 +1,26 @@
+{
+  "id": "s05-what-is-testing-boss",
+  "title": "Boss challenge: build the report, expected vs actual",
+  "kind": "challenge",
+  "lessonId": "s05-what-is-testing",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Testing is comparing **expected** with **actual** and reporting honestly. Build that loop.\n\n`verdictReport(cases, fn)` runs every case `{ id, input, expected }` through `fn(input)` and returns:\n\n`{ total, passed, failed, summary, failures }`\n\n- `failures` lists only the failing cases as `{ id, expected, actual }`;\n- `summary` is `\"<passed>/<total> passed\"`;\n- a case passes only if `actual` is `===` to `expected`, or both are arrays/objects with identical JSON text;\n- a case where `fn` throws fails with `actual` set to `threw: <message>`, and the other cases still run;\n- an empty list gives zeros and the summary `\"0/0 passed\"`.\n\n**Done looks like:** the hidden tests try green runs, red runs, crashing functions, arrays and an empty list.",
+  "skills": [
+    "testing-test-design",
+    "javascript"
+  ],
+  "hints": [
+    "Loop over the cases. For each one compute `actual` inside a try/catch, decide pass or fail, and collect failures.",
+    "Count: `failed = failures.length`, `passed = cases.length - failed`.",
+    "Equality: `a === b || (typeof a === 'object' && typeof b === 'object' && a !== null && b !== null && JSON.stringify(a) === JSON.stringify(b))`.",
+    "On throw: actual = `threw: ${e.message}`, record a failure and continue the loop."
+  ],
+  "learnerFile": {
+    "js": "report.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

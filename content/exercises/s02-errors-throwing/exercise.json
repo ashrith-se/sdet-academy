@@ -1,0 +1,26 @@
+{
+  "id": "s02-errors-throwing",
+  "title": "Pull the alarm (throw)",
+  "kind": "guided",
+  "lessonId": "s02-errors",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `requirePositive(n)`:\n\n- if `n` is not a number (or is `NaN`), throw a `TypeError` whose message contains the received value, such as `Expected a number, got \"abc\"` (use `JSON.stringify` on the value for the quotes)\n- if `n` is a number but `<= 0`, throw a `RangeError` with a message containing the number\n- otherwise return `n`",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Check the type first: `typeof n !== \"number\" || Number.isNaN(n)`.",
+    "`throw new TypeError(...)` raises it.",
+    "The second check is `n <= 0` with a `RangeError`.",
+    "`throw new TypeError(`Expected a number, got ${JSON.stringify(n)}`);`"
+  ],
+  "learnerFile": {
+    "js": "throwing.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

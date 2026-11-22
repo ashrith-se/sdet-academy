@@ -1,0 +1,25 @@
+{
+  "id": "s02-objects-modern-boss",
+  "title": "Boss: normalise a messy user",
+  "kind": "challenge",
+  "lessonId": "s02-objects-modern",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `normalizeUser(raw)`. The raw record may look like:\n\n```js\n{ id: 7, profile: { firstName: \" Ada \", lastName: \"Lovelace\" },\n  contact: { email: \"ADA@Example.test\" }, roles: [\"admin\", \"qa\"] }\n```\n\nReturn `{ id, name, email, roles, isAdmin }`:\n\n- `name`: first and last name trimmed and joined by one space; if only one exists use it; if none, `\"Anonymous\"`.\n- `email`: lowercased, or `null` when missing.\n- `roles`: the roles array, or `[]` when missing. Return a **copy**.\n- `isAdmin`: `true` if roles contains `\"admin\"`.\n- `id`: the id, or `null` when missing.\n- `raw` may be `null` or `undefined`: treat it as an empty record. Never throw, never modify `raw`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Start with `const r = raw ?? {};` so you never read from null.",
+    "Collect the name parts: `[r.profile?.firstName, r.profile?.lastName]`, trim the strings, drop empty ones, join with a space.",
+    "`.filter(Boolean)` removes empty strings and undefined (note: after trimming!).",
+    "`r.contact?.email?.toLowerCase() ?? null`."
+  ],
+  "learnerFile": {
+    "js": "normalize.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

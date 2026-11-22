@@ -1,0 +1,24 @@
+{
+  "id": "s03-utility-types-operators",
+  "title": "keyof, typeof and indexed access",
+  "kind": "guided",
+  "lessonId": "s03-utility-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Three type operators, one tiny file:\n\n- `keyof T` is the union of T's key names. `T[K]` (**indexed access**) is the type of that property. Write `getField<T, K extends keyof T>(obj: T, key: K): T[K]` so that `getField(user, \"email\")` is a `string` and a misspelt key is a compile error.\n- `typeof value` (in a **type** position) is the type TypeScript inferred for a value. `type Config = typeof config` saves you from writing the shape twice. Write `type ConfigKey = keyof Config` and `readConfig(key: ConfigKey): Config[ConfigKey]` returning that value from `config`.\n\nKeep the type tests. **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`return obj[key];` is all `getField` needs once the signature is right.",
+    "`type Config = typeof config;` then `type ConfigKey = keyof Config;`",
+    "`readConfig(key)` returns `config[key]`."
+  ],
+  "learnerFile": {
+    "ts": "operators.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

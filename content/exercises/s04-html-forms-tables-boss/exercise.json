@@ -1,0 +1,25 @@
+{
+  "id": "s04-html-forms-tables-boss",
+  "title": "Boss: the list and table factory",
+  "kind": "challenge",
+  "lessonId": "s04-html-forms-semantic",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Boss time: build two tiny HTML generators in `render.js`. Output must match exactly, with no spaces or line breaks between tags.\n\n**`renderList(items, ordered = false)`**\n- `renderList(['Tea', 'Cake'])` returns `<ul><li>Tea</li><li>Cake</li></ul>`\n- with `ordered = true` it uses `ol` instead of `ul`\n\n**`renderTable(headers, rows)`**\n- Headers go in `<thead>`, each in `<th scope=\"col\">`; rows go in `<tbody>`, each cell in `<td>`.\n- `renderTable(['Name', 'Qty'], [['Tea', 2]])` returns\n  `<table><thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Qty</th></tr></thead><tbody><tr><td>Tea</td><td>2</td></tr></tbody></table>`\n\n**Safety rule:** text can contain `&`, `<` and `>`. Turn them into `&amp;`, `&lt;` and `&gt;` (in that order of thinking: `&` first!) so the text can never become real tags.\n\nAn empty list gives `<ul></ul>`; empty rows give an empty `<tbody></tbody>`.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Write a small helper `esc(text)` that does `String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')`.",
+    "Order matters: replace `&` first. If you replace `<` first, its new `&lt;` would get its `&` doubled.",
+    "Use `.map(...).join('')` to turn arrays into strings without commas.",
+    "Row: `<tr>${row.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`"
+  ],
+  "learnerFile": {
+    "js": "render.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

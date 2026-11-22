@@ -11,6 +11,7 @@ import {
   suggestNext,
 } from '../progress.js';
 import { SECTIONS, sectionLabel } from '../sections.js';
+import { EngagementOverview } from '../components/Engagement.js';
 
 export function Dashboard() {
   const { language, lessons, progress } = useApp();
@@ -50,6 +51,7 @@ export function Dashboard() {
         <Empty title="No lessons found">The curriculum is empty. Content is still being written.</Empty>
       ) : (
         <div className="grid grid-cols-2 gap-5">
+          <EngagementOverview />
           <section className="card" aria-labelledby="cont-h">
             <h2 id="cont-h" className="font-bold mb-2">Continue learning</h2>
             {cont ? (

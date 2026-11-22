@@ -1,0 +1,25 @@
+{
+  "id": "s00-os-files-basics-boss",
+  "title": "Boss: read a folder listing like a detective",
+  "kind": "challenge",
+  "lessonId": "s00-os-files-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "You are handed lines from an `ls -la` style listing, for example:\n\n```\ndrwxr-xr-x  3 sam staff   96 Jan  2 10:42 .git\n-rwxr-xr-x  1 sam staff  120 Jan  2 10:42 build.sh\n-rw-r--r--  1 sam staff   40 Jan  2 10:42 my notes.txt\n```\n\nExport `scanListing(lines)` returning `{ hidden: [...], executables: [...] }`, each an alphabetically sorted array of **names**.\n\n- hidden: names starting with a dot (but ignore the special entries `.` and `..`)\n- executables: **regular files** (line starts with `-`) that have at least one `x` in the permission string. Directories also have `x` (so you can open them) but they are not executables.\n- lines that are not file entries (like `total 24`) are ignored. File names can contain spaces.",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Each entry has 8 fields before the name: permissions, links, owner, group, size, month, day, time. The name is everything after.",
+    "A regex can capture it: /^(\\S{10})\\s+\\d+\\s+\\S+\\s+\\S+\\s+\\d+\\s+\\S+\\s+\\d+\\s+\\S+\\s+(.+)$/",
+    "perms[0] is the type: `-` file, `d` directory. perms.slice(1) is the 9-character mode.",
+    "Skip when no regex match, or name is \".\" or \"..\". Then push to hidden if it starts with \".\", and to executables if perms[0]===\"-\" and the mode includes \"x\". Finally `.sort()` both."
+  ],
+  "learnerFile": {
+    "js": "listing.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

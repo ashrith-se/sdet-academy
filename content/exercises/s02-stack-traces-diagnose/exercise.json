@@ -1,0 +1,26 @@
+{
+  "id": "s02-stack-traces-diagnose",
+  "title": "Match the message to the cause",
+  "kind": "guided",
+  "lessonId": "s02-stack-traces",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `diagnose(error)` that looks at an error and returns one of these labels:\n\n- `\"missing-value\"` for \"Cannot read properties of undefined/null ...\"\n- `\"not-a-function\"` for messages ending in \"is not a function\"\n- `\"not-defined\"` for a `ReferenceError` saying \"... is not defined\"\n- `\"const-assignment\"` for \"Assignment to constant variable\"\n- `\"bad-json\"` for a `SyntaxError` raised by `JSON.parse`\n- `\"other\"` for everything else\n\nHint: check `error.name` and `error.message`.",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Use `error.message.includes(\"...\")` for each pattern.",
+    "Test `error instanceof ReferenceError` / `SyntaxError` for those two.",
+    "JSON errors are a `SyntaxError` too; so are code typos, but here we only meet them via JSON.parse. Treat every SyntaxError as \"bad-json\".",
+    "Order matters little here, but give \"other\" last."
+  ],
+  "learnerFile": {
+    "js": "diagnose.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

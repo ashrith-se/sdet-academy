@@ -1,0 +1,24 @@
+{
+  "id": "s03-ts-why-compiler-diagnostics",
+  "title": "Debug: three red squiggles",
+  "kind": "debug",
+  "lessonId": "s03-ts-why-compiler",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A teammate's `cart.ts` runs, but the compiler reports **three** type errors. Each one points at a real bug (one of them would show `Mug: $undefined` to a customer!).\n\nRead each message in the \"Type errors\" panel (it gives `file(line,column): error TSxxxx: ...`), find the line, and fix the **code** (not the types of `Item`).\n\n**Done looks like:** zero type errors and all tests pass.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Start from the first error: line and column tell you exactly where to look.",
+    "One error is a typo in a property name; the compiler even suggests the right one (\"Did you mean ...?\").",
+    "`toFixed` returns text (a string). Wrap it with `Number(...)`, and give `price` a number, not text."
+  ],
+  "learnerFile": {
+    "ts": "cart.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

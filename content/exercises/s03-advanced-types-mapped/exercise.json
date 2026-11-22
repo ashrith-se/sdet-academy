@@ -1,0 +1,24 @@
+{
+  "id": "s03-advanced-types-mapped",
+  "title": "Mapped types: loop over the keys",
+  "kind": "guided",
+  "lessonId": "s03-advanced-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A **mapped type** builds a new object type by looping over the keys of another: `{ [K in keyof T]: ... }` reads \"for each key K of T, make a property K\".\n\nDefine two types (they are `unknown` placeholders right now):\n- `Flags<T>`: same keys as `T`, every value a `boolean`.\n- `Nullable<T>`: same keys as `T`, every value `T[K] | null`.\n\n`allOff(obj)` (already written) returns an object with every key set to `false`. The type tests at the bottom prove your mapped types: do not delete them.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Shape of the answer: `{ [K in keyof T]: boolean }`.",
+    "For `Nullable`, reuse the original value type with indexed access: `T[K] | null`.",
+    "`export type Flags<T> = { [K in keyof T]: boolean };`"
+  ],
+  "learnerFile": {
+    "ts": "mapped.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

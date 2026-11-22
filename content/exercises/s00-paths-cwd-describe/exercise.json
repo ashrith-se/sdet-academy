@@ -1,0 +1,25 @@
+{
+  "id": "s00-paths-cwd-describe",
+  "title": "Absolute or relative? Windows or Unix?",
+  "kind": "guided",
+  "lessonId": "s00-paths-cwd",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Write `describePath(p)` returning `{ style, absolute }`.\n\n- `style` is `\"windows\"` when the path starts with a drive letter and colon (`C:`) or contains a backslash, otherwise `\"posix\"`.\n- `absolute` is `true` for `/home/sam`, `C:\\Users\\sam` and `\\\\server\\share` (UNC network paths), otherwise `false`.\n\nImportant: `~/notes` is **not** absolute. The `~` is a shortcut that the shell expands before the program sees it.\n\nHint: `node:path` already has `path.win32.isAbsolute` and `path.posix.isAbsolute`.",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Import it: `import path from \"node:path\";`",
+    "Decide the style first with a regex like /^[A-Za-z]:/ or `p.includes(\"\\\\\")`.",
+    "Then `path[style === \"windows\" ? \"win32\" : \"posix\"].isAbsolute(p)`.",
+    "return { style, absolute: path.win32.isAbsolute(p) } for windows, path.posix.isAbsolute(p) otherwise."
+  ],
+  "learnerFile": {
+    "js": "describe.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

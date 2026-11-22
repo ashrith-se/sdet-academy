@@ -1,0 +1,25 @@
+{
+  "id": "s04-html-forms-login-form",
+  "title": "Build a login form with real labels",
+  "kind": "guided",
+  "lessonId": "s04-html-forms-semantic",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Write the HTML of a sign-in page in `form.js` (the starter has an outline). The academy loads your HTML in a real browser and checks that a user (and a test) can really use it.\n\nYour page needs:\n1. one `<main>` containing an `<h1>` with the text `Sign in` and exactly one `<form>`\n2. an **Email** field: a `<label>` connected to an `<input type=\"email\" required>`\n3. a **Password** field: a `<label>` connected to an `<input type=\"password\" required>`\n4. a submit button with the text `Sign in`, made with the right element\n5. a link with the text `Forgot password?` pointing at `/forgot`\n\nDone looks like: the browser finds each field by its label text, and the button and link by their role.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "A label is connected to its input when the label's `for` equals the input's `id`: `<label for=\"email\">Email</label><input id=\"email\">`.",
+    "The input types matter: `type=\"email\"` and `type=\"password\"`. Add the word `required` inside each opening tag.",
+    "For the button use `<button type=\"submit\">Sign in</button>`, inside the form. For the link use `<a href=\"/forgot\">Forgot password?</a>`.",
+    "Put the link inside `<main>` too, after the form. All five parts live inside `<main>`."
+  ],
+  "learnerFile": {
+    "js": "form.js"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

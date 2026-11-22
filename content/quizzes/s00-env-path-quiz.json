@@ -1,0 +1,97 @@
+{
+  "id": "s00-env-path-quiz",
+  "lessonId": "s00-env-path",
+  "title": "Check yourself: environment variables and PATH",
+  "skills": [
+    "computer-os-files",
+    "terminal-shell"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "In PowerShell you type:\n\n```\nnode --version\nnode : The term 'node' is not recognized as the name of a cmdlet, function, script file, or operable program.\n```\n\nNode.js IS installed in `C:\\Program Files\\nodejs`. What is the most likely cause?",
+      "options": [
+        "Node.js is corrupted.",
+        "That folder is not in PATH for this terminal (or the terminal was opened before the install, so it has the old PATH).",
+        "PowerShell cannot run Node.",
+        "You typed the wrong capital letters."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The shell finds commands only in the folders of PATH. Fix the PATH (installer option or user environment variables), then OPEN A NEW TERMINAL: running terminals keep the PATH they started with. Capital letters matter little on Windows.",
+      "optionNotes": {
+        "3": "Windows commands are case-insensitive; this is not about capitals."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does an environment variable look like to a Node.js program?",
+      "options": [
+        "A global function.",
+        "`process.env.NAME`: a string, or `undefined` when it is not set.",
+        "A number when you set it to digits.",
+        "A file named NAME in the project."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Environment variables are text pairs inherited from the parent process. Even `PORT=4320` arrives as the string \"4320\"; convert with `Number()` when you need a number. Unset variables are `undefined`.",
+      "optionNotes": {
+        "2": "Always a string. This is a classic bug source."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You set a variable in one terminal window with `export MODE=test` (bash) or `$env:MODE = \"test\"` (PowerShell). Another terminal window already open:",
+      "options": [
+        "sees MODE immediately",
+        "does not see it",
+        "sees it but only after a restart of the computer",
+        "sees it only if the variable is uppercase"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A variable set this way belongs to that shell process and its children only. Other windows have their own environment. For permanent variables use your OS settings or shell profile, then open a new terminal."
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which are good habits with environment variables?",
+      "options": [
+        "Keep secrets such as tokens in environment variables or an untracked `.env` file, not in committed code.",
+        "Print all environment variables into shared logs for debugging.",
+        "Document which variables your tests need.",
+        "Commit `.env` files with real passwords so teammates can use them."
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "Secrets belong outside the repository. Dumping the whole environment into logs can leak them. This project uses synthetic data only, but the habit is professional.",
+      "optionNotes": {
+        "1": "Logs are shared and kept: a leak risk.",
+        "3": "Anything committed is in Git history forever."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "PATH is `/opt/tools:/usr/bin`. Both folders contain a program called `deploy`. Which runs when you type `deploy`?",
+      "options": [
+        "The one in /usr/bin because it is more standard.",
+        "The one in /opt/tools: PATH is searched left to right and the first match wins.",
+        "Both, one after the other.",
+        "Neither: the shell reports an ambiguity."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The shell never merges or asks: first match in PATH order wins. That is why putting a new Node folder first can switch versions, and why a stale old install can shadow a new one."
+    }
+  ]
+}

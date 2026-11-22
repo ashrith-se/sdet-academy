@@ -1,0 +1,105 @@
+{
+  "id": "s02-event-loop-quiz",
+  "lessonId": "s02-event-loop",
+  "title": "Check yourself: callbacks and the event loop",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is the final order of the log?\n\n```js\nconsole.log(\"1\");\nsetTimeout(() => console.log(\"2\"), 0);\nPromise.resolve().then(() => console.log(\"3\"));\nconsole.log(\"4\");\n```",
+      "options": [
+        "1, 2, 3, 4",
+        "1, 4, 2, 3",
+        "1, 4, 3, 2",
+        "1, 3, 4, 2"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Synchronous code first (1, 4), then microtasks (the promise: 3), then timers (2).",
+      "optionNotes": {
+        "1": "Timers run after microtasks, even with a delay of 0."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Why can `setTimeout(fn, 0)` not run \"immediately\"?",
+      "options": [
+        "0 is rounded up to 1 second",
+        "The callback waits in the task queue until the call stack is empty and microtasks are done",
+        "Timers need a network connection",
+        "It actually does run immediately"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The delay is a minimum, not a promise. The event loop only picks the callback when the current code (and its microtasks) are finished."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does the event loop do?",
+      "options": [
+        "Runs loops faster",
+        "Moves waiting callbacks onto the call stack when the stack is empty",
+        "Creates new threads for each function",
+        "Retries failed functions"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "JavaScript runs your code on one thread; the event loop feeds it callbacks one at a time."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "```js\nlet data;\nsetTimeout(() => { data = \"ready\"; }, 100);\nconsole.log(data);\n```\nprints...",
+      "options": [
+        "\"ready\"",
+        "undefined",
+        "null",
+        "It throws"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The log runs synchronously, before the callback has had a chance to run. Async results are only available inside the callback (or after awaiting)."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In error-first callbacks, what is the first argument on success?",
+      "options": [
+        "The result",
+        "null (or undefined)",
+        "true",
+        "The function name"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Convention: `callback(error, result)`. On success the error slot is empty."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which of these run as MICROTASKS?",
+      "options": [
+        "A `.then` callback of a resolved promise",
+        "A `setTimeout(fn, 0)` callback",
+        "`queueMicrotask(fn)`",
+        "Code after an `await` in an async function"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Timers are tasks, not microtasks. Promise reactions, `await` continuations and `queueMicrotask` go into the microtask queue, which is emptied before the next timer."
+    }
+  ]
+}

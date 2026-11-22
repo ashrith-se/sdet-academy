@@ -1,0 +1,26 @@
+{
+  "id": "s05-what-is-testing-debug",
+  "title": "Debug mission: the test runner that never fails",
+  "kind": "debug",
+  "lessonId": "s05-what-is-testing",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**The mystery.** A tiny home-made runner, `runCase(testCase, fn)`, runs one test case: `testCase` is `{ id, input, expected }`, `fn` is the code under test. It must return `{ id, verdict, expected, actual }` where `verdict` is `'pass'` or `'fail'`.\n\nThe team celebrated a fully green dashboard, then a customer found that the function returns the text `'5'` where the number `5` was promised, and that another function crashes on empty input. Neither showed up as red. The runner has **three** bugs.\n\nRules for the fixed runner:\n- pass only if `actual` is strictly equal to `expected` (use `===`), or both are arrays/objects with the same JSON text;\n- if `fn` throws, the verdict is `'fail'` and `actual` is the text `threw: <error message>`;\n- the returned `actual` must be what `fn` really returned (not a copy of `expected`).\n\n**Done looks like:** all behaviours above work.",
+  "skills": [
+    "testing-test-design",
+    "javascript"
+  ],
+  "hints": [
+    "A test runner that cannot fail is the most dangerous test of all. Read each line: where can a wrong answer still end up as 'pass'?",
+    "`==` converts types before comparing: `'5' == 5` is true. Which operator is strict?",
+    "In the catch block the verdict is hard-coded to 'pass', and the returned `actual` is taken from `testCase.expected`.",
+    "catch (e) -> return { id, verdict: 'fail', expected, actual: `threw: ${e.message}` }; use `===`; return the real `actual`."
+  ],
+  "learnerFile": {
+    "js": "runCase.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

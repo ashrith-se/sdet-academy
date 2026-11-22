@@ -1,0 +1,25 @@
+{
+  "id": "s02-event-loop-callbacks",
+  "title": "Error-first callbacks",
+  "kind": "guided",
+  "lessonId": "s02-event-loop",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The file already contains a slow helper `getUser(id, callback)` (it answers after 5 ms using the error-first convention: `callback(error, user)`). Ids 1 and 2 exist; any other id gives an error.\n\nWrite `userName(id, callback)`:\n\n- on success call `callback(null, NAME_IN_UPPERCASE)`\n- on failure pass the error along: `callback(error)`",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Call `getUser(id, (error, user) => { ... })` and put your logic inside the callback.",
+    "Check `error` first, and use `return` so you do not continue.",
+    "On success: `callback(null, user.name.toUpperCase())`.",
+    "Do not call `callback` outside `getUser`'s callback: the data is not there yet."
+  ],
+  "learnerFile": {
+    "js": "users.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

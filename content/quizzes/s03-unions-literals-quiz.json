@@ -1,0 +1,88 @@
+{
+  "id": "s03-unions-literals-quiz",
+  "lessonId": "s03-unions-literals",
+  "title": "Check yourself: unions, literals and enums",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What can you safely do with a value of type `string | number` without checking?",
+      "options": [
+        "Call `.toUpperCase()`.",
+        "Add `1` and get a number.",
+        "Only what both types share, such as `.toString()`; anything else needs a check first.",
+        "Nothing at all."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A union value could be either member, so TypeScript allows only operations valid for every member. A `typeof` check narrows it to one member inside the branch."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "`const a = \"GET\"; let b = \"GET\";` What are the types of `a` and `b`?",
+      "options": [
+        "`a` is `\"GET\"`, `b` is `string`.",
+        "Both are `\"GET\"`.",
+        "Both are `string`.",
+        "`a` is `string`, `b` is `\"GET\"`."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A `const` can never change, so TypeScript keeps the exact literal. A `let` can change later, so it is widened to `string`. This is why passing `let` variables to functions that want literal unions fails."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does `type Pick1 = \"a\" | \"b\"` allow you to write?",
+      "options": [
+        "`const x: Pick1 = \"c\"`",
+        "`const x: Pick1 = \"ab\"`",
+        "`const x: Pick1 = \"b\"`",
+        "`const x: Pick1 = 1`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Only the exact listed values are members of the type. A typo like `\"c\"` is caught immediately, which is why literal unions make great option lists."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why does this academy teach `as const` objects and literal unions instead of `enum`?",
+      "options": [
+        "Enums are removed from TypeScript.",
+        "Enums are always slower.",
+        "Node's built-in type stripper only erases types and cannot generate the extra code an enum needs; the alternatives work everywhere and compile to plain JavaScript.",
+        "Literal unions are the only option in strict mode."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Real projects (compiled by `tsc`, Playwright or a bundler) can use `enum`, but many teams prefer literal unions or `as const` objects: they are plain JavaScript at runtime, tree-shake well and avoid enum quirks."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which type means \"an object with both a `name` and a `createdAt`\"?",
+      "options": [
+        "`Named | Stamped`",
+        "`Named, Stamped`",
+        "`Named & Stamped`",
+        "`Named extends Stamped`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`&` (intersection) combines requirements: the value must satisfy both. `|` (union) is either-or.",
+      "optionNotes": {
+        "0": "`|` means either one, so a value could have only a name."
+      }
+    }
+  ]
+}

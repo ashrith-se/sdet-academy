@@ -1,0 +1,24 @@
+{
+  "id": "s03-types-annotations-boss",
+  "title": "Boss: tiny test-data helpers",
+  "kind": "challenge",
+  "lessonId": "s03-types-annotations",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Write three typed helpers that a test suite might use. Fully annotated, no `any`:\n\n- `makeEmail(n: number): string` returns `user<n>@example.test` (so `makeEmail(7)` is `\"user7@example.test\"`).\n- `minMax(nums: number[])` returns a tuple `[min, max]`, or `undefined` for an empty array. Choose the return type yourself.\n- `lastOf(items: string[])` returns the last item, or `undefined` when the array is empty.\n\n**Done looks like:** all tests pass and zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "The return type of `minMax` is `[number, number] | undefined`.",
+    "`Math.min(...nums)` and `Math.max(...nums)` give the two values.",
+    "`lastOf`: `items[items.length - 1]` is `undefined` for an empty array, but TypeScript thinks it is a string; return `items.length === 0 ? undefined : items[items.length - 1]` with the right return type."
+  ],
+  "learnerFile": {
+    "ts": "testdata.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

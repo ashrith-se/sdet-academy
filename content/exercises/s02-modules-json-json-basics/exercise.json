@@ -1,0 +1,25 @@
+{
+  "id": "s02-modules-json-json-basics",
+  "title": "Pack and unpack data",
+  "kind": "guided",
+  "lessonId": "s02-modules-json",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export three functions:\n\n- `pretty(data)` returns the JSON text with 2-space indentation.\n- `deepCopy(data)` returns an independent deep copy of plain data using JSON (changing the copy's nested arrays must not change the original).\n- `safeParse(text, fallback)` returns the parsed value, or `fallback` when the text is not valid JSON.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`JSON.stringify(data, null, 2)` pretty-prints.",
+    "`JSON.parse(JSON.stringify(data))` is the deep copy trick.",
+    "`safeParse` wraps `JSON.parse(text)` in `try { return ...; } catch { return fallback; }`.",
+    "The `catch` block runs only when parsing throws."
+  ],
+  "learnerFile": {
+    "js": "json-basics.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s03-ts-why-compiler-boss",
+  "title": "Boss: the typed toolbox",
+  "kind": "challenge",
+  "lessonId": "s03-ts-why-compiler",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Three tiny tools, fully typed. Write them in `toolbox.ts`:\n\n- `initials(name: string): string`: `\"ada lovelace\"` becomes `\"AL\"` (first letter of each word, upper case; extra spaces ignored; empty text gives `\"\"`).\n- `average(nums: number[]): number`: the mean; an empty array gives `0`.\n- `clamp(n: number, min: number, max: number): number`: keeps `n` inside `[min, max]`.\n\nEvery parameter and return value needs an explicit type (strict mode rejects missing ones: \"implicitly has an `any` type\"). **Done:** all tests pass and zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`name.split(\" \")` gives an array of words; filter out empty ones.",
+    "`Math.min` and `Math.max` combine nicely for clamp.",
+    "clamp: `Math.min(Math.max(n, min), max)`. average: guard the empty array first."
+  ],
+  "learnerFile": {
+    "ts": "toolbox.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

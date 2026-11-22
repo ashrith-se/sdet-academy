@@ -1,8 +1,10 @@
 import type { RunResult } from '../../shared/schemas.js';
 import { Badge, OutcomeBadge } from './ui.js';
 import { outcomeOf } from '../progress.js';
+import type { Feedback } from '../feedback.js';
+import { FeedbackCard } from './FeedbackCard.js';
 
-export function ResultsPanel({ result }: { result: RunResult }) {
+export function ResultsPanel({ result, feedback }: { result: RunResult; feedback?: Feedback }) {
   const outcome = outcomeOf(result);
   const missed = result.mutantsCaught.filter((m) => !m.caught);
   return (
@@ -14,6 +16,7 @@ export function ResultsPanel({ result }: { result: RunResult }) {
           run status: <b>{result.status}</b> - exit code {result.exitCode ?? 'none'} - {result.durationMs} ms
         </span>
       </div>
+      {feedback && <FeedbackCard feedback={feedback} />}
       {outcome === 'passed' && (
         <p className="text-sm bg-warnsoft text-warn rounded-md p-3">
           Your tests ran and passed, but this is not yet <b>validated</b>. Validation also requires that your test fails against

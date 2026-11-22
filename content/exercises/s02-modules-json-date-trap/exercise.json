@@ -1,0 +1,25 @@
+{
+  "id": "s02-modules-json-date-trap",
+  "title": "Debug: the date that forgot it was a date",
+  "kind": "debug",
+  "lessonId": "s02-modules-json",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`loadUser(json)` receives JSON text like `{\"name\":\"Ada\",\"createdAt\":\"2024-05-17T00:00:00.000Z\"}` and should return `{ name, year }` where `year` is the UTC year of `createdAt`. Run it: it crashes with a TypeError that mentions a function that does not exist. Why? Fix it.\n\nDone looks like: `loadUser(...)` returns `{ name: \"Ada\", year: 2024 }`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "What type does JSON give you for a date? JSON has no date type at all.",
+    "`createdAt` is a plain string after `JSON.parse`, and strings have no `getUTCFullYear`.",
+    "Build a real date from the text: `new Date(user.createdAt)`.",
+    "`new Date(user.createdAt).getUTCFullYear()`"
+  ],
+  "learnerFile": {
+    "js": "load-user.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

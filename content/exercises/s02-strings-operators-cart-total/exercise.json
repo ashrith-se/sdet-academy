@@ -1,0 +1,25 @@
+{
+  "id": "s02-strings-operators-cart-total",
+  "title": "Debug: the total that lies",
+  "kind": "debug",
+  "lessonId": "s02-strings-operators",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`cartTotal(prices)` receives prices as **text** (as read from a web page) such as `[\"10.10\", \"20.20\"]` and should return the total as a number rounded to 2 decimals. Run it: the totals are wrong in more than one way. Diagnose and fix.\n\nDone looks like: `cartTotal([\"10.10\", \"20.20\"])` is `30.3`, `cartTotal([\"0.1\", \"0.2\"])` is `0.3`, and `cartTotal([])` is `0`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Print `typeof total` in your head after the first loop step. What does `0 + \"10.10\"` give?",
+    "Convert each price with `Number(price)` before adding.",
+    "Decimals like 0.1 + 0.2 are slightly off in binary. Round at the end.",
+    "`return Math.round(total * 100) / 100;`"
+  ],
+  "learnerFile": {
+    "js": "cart-total.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

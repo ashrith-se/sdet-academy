@@ -1,0 +1,25 @@
+{
+  "id": "s01-node-modules-async-boss",
+  "title": "Boss: wait until the server is ready",
+  "kind": "challenge",
+  "lessonId": "s01-node-modules-async",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Every end-to-end test run starts a server and must **wait until it answers** before testing. A local server is just a program that keeps listening on a port (like the practice app on 4320); right after launch it needs a moment.\n\nExport `async function waitForServer(baseUrl, options)` where `options` is `{ attempts = 10, waitMs = 50, fetchFn = fetch }` (all optional):\n\n- try `GET <baseUrl>/health` using `fetchFn`\n- success means the call did not throw **and** `res.ok` is true: return `true`\n- otherwise wait `waitMs` milliseconds and try again, up to `attempts` tries in total\n- do not wait after the last failed attempt\n- when all attempts fail, throw an `Error` whose message contains `Server not ready after <attempts> attempts`\n\nHidden tests use a fake `fetchFn` (that throws, or answers 503, a few times) and the real practice app.",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "A `for` loop from 1 to `attempts` with `try { ... } catch { ... }` inside.",
+    "Inside `try`: `const res = await fetchFn(new URL(\"/health\", baseUrl)); if (res.ok) return true;`",
+    "After a failed attempt, `await` a small promise made with `setTimeout` (but not after the last attempt).",
+    "After the loop: `throw new Error(\"Server not ready after \" + attempts + \" attempts\")`."
+  ],
+  "learnerFile": {
+    "js": "ready.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

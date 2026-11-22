@@ -1,0 +1,26 @@
+{
+  "id": "s05-decisions-states-boss",
+  "title": "Boss challenge: break the support-ticket state machine",
+  "kind": "challenge",
+  "lessonId": "s05-decisions-states",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A support ticket moves through four states: `open`, `in-progress`, `resolved`, `closed`. The only legal moves:\n\n- `open` + `start` -> `in-progress`\n- `in-progress` + `resolve` -> `resolved`\n- `resolved` + `close` -> `closed`\n- `resolved` + `reopen` -> `in-progress` (the customer says it is not fixed)\n\nEvery other (state, event) pair must be **rejected**. The events are `start`, `resolve`, `close`, `reopen`.\n\nWrite `cases()` returning `{ from, event, expected }` objects (`expected` is a state name, or `'rejected'`). Choose well: there are 16 pairs, you may use at most 12.\n\n**Done looks like:** correct expectations; every legal move covered; and six hidden buggy state machines (skipping a step, reopening closed tickets, wrong target state, ...) are all caught by at least one case.",
+  "skills": [
+    "testing-test-design",
+    "risk-test-strategy"
+  ],
+  "hints": [
+    "Start from the diagram: 4 legal moves are your must-have cases. The rest of your budget goes to illegal moves that a lazy implementation might allow.",
+    "Think like a bug: which illegal moves are tempting? Skipping ahead (open + resolve), going backwards from the final state (closed + reopen), and closing too early (in-progress + close).",
+    "Also check what the legal moves land on: resolved + reopen must go to in-progress, not back to open.",
+    "Six illegal pairs worth trying: open+resolve, in-progress+close, closed+reopen, closed+start, open+close, resolved+start."
+  ],
+  "learnerFile": {
+    "js": "ticketStates.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

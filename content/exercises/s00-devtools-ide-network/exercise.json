@@ -1,0 +1,26 @@
+{
+  "id": "s00-devtools-ide-network",
+  "title": "Read the Network tab",
+  "kind": "guided",
+  "lessonId": "s00-devtools-ide",
+  "languages": [
+    "js"
+  ],
+  "instructions": "DevTools' **Network** tab lists every request of a page load. Export `summariseNetwork(entries)` where each entry is `{ method, url, status, type, ms }` (`type` is something like `\"document\"`, `\"stylesheet\"`, `\"script\"`, `\"fetch\"`; `ms` is how long it took). Return:\n\n```js\n{ total, failed, slowest, byType }\n```\n\n- `total`: the number of entries\n- `failed`: array of `url`s (in order) whose `status` is `0` (blocked or no answer, shown in red as \"(failed)\") or `400` and above\n- `slowest`: the `url` of the entry with the biggest `ms` (the first one when tied), or `null` for an empty list\n- `byType`: an object counting entries per `type`",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "hints": [
+    "`entries.filter((e) => e.status === 0 || e.status >= 400).map((e) => e.url)` gives `failed`.",
+    "For `slowest`, loop and remember the biggest `ms` seen so far (use `>` so the first of equals wins).",
+    "For `byType`: `counts[e.type] = (counts[e.type] ?? 0) + 1`.",
+    "Return `slowest: null` when `entries.length === 0`."
+  ],
+  "learnerFile": {
+    "js": "network.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

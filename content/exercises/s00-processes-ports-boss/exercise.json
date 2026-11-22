@@ -1,0 +1,26 @@
+{
+  "id": "s00-processes-ports-boss",
+  "title": "Boss: stop the right process, safely",
+  "kind": "challenge",
+  "lessonId": "s00-processes-ports",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Your dev server will not start: `EADDRINUSE` (address already in use) on a port. Decide what to do. Export `stopPlan(lines, port, processes, platform)`.\n\n- `lines`: netstat-style lines (same format as the previous exercise)\n- `processes`: array of `{ pid, name }` (like a task list)\n- `platform`: `\"windows\"` or `\"unix\"`\n\nReturn exactly one of:\n- nobody is listening: `{ action: \"none\" }`\n- the listener is one of **your dev tools** (name, ignoring case and a trailing `.exe` or `.cmd`, is `node`, `npm`, `npx`, `vite` or `tsx`): `{ action: \"stop\", pid, name, command }` where `command` is `Stop-Process -Id <pid>` for windows or `kill <pid>` for unix\n- anything else (a program you do not recognise, or a pid missing from `processes`): `{ action: \"ask\", pid, name }` with `name` set to `\"unknown\"` when the pid is not in the list. Never suggest killing what you cannot identify.",
+  "skills": [
+    "computer-os-files",
+    "terminal-shell"
+  ],
+  "hints": [
+    "Reuse your idea from the previous exercise to find the PID (copy it into this file).",
+    "Look up the process: `processes.find((p) => p.pid === pid)`.",
+    "Normalise the name: `name.toLowerCase().replace(/\\.(exe|cmd)$/, \"\")` and compare with a list of safe names.",
+    "Return the three shapes exactly as listed. `deepEqual` is strict about extra keys."
+  ],
+  "learnerFile": {
+    "js": "stopplan.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

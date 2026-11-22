@@ -1,0 +1,348 @@
+{
+  "lessons": [
+    {
+      "id": "s02-values-variables",
+      "title": "Values, variables and the two kinds of data",
+      "topic": "s02-values-types-variables",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-values-variables-typename",
+        "s02-values-variables-const-crash",
+        "s02-values-variables-backup",
+        "s02-values-variables-boss"
+      ],
+      "quizId": "s02-values-variables-quiz"
+    },
+    {
+      "id": "s02-strings-operators",
+      "title": "Strings, numbers and the coercion trap",
+      "topic": "s02-values-types-variables",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-values-variables"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-strings-operators-predict",
+        "s02-strings-operators-slug",
+        "s02-strings-operators-cart-total",
+        "s02-strings-operators-boss"
+      ],
+      "quizId": "s02-strings-operators-quiz"
+    },
+    {
+      "id": "s02-control-flow",
+      "title": "Decisions and loops: if, switch, for, while",
+      "topic": "s02-control-flow",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-strings-operators"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-control-flow-classify",
+        "s02-control-flow-loops",
+        "s02-control-flow-off-by-one",
+        "s02-control-flow-boss"
+      ],
+      "quizId": "s02-control-flow-quiz"
+    },
+    {
+      "id": "s02-functions-scope",
+      "title": "Functions, arrow functions and scope",
+      "topic": "s02-functions-scope-closures",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-control-flow"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-functions-scope-arrows",
+        "s02-functions-scope-scope-bugs",
+        "s02-functions-scope-boss"
+      ],
+      "quizId": "s02-functions-scope-quiz"
+    },
+    {
+      "id": "s02-closures-hof",
+      "title": "Closures, higher-order functions and callbacks",
+      "topic": "s02-functions-scope-closures",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-functions-scope"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-closures-hof-counter",
+        "s02-closures-hof-multiplier",
+        "s02-closures-hof-callbacks",
+        "s02-closures-hof-loop-closure",
+        "s02-closures-hof-boss"
+      ],
+      "quizId": "s02-closures-hof-quiz"
+    },
+    {
+      "id": "s02-arrays",
+      "title": "Arrays and the big six: map, filter, find, some, every, reduce",
+      "topic": "s02-arrays-objects",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-closures-hof"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-arrays-sorting",
+        "s02-arrays-search",
+        "s02-arrays-reduce",
+        "s02-arrays-wrong-method",
+        "s02-arrays-boss"
+      ],
+      "quizId": "s02-arrays-quiz"
+    },
+    {
+      "id": "s02-objects-modern",
+      "title": "Objects, destructuring, spread and safe access",
+      "topic": "s02-arrays-objects",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-arrays"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-objects-modern-query",
+        "s02-objects-modern-config",
+        "s02-objects-modern-safe",
+        "s02-objects-modern-traps",
+        "s02-objects-modern-boss"
+      ],
+      "quizId": "s02-objects-modern-quiz"
+    },
+    {
+      "id": "s02-modules-json",
+      "title": "Modules and JSON: sharing code and data",
+      "topic": "s02-modules-json",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-objects-modern"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-modules-json-exports",
+        "s02-modules-json-json-basics",
+        "s02-modules-json-date-trap",
+        "s02-modules-json-boss"
+      ],
+      "quizId": "s02-modules-json-quiz"
+    },
+    {
+      "id": "s02-errors",
+      "title": "When things go wrong: throw, try, catch, finally",
+      "topic": "s02-errors-debugging",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-modules-json"
+      ],
+      "skills": [
+        "javascript",
+        "debugging-trace"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-errors-throwing",
+        "s02-errors-catching",
+        "s02-errors-custom",
+        "s02-errors-swallowed",
+        "s02-errors-boss"
+      ],
+      "quizId": "s02-errors-quiz"
+    },
+    {
+      "id": "s02-stack-traces",
+      "title": "Reading stack traces and debugging like a detective",
+      "topic": "s02-errors-debugging",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-errors"
+      ],
+      "skills": [
+        "javascript",
+        "debugging-trace"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-stack-traces-trace",
+        "s02-stack-traces-diagnose",
+        "s02-stack-traces-hunt",
+        "s02-stack-traces-boss"
+      ],
+      "quizId": "s02-stack-traces-quiz"
+    },
+    {
+      "id": "s02-event-loop",
+      "title": "Callbacks and the event loop",
+      "topic": "s02-callbacks-event-loop",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-stack-traces"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-event-loop-callbacks",
+        "s02-event-loop-order-basic",
+        "s02-event-loop-order-hard",
+        "s02-event-loop-early-return",
+        "s02-event-loop-boss"
+      ],
+      "quizId": "s02-event-loop-quiz"
+    },
+    {
+      "id": "s02-promises",
+      "title": "Promises: order tickets for work that finishes later",
+      "topic": "s02-promises-async-await",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-event-loop"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-promises-delay",
+        "s02-promises-chain",
+        "s02-promises-lost-return",
+        "s02-promises-promisify",
+        "s02-promises-boss"
+      ],
+      "quizId": "s02-promises-quiz"
+    },
+    {
+      "id": "s02-async-await",
+      "title": "async/await, Promise.all and friends",
+      "topic": "s02-promises-async-await",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-promises"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-async-await-convert",
+        "s02-async-await-parallel",
+        "s02-async-await-combinators",
+        "s02-async-await-lost-catch",
+        "s02-async-await-boss"
+      ],
+      "quizId": "s02-async-await-quiz"
+    }
+  ]
+}

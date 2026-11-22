@@ -1,0 +1,24 @@
+{
+  "id": "s03-unions-literals-intersect",
+  "title": "Intersections: combine two shapes",
+  "kind": "guided",
+  "lessonId": "s03-unions-literals",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "An **intersection** `A & B` means \"has everything from A **and** everything from B\".\n\n`stamp` should take a `Named` thing and return the same thing **plus** `createdAt` (the `now` number). The compiler complains that the returned `Named` is missing `createdAt`. Return a new object that has the original fields and `createdAt`, and keep the return type `Named & Stamped`.\n\nAlso write `label(item)` for a `Named & Stamped` item: `\"<name> @ <createdAt>\"`.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Read the second line of the error: \"Property 'createdAt' is missing\".",
+    "Spread the original into a new object and add the field.",
+    "`return { ...n, createdAt: now };`"
+  ],
+  "learnerFile": {
+    "ts": "stamp.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

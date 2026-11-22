@@ -6,6 +6,8 @@ import { api, buildAttemptEvent, classifyRunError, type Health, type RunProblem 
 import { Markdown } from './Markdown.js';
 import { Badge } from './ui.js';
 import { ResultsPanel } from './ResultsPanel.js';
+import { FeedbackCard } from './FeedbackCard.js';
+import { feedbackForProblem, feedbackForRun, type Feedback } from '../feedback.js';
 import { failedAttempts, isExerciseValidated, solutionUnlocked } from '../progress.js';
 import { useApp } from '../state.js';
 
@@ -30,6 +32,7 @@ export function PracticePanel({ def, starter, language, health, attempts, onAtte
     }
   });
   const [result, setResult] = useState<RunResult | null>(null);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [running, setRunning] = useState(false);
   const [problem, setProblem] = useState<RunProblem | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
@@ -60,6 +63,16 @@ export function PracticePanel({ def, starter, language, health, attempts, onAtte
     setWarning(null);
     try {
       const r = await api.run({ exerciseId: def.id, language, code });
+      // Feedback is computed from the real result and the attempts that existed BEFORE this run.
+      setFeedback(
+        feedbackForRun({
+          result: r,
+          kind: def.kind,
+          hintsUsed,
+          hintsAvailable: def.hints.length,
+          prior: attempts.filter((a) => a.exerciseId === def.id && a.language === language),
+        }),
+      );
       setResult(r);
       try {
         await api.event(buildAttemptEvent(def.id, language, r, hintsUsed));
@@ -121,6 +134,7 @@ export function PracticePanel({ def, starter, language, health, attempts, onAtte
             setCode(starter);
             setResult(null);
             setProblem(null);
+            setFeedback(null);
           }}
         >
           Reset to starter
@@ -151,7 +165,8 @@ export function PracticePanel({ def, starter, language, health, attempts, onAtte
         </ol>
       )}
 
-      {result && <ResultsPanel result={result} />}
+      {problem && <FeedbackCard feedback={feedbackForProblem(problem)} />}
+      {result && <ResultsPanel result={result} feedback={feedback ?? undefined} />}
 
       <div className="card">
         <h4 className="font-semibold mb-1">Solution</h4>

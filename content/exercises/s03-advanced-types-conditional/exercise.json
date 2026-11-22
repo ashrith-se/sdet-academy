@@ -1,0 +1,24 @@
+{
+  "id": "s03-advanced-types-conditional",
+  "title": "Conditional and template literal types",
+  "kind": "guided",
+  "lessonId": "s03-advanced-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Two more \"type-level\" tools, each with a compiler-checked test at the bottom:\n\n- **Conditional types** choose a type with `extends` like a ternary: `T extends string ? true : false`. `infer` pulls a piece out: `T extends (infer E)[] ? E : T` gives the element type of an array.\n- **Template literal types** build text types from pieces: `` `/api/${string}` `` is \"any text starting with /api/\".\n\nReplace the placeholders:\n1. `IsString<T>`: `true` when `T` is a string, else `false`.\n2. `ElementOf<T>`: the element type for arrays, otherwise `T` itself.\n3. `ApiPath`: any string starting with `/api/`.\n4. `Endpoint`: a `Method`, a space, then an `ApiPath`.\n\n`describe(e)` is written for you. **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`type IsString<T> = T extends string ? true : false;`",
+    "`type ElementOf<T> = T extends (infer E)[] ? E : T;`",
+    "``type ApiPath = `/api/${string}`;`` and ``type Endpoint = `${Method} ${ApiPath}`;``"
+  ],
+  "learnerFile": {
+    "ts": "advanced.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

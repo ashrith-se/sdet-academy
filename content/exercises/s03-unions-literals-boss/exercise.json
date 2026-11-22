@@ -1,0 +1,24 @@
+{
+  "id": "s03-unions-literals-boss",
+  "title": "Boss: the bug triage board",
+  "kind": "challenge",
+  "lessonId": "s03-unions-literals",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Build a tiny bug board. **Export** these from `bugs.ts`:\n\n- `type Priority = \"low\" | \"medium\" | \"high\"`\n- `type Bug = { id: string; title: string } & { priority: Priority }` (an intersection)\n- `escalate(p: Priority): Priority`: low becomes medium, medium becomes high, high stays high\n- `sortByPriority(bugs: Bug[]): Bug[]`: highest priority first, **without** changing the input array (equal priorities keep their original order)\n- `normaliseId(raw: string | number): string`: a number becomes `\"BUG-\"` plus 3 digits (`7` gives `\"BUG-007\"`); a string is trimmed and upper-cased\n\nNo `any`, no type assertions. **Done:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "A lookup object like `{ low: 0, medium: 1, high: 2 }` makes ordering easy.",
+    "`[...bugs].sort(...)` sorts a copy; sort is stable in Node 24.",
+    "`typeof raw === \"number\"` separates the two cases of the union."
+  ],
+  "learnerFile": {
+    "ts": "bugs.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

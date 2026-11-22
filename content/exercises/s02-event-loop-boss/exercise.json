@@ -1,0 +1,25 @@
+{
+  "id": "s02-event-loop-boss",
+  "title": "Boss: build an event emitter",
+  "kind": "challenge",
+  "lessonId": "s02-event-loop",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `createEmitter()` returning an object with:\n\n- `on(event, listener)` registers a listener; returns a function that removes just that registration\n- `once(event, listener)` like `on`, but the listener is removed after its first call\n- `off(event, listener)` removes that listener (does nothing if unknown)\n- `emit(event, ...args)` calls every listener of that event synchronously, in registration order, with `args`; returns `true` if there was at least one listener, else `false`\n- `emitLater(event, ...args)` delivers the same event to the listeners in a **microtask** (after the current synchronous code finishes)\n\nDetails: a listener that removes itself or another listener during an emit must not break the emit in progress (the in-progress emit still calls the listeners that were registered when it started). Different emitters and different events never interfere.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Store listeners in an object of arrays: `listeners[event] ??= []`.",
+    "In `emit`, loop over a COPY of the array (`[...list]`) so removals during the loop are safe.",
+    "`once` can wrap the listener: a function that first removes itself, then calls the original. `off(event, original)` should also work on a once-listener, so keep a reference to the original on the wrapper.",
+    "`emitLater`: `queueMicrotask(() => emit(event, ...args))`."
+  ],
+  "learnerFile": {
+    "js": "emitter.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

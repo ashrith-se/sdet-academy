@@ -1,0 +1,102 @@
+{
+  "id": "s02-functions-scope-quiz",
+  "lessonId": "s02-functions-scope",
+  "title": "Check yourself: functions and scope",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this call return?\n\n```js\nfunction add(a, b) { a + b; }\nadd(2, 3);\n```",
+      "options": [
+        "5",
+        "NaN",
+        "undefined",
+        "It throws"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "There is no `return`, so the function hands back `undefined`. The sum is computed and thrown away."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which arrow function returns the object `{ ok: true }`?",
+      "options": [
+        "`() => { ok: true }`",
+        "`() => ({ ok: true })`",
+        "`() => return { ok: true }`",
+        "`=> { ok: true }`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Without parentheses the braces are read as a function body, and `ok: true` becomes a label statement. Wrap object literals in `( )`."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What happens here?\n\n```js\nif (true) { const secret = 1; }\nconsole.log(secret);\n```",
+      "options": [
+        "Prints 1",
+        "Prints undefined",
+        "ReferenceError: secret is not defined",
+        "TypeError: secret is const"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`const` and `let` are block scoped, so `secret` stops existing at the closing brace."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which describes a *parameter*?",
+      "options": [
+        "The name listed in the function definition",
+        "The value passed at the call",
+        "The value returned",
+        "A global variable"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Parameters are the names in the definition; arguments are the real values passed in the call."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Given `function f(x = 10) { return x; }`, what is `f(null)`?",
+      "options": [
+        "10",
+        "null",
+        "undefined",
+        "0"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Defaults only replace `undefined`. `null` is a real value (\"nothing, on purpose\"), so it is kept."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which statements about scope are true?",
+      "options": [
+        "An inner block can read variables of the outer function",
+        "A function's variables are not visible outside it",
+        "Variables from inner blocks are visible to outer code",
+        "Two scopes may use the same name; the nearest one wins"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Visibility only flows outward-in: inner code sees outer variables, never the reverse. A same-named inner variable shadows the outer one."
+    }
+  ]
+}

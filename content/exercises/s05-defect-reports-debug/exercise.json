@@ -1,0 +1,28 @@
+{
+  "id": "s05-defect-reports-debug",
+  "title": "Debug mission: the bug report that bounced back",
+  "kind": "debug",
+  "lessonId": "s05-defect-reports",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**The mystery.** A developer closed this defect with \"cannot reproduce\" and sent it back. Read the report in the starter: it is the real report a colleague filed. Why could nobody reproduce it?\n\nWhat the colleague actually saw: after logging in as `user@example.test` (password `Password123!`) and adding **1 x product 1** to the cart, `GET /api/cart` said `count: 2`. It should say `count: 1`.\n\nRewrite `report` so it is reproducible: a clear title, environment, steps a stranger can follow (note that the cart needs a **logged-in** user), the machine-readable `requests` (log in, add to cart, read the cart; after a login the replayer automatically sends your token), and the precise `expected` and `actual`.\n\n**Done looks like:** the structure checks pass, the healthy shop gives your `expected` and the cart bug gives your `actual`. Choose `severity` `major` or `minor` and `priority` `high` or `medium`, with a reason.",
+  "skills": [
+    "testing-test-design",
+    "interview-communication"
+  ],
+  "hints": [
+    "The old report has no login step and one request only: without a token the cart answers 401, so nobody sees the bug.",
+    "requests: POST /api/login with the credentials; POST /api/cart with { productId: 1, qty: 1 }; GET /api/cart. The replayer returns the LAST answer.",
+    "expected: { status: 200, count: 1 }. actual: { status: 200, count: 2 }.",
+    "Steps: 1. Log in. 2. Add one of product 1. 3. Read the cart and compare count with what you added."
+  ],
+  "learnerFile": {
+    "js": "report.js"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

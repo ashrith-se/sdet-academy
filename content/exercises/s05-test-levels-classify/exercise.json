@@ -1,0 +1,26 @@
+{
+  "id": "s05-test-levels-classify",
+  "title": "Which level? Place each test on the ladder",
+  "kind": "guided",
+  "lessonId": "s05-test-levels",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The five levels used in this course:\n\n- `'unit'`: one function or class on its own, no files, network or database;\n- `'component'`: one module/service/UI component, with its neighbours replaced by fakes;\n- `'integration'`: two or more **real** parts talking to each other (for example a service and a real database);\n- `'system'`: the whole deployed application, used through its interface (for example HTTP calls), with no browser;\n- `'e2e'` (end to end): the whole application driven through a real browser like a user.\n\nSet each value in `answers`:\n- `s1`: a pure function that calculates shipping from an order total\n- `s2`: a cart widget rendered alone, with a fake products API\n- `s3`: the order service saves an order to a real test database and reads it back\n- `s4`: calls to `POST /api/login` then `POST /api/cart` on the running shop, checking the JSON\n- `s5`: a browser signs in, searches, adds to the cart, pays and sees the confirmation\n- `s6`: the discount function returns 5 for quantity 10\n\n**Done looks like:** all six placed correctly.",
+  "skills": [
+    "testing-test-design",
+    "risk-test-strategy"
+  ],
+  "hints": [
+    "Ask two questions: how much of the system is real, and is a browser involved?",
+    "Nothing real around it: unit. Neighbours faked: component. Two real parts together: integration. Whole app over HTTP: system. Whole app in a browser: e2e.",
+    "s1 and s6 are both pure functions; s2 has a fake API; s3 uses a real database.",
+    "unit: s1, s6. component: s2. integration: s3. system: s4. e2e: s5."
+  ],
+  "learnerFile": {
+    "js": "levels.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

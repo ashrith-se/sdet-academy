@@ -1,0 +1,25 @@
+{
+  "id": "s02-values-variables-const-crash",
+  "title": "Debug: the counter that will not count",
+  "kind": "debug",
+  "lessonId": "s02-values-variables",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`countPassed(results)` should count how many entries equal `\"pass\"`. Right now it crashes. Press Run, read the red error message (it names the problem exactly), and fix the code.\n\nDone looks like: `countPassed([\"pass\", \"fail\", \"pass\"])` returns `2`, and `countPassed([])` returns `0`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Read the error text. Which word in it tells you what kind of variable was being changed?",
+    "`const` means \"this label can never be moved to a different value\".",
+    "A number that has to grow over time needs a keyword that allows re-assignment.",
+    "Change `const passed = 0;` to `let passed = 0;`."
+  ],
+  "learnerFile": {
+    "js": "count-passed.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s03-classes-tracker",
+  "title": "Your first typed class",
+  "kind": "guided",
+  "lessonId": "s03-classes",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A class is a blueprint for objects with data (fields) and behaviour (methods). Strict mode demands that every field is given a value by the time the constructor finishes (`Property 'email' has no initializer ...`).\n\nFinish `LoginTracker`:\n1. Add a constructor that stores the `email` and starts `failures` at `0`.\n2. Add `reset()` that sets `failures` back to `0`.\n3. `resetFromOutside` tries to set the **private** `failures` field from outside the class: the compiler refuses. Make it call `reset()` instead.\n\n`isLocked()` is true after 3 or more failures. **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`constructor(email: string) { this.email = email; this.failures = 0; }`",
+    "Methods go inside the class body: `reset(): void { this.failures = 0; }`",
+    "Outside code may only use `public` members: `t.reset()`."
+  ],
+  "learnerFile": {
+    "ts": "tracker.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

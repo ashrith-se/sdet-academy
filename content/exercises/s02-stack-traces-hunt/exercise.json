@@ -1,0 +1,26 @@
+{
+  "id": "s02-stack-traces-hunt",
+  "title": "Debug: follow the trace",
+  "kind": "debug",
+  "lessonId": "s02-stack-traces",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`checkout(cart)` should build a receipt: one line per item `\"name: 1.50\"` (price with two decimals) joined by newlines. Run it and read the trace. There are **two** problems; each one shows itself as its own error.\n\n- An item without a `price` should print `\"name: n/a\"` instead of crashing.\n- A cart with no `items` property at all should give an empty receipt `\"\"`.",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Run it and read the first `at` line of the trace: which function is it, and which line?",
+    "The crash is in the function that formats one item, but the bad value was created by the caller's data.",
+    "Guard the price: `item.price === undefined ? \"n/a\" : item.price.toFixed(2)`.",
+    "For the second problem, use `cart.items ?? []`."
+  ],
+  "learnerFile": {
+    "js": "shop.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

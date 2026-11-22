@@ -1,0 +1,24 @@
+{
+  "id": "s03-types-annotations-infer",
+  "title": "Label the boxes (annotations vs inference)",
+  "kind": "guided",
+  "lessonId": "s03-types-annotations",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Two jobs in `labels.ts`:\n\n1. `buildUrl` has **no types** on its parameters, so strict mode complains (\"implicitly has an `any` type\"). Add annotations: both parameters are strings and the function returns a string.\n2. `retries = \"three\"` breaks the label TypeScript **inferred** for `retries` (it saw `3`, so it is a `number`). Change the assignment so `retries` ends as the number `5`.\n\n`baseUrl` is already fine: you never wrote its type, TypeScript worked out `string` by itself.\n\n**Done looks like:** tests pass and the \"Type errors\" panel is empty.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Annotation syntax: `function f(a: string, b: string): string { ... }`.",
+    "The second job is a one-line change: the value must be a number.",
+    "Final answer for job 2: `retries = 5;`"
+  ],
+  "learnerFile": {
+    "ts": "labels.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

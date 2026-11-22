@@ -1,0 +1,88 @@
+{
+  "id": "s03-object-shapes-quiz",
+  "lessonId": "s03-object-shapes",
+  "title": "Check yourself: object shapes",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "When should you reach for `interface` rather than `type`?",
+      "options": [
+        "Never: they are identical in every way.",
+        "Only for primitive values like numbers.",
+        "For object shapes that other shapes extend (`interface B extends A`); `type` is also needed for unions and other non-object types.",
+        "Only inside classes."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Both describe object shapes and are mostly interchangeable. `interface` reads well with `extends`; `type` is the only one that can name a union like `\"a\" | \"b\"`, a tuple or a function type alias. Pick one style and be consistent.",
+      "optionNotes": {
+        "0": "Close, but they differ: only `type` can name a union, and only `interface` can be re-opened (declaration merging)."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does `readonly` protect?",
+      "options": [
+        "The value at runtime, like `Object.freeze`.",
+        "Nothing at runtime: it makes the compiler reject assignments to that property.",
+        "It makes the property private.",
+        "It makes the property optional."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`readonly` is a compile-time promise. After the types are erased, the property is a normal property, so it protects you only when TypeScript checks the code."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Given `interface U { id: number; nickname?: string }`, what is the type of `u.nickname`?",
+      "options": [
+        "`string`",
+        "`null`",
+        "`string | undefined`",
+        "`never`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "An optional property may be absent, which reads as `undefined`. That is why you must check (or use `??`, a fallback) before calling string methods on it."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which line is a compile error?\n\n```ts\ninterface P { id: number; name: string }\nconst a: P = { id: 1, name: \"x\" };       // line A\nconst b: P = { id: 1 };                  // line B\nconst c: P = { id: 1, name: \"x\", z: 0 }; // line C\n```",
+      "options": [
+        "Only line B.",
+        "Only line C.",
+        "Lines B and C.",
+        "None; extra and missing properties are fine."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "B is missing a required property. C has an extra property (excess property check: it catches typos in object literals). Both are caught before running."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Pick the best type for a callback that receives a step name and returns a log line.",
+      "options": [
+        "`Function`",
+        "`(step) => any`",
+        "`(step: string) => string`",
+        "`string`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Spell out parameter and return types. The bare `Function` type accepts any function at all and checks nothing."
+    }
+  ]
+}

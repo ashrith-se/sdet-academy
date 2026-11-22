@@ -1,0 +1,101 @@
+{
+  "id": "s02-objects-modern-quiz",
+  "lessonId": "s02-objects-modern",
+  "title": "Check yourself: objects and modern syntax",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nconst user = { name: \"Ada\" };\nconsole.log(user.address?.city);\n```",
+      "options": [
+        "It throws a TypeError",
+        "undefined",
+        "null",
+        "\"unknown\""
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`address` is missing (undefined). `?.` stops there and the whole expression is `undefined`, with no crash."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "`const retries = 0; retries || 3` evaluates to...",
+      "options": [
+        "0",
+        "3",
+        "undefined",
+        "NaN"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`0` is falsy so `||` replaces it. `retries ?? 3` would keep 0."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What is `a` after this code?\n\n```js\nconst a = { x: 1, y: 2, ...{ y: 9 } };\n```",
+      "options": [
+        "{ x: 1, y: 2 }",
+        "{ x: 1, y: 9 }",
+        "{ x: 1, y: [2, 9] }",
+        "It throws"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Later properties win in a spread, so `y` becomes 9."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does `const [first, ...rest] = [1, 2, 3];` give for `rest`?",
+      "options": [
+        "1",
+        "[1, 2, 3]",
+        "[2, 3]",
+        "3"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Rest gathers everything that was not destructured by name into a new array."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "```js\nconst t = { tags: [\"a\"] };\nconst copy = { ...t };\ncopy.tags.push(\"b\");\nconsole.log(t.tags);\n```",
+      "options": [
+        "[\"a\"]",
+        "[\"a\", \"b\"]",
+        "[\"b\"]",
+        "[]"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Spread copies one level. `copy.tags` and `t.tags` are the same array, so the push is visible in both."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which expressions can safely run when `user` is `null`?",
+      "options": [
+        "`user?.name`",
+        "`user.name`",
+        "`user?.address?.city ?? \"none\"`",
+        "`user[\"name\"]`"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "Only the optional-chaining forms stop at null. Dot and bracket access both throw a TypeError on null."
+    }
+  ]
+}

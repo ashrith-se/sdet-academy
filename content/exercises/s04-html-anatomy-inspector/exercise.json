@@ -1,0 +1,24 @@
+{
+  "id": "s04-html-anatomy-inspector",
+  "title": "Boss: the HTML inspector",
+  "kind": "challenge",
+  "lessonId": "s04-html-anatomy",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Boss time. Write `inspect(html)` that takes ONE element written as HTML and returns `{ tag, attrs, text }`.\n\n- `inspect('<p>Hello</p>')` returns `{ tag: 'p', attrs: {}, text: 'Hello' }`\n- Attributes become an object of name to value.\n- Void elements (`<img ...>`) give `text: ''`.\n- A **boolean attribute** has no value, like `<button disabled>`; give it the value `''`.\n- Ignore spaces around the element.\n\nNo step-by-step help this time. The hidden checks include tricky inputs.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "A regular expression can capture the tag name and the attribute chunk. Try `^<([a-zA-Z][\\w-]*)([^>]*)>` first.",
+    "For attributes use a second regex with a global flag: `/([\\w-]+)(?:=\"([^\"]*)\")?/g`, and default a missing value to `''`.",
+    "The text is whatever sits between the opening tag and the closing `</tag>`; for void elements there is none."
+  ],
+  "learnerFile": {
+    "js": "inspect.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

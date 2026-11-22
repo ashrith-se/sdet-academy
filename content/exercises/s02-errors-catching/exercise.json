@@ -1,0 +1,25 @@
+{
+  "id": "s02-errors-catching",
+  "title": "Net and bow: catch and finally",
+  "kind": "guided",
+  "lessonId": "s02-errors",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions:\n\n- `tryParse(text)` returns `{ ok: true, value }` when `JSON.parse` works and `{ ok: false, error }` when it throws, where `error` is the error's `message` text.\n- `runWithLog(fn, log)` pushes `\"start\"` onto the `log` array, calls `fn()`, and ALWAYS pushes `\"end\"` afterwards (use `finally`). It returns what `fn` returned. If `fn` throws, the error must still travel on to the caller (do not catch it).",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "hints": [
+    "`tryParse`: `try { return { ok: true, value: JSON.parse(text) }; } catch (e) { return { ok: false, error: e.message }; }`",
+    "`runWithLog`: push \"start\" first, then `try { return fn(); } finally { log.push(\"end\"); }`.",
+    "You do NOT need a `catch` in `runWithLog`: `try/finally` lets errors continue."
+  ],
+  "learnerFile": {
+    "js": "catching.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

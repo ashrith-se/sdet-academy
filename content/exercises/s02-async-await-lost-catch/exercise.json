@@ -1,0 +1,25 @@
+{
+  "id": "s02-async-await-lost-catch",
+  "title": "Debug: the net that did not catch",
+  "kind": "debug",
+  "lessonId": "s02-async-await",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`valueOrFallback(load, fallback)` calls the async function `load()` and should return its value, or `fallback` if `load()` fails. It has a `try/catch`, yet a failing `load` still makes `valueOrFallback` reject. Find out why and fix it with the smallest change.\n\nDone looks like: `await valueOrFallback(async () => { throw new Error(\"x\"); }, \"fb\")` is `\"fb\"`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`load()` returns a promise. When is a promise's failure noticed by `try/catch`?",
+    "`try/catch` only sees errors thrown *inside* the try block while it is running. A rejected promise that was merely returned is noticed later, outside.",
+    "You must wait for the promise inside the try.",
+    "`return await load();`"
+  ],
+  "learnerFile": {
+    "js": "fallback.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

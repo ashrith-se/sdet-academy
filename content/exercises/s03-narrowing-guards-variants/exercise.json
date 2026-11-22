@@ -1,0 +1,24 @@
+{
+  "id": "s03-narrowing-guards-variants",
+  "title": "Discriminated unions and never",
+  "kind": "guided",
+  "lessonId": "s03-narrowing-guards",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A **discriminated union** is a union whose members share a **tag** property with a different literal value in each (`status: \"ok\"` or `status: \"error\"`). Checking the tag narrows everything else.\n\n1. `summarise(r)`: for `{ status: \"ok\", data }` return `\"<n> items\"`, for `{ status: \"error\", message }` return `\"failed: <message>\"`. The starter reads `r.data` without checking the tag (compiler: `Property 'data' does not exist on type ...`).\n2. `area(shape)` has a `switch` that forgot the `\"square\"` case. The `assertNever` in `default` makes the compiler say `Argument of type '{ kind: \"square\"; ... }' is not assignable to parameter of type 'never'`: that message tells you exactly which case is missing. Add it (area = `side * side`) and the error disappears. Circle area is `Math.PI * r * r`.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`if (r.status === \"ok\") { ... }` makes `r.data` available inside.",
+    "Add `case \"square\": return shape.side * shape.side;` before `default`.",
+    "After the `if` for \"ok\", the remaining case is the error member, so `r.message` works."
+  ],
+  "learnerFile": {
+    "ts": "variants.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

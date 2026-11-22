@@ -1,0 +1,24 @@
+{
+  "id": "s03-narrowing-guards-debug",
+  "title": "Debug: three kinds of surprise",
+  "kind": "debug",
+  "lessonId": "s03-narrowing-guards",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Three helpers, three problems. Two are compiler errors, one is a sneaky bug the compiler **cannot** see:\n\n1. `message(r)`: the compiler says `Property 'token' does not exist on type 'LoginResponse'`. Check which member you have **without** reading a property that might not exist (hint: `\"token\" in r`).\n2. `itemsText(n)`: should say `\"0 items\"` for `0`, `\"1 item\"` for 1 and `\"<n> items\"` otherwise, and `\"unknown\"` when `n` is `undefined`. It compiles but fails for zero: `0` is falsy!\n3. `errorText(e)`: inside a `catch`, `e` is `unknown`; the compiler rejects `e.message`. Return `e.message` when it is an `Error`, otherwise `String(e)`.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`if (\"token\" in r) { ... }` narrows to the member that has `token`.",
+    "Test `n === undefined`, not `!n`.",
+    "`e instanceof Error` narrows an unknown to Error."
+  ],
+  "learnerFile": {
+    "ts": "handlers.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

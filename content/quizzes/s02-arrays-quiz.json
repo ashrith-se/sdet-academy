@@ -1,0 +1,103 @@
+{
+  "id": "s02-arrays-quiz",
+  "lessonId": "s02-arrays",
+  "title": "Check yourself: arrays",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nconst nums = [10, 9, 1];\nconsole.log(nums.sort());\n```",
+      "options": [
+        "[1, 9, 10]",
+        "[1, 10, 9]",
+        "[10, 9, 1]",
+        "[9, 10, 1]"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Without a comparison function `sort` compares items as text, and \"10\" comes before \"9\". Use `sort((a, b) => a - b)`."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which method returns the first matching ITEM (not an array)?",
+      "options": [
+        "filter",
+        "map",
+        "find",
+        "some"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`find` returns the first match or `undefined`. `filter` always returns an array, `some` returns a boolean."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What is `[].every((x) => x > 5)`?",
+      "options": [
+        "false",
+        "true",
+        "undefined",
+        "It throws"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`every` only returns false if it finds a counter-example. An empty array has none, so it is vacuously true. Add a length check when \"empty\" should mean failure."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "`[1, 2, 3].reduce((a, b) => a + b)` on `[]` (no starting value) does what?",
+      "options": [
+        "Returns 0",
+        "Returns undefined",
+        "Throws a TypeError",
+        "Returns NaN"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "An empty array with no initial value gives \"Reduce of empty array with no initial value\". Always provide the start value."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which methods MUTATE the original array?",
+      "options": [
+        "push",
+        "sort",
+        "map",
+        "slice",
+        "splice"
+      ],
+      "answer": [
+        0,
+        1,
+        4
+      ],
+      "explanation": "`push`, `sort`, `splice` change the array in place. `map` and `slice` return new arrays."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Why does `tests.map((t) => { t.name.toUpperCase(); })` give `[undefined, undefined]`?",
+      "options": [
+        "map cannot call string methods",
+        "The braces make it a block body, and nothing is returned",
+        "toUpperCase returns undefined",
+        "map needs a second argument"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "With braces you must write `return`. A single expression without braces is returned automatically."
+    }
+  ]
+}

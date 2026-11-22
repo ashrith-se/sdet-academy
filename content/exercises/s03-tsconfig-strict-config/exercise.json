@@ -1,0 +1,24 @@
+{
+  "id": "s03-tsconfig-strict-config",
+  "title": "Build a tsconfig (typed, so typos cannot hide)",
+  "kind": "guided",
+  "lessonId": "s03-tsconfig-strict",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A project's compiler settings live in `tsconfig.json`. Here the settings are modelled as a **typed object** so the compiler itself catches mistakes in the config. Complete `makeTsconfig(kind)`:\n\n- both kinds: `target: \"ES2022\"`, `module: \"NodeNext\"`, `moduleResolution: \"NodeNext\"`, `strict: true`, `skipLibCheck: true`, `exclude: [\"node_modules\", \"dist\"]`\n- `\"app\"`: `outDir: \"dist\"`, `include: [\"src\"]`\n- `\"tests\"`: `noEmit: true` (check only, write no files), `noUncheckedIndexedAccess: true`, `include: [\"tests\"]`, **no** `outDir`\n\nThe starter has an old-fashioned target that the compiler rejects (`Type '\"ES5\"' is not assignable ...`). **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Allowed `target` values are listed in the `CompilerOptions` interface: pick the modern one.",
+    "Return different objects for the two kinds with an `if (kind === \"app\")`.",
+    "Spread a shared `base` options object into each result to avoid repeating yourself."
+  ],
+  "learnerFile": {
+    "ts": "tsconfig.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

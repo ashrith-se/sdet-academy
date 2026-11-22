@@ -1,0 +1,114 @@
+{
+  "id": "s01-node-modules-async-quiz",
+  "lessonId": "s01-node-modules-async",
+  "title": "Check yourself: modules, async and servers",
+  "skills": [
+    "nodejs"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does the `node:` prefix in `import path from \"node:path\"` tell you?",
+      "options": [
+        "It downloads the module from the internet.",
+        "It is a module that ships inside Node itself: no npm install needed.",
+        "It makes the code faster.",
+        "It marks a file as hidden."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Built-in modules (`node:fs`, `node:path`, `node:os`, `node:http`, `node:test`, `node:assert`) come with Node. Packages from npm are different: they must be installed, and are imported without the prefix (for example `@playwright/test`)."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Predict the output:\n\n```js\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");\n```",
+      "options": [
+        "A B C",
+        "A C B",
+        "B A C",
+        "C B A"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The timer callback is queued and runs only after the current code finishes, even with 0 ms. Node does one thing at a time but never *waits idly*: it parks slow work and returns to it later (the event loop). This is why `await` exists.",
+      "optionNotes": {
+        "0": "The callback never jumps the queue, even at 0 ms."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nasync function f() { return 5; }\nconsole.log(f());\n```",
+      "options": [
+        "5",
+        "Promise { 5 }",
+        "undefined",
+        "An error"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "An `async` function always returns a Promise. To get the 5 you need `await f()` inside another async function (or `.then`). Forgetting `await` is the number-one async beginner bug, and Playwright tests are full of awaits.",
+      "optionNotes": {
+        "0": "You would need await to unwrap it."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A Node script starts an HTTP server with `server.listen(4320)` and never closes it. What do you notice when you run it?",
+      "options": [
+        "It finishes immediately.",
+        "The terminal looks stuck: the process stays alive, because the open server is still waiting for requests. Stop it with Ctrl+C.",
+        "It deletes the port.",
+        "It runs twice."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A listening server keeps the process alive. In tests you close servers (and clean up) in a `finally` or teardown hook; otherwise a CI job can hang forever."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which statements about how Node runs test tools are true?",
+      "options": [
+        "`npm test` looks up the \"test\" script in package.json and runs that command.",
+        "`npx playwright test` runs a Node program that finds and runs your test files.",
+        "The runner sets its exit code to non-zero when a test fails, and CI uses it.",
+        "Node reads your test file as pure text and never executes it."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The chain is: script name, then command, then a Node process, then your tests, then an exit code.",
+      "optionNotes": {
+        "3": "It executes the code; that is the point."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "In an ES module file you want the folder of the current file. Which is right in modern Node (v20.11 and newer)?",
+      "options": [
+        "`__dirname`",
+        "`import.meta.dirname`",
+        "`process.dirname`",
+        "`window.location`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`__dirname` exists only in CommonJS files. In ES modules use `import.meta.dirname` (or `import.meta.url` with `fileURLToPath`). Anchoring paths to the file, not the working directory, avoids the \"works from my folder only\" bug.",
+      "optionNotes": {
+        "0": "Not defined in ES modules."
+      }
+    }
+  ]
+}

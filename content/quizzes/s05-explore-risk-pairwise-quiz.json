@@ -1,0 +1,91 @@
+{
+  "id": "s05-explore-risk-pairwise-quiz",
+  "lessonId": "s05-explore-risk-pairwise",
+  "title": "Check yourself: risk, pairwise and exploratory testing",
+  "skills": [
+    "testing-test-design",
+    "risk-test-strategy"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which feature should be tested FIRST? Scores are likelihood (1-5) x impact (1-5).",
+      "options": [
+        "Footer links: likelihood 5, impact 1",
+        "Dark-mode toggle: likelihood 2, impact 2",
+        "Refund calculation: likelihood 3, impact 5",
+        "Profile photo crop: likelihood 4, impact 2"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Refunds score 15, the highest. Money-related defects hurt users and the organization. Frequent but harmless bugs come later.",
+      "optionNotes": {
+        "0": "Likely to break but nobody is hurt if it does: score 5.",
+        "1": "Score 4.",
+        "3": "Score 8: a decent candidate but behind the refund."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A checkout works on 4 payment methods x 3 delivery types x 3 devices x 2 languages (72 combinations). What does pairwise testing give you?",
+      "options": [
+        "A guarantee that no combination can fail.",
+        "A much smaller set in which every pair of values (for example invoice with express delivery) is tested at least once.",
+        "A random sample of 10 combinations.",
+        "The need to test each parameter separately."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Pairwise trades a small risk (3-way interactions) for a big reduction in effort. It targets the most common cause of combination bugs: the interaction of two values.",
+      "optionNotes": {
+        "0": "Pairwise never guarantees that. Bugs needing three or more specific values together can still escape.",
+        "2": "Pairwise is systematic, not random: it tracks which pairs are covered.",
+        "3": "Single-parameter tests are covered, but the point is the pairs."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which is the best exploratory testing charter?",
+      "options": [
+        "Click around the site and see if anything looks broken.",
+        "Run the 40 scripted regression cases again.",
+        "Explore the cart with quantity changes, removals and a second browser tab, for 45 minutes, to discover wrong totals or stale counts.",
+        "Test everything on the checkout page until it is perfect."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A charter names an area, how you will probe it, and the risk you hunt; the time box keeps it focused. Notes and a debrief turn what you learn into tests and bugs.",
+      "optionNotes": {
+        "0": "No goal and no time box: random clicking, not exploration.",
+        "1": "That is scripted regression testing.",
+        "3": "Never \"finished\": needs a boundary of time and a question."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which of these are good uses of exploratory testing? (Select all that apply.)",
+      "options": [
+        "A brand-new feature whose requirements are still thin",
+        "A hunt for related defects after a surprising production bug",
+        "Replacing all automated regression tests, since people notice more than scripts",
+        "Verifying the exact same login steps for the 500th time"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Exploratory testing shines where the unknown is: new, unclear or surprising areas. Repeating known checks belongs to automation.",
+      "optionNotes": {
+        "2": "Exploring finds new things; regression automation repeats known checks cheaply. They complement each other.",
+        "3": "Repetition is what scripts are for."
+      }
+    }
+  ]
+}

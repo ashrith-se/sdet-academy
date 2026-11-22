@@ -1,0 +1,90 @@
+{
+  "id": "s03-special-types-quiz",
+  "lessonId": "s03-special-types",
+  "title": "Check yourself: any, unknown, never, void",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You receive a value from `JSON.parse`. Which label keeps you safest?",
+      "options": [
+        "`any`",
+        "`unknown`",
+        "`void`",
+        "`never`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`unknown` accepts any value but forces you to check it before use. `any` also accepts anything but then lets you do anything, so mistakes only appear at runtime.",
+      "optionNotes": {
+        "3": "`any` compiles, but it silently turns the compiler off for that value."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is the key difference between `any` and `unknown`?",
+      "options": [
+        "None, they are synonyms.",
+        "`unknown` is only for numbers.",
+        "With `any` the compiler stops checking; with `unknown` the compiler makes you narrow first.",
+        "`any` is checked at runtime, `unknown` at compile time."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Think \"unlabelled open box\" (`any`: anything goes, nothing is checked) versus \"sealed parcel\" (`unknown`: inspect before you open)."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which function signature is correct for a helper that always throws?",
+      "options": [
+        "`function die(msg: string): void`",
+        "`function die(msg: string): undefined`",
+        "`function die(msg: string): never`",
+        "`function die(msg: string): null`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`never` means \"this never finishes normally\", so code after the call is unreachable and the compiler knows it. `void` means \"finishes but returns nothing useful\"."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does this print?\n\n```ts\nfunction add(list: string[], x: string): void { list.push(x); }\nconst out = add([], \"a\");\nconsole.log(out);\n```",
+      "options": [
+        "`\"a\"`",
+        "`1`",
+        "`undefined`",
+        "It does not compile."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A `void` function returns `undefined` at runtime. `void` just tells callers not to rely on the result."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these are good reasons to avoid `any`? Select all that apply.",
+      "options": [
+        "Typos and wrong property names are no longer caught for that value.",
+        "It makes the program slower.",
+        "It spreads: values derived from an `any` often become `any` too.",
+        "Refactoring tools and autocomplete lose information."
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "`any` has no speed cost (types are erased). Its cost is lost safety, and it is contagious: one `any` can silently disable checking in everything that touches it."
+    }
+  ]
+}

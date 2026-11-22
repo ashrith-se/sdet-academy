@@ -1,0 +1,25 @@
+{
+  "id": "s00-web-http-probe",
+  "title": "Knock on the real server",
+  "kind": "guided",
+  "lessonId": "s00-web-http",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Time for real HTTP. The practice app is running locally and its address is passed to your function. Export `async function probeApp(baseUrl)` that uses `fetch` to make three requests and returns:\n\n```js\n{\n  health:  { status: 200, body: { ... } },      // GET /health, body parsed from JSON\n  login:   { status, mediaType, hasForm },      // GET /login.html\n  missing: { status }                           // GET /nope.html\n}\n```\n\n- `mediaType` is the `Content-Type` header **without** parameters (`text/html`, not `text/html; charset=utf-8`)\n- `hasForm` is `true` when the page HTML contains `<form`\n\nTip: `fetch(new URL(\"/health\", baseUrl))` builds the full address. `await` every Promise.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "`const res = await fetch(new URL(\"/health\", baseUrl));` then `res.status` and `await res.json()`.",
+    "The header: `res.headers.get(\"content-type\")` returns a string like \"text/html; charset=utf-8\". Cut it at `;`.",
+    "The page text: `await res.text()`; then `.includes(\"<form\")`.",
+    "A missing page is not an exception: fetch only throws for network failures. `res.status` is simply 404."
+  ],
+  "learnerFile": {
+    "js": "probe.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

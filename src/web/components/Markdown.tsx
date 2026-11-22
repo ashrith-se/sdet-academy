@@ -1,5 +1,7 @@
 import { memo, useMemo, type ReactNode } from 'react';
 import { parseMarkdown, type Block, type Inline } from '../markdown.js';
+import { TryItCard } from './LessonMarkers.js';
+import { CheckpointCard } from './Quiz.js';
 
 function inline(nodes: Inline[]): ReactNode[] {
   return nodes.map((n, i) => {
@@ -50,6 +52,26 @@ function block(b: Block, i: number): ReactNode {
     }
     case 'quote':
       return <blockquote key={i}>{inline(b.c)}</blockquote>;
+    case 'callout':
+      return (
+        <aside key={i} className={`callout callout-${b.kind}`} aria-label={b.label}>
+          <p>
+            <span className="callout-label">{b.label}</span> {inline(b.c)}
+          </p>
+        </aside>
+      );
+    case 'diagram':
+      return (
+        <figure key={i} className="diagram" aria-label="Diagram">
+          <pre tabIndex={0} aria-label="Diagram, shown as text">
+            <code>{b.v}</code>
+          </pre>
+        </figure>
+      );
+    case 'exercise-marker':
+      return <TryItCard key={i} exerciseId={b.exerciseId} />;
+    case 'check-marker':
+      return <CheckpointCard key={i} quizId={b.quizId} questionId={b.questionId} />;
     case 'table':
       return (
         <div key={i} className="overflow-x-auto">

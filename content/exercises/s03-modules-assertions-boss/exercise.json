@@ -1,0 +1,24 @@
+{
+  "id": "s03-modules-assertions-boss",
+  "title": "Boss: settings from the environment, no assertions",
+  "kind": "challenge",
+  "lessonId": "s03-modules-assertions",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Test runs are configured through environment-style variables. Write `loadSettings(env)` in `settings.ts`. **Export**:\n\n- `interface Settings { baseUrl: string; retries: number; headless: boolean }`\n- `assertDefined<T>(value: T | undefined, name: string): asserts value is T`: throws `Error(\"<name> is required\")` for `undefined`\n- `loadSettings(env: Record<string, string | undefined>): Settings`:\n  - `BASE_URL` is required (use `assertDefined`; an empty string also counts as missing),\n  - `RETRIES` is optional, default `2`, must be a whole number `>= 0` (throw otherwise),\n  - `HEADLESS` is optional, default `true`; only `\"true\"` or `\"false\"` are allowed (throw otherwise).\n\nNo `as` and no `!`. **Done:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`const baseUrl = env.BASE_URL; assertDefined(baseUrl, \"BASE_URL\");` narrows `baseUrl` to `string`.",
+    "`Number(text)` plus `Number.isInteger(n) && n >= 0` validates retries.",
+    "`headless`: `text === undefined ? true : text === \"true\" ? true : text === \"false\" ? false : throw`: write it with `if`s."
+  ],
+  "learnerFile": {
+    "ts": "settings.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

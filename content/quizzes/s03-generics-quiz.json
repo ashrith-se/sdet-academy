@@ -1,0 +1,88 @@
+{
+  "id": "s03-generics-quiz",
+  "lessonId": "s03-generics",
+  "title": "Check yourself: generics",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What problem do generics solve?",
+      "options": [
+        "Making code run faster.",
+        "Allowing `any` to be used safely.",
+        "Writing one function or type that works for many types while remembering which type it is working with.",
+        "Replacing interfaces."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`function first<T>(items: T[]): T | undefined` returns exactly the element type of whatever array you give it. With `any` you would lose that information.",
+      "optionNotes": {
+        "3": "`any` forgets the type; a generic remembers it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is the type of `x`?\n\n```ts\nfunction first<T>(items: T[]): T | undefined { return items[0]; }\nconst x = first([\"a\", \"b\"]);\n```",
+      "options": [
+        "`any`",
+        "`T`",
+        "`string | undefined`",
+        "`string`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "TypeScript infers `T = string` from the argument (you did not have to write `first<string>(...)`), and the function may return `undefined` for an empty array."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why does `function longest<T>(a: T, b: T): T { return a.length >= b.length ? a : b; }` fail?",
+      "options": [
+        "`T` cannot be used twice.",
+        "Generics cannot compare values.",
+        "`T` could be a type without `length`; add a constraint such as `T extends { length: number }`.",
+        "It needs a return type of `any`."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A bare `T` means \"anything\", so you can do nothing specific with it. A constraint says \"anything that at least has these members\"."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "In `ApiResponse<T>`, what is `T`?",
+      "options": [
+        "A real type called `T`.",
+        "A placeholder (type parameter) filled in when you use it, like `ApiResponse<string[]>`.",
+        "A runtime variable.",
+        "A decorator."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Type parameters are like function parameters, but for types. They disappear when types are erased."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In the Boss challenge, why does a `// @ts-expect-error` line prove you did not use `any`?",
+      "options": [
+        "With `any` the line would compile, and the unused directive itself becomes an error.",
+        "It makes `any` illegal globally.",
+        "It runs the line at runtime.",
+        "It converts errors into warnings."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`@ts-expect-error` flips the check: the next line MUST fail to compile. Types that are too loose (`any`) let it compile, which the compiler reports as `Unused '@ts-expect-error' directive`."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s02-functions-scope-scope-bugs",
+  "title": "Debug: the vanishing variable",
+  "kind": "debug",
+  "lessonId": "s02-functions-scope",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Two helpers are broken.\n\n- `grade(score)` should return `\"pass\"` for 50 or more and `\"fail\"` otherwise, but it crashes. Read the error.\n- `total(a, b)` should return `a + b` but gives back `undefined`.\n\nFix both. Done looks like: `grade(70)` is `\"pass\"`, `grade(10)` is `\"fail\"`, `total(2, 3)` is `5`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "For `grade`, the error says a name is \"not defined\". Where was `label` created, and where is it used?",
+    "Variables declared with `const` inside `{ }` disappear at the closing brace.",
+    "Declare `let label;` before the `if`, then assign inside each branch.",
+    "For `total`, an expression on its own line computes a value and throws it away. What keyword gives it back?"
+  ],
+  "learnerFile": {
+    "js": "scope-bugs.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

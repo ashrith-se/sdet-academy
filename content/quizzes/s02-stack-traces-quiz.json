@@ -1,0 +1,106 @@
+{
+  "id": "s02-stack-traces-quiz",
+  "lessonId": "s02-stack-traces",
+  "title": "Check yourself: stack traces and debugging",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Where do you look FIRST in a stack trace?",
+      "options": [
+        "The last line",
+        "The error line, then the first `at` line that points into your own code",
+        "The middle",
+        "Lines mentioning node:internal"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The top shows what went wrong and where; the later lines show how execution got there. Library frames are rarely the culprit."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "\"TypeError: Cannot read properties of undefined (reading 'length')\". What is the most direct meaning?",
+      "options": [
+        "`length` is not a valid property",
+        "The value before `.length` is undefined",
+        "An array is empty",
+        "A function is missing"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The thing you tried to read `length` from is `undefined`. Find out why it is undefined (typo, missing data, forgotten await).",
+      "optionNotes": {
+        "2": "An empty array would be fine: `[].length` is 0. Here the array itself is missing."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "\"ReferenceError: userName is not defined\" most likely means...",
+      "options": [
+        "userName is null",
+        "A name was used that does not exist in this scope (typo, missing import or declaration)",
+        "userName is an empty string",
+        "userName is a const"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A ReferenceError is about the name itself: no variable of that name is visible from here."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "\"SyntaxError: Cannot use import statement outside a module\". What do you check?",
+      "options": [
+        "Node is the wrong version",
+        "The file has too many lines",
+        "Whether the file is treated as ESM (\"type\": \"module\" in package.json, or .mjs)",
+        "Whether the import is spelled correctly"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "JavaScript is reading the file as CommonJS. Fix the module type or file extension."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which debugging step comes FIRST?",
+      "options": [
+        "Change code at random until it works",
+        "Reproduce the problem reliably, ideally with a tiny example",
+        "Delete the test",
+        "Add try/catch everywhere"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "You cannot fix what you cannot reproduce. A minimal reproduction also makes the cause easier to see."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which are good debugging habits?",
+      "options": [
+        "Label log output: `console.log(\"items:\", items)`",
+        "Change one thing at a time",
+        "Fix the line where it crashed without asking where the bad value came from",
+        "Write a failing test before fixing the bug"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "The crash site is often just where the bad value was finally used. Trace it back to where it was produced."
+    }
+  ]
+}

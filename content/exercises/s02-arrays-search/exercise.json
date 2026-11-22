@@ -1,0 +1,25 @@
+{
+  "id": "s02-arrays-search",
+  "title": "Ask the right question",
+  "kind": "guided",
+  "lessonId": "s02-arrays",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Given `results` such as `[{ name: \"login\", status: \"pass\" }, ...]`, export:\n\n- `findByName(results, name)` returns the matching result object, or `undefined`.\n- `hasFailure(results)` returns `true` if at least one result has status `\"fail\"`.\n- `allPassed(results)` returns `true` only if every result has status `\"pass\"`, and `false` for an empty list (an empty run proves nothing).",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Use `find`, `some` and `every` respectively.",
+    "`results.find((r) => r.name === name)`",
+    "`every` on an empty array is `true`. Add a length check for `allPassed`.",
+    "`return results.length > 0 && results.every((r) => r.status === \"pass\");`"
+  ],
+  "learnerFile": {
+    "js": "search.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

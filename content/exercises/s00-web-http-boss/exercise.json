@@ -1,0 +1,25 @@
+{
+  "id": "s00-web-http-boss",
+  "title": "Boss: trace a page load",
+  "kind": "challenge",
+  "lessonId": "s00-web-http",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A browser loads a page in two phases: first the **HTML**, then every **stylesheet** and **script** the HTML points to. Export `async function traceLoad(baseUrl, pagePath)` that does the same and reports it:\n\n```js\n{\n  page: { status: 200, mediaType: \"text/html\" },\n  resources: [ { path: \"/style.css\", type: \"css\", status: 200, mediaType: \"text/css\" }, ... ]\n}\n```\n\n- Fetch `pagePath` (like `\"/login.html\"`) from `baseUrl`. `mediaType` is the Content-Type without parameters.\n- If the status is not 200 or it is not HTML, `resources` is `[]`.\n- Otherwise find every `<link ... rel=\"stylesheet\" ... href=\"...\">` (type `\"css\"`) and every `<script ... src=\"...\">` (type `\"js\"`) in **document order**, resolve each address against the page URL, fetch them one after another and report `path` (path plus query), `type`, `status` and `mediaType`.\n- Ignore links that are not stylesheets and scripts without `src`.\n- A resource that is missing still appears, with its 404 status.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Find the tags in order with one regex: `/<(link|script)\\b[^>]*>/gi`, then read attributes from each match.",
+    "Attributes: `/\\bhref=\"([^\"]*)\"/`, `/\\bsrc=\"([^\"]*)\"/`, `/\\brel=\"([^\"]*)\"/`.",
+    "`new URL(href, pageUrl)` resolves; `pathname + search` gives the path.",
+    "Use a normal `for` loop with `await` inside to fetch sequentially."
+  ],
+  "learnerFile": {
+    "js": "trace.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

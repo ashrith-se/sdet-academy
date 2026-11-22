@@ -1,0 +1,25 @@
+{
+  "id": "s02-promises-chain",
+  "title": "Build a chain",
+  "kind": "guided",
+  "lessonId": "s02-promises",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions that take a promise and return a new promise:\n\n- `doubleThenAdd(promise, n)` fulfils with `(value * 2) + n`, using chained `.then`s.\n- `withDefault(promise, fallback)` fulfils with the original value, or with `fallback` if the promise rejects (use `.catch`).",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`promise.then((x) => x * 2).then((x) => x + n)`",
+    "`withDefault` is `promise.catch(() => fallback)`.",
+    "Both functions must `return` the new promise.",
+    "If the original rejects in `doubleThenAdd`, the rejection should continue (you do not need to handle it)."
+  ],
+  "learnerFile": {
+    "js": "chain.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

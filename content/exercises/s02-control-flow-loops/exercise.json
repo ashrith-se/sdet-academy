@@ -1,0 +1,25 @@
+{
+  "id": "s02-control-flow-loops",
+  "title": "Loop practice: find and count down",
+  "kind": "guided",
+  "lessonId": "s02-control-flow",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions:\n\n1. `firstFailIndex(results)` returns the index of the first `\"fail\"` in the array, or `-1` if there is none. Stop as soon as you find it.\n2. `countdown(n)` returns an array counting down from `n` to `1`, for example `countdown(3)` is `[3, 2, 1]`, and `countdown(0)` is `[]`. Use a `while` loop.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "For the first: `for (let i = 0; i < results.length; i++)` and `return i` when `results[i] === \"fail\"`.",
+    "After the loop ends without finding anything, `return -1`.",
+    "For the second: start with `const out = []; let i = n;`.",
+    "`while (i > 0) { out.push(i); i--; }` then `return out;`."
+  ],
+  "learnerFile": {
+    "js": "loops.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

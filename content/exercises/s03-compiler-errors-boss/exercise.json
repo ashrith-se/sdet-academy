@@ -1,0 +1,24 @@
+{
+  "id": "s03-compiler-errors-boss",
+  "title": "Boss: parse the compiler's own output",
+  "kind": "challenge",
+  "lessonId": "s03-compiler-errors",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Compiler output is text, and tools parse it. In `diagnostics.ts` **export**:\n\n- `interface Diagnostic { file: string; line: number; column: number; code: string; message: string }`\n- `parseDiagnostic(text: string): Diagnostic | undefined` for a line like `a.ts(2,33): error TS2345: Argument of type 'string' is not assignable ...` gives `{ file: \"a.ts\", line: 2, column: 33, code: \"TS2345\", message: \"Argument of type ...\" }`. Anything else (continuation lines starting with spaces, `warning`, blank, other text) gives `undefined`. File names may contain spaces, folders and parentheses before the final `(line,col)`.\n- `countByCode(lines: string[]): Record<string, number>`: how many diagnostics per code (ignore unparseable lines).\n- `mostCommon(lines: string[]): string | undefined`: the code that occurs most; ties go to the code that appeared first; `undefined` if there are no diagnostics.\n\nNo `any`, no `as`. **Done:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "A regular expression with groups: `^(.*)\\((\\d+),(\\d+)\\): error (TS\\d+): (.*)$`.",
+    "`match` returns `null` when nothing matches; groups may be `undefined` in the types: check them.",
+    "For `mostCommon`, loop over `Object.entries` keeping the best so far with a strict `>` so earlier codes win ties (insertion order is preserved for string keys)."
+  ],
+  "learnerFile": {
+    "ts": "diagnostics.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

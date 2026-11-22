@@ -1,0 +1,90 @@
+{
+  "id": "s05-decisions-states-quiz",
+  "lessonId": "s05-decisions-states",
+  "title": "Check yourself: decision tables and state transitions",
+  "skills": [
+    "testing-test-design"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A discount depends on 4 yes/no conditions. How many rows does the COMPLETE decision table have?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "24"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Each extra yes/no condition doubles the rows: 2^4 = 16. The full table is the safe starting point; you can merge rows where one condition makes the others irrelevant.",
+      "optionNotes": {
+        "0": "That is the number of conditions, not combinations.",
+        "1": "That would be 3 conditions (2 x 2 x 2).",
+        "3": "Yes/no conditions multiply: 2 x 2 x 2 x 2."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "prompt": "A subscription can be `trial`, `active`, `paused`, `cancelled`. Legal moves: trial -> active, active -> paused, paused -> active, active -> cancelled, paused -> cancelled. Which are good state transition tests? (Select all that apply.)",
+      "options": [
+        "paused + resume -> active (a legal move)",
+        "cancelled + resume -> rejected, and the subscription stays cancelled",
+        "trial + pause -> rejected (the subscription has not become active yet)",
+        "Test only the five legal moves, since illegal ones cannot happen."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Valid transitions prove the happy paths; invalid transitions prove the guards. A good set contains both, and for invalid ones also checks that nothing changed.",
+      "optionNotes": {
+        "3": "They can, through bugs, double clicks or an API called directly. Invalid transitions are where defects hide."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A teammate's test expects `shipped + cancel -> cancelled`. The requirement says a shipped order cannot be cancelled. The service rejects the cancel and the test fails. What is the right response?",
+      "options": [
+        "Report a bug in the service.",
+        "Change the service so cancelling works.",
+        "Fix the test: the expectation is wrong. It should expect the cancel to be rejected.",
+        "Delete the test."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Expectations come from the requirement. When a test fails first ask \"which side is wrong: the requirement reading, the test, or the app?\"",
+      "optionNotes": {
+        "0": "The service follows the requirement; reporting it wastes everyone's time.",
+        "1": "That would break the requirement.",
+        "3": "A rejected cancel is exactly the kind of invalid transition worth keeping."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which technique fits best: \"Gold members get free shipping over $50, silver members over $100, others never; a coupon overrides all of this\"?",
+      "options": [
+        "Boundary value analysis only",
+        "Exploratory testing only",
+        "A decision table (membership x coupon x amount band), plus boundary values at $50 and $100",
+        "State transition testing"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The rule combines conditions, so a decision table lists every combination. Boundary analysis then adds the edge amounts (49.99, 50, 100, 100.01) inside the relevant rows.",
+      "optionNotes": {
+        "0": "Boundaries matter ($50, $100), but the main complexity is the combination of conditions.",
+        "1": "Useful, but a documented rule with clear conditions deserves a systematic table.",
+        "3": "Nothing in this rule changes over time; there are no states."
+      }
+    }
+  ]
+}

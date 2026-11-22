@@ -6,6 +6,8 @@ import { SectionPage } from './pages/SectionPage.js';
 import { LessonPage } from './pages/LessonPage.js';
 import { MasteryPage } from './pages/MasteryPage.js';
 import { SettingsPage } from './pages/SettingsPage.js';
+import { AchievementsPage } from './pages/AchievementsPage.js';
+import { AchievementToast, EngagementChip } from './components/Engagement.js';
 import { Empty } from './components/ui.js';
 
 const navCls = ({ isActive }: { isActive: boolean }) =>
@@ -53,6 +55,9 @@ export function App() {
               {s.label}
             </NavLink>
           ))}
+          <NavLink to="/achievements" className={navCls}>
+            Achievements
+          </NavLink>
           <NavLink to="/settings" className={navCls}>
             Settings
           </NavLink>
@@ -63,6 +68,7 @@ export function App() {
           <LanguageSelector />
           <span className="text-xs text-muted">Path filters lessons and sets the editor language</span>
           <div className="ml-auto flex items-center gap-3">
+            <EngagementChip />
             <span
               className="badge bg-accentsoft text-accent"
               title="All data is stored in a local database. No external requests are made."
@@ -86,12 +92,14 @@ export function App() {
               <Route path="/section/:id" element={<SectionPage />} />
               <Route path="/lesson/:id" element={<LessonPage />} />
               <Route path="/mastery" element={<MasteryPage />} />
+              <Route path="/achievements" element={<AchievementsPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<Empty title="Page not found" />} />
             </Routes>
           </div>
         </main>
       </div>
+      <AchievementToast />
     </div>
   );
 }

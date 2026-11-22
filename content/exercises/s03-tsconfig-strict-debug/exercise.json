@@ -1,0 +1,24 @@
+{
+  "id": "s03-tsconfig-strict-debug",
+  "title": "Debug: a tsconfig with four typos",
+  "kind": "debug",
+  "lessonId": "s03-tsconfig-strict",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Someone hand-wrote this config and the compiler (not a build failure at 5 p.m., but right here) found four mistakes: a wrongly cased value, a misspelt option, a value of the wrong type, and a list written as plain text. Read each message and fix the **config**, not the interfaces.\n\nThe finished config must be: target `ES2022`, module `NodeNext`, strict on, skipLibCheck on, outDir `dist`, include the `src` folder. **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Allowed values are case sensitive; look at the union in `CompilerOptions`.",
+    "\"Object literal may only specify known properties\" with a near-miss name: check the spelling (and notice `strict` is required).",
+    "`include` is a list of strings, `skipLibCheck` is a boolean."
+  ],
+  "learnerFile": {
+    "ts": "badconfig.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

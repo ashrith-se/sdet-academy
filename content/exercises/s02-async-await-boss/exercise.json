@@ -1,0 +1,25 @@
+{
+  "id": "s02-async-await-boss",
+  "title": "Boss: the resilient dashboard",
+  "kind": "challenge",
+  "lessonId": "s02-async-await",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `loadDashboard(loaders)`. `loaders` is an object whose values are functions (sync or async) that produce data, for example `{ user: () => ..., stats: async () => ... }`.\n\nReturn a promise for `{ data, errors }`:\n\n- `data`: the result of each loader that succeeded, under its own key\n- `errors`: the error **message** of each loader that failed (reject or synchronous throw), under its own key\n- all loaders must be started **in parallel**, at the same time\n- the returned promise never rejects because of a loader\n- `loadDashboard({})` gives `{ data: {}, errors: {} }`",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Turn the object into entries: `Object.entries(loaders)`.",
+    "Wrap each loader call so synchronous throws also become rejections: `(async () => loader())()` or `Promise.resolve().then(loader)`. (The second delays start by one microtask, still parallel.)",
+    "`Promise.allSettled` on the wrapped promises, then build the two objects.",
+    "`Object.fromEntries` helps to build objects from `[key, value]` pairs."
+  ],
+  "learnerFile": {
+    "js": "dashboard.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

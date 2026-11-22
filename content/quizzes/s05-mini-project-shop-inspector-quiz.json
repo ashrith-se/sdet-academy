@@ -1,0 +1,91 @@
+{
+  "id": "s05-mini-project-shop-inspector-quiz",
+  "lessonId": "s05-mini-project-shop-inspector",
+  "title": "Check yourself: the Shop Inspector",
+  "skills": [
+    "integrated-projects",
+    "testing-test-design"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Your robot says `login: PASSED` while the gremlin `login-accepts-any-password` is switched ON. What is the most likely hole in the robot?",
+      "options": [
+        "It sent the right password twice.",
+        "It never tried a wrong password, so it never saw the shop wrongly accept one.",
+        "fetch returned JSON instead of text.",
+        "The shop was too slow."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The gremlin only shows itself when a WRONG password is accepted. A robot that tests only the positive path cannot see it. Good tests include the negative case on purpose.",
+      "optionNotes": {
+        "0": "Sending the right password is what you want for the positive path, but it can never reveal a shop that accepts wrong ones.",
+        "2": "The format of the answer is irrelevant to this bug.",
+        "3": "A slow shop gives a timeout, not a false pass."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "In the cart check, the robot reads `count` from the cart answer and then asserts `count === count`. What is wrong with that?",
+      "options": [
+        "Nothing, it is a valid comparison.",
+        "It uses === instead of ==.",
+        "The expected value must come from an independent calculation (the oracle); comparing the answer with itself passes whatever the shop says.",
+        "It should have used async/await."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A test needs an independent oracle: your own calculation of what the answer should be. Without it the robot agrees with every bug.",
+      "optionNotes": {
+        "0": "It can never fail, so it proves nothing.",
+        "1": "The operator is not the problem; the comparison has no independent expectation.",
+        "3": "Async is unrelated to the logic hole."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "`runAllChecks` returns `{ ok: true, summary: \"3/3 checks passed\" }` but the cart check crashed with an exception. Which statement is true?",
+      "options": [
+        "That is fine: crashes are not failures.",
+        "The report is dishonest: a crashed check must be reported as failed, and ok/summary must match the real results.",
+        "It is fine as long as login passed.",
+        "Hardcoding the summary is acceptable when all checks are usually green."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Honest reporting means counts and ok come from the real results, and an error in a check becomes a failed entry with the error in details.",
+      "optionNotes": {
+        "0": "A crash means the check could not confirm the shop works. Treat it as a failure.",
+        "2": "One passing check says nothing about the others.",
+        "3": "Hardcoded results are exactly what hidden tests look for. Never fake a result."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which of these make the robot a stronger test of the search feature? (Select all that apply.)",
+      "options": [
+        "Searching a term that matches and checking that EVERY result contains it.",
+        "Searching a nonsense term and expecting an empty list.",
+        "Only checking that the HTTP status is 200.",
+        "Only checking that at least one result exists."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "The strong checks pair a match partition (non-empty AND all relevant) with a no-match partition (empty). Status 200 or a non-empty list alone cannot tell a working search from a broken one.",
+      "optionNotes": {
+        "2": "A search that ignores the query also answers 200.",
+        "3": "\"Everything\" also has at least one result, so the gremlin would slip through."
+      }
+    }
+  ]
+}

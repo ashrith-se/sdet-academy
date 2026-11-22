@@ -1,0 +1,25 @@
+{
+  "id": "s00-terminal-basics-tokenize",
+  "title": "Split a command line like a shell does",
+  "kind": "guided",
+  "lessonId": "s00-terminal-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A shell cuts a typed line into **tokens** (the command and its arguments) at spaces, **except** inside quotes. Export `tokenize(line)` returning an array of strings:\n\n- `ls -la src` gives `[\"ls\", \"-la\", \"src\"]`\n- `cp \"my notes.txt\" backup` gives `[\"cp\", \"my notes.txt\", \"backup\"]` (the quotes are removed, the space stays)\n- single quotes group too: `echo 'hello world'` gives `[\"echo\", \"hello world\"]`\n- an empty pair of quotes is a real, empty token: `echo \"\"` gives `[\"echo\", \"\"]`\n- extra spaces between tokens are ignored\n- a quote that is never closed throws an `Error`.\n\nNo backslash escapes needed for this exercise.",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "Walk through the line one character at a time and keep three variables: `current` (the token being built), `quote` (null or the quote character you are inside) and `tokens`.",
+    "Inside a quote, every character (even a space) is added to `current` until the same quote character appears again.",
+    "Outside quotes, a space finishes the current token (if there is one); a quote starts a quoted section.",
+    "Track `started`: becomes true when you see any character or a quote, so that \"\" produces an empty token. At the end, throw if `quote` is still set, and push the last token if `started`."
+  ],
+  "learnerFile": {
+    "js": "tokenize.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

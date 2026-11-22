@@ -1,0 +1,24 @@
+{
+  "id": "s03-generics-boss",
+  "title": "Boss: a Result<T> toolkit (no any allowed)",
+  "kind": "challenge",
+  "lessonId": "s03-generics",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Many test helpers need \"a value or an error\" instead of throwing. Build a generic toolkit in `result.ts`. **Export**:\n\n- `type Result<T, E = string> = { ok: true; value: T } | { ok: false; error: E }` (`E` has a default of `string`)\n- `ok<T>(value: T): Result<T, never>` and `err<E>(error: E): Result<never, E>`\n- `mapResult<T, U, E>(r: Result<T, E>, fn: (value: T) => U): Result<U, E>` transforms only a successful value\n- `unwrapOr<T, E>(r: Result<T, E>, fallback: T): T` returns the value, or the fallback for an error\n- `attempt<T>(fn: () => T): Result<T, string>`: runs `fn`; a throw becomes `err(message)` (message of an `Error`, else `String(thrown)`)\n\nKeep the type-test lines at the bottom: they fail to compile if you use `any`. **Done:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`ok` and `err` use `never` for the half they do not have: `Result<T, never>`.",
+    "`mapResult`: `r.ok ? ok(fn(r.value)) : r`: check the tag first.",
+    "`attempt`: wrap `fn()` in try/catch and use `e instanceof Error`."
+  ],
+  "learnerFile": {
+    "ts": "result.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

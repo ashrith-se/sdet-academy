@@ -1,0 +1,102 @@
+{
+  "id": "s02-closures-hof-quiz",
+  "lessonId": "s02-closures-hof",
+  "title": "Check yourself: closures and callbacks",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is logged?\n\n```js\nfunction make() { let n = 0; return () => ++n; }\nconst a = make();\nconst b = make();\na(); a();\nconsole.log(b());\n```",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Each call to `make()` creates a new backpack with its own `n`. `b` has never been called, so its first call returns 1."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is a closure?",
+      "options": [
+        "A function with no parameters",
+        "A function together with the variables from the scope where it was created",
+        "A function that has been called already",
+        "A way to close a browser"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The inner function keeps access to outer variables even after the outer function returned."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which of these is a higher-order function?",
+      "options": [
+        "`(a, b) => a + b`",
+        "`(fn) => fn(1)`",
+        "`() => 5`",
+        "`const x = 3`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A higher-order function takes a function as a parameter and/or returns one."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does `[1, 2, 3].map((n) => n * 2)` return?",
+      "options": [
+        "6",
+        "[1, 2, 3]",
+        "[2, 4, 6]",
+        "undefined"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`map` returns a NEW array with the callback's result for each item. The original is unchanged."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "```js\nconst fns = [];\nfor (var i = 0; i < 3; i++) fns.push(() => i);\nconsole.log(fns.map((f) => f()));\n```",
+      "options": [
+        "[0, 1, 2]",
+        "[3, 3, 3]",
+        "[2, 2, 2]",
+        "[undefined, undefined, undefined]"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "With `var`, one shared `i` ends at 3. Each arrow reads that same variable. Using `let i` would give [0, 1, 2]."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which uses of closures are realistic in test code?",
+      "options": [
+        "A generator of unique user ids",
+        "A wrapper that runs setup only once",
+        "Making a variable global so every test can edit it",
+        "A counter that counts how many times a helper was called"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Closures keep state private and per-instance, the opposite of global shared variables."
+    }
+  ]
+}

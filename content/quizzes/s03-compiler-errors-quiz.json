@@ -1,0 +1,88 @@
+{
+  "id": "s03-compiler-errors-quiz",
+  "lessonId": "s03-compiler-errors",
+  "title": "Check yourself: reading compiler errors",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which message means \"you gave me the wrong kind of value in a function call\"?",
+      "options": [
+        "`TS2304: Cannot find name 'x'`",
+        "`TS2345: Argument of type 'string' is not assignable to parameter of type 'number'`",
+        "`TS2307: Cannot find module './x'`",
+        "`TS2554: Expected 2 arguments, but got 3`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "TS2345 is about the type of one argument. TS2554 is about the number of arguments. TS2304 is an unknown name (typo or missing import) and TS2307 is a missing module (wrong path or extension, or a package not installed)."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "`TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type { ada: number }`. What is the best fix?",
+      "options": [
+        "Cast the object with `as any`.",
+        "Turn off `noImplicitAny`.",
+        "Describe the object as a lookup table (`Record<string, number>`) or restrict the key to `keyof` the object.",
+        "Wrap the access in `try/catch`."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The compiler is correct: not every string is a key. Say what you mean: either \"any string key is allowed\" (`Record<string, number>`) or \"only these keys\" (`key: keyof typeof scores`)."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A long error ends with \"Type 'number' is not assignable to type 'string'\". Where should you read first?",
+      "options": [
+        "The very first line only.",
+        "Both ends: the first line says what failed, the last line is usually the precise root cause.",
+        "Nowhere: the error is generic.",
+        "The middle lines only."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Nested messages go from the general to the specific. Reading the deepest line often tells you exactly which property or parameter differs.",
+      "optionNotes": {
+        "0": "The first line is the symptom (\"Type A is not assignable to B\"), the indented lines drill down to the exact mismatch."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You fix the first error in a file and five others vanish. What probably happened?",
+      "options": [
+        "Luck.",
+        "The others were echoes of the first one (for example a wrong type flowing through later code).",
+        "The compiler stopped checking.",
+        "Strict mode turned itself off."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Fix errors top to bottom and re-check. One wrong type can produce a chain of follow-up errors."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which is the most appropriate use of `// @ts-expect-error`?",
+      "options": [
+        "Hiding errors you do not understand.",
+        "Asserting in a test that a call is *rejected* by the compiler, or temporarily marking a known issue with a comment explaining it.",
+        "Making a file compile faster.",
+        "Replacing type annotations."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`@ts-expect-error` fails when the next line has no error, so it cannot rot silently the way `@ts-ignore` can. Use it deliberately, with a reason."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s03-narrowing-guards-narrow",
+  "title": "Narrow with typeof, Array.isArray and undefined",
+  "kind": "guided",
+  "lessonId": "s03-narrowing-guards",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "`countItems` accepts three kinds of input: a comma-separated **string** (`\"a,b,c\"`), an **array** of strings, or **nothing** (`undefined`). The compiler says `'v' is possibly 'undefined'`.\n\nReturn how many items there are:\n- string: the number of comma-separated parts (`\"a,b,c\"` is 3; the empty string `\"\"` is 0),\n- array: its length,\n- `undefined`: 0.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Handle `undefined` first: `if (v === undefined) return 0;`.",
+    "`typeof v === \"string\"` separates text from the array.",
+    "`v === \"\" ? 0 : v.split(\",\").length` for the string case."
+  ],
+  "learnerFile": {
+    "ts": "count.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

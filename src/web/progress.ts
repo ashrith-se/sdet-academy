@@ -109,3 +109,11 @@ export function outcomeOf(r: { status: AttemptRecord['status']; validated: boole
   if (r.validated) return 'validated';
   return r.status;
 }
+
+export type ExerciseProgress = 'not-tried' | 'attempted' | 'validated';
+/** Status of one exercise on the given language path, from real attempts only. */
+export function exerciseProgress(attempts: AttemptRecord[], exerciseId: string, lang: Language): ExerciseProgress {
+  const mine = attempts.filter((a) => a.exerciseId === exerciseId && a.language === lang);
+  if (mine.some((a) => a.validated)) return 'validated';
+  return mine.length > 0 ? 'attempted' : 'not-tried';
+}

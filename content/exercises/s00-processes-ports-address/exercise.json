@@ -1,0 +1,26 @@
+{
+  "id": "s00-processes-ports-address",
+  "title": "Split an address into host and port",
+  "kind": "guided",
+  "lessonId": "s00-processes-ports",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Tools show network addresses as `host:port`. Export `parseAddress(text)` returning `{ host, port }` where `port` is a **number**.\n\n- `\"127.0.0.1:4320\"` gives `{ host: \"127.0.0.1\", port: 4320 }`\n- IPv6 (the newer address style) is written in square brackets: `\"[::1]:4320\"` gives `{ host: \"::1\", port: 4320 }` (brackets removed)\n- `\"*:22\"` gives `{ host: \"*\", port: 22 }`\n- text without any colon: throw an `Error`.\n\nThe port is whatever follows the **last** colon.",
+  "skills": [
+    "computer-os-files",
+    "terminal-shell"
+  ],
+  "hints": [
+    "`text.lastIndexOf(\":\")` finds the separator, even in IPv6 text full of colons.",
+    "No colon at all? `lastIndexOf` returns -1. Throw then.",
+    "host = text.slice(0, index); if it starts with \"[\" and ends with \"]\", cut those two characters off.",
+    "Return { host, port: Number(text.slice(index + 1)) }."
+  ],
+  "learnerFile": {
+    "js": "address.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

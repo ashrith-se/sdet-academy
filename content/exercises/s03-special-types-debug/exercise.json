@@ -1,0 +1,24 @@
+{
+  "id": "s03-special-types-debug",
+  "title": "Debug: green compiler, red test",
+  "kind": "debug",
+  "lessonId": "s03-special-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A mystery! `readAge(json)` compiles with **zero** type errors, yet the tests fail. The culprit: the parsed value is typed `any`, a label that switches the compiler off, so it never noticed:\n\n- sometimes `age` arrives as text, `{\"age\":\"42\"}`, and must still become the number `42`,\n- when `age` is missing or not numeric (`{}` or `{\"age\":\"abc\"}`) the function must **throw an `Error`** instead of returning `undefined` or `NaN`.\n\nRewrite it using `unknown` (not `any`) and check what you really got. **Done looks like:** tests pass, zero type errors, no `any`.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Change the type of `data` to `unknown`, then let the compiler's errors guide you.",
+    "`typeof data === \"object\" && data !== null && \"age\" in data` proves `data.age` exists (its type is `unknown`).",
+    "`const age = Number(data.age); if (Number.isNaN(age)) throw new Error(\"age must be numeric\");`"
+  ],
+  "learnerFile": {
+    "ts": "readage.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

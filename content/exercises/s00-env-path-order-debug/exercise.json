@@ -1,0 +1,26 @@
+{
+  "id": "s00-env-path-order-debug",
+  "title": "Debug mission: the wrong Node wins",
+  "kind": "debug",
+  "lessonId": "s00-env-path",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Your machine has two copies of a tool: `/opt/node24/bin/node` and an old `/usr/bin/node`. PATH is `/opt/node24/bin:/usr/bin`, so the shell should run the **first** match. But this helper, which mimics the shell lookup, answers with the old one, and a teammate also noticed that after calling it their `dirs` array is in a different order than before.\n\n`firstOnPath(name, dirs, files)` receives the program name, the PATH folders in order and an array of existing file paths. It must return the first existing `dir/name`, or `null`, **without changing `dirs`**.",
+  "skills": [
+    "computer-os-files",
+    "terminal-shell"
+  ],
+  "hints": [
+    "Which direction does the loop walk the folders?",
+    "Array `reverse()` flips the array in place: that explains BOTH symptoms.",
+    "Loop over `dirs` directly, in order, and return on the first hit.",
+    "for (const dir of dirs) { const full = path.posix.join(dir, name); if (files.includes(full)) return full; } return null;"
+  ],
+  "learnerFile": {
+    "js": "firstonpath.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

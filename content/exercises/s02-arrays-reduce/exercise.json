@@ -1,0 +1,25 @@
+{
+  "id": "s02-arrays-reduce",
+  "title": "Fold a list into one answer",
+  "kind": "guided",
+  "lessonId": "s02-arrays",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export:\n\n- `totalMs(tests)` returns the sum of every test's `ms`, using `reduce` (0 for an empty list).\n- `countByStatus(results)` returns an object counting each status, e.g. `{ pass: 2, fail: 1 }` (empty object for an empty list).",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Always pass the starting value: `reduce(fn, 0)` and `reduce(fn, {})`.",
+    "Sum: `tests.reduce((sum, t) => sum + t.ms, 0)`.",
+    "For counts, the accumulator is an object: `counts[r.status] = (counts[r.status] ?? 0) + 1`.",
+    "Do not forget to `return counts;` inside the callback."
+  ],
+  "learnerFile": {
+    "js": "reduce.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,85 @@
+{
+  "id": "s03-advanced-types-quiz",
+  "lessonId": "s03-advanced-types",
+  "title": "Check yourself: under the hood",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `type Flags<T> = { [K in keyof T]: boolean }` do?",
+      "options": [
+        "Creates an array of booleans.",
+        "Creates an object type with the same keys as `T`, each holding a boolean.",
+        "Makes `T` readonly.",
+        "Converts `T` into a union."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A mapped type loops over a union of keys (here `keyof T`) and builds one property per key. The utility types `Partial` and `Readonly` are mapped types too."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is `IsString<number>`?\n\n```ts\ntype IsString<T> = T extends string ? true : false;\n```",
+      "options": [
+        "`true`",
+        "`false`",
+        "`string`",
+        "`never`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A conditional type is a type-level ternary: `number` does not extend `string`, so the second branch is chosen."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which value is allowed for `` type Endpoint = `${\"GET\" | \"POST\"} /api/${string}` ``?",
+      "options": [
+        "`\"PUT /api/users\"`",
+        "`\"GET /users\"`",
+        "`\"POST /api/cart\"`",
+        "`\"GET api/users\"`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A template literal type matches text built from its pieces. Unions inside it expand to every combination, so only methods GET and POST followed by a path starting `/api/` fit."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why are these advanced types worth knowing for an SDET, even if you write them rarely?",
+      "options": [
+        "You will read them in library types (Playwright, API clients) and in utility types like `Partial` and `Record`, so you can understand the errors they produce.",
+        "They make tests run faster.",
+        "They replace runtime validation of API responses.",
+        "They are required for every test."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Understanding them lets you read library signatures and compiler messages. But they only exist at compile time: they never validate real data at runtime."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In the type tests of these exercises, what does `// @ts-expect-error` check?",
+      "options": [
+        "That the next line runs without throwing.",
+        "That the next line produces a compile error, and the compiler reports it if it does not.",
+        "That the file has no other errors.",
+        "That the next line is skipped at runtime."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "It is a way to test types: you assert that something wrong is rejected. If your types are too loose, the expected error never appears and the directive itself is flagged."
+    }
+  ]
+}

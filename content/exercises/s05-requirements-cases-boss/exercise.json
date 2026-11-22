@@ -1,0 +1,28 @@
+{
+  "id": "s05-requirements-cases-boss",
+  "title": "Boss challenge: acceptance cases for the login requirement",
+  "kind": "challenge",
+  "lessonId": "s05-requirements-cases",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The requirement:\n\n> `POST /api/login` with `{ email, password }`. The registered user is `user@example.test` with password `Password123!`. A correct pair answers `200` and a `token`. Anything else answers `401` with the error text `Invalid email or password`.\n\nWrite `cases()`: an array of test cases `{ title, type, request: { method, path, body }, expected }`. `expected` always has a `status`; you may also check body fields, for example `error: '...'`, or `hasToken: true` (the answer contains a token).\n\n**Done looks like:** 3 to 8 cases, at least one positive and two negative, unique descriptive titles, all passing against the real shop, and strong enough to fail when the shop has either of two planted bugs (it accepts any password; it shows the wrong error text).",
+  "skills": [
+    "testing-test-design"
+  ],
+  "hints": [
+    "Think in classes: valid credentials; right email with the wrong password; unknown email; empty password. Which are positive, which negative?",
+    "Checking only the status is not enough to see a wrong error message: put the exact error text in `expected`.",
+    "The wrong-password case must demand status 401, otherwise a shop that lets anyone in is not noticed.",
+    "Example: { title: 'wrong password is rejected with the standard message', type: 'negative', request: { method: 'POST', path: '/api/login', body: { email: 'user@example.test', password: 'nope' } }, expected: { status: 401, error: 'Invalid email or password' } }"
+  ],
+  "learnerFile": {
+    "js": "loginCases.js"
+  },
+  "mutants": [
+    "login-accepts-any-password",
+    "login-wrong-error-text"
+  ],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

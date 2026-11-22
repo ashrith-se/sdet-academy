@@ -1,0 +1,106 @@
+{
+  "id": "s00-devtools-ide-quiz",
+  "lessonId": "s00-devtools-ide",
+  "title": "Check yourself: DevTools and the editor",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You want to see what request your page sent to the API and what status came back. Which DevTools tab?",
+      "options": [
+        "Elements",
+        "Console",
+        "Network",
+        "Application"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Network lists every request with status, type, size and timing; click one to see headers and the response body. Elements shows the live DOM, Console shows messages and lets you run JavaScript, Application shows storage (cookies, local storage)."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "\"View page source\" shows `<ul id=\"list\"></ul>` (empty) but the Elements tab shows the list full of `<li>` items. Why?",
+      "options": [
+        "DevTools is lying.",
+        "JavaScript added the items after the page loaded. The source is the original HTML; Elements shows the live DOM.",
+        "The page is cached.",
+        "The server sent two pages."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The **DOM** (Document Object Model) is the browser's live tree of the page. HTML text creates it; JavaScript can then change it. Playwright interacts with the live DOM, so always inspect with Elements, not with view-source."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Where do you see cookies and local storage of a site?",
+      "options": [
+        "Console tab",
+        "Application tab (called Storage in Firefox)",
+        "Elements tab",
+        "Sources tab only"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Application (Chrome/Edge) or Storage (Firefox) lists cookies, local storage, session storage. Tests that depend on logged-in state read and write exactly these."
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which are useful first moves in VS Code for a beginner?",
+      "options": [
+        "Open the project FOLDER (not just one file) so the terminal, search and Git know the project root.",
+        "Use the integrated terminal (Terminal, New Terminal) which starts in the project folder.",
+        "Use search across files (Ctrl+Shift+F) to find where a text appears.",
+        "Install every extension you find, to be safe."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Open the folder, use the integrated terminal and search. Extensions are optional and on a managed computer must be approved: install only what you need (for example the official Playwright extension) and only when allowed.",
+      "optionNotes": {
+        "3": "More extensions means more risk and noise; install deliberately."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In the Console you type `document.title`. What do you get?",
+      "options": [
+        "The page's title text.",
+        "An error: document is not defined.",
+        "The server name.",
+        "The page URL."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "In the browser, JavaScript has a `document` object representing the page. This is the **browser** JavaScript environment. In Node there is no `document`, which is one of the differences you will study in the Node lesson."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "How can you quickly find an element on a page and see its HTML?",
+      "options": [
+        "Right-click it and choose Inspect (or press Ctrl+Shift+C and click it).",
+        "Restart the browser.",
+        "Disable JavaScript.",
+        "Search the internet."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Inspect highlights the element in the Elements tab and lets you copy its attributes and CSS: the starting point for writing a locator later."
+    }
+  ]
+}

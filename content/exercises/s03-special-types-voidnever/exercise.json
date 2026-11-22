@@ -1,0 +1,24 @@
+{
+  "id": "s03-special-types-voidnever",
+  "title": "Two kinds of \"nothing\": void and never",
+  "kind": "guided",
+  "lessonId": "s03-special-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Two functions, two different endings:\n\n- `record(sink, line)` adds `line` to the `sink` array and returns **nothing useful** (`void`). The starter tries to return the line: the compiler refuses.\n- `fail(message)` **never returns**: it always throws `new Error(message)`. Its return type `never` tells the compiler \"nothing after this call is reachable\". The starter has an empty body, so the compiler says it \"cannot have a reachable end point\".\n\n**Done looks like:** tests pass and zero type errors. Keep the return types as written.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "For `record`, push the line and do not return anything.",
+    "For `fail`, the body is a single `throw`.",
+    "`throw new Error(message);`"
+  ],
+  "learnerFile": {
+    "ts": "endings.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s03-ts-why-compiler-happy",
+  "title": "Make the compiler happy",
+  "kind": "guided",
+  "lessonId": "s03-ts-why-compiler",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Welcome to your first TypeScript micro-challenge!\n\n`totalPrice` is already typed: it wants two **numbers**. But the last line passes a **string**, and the compiler (the program that checks your types) is unhappy. In JavaScript this would \"work by accident\" (`\"5\" * 3` is `15`), which is exactly the kind of accident TypeScript is here to catch.\n\n**Done looks like:** the tests pass **and** the \"Type errors\" panel is empty. Fix the call, do not change `totalPrice`.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Read the compiler message: it names the argument and the two types that do not match.",
+    "`\"5\"` is a string (text). A number has no quotes.",
+    "Change the call to `totalPrice(5, 3)`."
+  ],
+  "learnerFile": {
+    "ts": "price.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

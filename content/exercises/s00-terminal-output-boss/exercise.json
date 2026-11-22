@@ -1,0 +1,25 @@
+{
+  "id": "s00-terminal-output-boss",
+  "title": "Boss: be the triage doctor",
+  "kind": "challenge",
+  "lessonId": "s00-terminal-output",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Real error messages arrive as text. Export `diagnose({ exitCode, stderr })` returning ONE category string. Check in this order, first match wins:\n\n1. `exitCode === 0`: `\"success\"`\n2. stderr mentions `EADDRINUSE` (or \"address already in use\"): `\"port-in-use\"`\n3. command missing: exit code 127 or 9009, or stderr contains `command not found`, `is not recognized as the name of a cmdlet` or `is not recognized as an internal or external command`: `\"command-not-found\"`\n4. permission: exit code 126, or `Permission denied`, `Access is denied`, `Access to the path`/`is denied`, `EACCES`, `EPERM`: `\"permission\"`\n5. file missing: `No such file or directory`, `Cannot find path`, `ENOENT`, `Cannot find module`: `\"missing-file\"`\n6. network: `ECONNREFUSED`, `ETIMEDOUT`, `ENOTFOUND`, `EAI_AGAIN`, `ECONNRESET`, or the word `proxy`: `\"network\"`\n7. `SyntaxError`: `\"syntax\"`\n8. anything else: `\"unknown\"`\n\nMatching on stderr is case-insensitive. `stderr` may be an empty string.",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "Make an ordered list of `[category, regex]` pairs and return the first category whose regex matches.",
+    "Handle `exitCode === 0` before everything else, and the numeric exit codes together with the text patterns.",
+    "Use the `i` flag for case-insensitive regexes.",
+    "Order matters: port-in-use, command-not-found, permission, missing-file, network, syntax."
+  ],
+  "learnerFile": {
+    "js": "triage.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s03-generics-response",
+  "title": "Generic shapes and functions: ApiResponse<T>",
+  "kind": "guided",
+  "lessonId": "s03-generics",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A generic **type** is a shape with a hole in it: `ApiResponse<T>` is \"a response whose `data` is a T\".\n\n1. Define `interface ApiResponse<T> { status: number; data: T }`.\n2. `ok<T>(data: T): ApiResponse<T>` returns status 200.\n3. `mapData<T, U>(r: ApiResponse<T>, fn: (value: T) => U): ApiResponse<U>` keeps the status and transforms the data.\n4. `longer<T extends { length: number }>(a: T, b: T): T` returns the longer of two things that have a `length` (strings, arrays). On a tie return `a`. `extends` here is a **constraint**: \"T can be anything that at least has a length\".\n\nKeep the type-test lines at the bottom. **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Interface with a type parameter: `export interface ApiResponse<T> { status: number; data: T }`.",
+    "`mapData`: `return { status: r.status, data: fn(r.data) };`",
+    "`longer`: `return b.length > a.length ? b : a;`"
+  ],
+  "learnerFile": {
+    "ts": "response.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

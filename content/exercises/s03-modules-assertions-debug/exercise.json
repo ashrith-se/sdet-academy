@@ -1,0 +1,24 @@
+{
+  "id": "s03-modules-assertions-debug",
+  "title": "Debug: the compiler believed every word",
+  "kind": "debug",
+  "lessonId": "s03-modules-assertions",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "This file compiles with **zero** errors, and still lies in three places, because each line told the compiler \"trust me\" with an assertion (`as` or `!`). The tests expose the lies:\n\n1. `parseOrder` must **throw** unless the JSON is an object with a numeric `id` and a numeric `total`. Today it blindly returns whatever it parsed.\n2. `firstPositiveTotal` must **throw** `new Error(\"no order with a positive total\")` when there is none; the `!` pretends there always is one.\n3. `asNumber` must turn text such as `\"42\"` into the number `42` (and throw for text that is not numeric). The double cast `as unknown as number` only lies about the type.\n\nRemove every `as` and `!`. **Done looks like:** tests pass, zero type errors, no assertions.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Parse into `unknown`, then check `typeof data === \"object\" && data !== null && \"id\" in data ...` and typeof of each field.",
+    "`const hit = orders.find(...); if (hit === undefined) throw new Error(...); return hit.total;`",
+    "`const n = Number(v); if (Number.isNaN(n)) throw new Error(...)`. (An empty string becomes 0: reject it too.)"
+  ],
+  "learnerFile": {
+    "ts": "lies.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

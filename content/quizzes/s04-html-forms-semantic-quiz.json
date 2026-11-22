@@ -1,0 +1,111 @@
+{
+  "id": "s04-html-forms-semantic-quiz",
+  "lessonId": "s04-html-forms-semantic",
+  "title": "Check yourself: forms, tables, lists and semantic HTML",
+  "skills": [
+    "html-css-dom"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You see `<label>Email</label><input id=\"email\" type=\"email\">`. A test using `getByLabel('Email')` finds nothing. Why?",
+      "options": [
+        "The label is not connected to the input (no `for=\"email\"`)",
+        "Labels only work with checkboxes",
+        "`type=\"email\"` is not allowed",
+        "The input needs a `class`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A label is connected to an input via `for` (matching the input id), or by wrapping the input inside the label. Without that link the browser, screen readers and getByLabel treat them as unrelated.",
+      "optionNotes": {
+        "1": "Labels work with every form control."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which element is the right one for something the user clicks to submit a form?",
+      "options": [
+        "`<div class=\"button\">`",
+        "`<span onclick=\"...\">`",
+        "`<button type=\"submit\">`",
+        "`<a>` with no href"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A real button is focusable, reacts to Enter and Space, announces itself as a button to screen readers and is found by role. A styled div has none of that."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which is the best semantic element for the main navigation menu of a site?",
+      "options": [
+        "`<div id=\"menu\">`",
+        "`<nav>`",
+        "`<section>`",
+        "`<header>` only"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`nav` says \"these are navigation links\" to browsers and assistive technology. div and section say nothing. (A nav often lives inside a header; the nav is still the right element.)",
+      "optionNotes": {
+        "3": "header is a page or section header and can contain a nav, but it does not itself mean navigation."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Select every difference between `<ul>`, `<ol>` and `<table>` usage.",
+      "options": [
+        "`ul` is a list where order does not matter",
+        "`ol` is a list where order matters, such as steps",
+        "`table` is for data with rows and columns, not for page layout",
+        "`table` is the best way to place a sidebar next to the content"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Pick the element by meaning. Tables are for tabular data; layout is CSS's job."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In a table, why do testers care about `<th scope=\"col\">`?",
+      "options": [
+        "It makes the text bold",
+        "It tells tools which header describes which column, so a cell can be found as \"the Qty of the Tea row\"",
+        "It is required for the table to display",
+        "It sorts the table"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Header cells give cells meaning. Accessibility tools and robust locators use them; bold is only CSS side effect.",
+      "optionNotes": {
+        "0": "Bold is just default styling and has nothing to do with the purpose."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "The user types `<script>` into a comment box and your page shows it as real code. What is missing?",
+      "options": [
+        "A bigger input box",
+        "Escaping `<`, `>` and `&` before putting text into HTML",
+        "A label",
+        "A form"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Untrusted text must be escaped so it stays text. Unescaped input is how cross-site scripting (XSS) bugs happen. "
+    }
+  ]
+}

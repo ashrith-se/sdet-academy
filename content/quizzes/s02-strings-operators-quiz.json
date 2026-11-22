@@ -1,0 +1,120 @@
+{
+  "id": "s02-strings-operators-quiz",
+  "lessonId": "s02-strings-operators",
+  "title": "Check yourself: strings and numbers",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `\"5\" + 3` evaluate to?",
+      "options": [
+        "8",
+        "\"53\"",
+        "NaN",
+        "It throws a TypeError"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "With `+`, if either side is a string JavaScript joins text. Convert first (`Number(\"5\") + 3`) to add."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which value is truthy?",
+      "options": [
+        "0",
+        "\"\"",
+        "\"0\"",
+        "NaN"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Only `false 0 \"\" null undefined NaN` are falsy. The text `\"0\"` is a non-empty string, so it is truthy.",
+      "optionNotes": {
+        "0": "The number 0 is falsy; the string \"0\" is not."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What is `0.1 + 0.2 === 0.3`?",
+      "options": [
+        "true",
+        "false",
+        "NaN",
+        "It depends on the computer"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Binary floating point stores 0.1 and 0.2 slightly off, so the sum is 0.30000000000000004. Round or use a tolerance when comparing money or measurements."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which check correctly detects a failed number conversion?",
+      "options": [
+        "`x === NaN`",
+        "`Number.isNaN(x)`",
+        "`x == null`",
+        "`typeof x === \"NaN\"`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`NaN` is not equal to anything, even itself, so `x === NaN` is always false. `Number.isNaN` is the right tool."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "`const s = \"  hi \"; s.trim(); console.log(s.length);` prints...",
+      "options": [
+        "2",
+        "5",
+        "3",
+        "undefined"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Strings are immutable. `s.trim()` returned a new string that was thrown away; `s` is still `\"  hi \"` (5 characters). Keep the result: `const t = s.trim();`."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Select all that are true about `===` versus `==`.",
+      "options": [
+        "`===` never converts types",
+        "`==` is safer because it is more forgiving",
+        "`0 == false` is true but `0 === false` is false",
+        "Teams usually require `===`"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Loose `==` quietly coerces, which hides bugs. Strict `===` compares type and value."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "What does `` `Total: ${2 * 3}` `` produce?",
+      "options": [
+        "\"Total: 2 * 3\"",
+        "\"Total: ${6}\"",
+        "\"Total: 6\"",
+        "6"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Inside `${ }` any expression is evaluated and the result is placed into the text."
+    }
+  ]
+}

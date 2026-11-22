@@ -1,0 +1,26 @@
+{
+  "id": "s05-explore-risk-pairwise-debug",
+  "title": "Debug mission: the coverage checker that always says 'covered'",
+  "kind": "debug",
+  "lessonId": "s05-explore-risk-pairwise",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**The mystery.** A teammate built `uncoveredPairs(parameters, tests)` to list the value pairs that no test covers. It should return strings like `browser=chrome & os=mac`, one for each uncovered pair (parameter pairs taken in the order the parameters are listed).\n\nWith `parameters = { browser: ['a','b'], os: ['x','y'], lang: ['p','q'] }` and a single test `{ browser: 'a', os: 'x', lang: 'p' }` it reports only 3 uncovered pairs, but the truth is 9 (12 pairs minus the 3 the test covers). Something is skipped.\n\nFind the bug in the loops and fix it. **Done looks like:** correct output for 2, 3 and 4 parameters, for an empty test list and for a fully covered set.",
+  "skills": [
+    "testing-test-design",
+    "javascript"
+  ],
+  "hints": [
+    "Run it by hand with 3 parameters and write down which two-parameter combinations the loops actually visit.",
+    "The parameters are `browser`, `os`, `lang`: the pairs to consider are (browser, os), (browser, lang) and (os, lang). Which of them is never visited?",
+    "Look at where the inner loop starts: `j = i + 2`. For the pair of neighbours (i, i+1) the inner loop never gets there.",
+    "Change the inner loop to start at `i + 1`."
+  ],
+  "learnerFile": {
+    "js": "uncovered.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

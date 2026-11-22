@@ -1,0 +1,91 @@
+{
+  "id": "s05-design-practice-quiz",
+  "lessonId": "s05-design-practice",
+  "title": "Check yourself: from requirement to automation decision",
+  "skills": [
+    "testing-test-design",
+    "risk-test-strategy"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multi",
+      "prompt": "Requirement: \"Registered users can reset their password. The reset link works for 24 hours.\" Which are useful clarifying questions? (Select all that apply.)",
+      "options": [
+        "Can the same link be used twice?",
+        "What does the user see if the link has expired?",
+        "Exactly at 24 hours, is the link still valid?",
+        "What colour should the reset button be?"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Good questions target missing rules: reuse, expiry behaviour, the exact boundary. These are the places where defects (and security issues) hide.",
+      "optionNotes": {
+        "3": "A design detail, not an ambiguity in the rule."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Where is the best home for a test that checks the 5% / 10% discount tiers with 12 combinations of quantity?",
+      "options": [
+        "12 end-to-end tests in the browser",
+        "Unit tests of the discount function (a table of cases), plus the single main journey in E2E",
+        "Only a manual check before the release",
+        "No test: it will be covered by the other tests"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Rules and boundaries are cheapest and most precise as unit tests. One E2E journey proves the pieces are wired together.",
+      "optionNotes": {
+        "0": "Slow, flaky and imprecise for pure logic.",
+        "2": "Does not scale and is not repeatable.",
+        "3": "Hope is not a strategy."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which is the BEST candidate for exploratory testing rather than an automated script?",
+      "options": [
+        "Checking that a wrong password returns 401, every build.",
+        "Verifying that the discount function returns 5 for quantity 10.",
+        "A brand-new drag-and-drop editor that nobody has used yet, to find confusing or surprising behaviour.",
+        "A nightly check that the home page returns 200."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Exploration shines on new, unclear and human-judgement areas. Automate the stable, repeatable checks you already understand.",
+      "optionNotes": {
+        "0": "Repeatable with an exact expected result: automate it.",
+        "1": "A perfect unit test.",
+        "3": "Simple and repeatable: automate it."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A team's pipeline has 60 E2E tests; 40 of them re-check discount rules that unit tests already cover. What is the best action?",
+      "options": [
+        "Add 40 more unit tests.",
+        "Run the E2E tests less often, never delete anything.",
+        "Remove or demote the duplicated E2E tests, and keep the critical journeys.",
+        "Delete every E2E test, since unit tests are enough."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Redundant E2E tests cost time and add flakiness without new information. Keep one journey per critical flow and let lower levels carry the detail.",
+      "optionNotes": {
+        "0": "The unit tests already exist.",
+        "1": "That keeps the maintenance and flakiness cost.",
+        "3": "A few E2E journeys are still needed to prove that the parts work together."
+      }
+    }
+  ]
+}

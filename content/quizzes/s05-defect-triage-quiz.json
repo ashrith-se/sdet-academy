@@ -1,0 +1,92 @@
+{
+  "id": "s05-defect-triage-quiz",
+  "lessonId": "s05-defect-triage",
+  "title": "Check yourself: lifecycle, severity and priority",
+  "skills": [
+    "testing-test-design",
+    "interview-communication"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A developer marks a defect as fixed and the manager asks to close it. What should happen according to the lifecycle?",
+      "options": [
+        "Close it: the developer is the expert.",
+        "Move it to retest: the tester verifies the fix (and runs regression around it), then closes it, or reopens it if it still fails.",
+        "Delete it to keep the board tidy.",
+        "Mark it as duplicate."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Closure needs verification. A fixed-but-unverified defect is only a claim.",
+      "optionNotes": {
+        "0": "A developer's claim is not verification.",
+        "2": "Defects are a record; never delete evidence.",
+        "3": "Duplicate is for the same defect reported twice."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The login page shows the old logo in one language only. Customers can still log in. A big marketing campaign starts tomorrow. Which triage fits best?",
+      "options": [
+        "Severity high, priority high",
+        "Severity high, priority low",
+        "Severity low (trivial or minor), priority high (visible during the campaign)",
+        "Severity low, priority low"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Severity is about what the defect does; priority is about when the business needs it fixed. They can disagree, as here.",
+      "optionNotes": {
+        "0": "Nothing is broken technically.",
+        "1": "This is the reverse of the situation.",
+        "3": "The campaign makes it urgent for the business."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which statements are correct? (Select all that apply.)",
+      "options": [
+        "A failure is what users see; a defect is the cause in the code or document.",
+        "The tester proposes severity; priority is normally decided with the product owner.",
+        "Severity and priority always have the same value.",
+        "A retest that fails sends the defect to closed with a note."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Words matter: failures lead to defects; severity is technical, priority is a business decision; only a passing retest closes a defect.",
+      "optionNotes": {
+        "2": "The whole point of having both words is that they can differ.",
+        "3": "A failed retest means the defect is reopened."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Two testers report the same checkout crash separately. What happens to the second report?",
+      "options": [
+        "It is marked as duplicate of the first, with a link, so the team works on one defect.",
+        "It is deleted.",
+        "It is closed as fixed.",
+        "It is rejected as not a bug."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Duplicate is a final status that links to the original, so extra evidence is kept and nobody works twice.",
+      "optionNotes": {
+        "0": "Duplicates keep the history of who else saw it, so they are linked, not ignored.",
+        "1": "Never delete: link and mark.",
+        "2": "Nothing was fixed.",
+        "3": "It IS a bug; it is just already reported."
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "s05-requirements-cases-quiz",
+  "lessonId": "s05-requirements-cases",
+  "title": "Check yourself: requirements, scenarios and cases",
+  "skills": [
+    "testing-test-design"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Requirement: \"The search should be fast and show relevant results.\" What is the main problem for a tester?",
+      "options": [
+        "It is too long.",
+        "It does not mention the database.",
+        "\"Fast\" and \"relevant\" are not measurable, so nobody can say whether the requirement is met. Ask for numbers and rules.",
+        "It describes a negative case."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Vague words (\"fast\", \"relevant\", \"big\", \"many\") hide missing limits. Turn them into criteria: for example \"results appear within 1 second for up to 10,000 products; every result contains the search term\".",
+      "optionNotes": {
+        "0": "Length is not the issue.",
+        "1": "Testers do not need implementation details to start; they need clear, checkable statements.",
+        "3": "There is no negative case described."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which description is a test CASE rather than a test SCENARIO?",
+      "options": [
+        "Verify that a shopper can log in.",
+        "Check the login feature.",
+        "Precondition: user exists. Steps: POST /api/login with email user@example.test and password \"nope\". Expected: status 401 and error \"Invalid email or password\".",
+        "Make sure login works properly in every browser."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A case is executable: preconditions, exact data, steps and an exact expected result. One scenario fans out into many cases.",
+      "optionNotes": {
+        "0": "A one-line statement of what to check: a scenario.",
+        "1": "Even broader: a scenario.",
+        "3": "A broad aim, not a repeatable case."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which expected results are specific enough to be checked? (Select all that apply.)",
+      "options": [
+        "Status 401 and the message \"Invalid email or password\"",
+        "The cart count shows 3 after adding 2 + 1 items",
+        "The page behaves properly",
+        "No errors appear"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "A good expected result is observable and exact: a status, a text, a number. If two people could disagree on pass or fail, it is not precise enough.",
+      "optionNotes": {
+        "2": "Who decides what \"properly\" means?",
+        "3": "Which errors, where? The statement is too vague to judge."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A requirement says: \"Users over 18 can register.\" What is the first thing to clarify?",
+      "options": [
+        "The colour of the registration button.",
+        "Is exactly 18 allowed? (\"over 18\" versus \"18 or older\")",
+        "Which database stores users.",
+        "Nothing, the requirement is clear."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The ambiguity is at the boundary. Asking the product owner costs a minute; guessing costs a production bug.",
+      "optionNotes": {
+        "0": "Irrelevant for this requirement.",
+        "2": "Not what makes the requirement ambiguous.",
+        "3": "\"Over 18\" leaves exactly-18 undefined, which is the classic boundary defect."
+      }
+    }
+  ]
+}

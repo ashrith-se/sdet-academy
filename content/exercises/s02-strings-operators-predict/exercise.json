@@ -1,0 +1,26 @@
+{
+  "id": "s02-strings-operators-predict",
+  "title": "Predict the coercion",
+  "kind": "guided",
+  "lessonId": "s02-strings-operators",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export an object `answers` with your prediction of what each expression produces. Write the actual value (a string like `\"53\"` or a number like `2`), not the expression.\n\n- `a`: `\"5\" + 3`\n- `b`: `\"5\" - 3`\n- `c`: `true + 1`\n- `d`: `Number(\"12px\")` (hint: it is a special number-typed value)\n- `e`: `\"10\" < \"9\"`\n\nDone looks like: all five match what JavaScript really computes. (Use `NaN` for `d`.)",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Replace the `undefined` placeholders one at a time; the message tells you which one is wrong.",
+    "`+` with a string glues text, so `a` is text. `-` converts to numbers.",
+    "`true` counts as 1 in arithmetic.",
+    "Comparing two strings is alphabetical, like a dictionary: \"1\" comes before \"9\".",
+    "Answers: a \"53\", b 2, c 2, d NaN, e true."
+  ],
+  "learnerFile": {
+    "js": "predict.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

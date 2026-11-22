@@ -1,0 +1,25 @@
+{
+  "id": "s00-paths-cwd-cd-debug",
+  "title": "Debug mission: the prompt that keeps growing",
+  "kind": "debug",
+  "lessonId": "s00-paths-cwd",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A teaching tool simulates the shell command `cd <arg>`. `applyCd(cwd, arg)` should return the new current folder. Users report: after `cd ..` the prompt shows `/home/sam/projects/..`, `cd /tmp` produces `/home/sam//tmp`, and `cd .` keeps adding `/.`.\n\nFix it so the result is always a clean absolute path (POSIX style).",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Print the result of `applyCd(\"/home/sam\", \"..\")` in your head. What does plain string joining do with `..`?",
+    "Joining strings does not understand `.`, `..` or absolute arguments. A real path library does.",
+    "Use `path.posix.resolve(cwd, arg)`.",
+    "import path from \"node:path\"; return path.posix.resolve(cwd, arg);"
+  ],
+  "learnerFile": {
+    "js": "cd.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

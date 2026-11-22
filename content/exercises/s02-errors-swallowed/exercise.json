@@ -1,0 +1,26 @@
+{
+  "id": "s02-errors-swallowed",
+  "title": "Debug: the error that vanished",
+  "kind": "debug",
+  "lessonId": "s02-errors",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`loadConfig(text)` parses JSON settings. When the text is broken it currently just prints a line and returns `undefined`, so callers crash later with a confusing message. Make it fail **honestly**:\n\n- on invalid JSON throw an `Error` whose message starts with `Invalid config:` followed by the original message, and keep the original error as `cause`\n- valid JSON is returned as before",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "hints": [
+    "The `catch` block swallows the error. What should it do instead?",
+    "Wrap and rethrow: `throw new Error(..., { cause: e })`.",
+    "The message format is `\"Invalid config: \" + e.message`.",
+    "Remove the `console.log` and the silent return."
+  ],
+  "learnerFile": {
+    "js": "load-config.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

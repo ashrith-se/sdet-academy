@@ -1,0 +1,25 @@
+{
+  "id": "s02-objects-modern-config",
+  "title": "Merge, unpack and gather",
+  "kind": "guided",
+  "lessonId": "s02-objects-modern",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export:\n\n- `mergeConfig(base, overrides)` returns a NEW object with the base properties overridden by `overrides`. Neither input changes.\n- `sum(...nums)` returns the sum of all arguments (0 for none), using rest parameters.\n- `splitFirst(list)` returns `{ first, rest }` using destructuring: the first item and an array of the others.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`{ ...base, ...overrides }` merges, later wins.",
+    "`export const sum = (...nums) => nums.reduce((a, b) => a + b, 0);`",
+    "`const [first, ...rest] = list; return { first, rest };`",
+    "`splitFirst([])` gives `first: undefined` and `rest: []`, which this approach handles for free."
+  ],
+  "learnerFile": {
+    "js": "config.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

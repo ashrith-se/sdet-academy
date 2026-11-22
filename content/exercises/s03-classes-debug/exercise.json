@@ -1,0 +1,24 @@
+{
+  "id": "s03-classes-debug",
+  "title": "Debug: three access violations",
+  "kind": "debug",
+  "lessonId": "s03-classes",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Three compiler errors, three broken promises about who may touch what:\n\n1. `rename` assigns to a **readonly** field. Runs are identified forever by their id: remove the rename idea by making `rename` change the **title** instead (add a normal `title` field set in the constructor).\n2. `describeSecret` reads a **protected** field from outside the class family. Expose it properly with a public method `secretLength()` on the class instead and use that.\n3. `runs.total` reads a **static** member through an instance. Read it through the class: `Run.total`.\n\nFinal behaviour: `new Run(5, \"smoke\")` has `id` 5 and `title` \"smoke\"; `rename(\"regression\")` changes the title; each constructed `Run` increases `Run.total`. **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Add `title: string;` as a field and set it in the constructor; `rename(t: string)` sets `this.title`.",
+    "A public method can read protected fields: `secretLength(): number { return this.secret.length; }`",
+    "`Run.total`, not `instance.total`."
+  ],
+  "learnerFile": {
+    "ts": "modifiers.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

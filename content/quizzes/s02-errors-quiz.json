@@ -1,0 +1,103 @@
+{
+  "id": "s02-errors-quiz",
+  "lessonId": "s02-errors",
+  "title": "Check yourself: throw, try and catch",
+  "skills": [
+    "javascript",
+    "debugging-trace"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nfunction f() {\n  try { return \"try\"; }\n  finally { console.log(\"cleanup\"); }\n}\nconsole.log(f());\n```",
+      "options": [
+        "try",
+        "cleanup, then try",
+        "try, then cleanup",
+        "cleanup only"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`finally` runs even though the try block returns. \"cleanup\" is printed first, then the returned value \"try\" is printed by the caller."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is the main problem with `catch (e) {}` (an empty catch)?",
+      "options": [
+        "It is a syntax error",
+        "It makes the code slower",
+        "It hides the failure, so later bugs have no visible cause",
+        "It stops the program"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Swallowing errors turns a clear failure into a mystery. Handle it, add context, or rethrow."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which is best practice?",
+      "options": [
+        "`throw \"Invalid input\"`",
+        "`throw 404`",
+        "`throw new Error(\"Invalid input: expected a string\")`",
+        "`return new Error(\"Invalid input\")`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Only Error objects carry a stack trace. A good message says what was expected and what was received. Returning an error does nothing special."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which error type fits \"the number is outside the allowed range\"?",
+      "options": [
+        "ReferenceError",
+        "SyntaxError",
+        "RangeError",
+        "TypeError"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`RangeError` means a value is not in the allowed set or range. `TypeError` means the wrong kind of value."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In the custom error recipe, what does `super(message)` do?",
+      "options": [
+        "Runs the parent Error constructor so the message and stack are set up",
+        "Calls the child constructor again",
+        "Throws the error",
+        "Copies the message into a global"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A class that extends another must call `super(...)` before using `this`. For errors it initialises message and stack."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "When is it appropriate to catch an error?",
+      "options": [
+        "You can recover (use a fallback)",
+        "You want to add context and rethrow",
+        "Always, to keep tests green",
+        "You need cleanup logic (also covered by `finally`)"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Catch when you can do something useful. Catching everything to keep things green hides real bugs."
+    }
+  ]
+}

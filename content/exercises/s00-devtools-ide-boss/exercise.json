@@ -1,0 +1,26 @@
+{
+  "id": "s00-devtools-ide-boss",
+  "title": "Boss: inspect the real practice app",
+  "kind": "challenge",
+  "lessonId": "s00-devtools-ide",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Use real evidence, like opening DevTools. Export `async function inspectPractice(baseUrl)` returning:\n\n```js\n{\n  login: { title, formId, inputs: [ { id, type }, ... ], buttonText, scriptSrc },\n  mugs: [ ...product names ]\n}\n```\n\n- `login`: fetch `/login.html` and read from its HTML: the `<title>` text, the `id` of the `<form>`, every `<input>` as `{ id, type }` in order, the visible text of the `<button>` and the `src` of the `<script>`\n- `mugs`: call the API `GET /api/products?q=mug` and return the `name` of every item in `items`\n\nNothing is given: look at the HTML structure you learned and write regular expressions (or string searches). Hidden checks compare against the real app.",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "hints": [
+    "Fetch the page with `await (await fetch(new URL(\"/login.html\", baseUrl))).text()`.",
+    "Title: /<title>([^<]*)<\\/title>/ . Form id: /<form[^>]*\\sid=\"([^\"]*)\"/",
+    "Inputs: loop `html.matchAll(/<input\\b[^>]*>/g)` and read `id` and `type` from each tag with small regexes.",
+    "The API answer is `{ items: [...], total, page, pageSize }`; map `items` to `name`."
+  ],
+  "learnerFile": {
+    "js": "inspect.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

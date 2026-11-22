@@ -1,0 +1,25 @@
+{
+  "id": "s01-node-modules-async-path",
+  "title": "Take a file path apart with node:path",
+  "kind": "guided",
+  "lessonId": "s01-node-modules-async",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Node ships with **built-in modules**, imported with the `node:` prefix. The `node:path` module understands file paths.\n\nExport two functions (POSIX style `/` paths):\n\n- `describeFile(p)` returns `{ dir, base, name, ext }`: for `src/tests/login.spec.ts` that is `dir \"src/tests\"`, `base \"login.spec.ts\"`, `name \"login.spec\"`, `ext \".ts\"` (the extension **includes** the dot).\n- `addSuffix(p, suffix)` inserts `suffix` before the extension and keeps the folder: `addSuffix(\"src/a.test.js\", \"-copy\")` gives `src/a.test-copy.js`.\n\nYou do not need regular expressions: `path.parse` and `path.format` exist.",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "`import path from \"node:path\";` then `path.posix.parse(p)` returns `{ root, dir, base, name, ext }`.",
+    "For `describeFile` return just the four wanted fields.",
+    "`addSuffix`: parse, then `path.posix.format({ dir, name: name + suffix, ext })`.",
+    "When `dir` is empty, `format` returns just `name + ext`: exactly what a bare file name needs."
+  ],
+  "learnerFile": {
+    "js": "pathparts.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "s03-narrowing-guards-quiz",
+  "lessonId": "s03-narrowing-guards",
+  "title": "Check yourself: narrowing and guards",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What happens inside the `if` block?\n\n```ts\nfunction f(x: string | number) {\n  if (typeof x === \"string\") {\n    x; // <- the type of x here?\n  }\n}\n```",
+      "options": [
+        "`x` is `string`.",
+        "`x` is `string | number`, nothing changes.",
+        "`x` is `number`.",
+        "`x` is `never`."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`typeof x === \"string\"` is a narrowing check: inside the block TypeScript knows only the string member remains. Outside (after an early return) the remaining member would be `number`."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Why is `if (!count) { return \"none\"; }` risky when `count` is `number | undefined`?",
+      "options": [
+        "`!` is not allowed on numbers.",
+        "It never runs for `undefined`.",
+        "`0` is falsy too, so a real count of zero is treated like \"missing\".",
+        "It makes `count` become `never`."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Truthiness checks conflate `undefined`, `0`, `\"\"` and `false`. When zero or the empty string is a legitimate value, compare explicitly: `count === undefined`."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does the return type `x is User` promise?",
+      "options": [
+        "The function returns a `User` object.",
+        "When the function returns `true`, TypeScript may treat the argument as a `User`.",
+        "The argument is checked at compile time.",
+        "The function throws if `x` is not a `User`."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A type predicate is a promise **you** make: TypeScript trusts it. A wrong check inside (`return true`) makes the compiler believe something false, so write guards carefully and test them."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You add a new member `{ kind: \"triangle\" }` to a union, and a `switch` ending in `default: return assertNever(shape)` now fails to compile. Is that good?",
+      "options": [
+        "No: the compiler is being picky.",
+        "Only in strict mode.",
+        "Yes: it points at every place that forgot to handle the new case.",
+        "No: you should delete the `default` branch."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Assigning the leftover value to `never` is an exhaustiveness check: the error lists what is left unhandled, so adding a case is a guided refactor instead of a hunt for bugs."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which is the best way to treat the body of an unfamiliar API response in test code?",
+      "options": [
+        "Type it as `any` and read the fields you need.",
+        "Cast it with `as ResponseBody` right after `fetch`.",
+        "Receive it as `unknown`, then narrow it with a type guard (or validate it) before use.",
+        "Ignore the body and only check the status code."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Narrowing from `unknown` gives a clear failure at the boundary (an assertion or thrown error with a useful message) instead of mysterious `undefined` values deeper in your test.",
+      "optionNotes": {
+        "3": "An `as` cast tells the compiler \"trust me\"; if the server changes, you get a runtime surprise instead of a clear failure."
+      }
+    }
+  ]
+}

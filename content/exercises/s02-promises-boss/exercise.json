@@ -1,0 +1,25 @@
+{
+  "id": "s02-promises-boss",
+  "title": "Boss: timeouts and sequences",
+  "kind": "challenge",
+  "lessonId": "s02-promises",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions (use promises; you may also use async/await if you already know it).\n\n`timeoutAfter(promise, ms)` returns a promise that settles like `promise`, but rejects with `new Error(\"Timed out after <ms>ms\")` if `promise` has not settled within `ms` milliseconds. The timer must be cleaned up once the race is decided (so it does not keep running).\n\n`runInSequence(tasks)`: `tasks` is an array of functions, each returning a promise (or a plain value). Run them strictly one after another (the next one starts only after the previous one fulfilled) and fulfil with the array of results in order. An empty array fulfils with `[]`. If a task rejects, reject with that error and **never start** the remaining tasks.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`timeoutAfter`: `Promise.race([promise, timeoutPromise])` is a good start, where `timeoutPromise` rejects after `ms`.",
+    "Keep the timer id: `const id = setTimeout(...)` and `clearTimeout(id)` in a `finally` on the race.",
+    "`runInSequence`: start from `Promise.resolve([])` and `reduce` over tasks, each step `.then(results => Promise.resolve(task()).then(r => [...results, r]))`.",
+    "Because a task is only CALLED inside its `.then`, a rejection earlier means it never starts."
+  ],
+  "learnerFile": {
+    "js": "toolkit.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

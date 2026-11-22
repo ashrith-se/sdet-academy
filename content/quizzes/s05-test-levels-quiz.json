@@ -1,0 +1,91 @@
+{
+  "id": "s05-test-levels-quiz",
+  "lessonId": "s05-test-levels",
+  "title": "Check yourself: levels, the pyramid and shift-left",
+  "skills": [
+    "testing-test-design",
+    "risk-test-strategy"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test starts the order service, connects it to a real test database, saves an order and reads it back. No browser is used. Which level is this?",
+      "options": [
+        "Unit",
+        "Component",
+        "Integration",
+        "End to end"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Two real parts (service and database) working together is the definition of an integration test.",
+      "optionNotes": {
+        "0": "A unit test would not touch a real database.",
+        "1": "A component test replaces neighbours with fakes; here the database is real.",
+        "3": "No browser or full user journey is involved."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The discount rule has 12 cases (tiers and boundaries). Where should those 12 cases mostly be tested?",
+      "options": [
+        "In 12 end-to-end browser tests.",
+        "As unit tests of the discount function, plus one E2E checking that the discount appears in the cart.",
+        "Only manually, before each release.",
+        "Nowhere: the framework is trusted."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Put detailed rule coverage at the cheapest level that can catch the bug; keep one top-level check for the wiring. That is the pyramid in practice.",
+      "optionNotes": {
+        "0": "Slow and fragile for something that is pure logic.",
+        "2": "Manual repetition does not scale for 12 repeatable cases.",
+        "3": "Business rules written by your team are exactly what needs tests."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which of these is an example of shift-left?",
+      "options": [
+        "Running a large manual test phase after development finishes.",
+        "Reviewing the requirement for ambiguity and running unit tests on every commit.",
+        "Adding more E2E tests to the nightly build.",
+        "Waiting for production monitoring to report defects."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Shift-left means finding defects sooner, when they are cheapest to fix: at requirement time and at commit time.",
+      "optionNotes": {
+        "0": "That is the traditional \"right-shifted\" approach.",
+        "2": "More tests at the same late point is not shifting left.",
+        "3": "That is shifting right: still useful, but not earlier."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "A team's suite is an \"ice-cream cone\": hundreds of E2E tests, very few unit tests. Which problems are likely? (Select all that apply.)",
+      "options": [
+        "The suite is slow, so feedback arrives late.",
+        "A failure does not say which part broke, so diagnosis is hard.",
+        "The suite is too fast to be trusted.",
+        "Flaky failures (timing, network, data) become more common."
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "The more real parts a test involves, the more reasons it has to fail. Move the detailed checking down the pyramid and keep a few E2E tests for key journeys.",
+      "optionNotes": {
+        "2": "E2E suites are slow, not fast."
+      }
+    }
+  ]
+}

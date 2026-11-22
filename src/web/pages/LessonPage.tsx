@@ -6,12 +6,14 @@ import { useApp, useAsync } from '../state.js';
 import { DepthBadge, ErrorBox, Loading, PageHeader, StatusBadge } from '../components/ui.js';
 import { Markdown } from '../components/Markdown.js';
 import { PracticePanel } from '../components/PracticePanel.js';
+import { QuizPanel } from '../components/Quiz.js';
+import { LessonMarkersProvider, type LessonMarkerContext } from '../components/LessonMarkers.js';
 import { canCompleteLesson, lessonStatus } from '../progress.js';
 import { sectionLabel } from '../sections.js';
 
 export function LessonPage() {
   const { id = '' } = useParams();
-  const { language, health, progress } = useApp();
+  const { language, health, progress, refreshEngagement } = useApp();
   const lesson = useAsync(() => api.lesson(id), [id]);
   const supported = lesson.data ? lesson.data.meta.languages.includes(language) : true;
   const exercises = useAsync(
@@ -52,10 +54,29 @@ export function LessonPage() {
     try {
       await api.event({ type: 'lesson-complete', lessonId: meta.id, language });
       progress.reload();
+      void refreshEngagement();
     } catch (e) {
       setCompleteErr(e instanceof Error ? e.message : 'Could not record completion');
     }
   }
+
+  function goTo(exerciseId: string) {
+    const i = exs.findIndex((e) => e.def.id === exerciseId);
+    if (i < 0) return;
+    setTab(i);
+    setTimeout(() => {
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('practice-h')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      document.getElementById(`tab-${i}`)?.focus({ preventScroll: true });
+    }, 0);
+  }
+  const markers: LessonMarkerContext = {
+    exercises: exercises.loading && !exercises.data ? null : exs.map((e) => ({ id: e.def.id, title: e.def.title, kind: e.def.kind })),
+    available: supported,
+    attempts: P?.attempts ?? [],
+    language,
+    goTo,
+  };
 
   function onTabKey(e: KeyboardEvent) {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -66,6 +87,7 @@ export function LessonPage() {
   }
 
   return (
+    <LessonMarkersProvider value={markers}>
     <article>
       <p className="text-sm mb-2">
         <Link className="text-info hover:underline" to={`/section/${meta.section}`}>{sectionLabel(meta.section)}</Link>
@@ -128,13 +150,23 @@ export function LessonPage() {
                       language={language}
                       health={health.data}
                       attempts={P?.attempts ?? []}
-                      onAttempt={progress.reload}
+                      onAttempt={() => {
+                        progress.reload();
+                        void refreshEngagement();
+                      }}
                     />
                   </div>
                 ) : null,
               )}
             </>
           )}
+        </section>
+      )}
+
+      {meta.quizId && (
+        <section aria-labelledby="quiz-h" className="mt-6">
+          <h2 id="quiz-h" className="text-xl font-bold mb-3">Check yourself</h2>
+          <QuizPanel key={meta.quizId} quizId={meta.quizId} />
         </section>
       )}
 
@@ -157,5 +189,6 @@ export function LessonPage() {
         {completeErr && <span role="alert" className="text-sm text-bad">{completeErr}</span>}
       </div>
     </article>
+    </LessonMarkersProvider>
   );
 }

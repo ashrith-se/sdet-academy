@@ -1,0 +1,25 @@
+{
+  "id": "s01-node-run-boss",
+  "title": "Boss: how Node receives command-line arguments",
+  "kind": "challenge",
+  "lessonId": "s01-node-run",
+  "languages": [
+    "js"
+  ],
+  "instructions": "When you run `node script.js --name=Sam -v file.txt`, Node gives your program the array `process.argv`: `[pathToNode, pathToScript, \"--name=Sam\", \"-v\", \"file.txt\"]`. Export `parseArgs(argv)` returning `{ node, script, flags, args }`:\n\n- `node`, `script`: the first two entries\n- `--key=value` sets `flags.key = \"value\"` (split at the **first** `=` only, the value stays a string)\n- `--key` sets `flags.key = true`\n- `--no-key` sets `flags.key = false`\n- `-v` sets `flags.v = true`; `-abc` sets `a`, `b` and `c` to `true`\n- a lone `-` is a normal argument\n- a bare `--` ends flag parsing: everything after it is an argument, even if it starts with a dash\n- every other entry goes to `args` in order.",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "Take `argv.slice(2)` for the user arguments and walk it with a `for...of` loop; keep a boolean `flagsDone`.",
+    "Order of checks: `--` first, then `--no-x`, `--k=v`, `--k`, then single-dash groups, otherwise argument.",
+    "For `--k=v`: `const i = token.indexOf(\"=\")`, key is `token.slice(2, i)`, value `token.slice(i + 1)`.",
+    "For `-abc`: `for (const ch of token.slice(1)) flags[ch] = true;`"
+  ],
+  "learnerFile": {
+    "js": "args.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s03-unions-literals-union",
+  "title": "Either-or tickets: union types",
+  "kind": "guided",
+  "lessonId": "s03-unions-literals",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A test id can be a **string** (`\"login-7\"`) or a **number** (`42`), so its type is the union `string | number`. TypeScript rightly refuses `id.toUpperCase()`: a number has no such method.\n\nMake `formatId`:\n- for a string: return it in UPPER CASE,\n- for a number: return it padded with zeros to 4 digits (`42` becomes `\"0042\"`).\n\nUse a check on the type so each branch is safe. **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Read the error: the property does not exist on type `number`, the other half of the union.",
+    "`if (typeof id === \"string\") { ... }` makes `id` a string inside the braces.",
+    "`String(id).padStart(4, \"0\")` for the number case."
+  ],
+  "learnerFile": {
+    "ts": "union.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

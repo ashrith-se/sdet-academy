@@ -1,0 +1,25 @@
+{
+  "id": "s00-web-urls-secure-debug",
+  "title": "Debug mission: the padlock that lied",
+  "kind": "debug",
+  "lessonId": "s00-web-urls",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A checker reports whether a page address uses encrypted **HTTPS** (`isSecure(text)`). Reviewers found it says `http://shop.test` is secure, and also says `http://evil.test/?next=https://shop.test` is secure. It should be `true` only when the URL really uses the `https` scheme. For text that is not a valid URL return `false` instead of crashing.\n\nFix it.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Where does the check look for the word \"https\"? Anywhere in the text, or only at the very start?",
+    "The scheme is the part before `://`. Parsing the URL gives it to you reliably.",
+    "`new URL(text).protocol === \"https:\"`, inside a try/catch for invalid input.",
+    "try { return new URL(text).protocol === \"https:\"; } catch { return false; }"
+  ],
+  "learnerFile": {
+    "js": "secure.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

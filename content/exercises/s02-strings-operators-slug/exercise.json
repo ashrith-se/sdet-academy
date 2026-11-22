@@ -1,0 +1,25 @@
+{
+  "id": "s02-strings-operators-slug",
+  "title": "Slug machine",
+  "kind": "guided",
+  "lessonId": "s02-strings-operators",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `toSlug(title)` that makes a URL-friendly name: trim the edges, lowercase everything, and replace each space with a dash.\n\nDone looks like: `toSlug(\"  Login Works Fine \")` is `\"login-works-fine\"`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Methods chain: `text.trim().toLowerCase()`.",
+    "Add `.replaceAll(' ', '-')` to the chain.",
+    "Remember to `return` the result of the whole chain.",
+    "`return title.trim().toLowerCase().replaceAll(' ', '-');`"
+  ],
+  "learnerFile": {
+    "js": "slug.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

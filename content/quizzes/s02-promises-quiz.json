@@ -1,0 +1,105 @@
+{
+  "id": "s02-promises-quiz",
+  "lessonId": "s02-promises",
+  "title": "Check yourself: promises",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which are the three states of a promise?",
+      "options": [
+        "start, running, done",
+        "pending, fulfilled, rejected",
+        "open, closed, locked",
+        "ready, success, failure"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A promise starts pending and settles once: fulfilled with a value or rejected with a reason."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nconst p = Promise.resolve(42);\nconsole.log(typeof p);\n```",
+      "options": [
+        "\"number\"",
+        "\"object\"",
+        "\"promise\"",
+        "\"undefined\""
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`p` is a Promise object (the ticket), not the number 42 it will deliver. `p.then((v) => ...)` or `await p` gets the value.",
+      "optionNotes": {
+        "0": "That is the value INSIDE the promise. The variable holds the promise itself."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "```js\nPromise.resolve(1)\n  .then((n) => { n + 1; })\n  .then((n) => console.log(n));\n```\nprints...",
+      "options": [
+        "2",
+        "1",
+        "undefined",
+        "It throws"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The first callback has braces but no `return`, so it produces `undefined` for the next step."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "```js\nPromise.reject(new Error(\"x\"))\n  .then(() => console.log(\"A\"))\n  .catch(() => console.log(\"B\"))\n  .then(() => console.log(\"C\"));\n```\nprints...",
+      "options": [
+        "A, B, C",
+        "B only",
+        "B, C",
+        "A, C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The rejection skips `then(A)`, lands in the catch (B), and the catch returns normally, so the chain recovers and C runs."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What does `.finally(fn)` receive and do?",
+      "options": [
+        "It receives the value and can change it",
+        "It receives nothing; it runs on success or failure for cleanup",
+        "It runs only on failure",
+        "It runs only on success"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`finally` is for cleanup like `clearTimeout` or closing resources, regardless of the outcome. It does not get the value."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which statements are true?",
+      "options": [
+        "`.then` returns a new promise",
+        "A rejection skips following `.then`s until a `.catch`",
+        "A settled promise can change its value later",
+        "Returning a promise from a `.then` makes the chain wait for it"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Promises settle exactly once, and returned promises are flattened into the chain."
+    }
+  ]
+}

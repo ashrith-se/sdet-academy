@@ -1,0 +1,24 @@
+{
+  "id": "s03-types-annotations-tuples",
+  "title": "Arrays vs tuples: exactly two numbers",
+  "kind": "guided",
+  "lessonId": "s03-types-annotations",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A **tuple** is an array with a fixed length and a type per position. `parseRange(\"3-7\")` must return the tuple `[3, 7]`, but `split(\"-\").map(Number)` gives a plain `number[]` (any length), and the compiler says so.\n\n1. Fix `parseRange` so it returns `[number, number]` without changing its return type.\n2. Add the missing type to `describeRange`'s parameter: a range is `[number, number]`; it returns text like `\"3 to 7\"`.\n\n**Done looks like:** tests pass and zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Read the second line of the error: \"Target requires 2 element(s) but source may have fewer.\"",
+    "Pick the two parts out yourself: `return [parts[0], parts[1]];`",
+    "Annotate: `function describeRange(range: [number, number]): string`."
+  ],
+  "learnerFile": {
+    "ts": "range.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

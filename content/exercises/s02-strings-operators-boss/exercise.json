@@ -1,0 +1,25 @@
+{
+  "id": "s02-strings-operators-boss",
+  "title": "Boss: the report line",
+  "kind": "challenge",
+  "lessonId": "s02-strings-operators",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `formatReport(name, passed, total)` returning one line:\n\n- normal: `\"Login: 7/10 passed (70%)\"`. The name is trimmed and its first letter capitalised; the percentage is rounded to a whole number.\n- `passed` and `total` may arrive as numeric **text** (`\"7\"`, `\"10\"`).\n- `total` of 0: `\"Login: no tests\"`.\n- if either value is not a valid number: `\"Login: invalid numbers\"`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Convert first with `Number(...)`, then check `Number.isNaN`.",
+    "Check the invalid case before dividing, and the zero case before dividing.",
+    "Capitalise with `name.charAt(0).toUpperCase() + name.slice(1)` after trimming.",
+    "Careful: `Number(\"\")` is 0, `Number(\"abc\")` is NaN."
+  ],
+  "learnerFile": {
+    "js": "report.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

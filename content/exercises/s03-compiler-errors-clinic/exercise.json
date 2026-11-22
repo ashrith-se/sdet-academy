@@ -1,0 +1,24 @@
+{
+  "id": "s03-compiler-errors-clinic",
+  "title": "Four patients in the error clinic",
+  "kind": "guided",
+  "lessonId": "s03-compiler-errors",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Four functions, four real compiler messages. Diagnose each from the message, then fix the code:\n\n1. `lookup`: `TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type ...`. The `scores` object does not promise that any string is a key. Give it a type that does (`Record<string, number>`) and return the score, or `0` when the name is unknown.\n2. `isDone`: `TS2367: This comparison appears to be unintentional because the types ... have no overlap`. The status can only be `\"todo\"` or `\"done\"`.\n3. `sum`: `TS2554: Expected 2 arguments, but got 3`. Add up 1, 2 and 3 by calling `add` twice.\n4. `total`: `TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number' ...`. `\"5\" - 2` mixes text and a number; convert the text first.\n\n**Done looks like:** `lookup(\"ada\")` is 1, `lookup(\"zed\")` is 0, `isDone(\"done\")` is true, `sum` is 6, `total` is 3, and zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`export const scores: Record<string, number> = { ada: 1, grace: 2 };` and `scores[name] ?? 0`.",
+    "The only \"finished\" value in the union is `\"done\"`.",
+    "`add(add(1, 2), 3)` and `Number(\"5\") - 2`."
+  ],
+  "learnerFile": {
+    "ts": "clinic.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s03-utility-types-builder",
+  "title": "Utility types: Partial, Pick, Omit and Readonly",
+  "kind": "guided",
+  "lessonId": "s03-utility-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "You have a `User` shape. Build four helpers using **utility types** (ready-made type transformers) instead of copy-pasting the shape:\n\n- `makeUser(overrides?: Partial<User>): User`: start from `defaultUser` and apply the overrides (`Partial` makes every field optional).\n- `UserSummary = Pick<User, \"id\" | \"email\">` and `summary(u: User): UserSummary`: only those two fields.\n- `NewUser = Omit<User, \"id\">` and `register(n: NewUser, id: number): User`: attach an id.\n- `lock(u: User): Readonly<User>`: return a frozen copy (`Object.freeze`).\n\nThe type-test lines at the bottom must still compile, including the `@ts-expect-error` ones (they prove the types are right). **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`Partial<User>` makes all properties optional; spread it over the defaults: `{ ...defaultUser, ...overrides }`.",
+    "`Pick<User, \"id\" | \"email\">`: choose the keys you keep. `Omit<User, \"id\">`: choose the keys you drop.",
+    "`summary`: return `{ id: u.id, email: u.email }`. `lock`: `Object.freeze({ ...u })`."
+  ],
+  "learnerFile": {
+    "ts": "builder.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

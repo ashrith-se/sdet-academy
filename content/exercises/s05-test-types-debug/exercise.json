@@ -1,0 +1,26 @@
+{
+  "id": "s05-test-types-debug",
+  "title": "Debug mission: the suite picker that picks everything",
+  "kind": "debug",
+  "lessonId": "s05-test-types",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**The mystery.** The pipeline asks `selectSuite(kind, tests, changedArea)` which tests to run. Each test is `{ id, area, critical }`. The function returns an array of **ids**:\n\n- `'smoke'`: only the **critical** tests (a quick \"is the build alive?\" check);\n- `'sanity'`: only the tests in the **changed area** (a quick check that the change itself behaves);\n- `'regression'`: **all** tests (did the change break something old?);\n- any other kind: throw an `Error`.\n\nLately \"smoke\" takes forever (it runs everything), \"sanity\" runs tests nobody touched, and the list of tests passed in seems to have been altered afterwards. Find the bugs.\n\n**Done looks like:** each kind selects the right ids, the input list is not modified, and an unknown kind throws.",
+  "skills": [
+    "testing-test-design",
+    "javascript"
+  ],
+  "hints": [
+    "Read every comparison carefully: how many `=` signs are there? What does a single `=` do inside a condition?",
+    "`t.critical = true` assigns true to every test (so all pass the filter and all get modified). You want to *read* the flag.",
+    "For sanity the condition is inverted: it keeps tests whose area is NOT the changed one. Fix the operator.",
+    "Regression should return every id: `tests.map((t) => t.id)` (the starter drops the last one)."
+  ],
+  "learnerFile": {
+    "js": "suites.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

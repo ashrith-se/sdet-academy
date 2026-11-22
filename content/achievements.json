@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "achievements": [
+    {
+      "id": "first-proof",
+      "title": "First Proof",
+      "description": "Get one exercise validated: it passed, caught every planted bug and passed the hidden checks.",
+      "tier": "bronze",
+      "criteria": {
+        "type": "validatedAttempts",
+        "min": 1
+      }
+    },
+    {
+      "id": "five-proofs",
+      "title": "Getting Going",
+      "description": "Validate 5 different exercises (an exercise counts once per language).",
+      "tier": "bronze",
+      "criteria": {
+        "type": "validatedAttempts",
+        "min": 5
+      }
+    },
+    {
+      "id": "ten-proofs",
+      "title": "Double Digits",
+      "description": "Validate 10 different exercises.",
+      "tier": "silver",
+      "criteria": {
+        "type": "validatedAttempts",
+        "min": 10
+      }
+    },
+    {
+      "id": "twentyfive-proofs",
+      "title": "Quarter Century",
+      "description": "Validate 25 different exercises.",
+      "tier": "gold",
+      "criteria": {
+        "type": "validatedAttempts",
+        "min": 25
+      }
+    },
+    {
+      "id": "fifty-proofs",
+      "title": "Proof Machine",
+      "description": "Validate 50 different exercises.",
+      "tier": "platinum",
+      "criteria": {
+        "type": "validatedAttempts",
+        "min": 50
+      }
+    },
+    {
+      "id": "on-your-own",
+      "title": "On Your Own",
+      "description": "Validate a challenge exercise without opening any hint.",
+      "tier": "bronze",
+      "criteria": {
+        "type": "hintFreeChallenges",
+        "min": 1
+      }
+    },
+    {
+      "id": "self-reliant",
+      "title": "Self-Reliant",
+      "description": "Validate 5 different challenge exercises without hints.",
+      "tier": "silver",
+      "criteria": {
+        "type": "hintFreeChallenges",
+        "min": 5
+      }
+    },
+    {
+      "id": "lone-wolf",
+      "title": "Lone Wolf",
+      "description": "Validate 15 different challenge exercises without hints.",
+      "tier": "gold",
+      "criteria": {
+        "type": "hintFreeChallenges",
+        "min": 15
+      }
+    },
+    {
+      "id": "bug-detective",
+      "title": "Bug Detective",
+      "description": "Solve a debug mission: a broken starter fixed and validated.",
+      "tier": "bronze",
+      "criteria": {
+        "type": "debugMissionsSolved",
+        "min": 1
+      }
+    },
+    {
+      "id": "bug-squasher",
+      "title": "Bug Squasher",
+      "description": "Solve 5 different debug missions.",
+      "tier": "silver",
+      "criteria": {
+        "type": "debugMissionsSolved",
+        "min": 5
+      }
+    },
+    {
+      "id": "bug-whisperer",
+      "title": "Bug Whisperer",
+      "description": "Solve 15 different debug missions.",
+      "tier": "gold",
+      "criteria": {
+        "type": "debugMissionsSolved",
+        "min": 15
+      }
+    },
+    {
+      "id": "bounce-back",
+      "title": "Bounce Back",
+      "description": "Fail an exercise, then come back and validate it. That is exactly how debugging works.",
+      "tier": "bronze",
+      "criteria": {
+        "type": "bounceBacks",
+        "min": 1
+      }
+    },
+    {
+      "id": "resilient",
+      "title": "Resilient",
+      "description": "Bounce back on 5 different exercises: failed first, validated later.",
+      "tier": "silver",
+      "criteria": {
+        "type": "bounceBacks",
+        "min": 5
+      }
+    },
+    {
+      "id": "mutant-catcher",
+      "title": "Mutant Catcher",
+      "description": "Validate an exercise that has planted bugs: your test caught the broken app.",
+      "tier": "bronze",
+      "criteria": {
+        "type": "mutantsCaught",
+        "min": 1
+      }
+    },
+    {
+      "id": "mutant-hunter",
+      "title": "Mutant Hunter",
+      "description": "Catch 5 planted bugs across validated exercises.",
+      "tier": "silver",
+      "criteria": {
+        "type": "mutantsCaught",
+        "min": 5
+      }
+    },
+    {
+      "id": "mutant-slayer",
+      "title": "Mutant Slayer",
+      "description": "Catch 15 planted bugs across validated exercises.",
+      "tier": "gold",
+      "criteria": {
+        "type": "mutantsCaught",
+        "min": 15
+      }
+    },
+    {
+      "id": "quiz-taker",
+      "title": "Quiz Taker",
+      "description": "Finish a quiz (answer every question).",
+      "tier": "bronze",
+      "criteria": {
+        "type": "quizzesCompleted",
+        "min": 1
+      }
+    },
+    {
+      "id": "quiz-regular",
+      "title": "Quiz Regular",
+      "description": "Finish 5 different quizzes.",
+      "tier": "silver",
+      "criteria": {
+        "type": "quizzesCompleted",
+        "min": 5
+      }
+    },
+    {
+      "id": "perfect-score",
+      "title": "Perfect Score",
+      "description": "Finish a quiz with 100%.",
+      "tier": "silver",
+      "criteria": {
+        "type": "quizPerfect",
+        "min": 1
+      }
+    },
+    {
+      "id": "sharp-mind",
+      "title": "Sharp Mind",
+      "description": "Finish 5 different quizzes with 100%.",
+      "tier": "gold",
+      "criteria": {
+        "type": "quizPerfect",
+        "min": 5
+      }
+    },
+    {
+      "id": "lesson-one",
+      "title": "Lesson Learned",
+      "description": "Complete your first lesson (every exercise validated).",
+      "tier": "bronze",
+      "criteria": {
+        "type": "lessonsCompleted",
+        "min": 1
+      }
+    },
+    {
+      "id": "lesson-five",
+      "title": "On a Roll",
+      "description": "Complete 5 lessons.",
+      "tier": "silver",
+      "criteria": {
+        "type": "lessonsCompleted",
+        "min": 5
+      }
+    },
+    {
+      "id": "lesson-fifteen",
+      "title": "Course Climber",
+      "description": "Complete 15 lessons.",
+      "tier": "gold",
+      "criteria": {
+        "type": "lessonsCompleted",
+        "min": 15
+      }
+    },
+    {
+      "id": "skill-practising",
+      "title": "Skill Spark",
+      "description": "Get any skill to the Practising state by attempting its exercises.",
+      "tier": "bronze",
+      "criteria": {
+        "type": "skillsAtState",
+        "state": "practising",
+        "count": 1
+      }
+    },
+    {
+      "id": "skill-competent",
+      "title": "Skill Competent",
+      "description": "Get any skill to Competent: an independent challenge validated.",
+      "tier": "silver",
+      "criteria": {
+        "type": "skillsAtState",
+        "state": "competent",
+        "count": 1
+      }
+    },
+    {
+      "id": "skills-competent-5",
+      "title": "Well Rounded",
+      "description": "Get 5 skills to Competent or higher.",
+      "tier": "gold",
+      "criteria": {
+        "type": "skillsAtState",
+        "state": "competent",
+        "count": 5
+      }
+    },
+    {
+      "id": "skill-mastered",
+      "title": "Mastery",
+      "description": "Get any skill to Mastered: challenge, debug mission and a strong quiz score.",
+      "tier": "platinum",
+      "criteria": {
+        "type": "skillsAtState",
+        "state": "mastered",
+        "count": 1
+      }
+    },
+    {
+      "id": "streak-3",
+      "title": "Three in a Row",
+      "description": "Practise on 3 calendar days in a row (an attempt or finished quiz each day).",
+      "tier": "bronze",
+      "criteria": {
+        "type": "streakDays",
+        "min": 3
+      }
+    },
+    {
+      "id": "streak-7",
+      "title": "Full Week",
+      "description": "Practise on 7 calendar days in a row.",
+      "tier": "silver",
+      "criteria": {
+        "type": "streakDays",
+        "min": 7
+      }
+    },
+    {
+      "id": "streak-14",
+      "title": "Fortnight Focus",
+      "description": "Practise on 14 calendar days in a row.",
+      "tier": "gold",
+      "criteria": {
+        "type": "streakDays",
+        "min": 14
+      }
+    },
+    {
+      "id": "streak-30",
+      "title": "Habit Formed",
+      "description": "Practise on 30 calendar days in a row.",
+      "tier": "platinum",
+      "criteria": {
+        "type": "streakDays",
+        "min": 30
+      }
+    },
+    {
+      "id": "both-languages",
+      "title": "Bilingual",
+      "description": "Validate exercises in JavaScript and in TypeScript.",
+      "tier": "silver",
+      "criteria": {
+        "type": "bothLanguages"
+      }
+    },
+    {
+      "id": "stage-0-complete",
+      "title": "Stage 0 Complete",
+      "description": "Complete every lesson of Stage 0.",
+      "tier": "gold",
+      "criteria": {
+        "type": "stageComplete",
+        "stage": 0
+      }
+    },
+    {
+      "id": "stage-1-complete",
+      "title": "Stage 1 Complete",
+      "description": "Complete every lesson of Stage 1.",
+      "tier": "gold",
+      "criteria": {
+        "type": "stageComplete",
+        "stage": 1
+      }
+    },
+    {
+      "id": "stage-2-complete",
+      "title": "JavaScript Foundations Complete",
+      "description": "Complete every lesson of Stage 2.",
+      "tier": "gold",
+      "criteria": {
+        "type": "stageComplete",
+        "stage": 2
+      }
+    },
+    {
+      "id": "stage-3-complete",
+      "title": "TypeScript Foundations Complete",
+      "description": "Complete every lesson of Stage 3.",
+      "tier": "gold",
+      "criteria": {
+        "type": "stageComplete",
+        "stage": 3
+      }
+    },
+    {
+      "id": "secret-comeback",
+      "title": "Never Give Up",
+      "description": "A surprise for people who keep coming back after tough exercises.",
+      "tier": "gold",
+      "hidden": true,
+      "criteria": {
+        "type": "bounceBacks",
+        "min": 15
+      }
+    },
+    {
+      "id": "secret-flawless",
+      "title": "Flawless",
+      "description": "A surprise for people who ace quizzes.",
+      "tier": "platinum",
+      "hidden": true,
+      "criteria": {
+        "type": "quizPerfect",
+        "min": 15
+      }
+    },
+    {
+      "id": "secret-century",
+      "title": "Centurion",
+      "description": "A surprise for the very persistent.",
+      "tier": "platinum",
+      "hidden": true,
+      "criteria": {
+        "type": "validatedAttempts",
+        "min": 100
+      }
+    }
+  ]
+}

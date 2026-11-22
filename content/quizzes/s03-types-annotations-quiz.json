@@ -1,0 +1,88 @@
+{
+  "id": "s03-types-annotations-quiz",
+  "lessonId": "s03-types-annotations",
+  "title": "Check yourself: labels and basic types",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What type does TypeScript infer for `const n = 5;` and `let m = 5;`?",
+      "options": [
+        "Both are `number`.",
+        "`n` is the literal type `5`; `m` is `number`.",
+        "Both are the literal type `5`.",
+        "`n` is `number`; `m` is `5`."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A `const` can never be reassigned, so its exact value is its type (`5`). A `let` may change, so TypeScript widens it to `number`. You rarely need to write either by hand: this is inference doing its job.",
+      "optionNotes": {
+        "3": "Backwards: `const` can never change so TypeScript keeps the exact value as its type."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Where do annotations matter MOST?",
+      "options": [
+        "On every local variable, always.",
+        "On function parameters (and often return types), because TypeScript cannot guess what callers will pass.",
+        "Nowhere: inference does everything.",
+        "Only on `const` variables."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Inside a function body TypeScript infers well. Parameters are the boundary where information comes in, so they need labels. Labelled returns also catch mistakes inside the function."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "With `strict` on, what happens here?\n\n```ts\nconst hit = [\"a\", \"b\"].find((x) => x === \"z\");\nhit.toUpperCase();\n```",
+      "options": [
+        "Nothing, `find` always returns a string.",
+        "It returns `\"UNDEFINED\"` at runtime.",
+        "`hit` becomes `null` automatically.",
+        "Compiler error: `'hit' is possibly 'undefined'`, because `find` may match nothing."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "`find` returns `string | undefined`. Strict null checking forces you to handle \"nothing found\" before using the value, which prevents a whole family of runtime crashes."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which is a valid tuple type for an `[email, age]` pair?",
+      "options": [
+        "`string[]`",
+        "`Array<string, number>`",
+        "`[string, number]`",
+        "`(string | number)`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A tuple fixes the length and the type at each position. `string[]` is any number of strings; `[string, number]` is exactly one string then one number."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A function `function log(msg: string): void` is called. What does `void` mean?",
+      "options": [
+        "It returns `null`.",
+        "It returns an empty string.",
+        "It is not meant to return a useful value; callers should not use its result.",
+        "It can only be called once."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`void` is the \"nothing useful comes back\" return type. Lesson 3 compares it with `never`, `any` and `unknown`."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s03-utility-types-record",
+  "title": "Record: a complete lookup table",
+  "kind": "guided",
+  "lessonId": "s03-utility-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "`Record<K, V>` means \"an object with exactly the keys in K, each holding a V\". With a union of literals as K the compiler makes sure **no key is forgotten**.\n\n1. `labels` is missing the `\"skip\"` entry: the compiler says `Property 'skip' is missing in type ...`. Add it with the text `\"S\"`.\n2. Write `tally(results: Status[]): Record<Status, number>`: how many of each status, with `0` for statuses that did not occur.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Start from `{ pass: 0, fail: 0, skip: 0 }` and add one for each result.",
+    "`counts[r] += 1` works because `r` is a `Status`, a valid key.",
+    "Return `counts` at the end."
+  ],
+  "learnerFile": {
+    "ts": "tally.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

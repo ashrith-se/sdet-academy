@@ -1,0 +1,24 @@
+{
+  "id": "s03-special-types-boss",
+  "title": "Boss: a config reader you can trust",
+  "kind": "challenge",
+  "lessonId": "s03-special-types",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Config files come from outside, so trust nothing. Write `parseConfig(text: string)` that parses JSON text and returns `{ baseUrl: string; retries: number }`:\n\n- `baseUrl` is required and must be a non-empty string,\n- `retries` is optional: when missing it defaults to `1`; when present it must be a whole number `>= 0`,\n- anything else (invalid JSON, not an object, bad fields) **throws an `Error`**.\n\nUse `unknown` for the parsed data and **no `any`**. **Done:** all tests pass and zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Start with `const data: unknown = JSON.parse(text);` (invalid JSON already throws).",
+    "Prove `data` is a non-null object, then use `\"baseUrl\" in data` before reading `data.baseUrl`.",
+    "Check each field with `typeof` (and `Number.isInteger` for retries) before building the result."
+  ],
+  "learnerFile": {
+    "ts": "config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "s00-devtools-ide-ids",
+  "title": "Collect every id on a page",
+  "kind": "guided",
+  "lessonId": "s00-devtools-ide",
+  "languages": [
+    "js"
+  ],
+  "instructions": "In the **Elements** tab, `id` attributes are how you (and Playwright) tell elements apart. Export `extractIds(html)` returning the values of every `id` attribute in the HTML text, in order of appearance.\n\n- `<input id=\"email\">` gives `\"email\"`\n- either quote style works: `id='x'` or `id=\"x\"`\n- `data-id=\"no\"`, `for=\"email\"` and `grid=\"3\"` are **not** `id` attributes\n- duplicates are kept (a real page should not have them, but a checker must be able to report them)\n- no ids: `[]`.",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "hints": [
+    "A regular expression with the global flag and `String.prototype.matchAll` visits every match.",
+    "The attribute name must start after whitespace: `\\sid`, so `data-id` does not match.",
+    "Pattern: /\\sid\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')/gi — two capture groups, one per quote style.",
+    "return [...html.matchAll(re)].map((m) => m[1] ?? m[2]);"
+  ],
+  "learnerFile": {
+    "js": "ids.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

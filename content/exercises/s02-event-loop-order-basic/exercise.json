@@ -1,0 +1,25 @@
+{
+  "id": "s02-event-loop-order-basic",
+  "title": "Predict the order (warm-up)",
+  "kind": "guided",
+  "lessonId": "s02-event-loop",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The code below pushes strings onto `log`. Do NOT change the code. Fill in `prediction` with the exact final contents of `log` once everything has run.\n\nThink: sync first, then promise microtasks, then timers.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "List the synchronous `log.push` lines first, in order.",
+    "Then the promise `.then` callbacks, in the order they were registered.",
+    "Timers come last. Among timers, the smaller delay goes first.",
+    "Sync: \"start\", \"end\". Microtask: \"promise\". Timer: \"timeout\"."
+  ],
+  "learnerFile": {
+    "js": "order-basic.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

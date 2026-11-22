@@ -1,0 +1,25 @@
+{
+  "id": "s02-closures-hof-callbacks",
+  "title": "Loops become callbacks",
+  "kind": "guided",
+  "lessonId": "s02-closures-hof",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export three functions:\n\n- `repeat(n, callback)` calls `callback(i)` for `i = 0, 1, ..., n-1`. Returns nothing.\n- `passedNames(results)` returns the `name` of every result whose `status` is `\"pass\"`. Use `filter` and `map`.\n- `upperAll(words)` returns a new array with every word uppercased. Use `map`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`repeat`: a plain `for` loop that calls `callback(i)`.",
+    "`results.filter((r) => r.status === \"pass\")` keeps the passing results.",
+    "Chain `.map((r) => r.name)` to extract just the names.",
+    "`words.map((w) => w.toUpperCase())`"
+  ],
+  "learnerFile": {
+    "js": "callbacks.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

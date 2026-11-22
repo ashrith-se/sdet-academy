@@ -1,0 +1,90 @@
+{
+  "id": "s05-equivalence-boundaries-quiz",
+  "lessonId": "s05-equivalence-boundaries",
+  "title": "Check yourself: equivalence classes and boundaries",
+  "skills": [
+    "testing-test-design"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A coupon field accepts codes of exactly 8 letters. Which set contains one representative of each EQUIVALENCE CLASS (not boundaries)?",
+      "options": [
+        "\"ABCDEFGH\", \"ABCDEFGI\", \"ABCDEFGJ\"",
+        "\"ABCDEFGH\" (valid), \"ABC\" (too short), \"ABCDEFGHIJKL\" (too long), \"ABCD1234\" (right length, wrong characters)",
+        "\"ABCDEFG\", \"ABCDEFGH\", \"ABCDEFGHI\"",
+        "\"\", \"\", \"\""
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Each class is a group the rule treats alike: valid, too short, too long, and wrong characters. Pick one from each. Edge lengths (7, 8, 9) are a second step from boundary analysis.",
+      "optionNotes": {
+        "0": "Three values from the same class (valid codes) add no information.",
+        "2": "Those are boundary values (min-1, min, max+1 for length), useful, but they do not cover the wrong-characters class.",
+        "3": "Repeating the same input is not a set of representatives."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A form accepts an age from 18 to 65 inclusive. Which values do boundary value analysis recommend?",
+      "options": [
+        "20, 40, 60",
+        "18, 65",
+        "17, 18, 65, 66",
+        "0, 100"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Min-1, min, max, max+1 puts one value on each side of both edges. Off-by-one bugs (> vs >=) only show up there.",
+      "optionNotes": {
+        "0": "Middle values: they cannot tell >= from >.",
+        "1": "Good start but you miss the invalid side of each edge.",
+        "3": "Extreme values may be useful for other reasons, but they are not at the edges of the rule."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which statements about equivalence partitioning and boundary value analysis are true? (Select all that apply.)",
+      "options": [
+        "Invalid inputs also form equivalence classes and need a representative.",
+        "A bug such as `qty > 10` instead of `qty >= 10` will usually be missed by a test that only uses middle values like 5 and 20.",
+        "If you test every boundary you no longer need to test the middle of any class.",
+        "More inputs from the same class make a test set more thorough."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "EP and BVA complement each other: classes tell you which groups, boundaries tell you which values in the group are riskiest. Together they are small and strong.",
+      "optionNotes": {
+        "2": "Middle values can catch bugs boundaries miss, for example a whole band returning the wrong discount.",
+        "3": "Members of one class behave alike: extra ones only cost time."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A password must be 8 to 64 characters. A teammate's tests use lengths 1, 5, 10, 30, 100. Which is the best critique?",
+      "options": [
+        "Too many tests.",
+        "There is nothing on the edges (7, 8, 64, 65), so off-by-one defects in the length check would survive.",
+        "Length 100 is invalid so it should be removed.",
+        "Tests should only use valid passwords."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Lengths 7, 8, 64, 65 are the boundaries. Without them an implementation that checks `> 8` or `< 64` would pass every test the teammate wrote.",
+      "optionNotes": {
+        "0": "Five tests is not too many: the issue is where they sit.",
+        "2": "An invalid class needs a representative; it just should be chosen near the edge as well.",
+        "3": "Negative tests (invalid input is rejected) are a core part of the design."
+      }
+    }
+  ]
+}

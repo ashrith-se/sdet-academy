@@ -1,0 +1,25 @@
+{
+  "id": "s02-arrays-sorting",
+  "title": "Sort without surprises",
+  "kind": "guided",
+  "lessonId": "s02-arrays",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions:\n\n- `sortAscending(nums)` returns a NEW array of the numbers from smallest to largest. The input array must stay unchanged. (`[10, 9, 1]` becomes `[1, 9, 10]`, not `[1, 10, 9]`.)\n- `lastItem(list)` returns the last item, or `undefined` for an empty array.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`list.sort()` changes the original. Copy first with `[...nums]`.",
+    "The default sort compares as text. Give it `(a, b) => a - b`.",
+    "`return [...nums].sort((a, b) => a - b);`",
+    "For the last item: `list.at(-1)` works and is safe on empty arrays."
+  ],
+  "learnerFile": {
+    "js": "sorting.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

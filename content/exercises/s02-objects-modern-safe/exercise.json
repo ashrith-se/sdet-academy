@@ -1,0 +1,25 @@
+{
+  "id": "s02-objects-modern-safe",
+  "title": "Never crash on missing data",
+  "kind": "guided",
+  "lessonId": "s02-objects-modern",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export:\n\n- `cityOf(user)` returns `user.address.city`, or `\"unknown\"` when `user`, `address` or `city` is missing (including `user === null`).\n- `retriesOf(config)` returns `config.retries`, or `3` when it is missing. A configured `0` must be kept as `0`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`user?.address?.city` is safe at every step.",
+    "Add `?? \"unknown\"` at the end.",
+    "For retries, `||` would turn 0 into 3. Which operator only reacts to null/undefined?",
+    "`return config?.retries ?? 3;`"
+  ],
+  "learnerFile": {
+    "js": "safe.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

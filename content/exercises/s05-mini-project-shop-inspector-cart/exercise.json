@@ -1,0 +1,32 @@
+{
+  "id": "s05-mini-project-shop-inspector-cart",
+  "title": "Mission 3: Cart Inspector",
+  "kind": "guided",
+  "lessonId": "s05-mini-project-shop-inspector",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "Third gremlin: the cart counts wrong. Your robot has to log in, shop, and then do the sums itself.\n\nWrite `checkCart(baseUrl)`:\n1. log in and keep the `token`;\n2. add 2 x product `1` and 1 x product `5` (`POST /api/cart`, body `{ productId, qty }`, status `201`);\n3. compute what the cart SHOULD say: `count` = sum of quantities; `total` = sum of price x qty (read prices from `GET /api/products/:id`; round to 2 decimals with `Math.round(x * 100) / 100`);\n4. `GET /api/cart` with the token and compare `data.count` and `data.total` with YOUR numbers.\n\nReturn `{ name: 'cart', passed, details }`; never throw.\n\n**Done looks like:** passes on the healthy shop; **fails** under `cart-count-wrong`, on a wrong total, and when login is refused.",
+  "skills": [
+    "integrated-projects",
+    "testing-test-design",
+    "javascript",
+    "typescript"
+  ],
+  "hints": [
+    "Token first: `const login = await requestJson(baseUrl, '/api/login', { method: 'POST', body: {...} }); const token = login.data.token;`",
+    "Pass the token as the `token` option of `requestJson`; it becomes the `Authorization: Bearer ...` header for you.",
+    "The expected numbers must come from YOUR arithmetic, never from the cart answer, or the robot would agree with any bug.",
+    "Loop over `[{ productId: 1, qty: 2 }, { productId: 5, qty: 1 }]`: read the price, add to the cart, accumulate `expectedCount += qty` and `expectedTotal += price * qty`."
+  ],
+  "learnerFile": {
+    "js": "robot.js",
+    "ts": "robot.ts"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

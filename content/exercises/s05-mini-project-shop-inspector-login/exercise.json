@@ -1,0 +1,32 @@
+{
+  "id": "s05-mini-project-shop-inspector-login",
+  "title": "Mission 1: Login Inspector",
+  "kind": "guided",
+  "lessonId": "s05-mini-project-shop-inspector",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "Welcome, Inspector! The Shop has gremlins, and your first job is the front door.\n\nWrite `checkLogin(baseUrl)` in `robot` so that it answers ONE question: **is the door guarded properly?** That means two things, not one:\n1. the valid user (`user@example.test` / `Password123!`) is let in: status `200` and a string `token`;\n2. a **wrong password** is turned away: status `401`.\n\nReturn `{ name: 'login', passed, details }`. `details` is one sentence about what the robot saw (\"wrong password should be rejected with 401, got 200\"). If the shop cannot be reached at all, do not crash: return `passed: false`.\n\n**Done looks like:** passes on the healthy shop, **fails** when the gremlin `login-accepts-any-password` is switched on, and fails if the valid login is refused. The helper `requestJson` is already written: read how it works before you use it.",
+  "skills": [
+    "integrated-projects",
+    "testing-test-design",
+    "javascript",
+    "typescript"
+  ],
+  "hints": [
+    "Two requests, two expectations. Call `requestJson(baseUrl, '/api/login', { method: 'POST', body: { email, password } })`: it gives back `{ status, data }`.",
+    "First request uses GOOD_EMAIL and GOOD_PASSWORD: expect `status === 200` and `typeof data.token === 'string'`.",
+    "Second request uses the good email and a made-up password: expect `status === 401`. A robot that only checks the happy path cannot see the gremlin.",
+    "return { name, passed: false, details: `...` } the moment an expectation fails; at the end return passed: true."
+  ],
+  "learnerFile": {
+    "js": "robot.js",
+    "ts": "robot.ts"
+  },
+  "mutants": [
+    "login-accepts-any-password"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

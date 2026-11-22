@@ -1,0 +1,88 @@
+{
+  "id": "s03-ts-why-compiler-quiz",
+  "lessonId": "s03-ts-why-compiler",
+  "title": "Check yourself: why TypeScript?",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A teammate says \"TypeScript makes my code run faster.\" What is the most accurate response?",
+      "options": [
+        "Yes: the compiler uses the types to produce faster machine code.",
+        "Not really: types are checked before running and then erased; the benefit is catching mistakes early, not speed.",
+        "Yes, but only when strict mode is on.",
+        "Types are kept at runtime so Node can skip checks."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "TypeScript's types exist only while you write and compile. What runs is plain JavaScript, so the win is earlier feedback and better editor help.",
+      "optionNotes": {
+        "0": "Types are erased before running. They add no speed."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which statement about TypeScript and JavaScript is true?",
+      "options": [
+        "TypeScript is a different language; JavaScript code cannot be used in it.",
+        "Every valid JavaScript program is also valid TypeScript syntax; TypeScript adds a type layer on top.",
+        "TypeScript replaces the JavaScript engine in Node.",
+        "TypeScript code runs in browsers directly with no conversion."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "TypeScript is a superset of JavaScript syntax. Browsers and Node run JavaScript (Node 24 can also strip the type labels itself for simple files), so TypeScript is a layer on top, not a replacement."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A file has a type error but you run it anyway with a tool that only strips types. What happens?",
+      "options": [
+        "It refuses to start.",
+        "The type error becomes a runtime exception.",
+        "It may run fine (or hit the bug at runtime); stripping does not check types, only `tsc` reports type errors.",
+        "The compiler fixes it automatically."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Stripping and checking are separate jobs. That is why this academy runs `tsc --strict` for you AND runs the code: a program can behave correctly yet still be \"not validated\" because of a type error."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does `a.ts(2,33): error TS2345` tell you?",
+      "options": [
+        "The error is in line 33, column 2 of a.ts.",
+        "Error number 2345 happened at runtime.",
+        "Line 2, column 33 of a.ts has a type error with code TS2345 (which you can search for).",
+        "The file has 2345 errors."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The format is file(line,column): error TScode: message. Always read the line, column and message first."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which of these does TypeScript catch BEFORE running the code?",
+      "options": [
+        "Calling an API that is down.",
+        "Calling `totalPrice(\"5\", 3)` when the function wants two numbers.",
+        "A button that is hidden by CSS.",
+        "A slow database query."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Type checking sees only your code and its declared types. Network, UI and performance problems still need real tests: that is your job as an SDET."
+    }
+  ]
+}

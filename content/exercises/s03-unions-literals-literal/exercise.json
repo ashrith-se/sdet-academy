@@ -1,0 +1,24 @@
+{
+  "id": "s03-unions-literals-literal",
+  "title": "Literal types and the enum alternative",
+  "kind": "guided",
+  "lessonId": "s03-unions-literals",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A **literal type** is one exact value: `\"pass\"` is a type containing only the text `\"pass\"`. A union of literals is a tidy \"pick one of these\" list.\n\n1. `results` contains a typo that the compiler spotted (`Type '\"fial\"' is not assignable to type 'Outcome'`). Fix it.\n2. Write `countFails(results)`: how many entries are `\"fail\"`.\n3. Node's built-in TypeScript runner cannot execute `enum`, so use the modern alternative: an `as const` object. Add `as const` to `Role` so its values keep their exact text, then the line `export const first: \"admin\" | \"tester\" | \"guest\" = Role.Admin;` compiles. Write `canDelete(role: Role)` which is `true` only for `Role.Admin`.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "The valid outcomes are `\"pass\"` and `\"fail\"`; check the spelling.",
+    "`results.filter((r) => r === \"fail\").length`.",
+    "`as const` goes after the closing brace of the `Role` object. The `type Role = ...` line below it is a recipe that means \"any of the object's values\"."
+  ],
+  "learnerFile": {
+    "ts": "literals.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}
