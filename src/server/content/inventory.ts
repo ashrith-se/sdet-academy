@@ -22,7 +22,6 @@ export const Topic = z.object({
   practice: z.array(z.string()).min(1),
   skills: z.array(Id).min(1),
   sources: z.array(Source).min(1),
-  lessonIds: z.array(Id).optional(),
   deferredReason: z.string().optional(),
   note: z.string().optional(),
 });
@@ -40,7 +39,7 @@ export const InventorySkill = z.object({
 export type InventorySkill = z.infer<typeof InventorySkill>;
 
 const Stage = z.object({ stage: z.number().int(), title: z.string(), section: z.string(), phase: z.number().int(), source: z.string() });
-const Level = z.object({ level: z.number().int(), title: z.string(), outcome: z.string(), topics: z.array(Id) });
+const Level = z.object({ level: z.number().int(), title: z.string(), outcome: z.string(), topics: z.array(Id), excluded: z.string().optional() });
 export const Project = z.object({
   id: Id, n: z.number().int(), title: z.string(), phase: z.number().int(), depthTarget: z.enum(['hands-on', 'content', 'outline']),
   mbProject: z.number().int().nullable(), scope: z.string(), sources: z.array(Source).min(1), topics: z.array(Id), note: z.string().optional(),
@@ -58,6 +57,7 @@ const Assessments = z.object({
   learningModes: z.array(z.string()),
   defectCatalogue: z.array(z.string()),
   lessonTemplateSections: z.array(z.string()),
+  engagementFeatures: z.array(z.string()),
 });
 
 export interface Inventory {
@@ -87,7 +87,7 @@ export function loadInventory(contentDir: string): Inventory {
   };
 }
 
-export interface LessonRef { id: string; depth: 'hands-on' | 'content' | 'outline' }
+export interface LessonRef { id: string; depth: 'hands-on' | 'content' | 'outline'; topic?: string }
 
 /** Returns human-readable problems; an empty array means the baseline is internally consistent. */
 export function checkInventory(inv: Inventory, lessons: LessonRef[]): string[] {
@@ -108,13 +108,17 @@ export function checkInventory(inv: Inventory, lessons: LessonRef[]): string[] {
   }
   for (let n = 1; n <= 24; n++) {
     if (!inv.levels.some((l) => l.level === n)) problems.push(`original level ${n} missing from structure.json`);
-    if (!inv.topics.some((t) => t.legacyLevels.includes(n))) problems.push(`original level ${n} is not mapped by any topic`);
+    const lv = inv.levels.find((l) => l.level === n);
+    if (lv?.excluded !== undefined) {
+      if (lv.excluded.length < 20) problems.push(`level ${n} is excluded without a recorded reason`);
+      if (inv.topics.some((t) => t.legacyLevels.length === 1 && t.legacyLevels[0] === n)) problems.push(`level ${n} is excluded but a topic maps only to it`);
+    } else if (!inv.topics.some((t) => t.legacyLevels.includes(n))) problems.push(`original level ${n} is not mapped by any topic`);
   }
   for (const l of inv.levels) for (const id of l.topics) if (!topicIds.has(id)) problems.push(`level ${l.level} references unknown topic ${id}`);
 
   for (const t of inv.topics) {
     for (const s of t.skills) if (!skillIds.has(s)) problems.push(`topic ${t.id} references unknown skill ${s}`);
-    if (t.stage <= 5 && t.phase !== 2 && t.id !== 's12-bdd-cucumber') problems.push(`topic ${t.id}: stages 0-5 belong to phase 2`);
+    if (t.stage <= 5 && t.phase !== 2) problems.push(`topic ${t.id}: stages 0-5 belong to phase 2`);
     if (t.tracks === 'js' && t.stage !== 2) problems.push(`topic ${t.id}: js-only track outside stage 2`);
     if (t.tracks === 'ts' && t.stage !== 3) problems.push(`topic ${t.id}: ts-only track outside stage 3`);
     if (t.depthTarget !== 'hands-on' && !t.note && !t.deferredReason && !t.practice.length) problems.push(`topic ${t.id}: non-hands-on depth needs a reason`);
@@ -125,17 +129,11 @@ export function checkInventory(inv: Inventory, lessons: LessonRef[]): string[] {
     if (s.aliasOf) continue;
     if (!covered.has(s.id)) problems.push(`skill ${s.id} is not covered by any topic`);
   }
-  // Lessons must attach to exactly one topic and vice versa.
-  const lessonIds = new Set(lessons.map((l) => l.id));
-  const claimed = new Map<string, string>();
-  for (const t of inv.topics) {
-    for (const id of t.lessonIds ?? []) {
-      if (!lessonIds.has(id)) problems.push(`topic ${t.id} lists unknown lesson ${id}`);
-      if (claimed.has(id)) problems.push(`lesson ${id} claimed by both ${claimed.get(id)} and ${t.id}`);
-      claimed.set(id, t.id);
-    }
+  // Every lesson declares exactly one inventory topic.
+  for (const l of lessons) {
+    if (!l.topic) problems.push(`lesson ${l.id} has no topic`);
+    else if (!topicIds.has(l.topic)) problems.push(`lesson ${l.id} references unknown topic ${l.topic}`);
   }
-  for (const l of lessons) if (!claimed.has(l.id)) problems.push(`lesson ${l.id} is not attached to any inventory topic`);
 
   for (const p of inv.projects) for (const id of p.topics) if (!topicIds.has(id)) problems.push(`project ${p.id} references unknown topic ${id}`);
   if (inv.projects.length !== 10) problems.push(`expected 10 projects (EX §28), found ${inv.projects.length}`);
@@ -157,7 +155,8 @@ export function renderInventoryDoc(inv: Inventory, lessons: LessonRef[]): string
   out.push('# Master Curriculum Inventory', '');
   out.push('_Generated from `content/inventory/*.json` by `npm run curriculum:doc`. Do not edit by hand: edit the JSON and regenerate._', '');
   out.push('This is the curriculum baseline. Every topic required by the Master Brief (MB), the Expansion (EX) and the Execution Prompt (EP) is listed here with its build phase. A topic is only "done" when a lesson attached to it exists at the stated depth; the **Built** column reflects the real lessons in `content/curriculum.json`.', '');
-  const built = inv.topics.filter((t) => (t.lessonIds ?? []).length > 0).length;
+  const lessonsOf = (id: string) => lessons.filter((l) => l.topic === id);
+  const built = inv.topics.filter((t) => lessonsOf(t.id).length > 0).length;
   out.push(`**Totals:** ${inv.topics.length} topics, ${inv.skills.length} skills, ${inv.projects.length} projects. Topics with a built lesson: ${built}. Topics not yet built: ${inv.topics.length - built}.`, '');
 
   out.push('## Phase map', '', '| Phase | Name | Topics |', '|---|---|---|');
@@ -165,10 +164,10 @@ export function renderInventoryDoc(inv: Inventory, lessons: LessonRef[]): string
     const n = inv.topics.filter((t) => t.phase === p).length;
     out.push(`| ${p} | ${PHASE_NAMES[p]} | ${n || '(see other sections)'} |`);
   }
-  out.push('', '## Original Level 1-24 mapping (nothing dropped)', '', '| Level | Title | Practical outcome | Topics mapping to it |', '|---|---|---|---|');
+  out.push('', '## Original Level 1-24 mapping (nothing dropped silently)', '', '| Level | Title | Practical outcome | Topics mapping to it |', '|---|---|---|---|');
   for (const l of inv.levels) {
     const ids = inv.topics.filter((t) => t.legacyLevels.includes(l.level)).map((t) => t.id);
-    out.push(`| ${l.level} | ${l.title} | ${l.outcome} | ${ids.length} topics |`);
+    out.push(`| ${l.level} | ${l.title} | ${l.outcome} | ${l.excluded ? `EXCLUDED: ${l.excluded}` : `${ids.length} topics`} |`);
   }
 
   out.push('', '## Skills registry (EX §30.2 plus audit additions)', '', '| ID | # | Skill | Tracking | Covered by topics |', '|---|---|---|---|---|');
@@ -181,7 +180,7 @@ export function renderInventoryDoc(inv: Inventory, lessons: LessonRef[]): string
     const topics = inv.topics.filter((t) => t.stage === st.stage);
     out.push('', `## Stage ${st.stage}: ${st.title}`, '', `Section: \`${st.section}\` · Build phase: ${st.phase} · Source: ${st.source}`, '');
     for (const t of topics) {
-      const lesson = (t.lessonIds ?? []).map((id) => `${id} (${depthOf.get(id)})`).join(', ') || 'not built';
+      const lesson = lessonsOf(t.id).map((l) => `${l.id} (${depthOf.get(l.id)})`).join(', ') || 'not built';
       out.push(`### ${t.id}: ${t.title}`, '');
       out.push(`- Phase ${t.phase} · target depth: ${t.depthTarget} · tracks: ${t.tracks} · original levels: ${t.legacyLevels.join(', ')} · Built: ${lesson}`);
       out.push(`- Skills: ${t.skills.join(', ')} · Sources: ${t.sources.join(', ')}`);
@@ -201,6 +200,7 @@ export function renderInventoryDoc(inv: Inventory, lessons: LessonRef[]): string
   for (const g of a.graduationEvidence) out.push(`| ${g.id} | ${g.title} | ${g.phase} |`);
   out.push('', '## Interview readiness gates (EX §29)', '', a.readinessGates.map((g) => `- ${g.area}`).join('\n'));
   out.push('', '## Interview Centre scope', '', `Bands: ${a.interviewBands.map((b) => b.label).join('; ')}.`, '', 'Areas:', a.interviewAreas.map((x) => `- ${x}`).join('\n'), '', 'Required behaviour:', a.interviewFeatures.map((x) => `- ${x}`).join('\n'));
+  out.push('', '## Learning-experience requirements (user decision 2026-11-22)', '', a.engagementFeatures.map((x) => `- ${x}`).join('\n'));
   out.push('', '## Cross-cutting content requirements', '', `- Learning modes (MB §3.2): ${a.learningModes.join(', ')}`, `- Knowledge Library collections (MB §5.6): ${a.knowledgeLibrary.join(', ')}`, `- Authored defect catalogue (MB §6.8, no AI needed): ${a.defectCatalogue.join('; ')}`, `- Lesson template sections (EX §31): ${a.lessonTemplateSections.join('; ')}`, '');
   return out.join('\n');
 }

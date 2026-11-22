@@ -7,7 +7,7 @@ import { createRunner } from '../../src/server/execution/index.js';
 import { startPracticeApp } from '../../src/practice-app/index.js';
 
 // Real runs through the real runner against the real practice app. Slow by design.
-const contentDir = path.resolve('content');
+const contentDir = path.resolve(process.env.ACADEMY_CONTENT_DIR ?? 'content');
 const content = loadContent(contentDir); // throws on any broken reference
 let practice: Awaited<ReturnType<typeof startPracticeApp>>;
 let ws: string;

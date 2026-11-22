@@ -1,0 +1,1 @@
+{"id":"node-robot","title":"Node robot","kind":"challenge","lessonId":"x","languages":["js"],"instructions":"x","skills":[],"hints":[],"learnerFile":{"js":"robot.js"},"mutants":["login-accepts-any-password"],"timeoutMs":30000,"mode":"node"}

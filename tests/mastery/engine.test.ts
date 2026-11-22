@@ -16,7 +16,7 @@ const lesson = (id: string, sk: string[]): LessonMeta => ({
 const lessons = [lesson('l-loc', ['locators']), lesson('l-basics', ['testing-basics'])];
 const ex = (id: string, kind: ExerciseDef['kind'], sk: string[]): ExerciseDef => ({
   id, title: id, kind, lessonId: 'l-loc', languages: ['js', 'ts'], instructions: '', skills: sk,
-  hints: [], learnerFile: {}, mutants: [], timeoutMs: 1000,
+  hints: [], learnerFile: {}, mutants: [], timeoutMs: 1000, mode: 'playwright',
 });
 const exercises = [
   ex('g1', 'guided', ['locators']), ex('c1', 'challenge', ['locators']), ex('d1', 'debug', ['locators']),

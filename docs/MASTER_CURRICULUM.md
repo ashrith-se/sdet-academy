@@ -4,21 +4,21 @@ _Generated from `content/inventory/*.json` by `npm run curriculum:doc`. Do not e
 
 This is the curriculum baseline. Every topic required by the Master Brief (MB), the Expansion (EX) and the Execution Prompt (EP) is listed here with its build phase. A topic is only "done" when a lesson attached to it exists at the stated depth; the **Built** column reflects the real lessons in `content/curriculum.json`.
 
-**Totals:** 122 topics, 51 skills, 10 projects. Topics with a built lesson: 1. Topics not yet built: 121.
+**Totals:** 122 topics, 50 skills, 10 projects. Topics with a built lesson: 1. Topics not yet built: 121.
 
 ## Phase map
 
 | Phase | Name | Topics |
 |---|---|---|
-| 2 | Foundations | 46 |
-| 3 | Playwright Academy | 38 |
+| 2 | Foundations | 47 |
+| 3 | Playwright Academy | 37 |
 | 4 | Specialised labs | 25 |
 | 5 | Skill Mastery | (see other sections) |
 | 6 | Enterprise SDET and projects | 13 |
 | 7 | Interview Centre | (see other sections) |
 | 8 | Hardening | (see other sections) |
 
-## Original Level 1-24 mapping (nothing dropped)
+## Original Level 1-24 mapping (nothing dropped silently)
 
 | Level | Title | Practical outcome | Topics mapping to it |
 |---|---|---|---|
@@ -37,13 +37,13 @@ This is the curriculum baseline. Every topic required by the Master Brief (MB), 
 | 13 | API testing with Playwright | Create an API test suite and a UI/API end-to-end workflow. | 7 topics |
 | 14 | Debugging, reporting and test analysis | Diagnose a failing test using trace, screenshot, logs, and error details. | 6 topics |
 | 15 | Framework architecture and Page Object Model | Build a small reusable automation framework rather than a collection of unrelated test files. | 5 topics |
-| 16 | Test design and data-driven automation | Design a data-driven suite with reliable test isolation. | 7 topics |
+| 16 | Test design and data-driven automation | Design a data-driven suite with reliable test isolation. | 8 topics |
 | 17 | Database and test data concepts | Set up synthetic test data and validate a workflow through UI and a test database where appropriate. | 1 topics |
 | 18 | CI/CD and DevOps | Configure a sample pipeline to run Playwright tests and publish reports (no real organization pipeline). | 4 topics |
 | 19 | Advanced testing practices | Build a cross-browser and accessibility-aware test suite. | 10 topics |
 | 20 | Enterprise automation standards | Review an automation framework and propose measurable improvements. | 5 topics |
-| 21 | End-to-end projects | Complete projects with requirements, starter tasks, milestones, test cases, failure scenarios and an independent assessment. | 2 topics |
-| 22 | BDD and Cucumber | Implement a small BDD suite and explain the trade-offs. | 1 topics |
+| 21 | End-to-end projects | Complete projects with requirements, starter tasks, milestones, test cases, failure scenarios and an independent assessment. | 3 topics |
+| 22 | BDD and Cucumber | Implement a small BDD suite and explain the trade-offs. | EXCLUDED: Excluded by user decision on 2026-11-22: BDD and Cucumber are out of scope entirely (no content, no dependency). |
 | 23 | Playwright Library and standalone automation | Write a standalone automation script and compare it with a Playwright Test suite. | 2 topics |
 | 24 | Interview and job-readiness preparation | Complete timed coding, debugging, design, and verbal explanation assessments. | 1 topics |
 
@@ -55,12 +55,12 @@ This is the curriculum baseline. Every topic required by the Master Brief (MB), 
 | terminal-shell | S2 | Terminal and shell | shared | 3 |
 | nodejs | S3 | Node.js | shared | 4 |
 | npm | S4 | npm and package management | shared | 2 |
-| javascript | S5 | JavaScript | js | 13 |
-| typescript | S6 | TypeScript | ts | 9 |
+| javascript | S5 | JavaScript | js | 14 |
+| typescript | S6 | TypeScript | ts | 10 |
 | html-css-dom | S7 | HTML, CSS and DOM | shared | 7 |
 | web-http | S8 | Web and HTTP fundamentals | shared | 4 |
 | git | S9 | Git and source control | shared | 2 |
-| testing-test-design | S10 | Testing fundamentals and test design | shared | 6 |
+| testing-test-design | S10 | Testing fundamentals and test design | shared | 7 |
 | pw-setup | S11 | Playwright setup and fundamentals | per-language | 4 |
 | locators | S12 | Locators | per-language | 3 |
 | actions-assertions-sync | S13 | Actions, assertions and synchronisation | per-language | 5 |
@@ -94,10 +94,9 @@ This is the curriculum baseline. Every topic required by the Master Brief (MB), 
 | performance-awareness | S33 | Performance awareness | shared | 3 |
 | security-test-data | S34 | Security and test-data safety | shared | 8 |
 | risk-test-strategy | S35 | Risk analysis and test strategy | shared | 5 |
-| integrated-projects | S36 | Integrated projects | per-language | 2 |
+| integrated-projects | S36 | Integrated projects | per-language | 3 |
 | interview-communication | S37 | Interview readiness and technical communication | shared | 4 |
 | database-sql | X1 | Database and SQL for test data | per-language | 1 |
-| bdd-cucumber | X2 | BDD and Gherkin | per-language | 1 |
 | pw-library | X3 | Playwright Library and standalone automation | per-language | 2 |
 | enterprise-standards | X4 | Enterprise automation standards | shared | 1 |
 | test-data-management | X5 | Test data management and data-driven testing | per-language | 4 |
@@ -454,6 +453,13 @@ Section: `testing-foundations` · Build phase: 2 · Source: EX §9
 - Subtopics: Branch and merge; Merge conflicts and resolution; Safe commits: never commit credentials or generated artifacts
 - Practice and assessment: Resolve a conflict in a supplied file; spot secrets in a diff
 
+### s05-mini-project-shop-inspector: Mini-project: Shop Inspector, build a tiny test robot
+
+- Phase 2 · target depth: hands-on · tracks: both · original levels: 21, 16 · Built: not built
+- Skills: integrated-projects, testing-test-design, javascript, typescript · Sources: MB §0.3 item 12, MB §10 Milestone 7, EX §28
+- Subtopics: A small, playful end-to-end project using only Stage 0-5 skills: write a plain JS/TS script that logs in to the practice shop API, searches products and checks the cart; Design the checks with boundary and equivalence thinking from Stage 5; Use async/await, fetch, JSON and error handling from Stages 1-3; Hunt two planted bugs: the robot must pass on the healthy app and FAIL when a bug is switched on; Celebrate: earn the Test Robot badge, then see the same checks rebuilt with Playwright in Phase 3
+- Practice and assessment: Three short missions (login check, search check, cart check) plus a final independent mission; validated by running the robot against the real practice app and against its planted bugs; Satisfies MB Definition of Done item 12 (small end-to-end mini-project)
+
 
 ## Stage 6: Playwright fundamentals and setup
 
@@ -748,21 +754,12 @@ Section: `framework-engineering` · Build phase: 3 · Source: EX §16
 - Subtopics: Framework code review; Safe refactoring; Separate test intent from implementation; Explain design decisions and trade-offs in interviews
 - Practice and assessment: Review a flawed framework; written explanation rubric-assessed
 
-### s12-bdd-cucumber: BDD, Gherkin and Cucumber
+### s12-ecommerce-ui-project: E-commerce UI automation project (Playwright)
 
-- Phase 6 · target depth: content · tracks: both · original levels: 22 · Built: not built
-- Skills: bdd-cucumber · Sources: MB L22
-- Deferred: Requires a new dependency that needs user approval; ships content-depth until approved
-- Subtopics: BDD concepts; Gherkin: Feature, Scenario, Scenario Outline, Examples; Step definitions; Hooks, Background, tags; Data tables; TypeScript and Playwright integration; POM integration; Reporting and CI; When BDD helps and when it adds complexity
-- Practice and assessment: Gherkin writing and critique exercises. Hands-on Cucumber runs are deferred: needs an approved dependency (playwright-bdd or cucumber-js)
-
-### s12-mini-project-login-account: Mini-project: login-and-account (or e-commerce) workflow end to end
-
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 21 · Built: not built
-- Skills: integrated-projects, pom-framework · Sources: MB §0.3 item 12, MB §10 Milestone 7
-- Note: Proposed phase move (BUILD_PLAN had Phase 6). Awaiting user decision.
-- Subtopics: Requirements, milestones, starter tasks; Uses locators, assertions, fixtures, POM and data on the local practice app; Final independent assessment with mutants
-- Practice and assessment: MB Definition of Done item 12 and Milestone 7. PROPOSED to pull forward from Phase 6; needs user confirmation
+- Phase 6 · target depth: hands-on · tracks: both · original levels: 21 · Built: not built
+- Skills: integrated-projects, pom-framework · Sources: EX §28, MB L21
+- Subtopics: Registration, login, search, filters, product, cart, checkout, address, order confirmation and history; Rebuilds the Shop Inspector checks with Playwright, fixtures and page objects
+- Practice and assessment: Project 3: requirements, milestones, starter tests, failure scenarios and a final independent assessment
 
 
 ## Stage 13: Test data, environments and configuration
@@ -1157,6 +1154,19 @@ Required behaviour:
 - Performance tracking and new questions for weak areas
 - Timed mock interviews: coding, debugging, design, verbal
 - Honest readiness gaps; no job guarantee
+
+## Learning-experience requirements (user decision 2026-11-22)
+
+- Interactive lessons: short explanations, visual diagrams, relatable analogies, real-world scenarios
+- A small challenge after every concept, with instant feedback and an explanation of why
+- Progressive difficulty: quick win, guided, debug mission, independent challenge
+- Debugging missions and practical puzzles in every phase
+- Visible execution results for all code, with real pass/fail
+- Encouraging, specific feedback; mistakes framed as information, never as failure; real output is never hidden
+- Achievements earned only from real evidence (validated runs, hint-free challenges, debug missions solved, bounce-backs)
+- Streaks and skill milestones that reflect real practice days and real mastery states
+- Realistic projects that connect concepts (Shop Inspector in Phase 2, then larger projects)
+- Gamification never replaces technical depth: every activity teaches and validates a genuine skill
 
 ## Cross-cutting content requirements
 

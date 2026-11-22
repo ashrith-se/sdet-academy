@@ -18,7 +18,7 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | A6-A7 | Run real Playwright vs the local app; see real result and error output | Implemented and verified | runner tests + e2e; result from exit code |
 | A8-A9 | Guided exercise and independent challenge | Implemented and verified (1 lesson only) | content-integrity test runs solution/starter/mutants |
 | A10-A11 | Progress saved; survives refresh | Implemented and verified | e2e reload test; restart persistence covered by persistence tests |
-| A12 | Complete at least one end-to-end mini-project | Not implemented | topic `s12-mini-project-login-account`; **proposed for Phase 3** (BUILD_PLAN had Phase 6): needs your decision |
+| A12 | Complete at least one end-to-end mini-project | Not implemented (in progress) | **Decision 2026-11-22: Phase 2** topic `s05-mini-project-shop-inspector` (small, playful: write a test robot, hunt planted bugs). The larger Playwright e-commerce project stays in Phase 6 |
 
 ## B. Product principles and MVP features (MB §1.2, §2.1, §3, §5)
 | ID | Requirement | Status | Notes |
@@ -63,7 +63,8 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | D13 | Synthetic data only; no organization data | Implemented | practice app uses fake data |
 | D14 | Respect device security limits; no installs without approval | Implemented | pinned versions; Cucumber/axe/Allure deferred pending approval |
 | D15 | Disable Run and say why if execution is unavailable | Implemented but not verified | UI path exists; unavailable-runtime case not tested |
-| D16 | Execution: TS strictness shown separately (`tsc --noEmit --strict`) | Not implemented | planned in BUILD_PLAN; needed for the TS track in Phase 2 |
+| D16 | Execution: TS strictness shown separately (`tsc --noEmit --strict`) | Implemented and verified | runner returns `typeErrors`; node-mode test proves a type error stops an exercise being validated |
+| D18 | Fast Node run mode for fundamentals (instant feedback; same safety rules) | Implemented and verified | `tests/execution/node-mode.test.ts` 7 tests (pass, fail, load error, TS strict, hang timeout, mutants against the real practice app, cleanup) |
 | D17 | Practice app with mutants for behavioural validation | Implemented and verified | 5 mutants; content-integrity test |
 
 ## E. UX (MB §8)
@@ -95,7 +96,7 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 |---|---|---|---|
 | G1 | Six states; no mastery from views or one quiz | Implemented and verified | mastery engine tests |
 | G2 | JS and TS evidence kept separate | Implemented and verified (engine) | keyed by (skill, language) |
-| G3 | 37 listed skills + one per UI category | Content only | full registry (51 entries incl. 6 added by the audit: database-sql, bdd-cucumber, pw-library, enterprise-standards, test-data-management, visual-regression-i18n) now in `content/inventory/skills.json`; `content/skills.json` still has 11 and the engine reads that one. **Reconciling the two is a Phase 5 task** |
+| G3 | 37 listed skills + one per UI category | Implemented but not verified | the full registry (50 entries incl. 5 added by the audit: database-sql, pw-library, enterprise-standards, test-data-management, visual-regression-i18n) in `content/inventory/skills.json` now feeds the mastery engine (per-language skills expand to JS and TS entries; aliases get none). Old 11-skill file removed. Views/thresholds still Phase 5 |
 | G4 | Evidence stored per skill (attempts, challenge, debug, assessment, project, last practice, notes) | Implemented but not verified | partial in store; assessment/project evidence not yet produced |
 | G5 | Tracker views: readiness, JS vs TS, UI matrix, API/network, framework/debug/project, interview, revision, stale | Partial | basic page; full views Phase 5 |
 | G6 | Explain score calculation; no "objective competence" claim | Not implemented | Phase 5 |
@@ -111,14 +112,14 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | 2 | JavaScript (12 topics, async emphasis) | 2 | Not implemented |
 | 3 | TypeScript (9 topics, independent track) | 2 | Not implemented |
 | 4 | HTML/CSS/DOM/browser (7) | 2 | Not implemented |
-| 5 | Testing, test design, defects, Git (8) | 2 | Not implemented |
+| 5 | Testing, test design, defects, Git (8) + Shop Inspector mini-project | 2 | In progress (Phase 2) |
 | 6 | Playwright fundamentals/setup (4) | 3 | Not implemented |
 | 7 | Locators, actions, assertions, sync (7) | 3 | Partial: `locators-login` lesson built (hands-on) |
 | 8 | Interactive Elements Lab (12) | 4 | Not implemented |
 | 9 | Contexts, auth, state (5) | 3 | Not implemented |
 | 10 | Runner, config, execution (3) | 3 | Not implemented |
 | 11 | Fixtures (2) | 3 | Not implemented |
-| 12 | POM and framework (4 + BDD + mini-project) | 3 (BDD 6) | Not implemented; BDD deferred (needs approved dependency) |
+| 12 | POM and framework (4) + e-commerce UI project (Phase 6) | 3 (project 6) | Not implemented |
 | 13 | Test data, environments, database/SQL (4) | 3 | Not implemented |
 | 14 | Debugging, diagnostics, flaky (4) | 3 | Not implemented |
 | 15 | Reporting and metrics (2) | 3 | Not implemented |
@@ -155,7 +156,7 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | 19 | Stages 5, 9, 19, 20, 21, 22 | Not implemented. **Gap found by audit: visual regression, i18n, WebSockets, multi-user were unplanned** |
 | 20 | Stages 12, 15, 20, 23 | Not implemented |
 | 21 | Projects 3, 6, 7, 8, 9 (+ mini-project) | Not implemented |
-| 22 | Stage 12 (`s12-bdd-cucumber`) | Deferred: needs approved dependency; content depth until then |
+| 22 | none | **Excluded by user decision 2026-11-22** (BDD and Cucumber are out of scope entirely: no content, no dependency). Recorded in `structure.json` with reason |
 | 23 | Stage 17 | Not implemented |
 | 24 | Interview Centre, Stage 23 | Not implemented: Phase 7 |
 
@@ -194,12 +195,26 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 ## M. Audit findings (omissions found against BUILD_PLAN, now in the baseline)
 1. **MB Level 17 (database/SQL) had no phase.** Added `s13-database-sql` (Phase 3) using local `node:sqlite`; PostgreSQL/MySQL stay conceptual (no installs). New skill `database-sql`.
 2. **MB Level 19 sub-items unplanned:** visual regression, i18n/l10n, WebSockets, multi-user workflows, network resilience, response-time assertions. Added to Stages 19, 20, 21, 22.
-3. **MB Level 22 (BDD) had no stage.** Placed in Stage 12 (`s12-bdd-cucumber`), content depth, deferred pending an approved dependency.
+3. **MB Level 22 (BDD)** had no stage; the user then **excluded BDD/Cucumber entirely** (2026-11-22). Level 22 stays visible as EXCLUDED with the reason.
 4. **Stage 17 phase conflict** between BUILD_PLAN (Phase 3) and the old traceability (Phase 6): resolved to Phase 3.
 5. **Knowledge Library had no build phase.** Assigned (content from Phase 2, searchable UI Phase 7).
-6. **Definition-of-Done item 12 (mini-project)** was scheduled in Phase 6, the last content phase. Proposed Phase 3: awaiting your decision.
+6. **Definition-of-Done item 12 (mini-project)** was scheduled in Phase 6. User decision 2026-11-22: a small, enjoyable mini-project ships in Phase 2 (Shop Inspector).
 7. **Skills:** the EX list of 37 omitted database, BDD, Library, enterprise standards, data-driven testing and visual/i18n. Six skills added. Skill registry not yet wired to the mastery engine (Phase 5).
 8. **Terminal, npm and Git lessons cannot run a real shell** (safety rule). Planned as scenario and output-interpretation exercises; limitation to be stated in `KNOWN_LIMITATIONS.md`.
 9. **TS track needs `tsc --strict` output** (D16) before Phase 2 TS content can validate type errors.
 10. **Lesson-template conformance** is a convention only; a content lint test is planned at the start of Phase 2.
 11. **Section ids** in the inventory had drifted from the UI's; now aligned and test-guarded.
+
+## N. Learning-experience requirements (user decision 2026-11-22; most important product requirement)
+| ID | Requirement | Status | Notes |
+|---|---|---|---|
+| N1 | Interactive lessons: simple explanations, visual examples, analogies, real-world scenarios | In progress (Phase 2 content) | lesson template in `docs/CONTENT_GUIDE.md`; `diagram` blocks and callouts need UI support |
+| N2 | Small challenge after every concept, with instant feedback and explanation | In progress | inline `{{exercise}}` and `{{check}}` markers (UI), node-mode runner gives ~1 s feedback (verified) |
+| N3 | Progressive difficulty: quick win, guided, debug mission, boss challenge | In progress | encoded in lesson template and exercise kinds |
+| N4 | Debugging missions and practical puzzles | In progress | one debug mission per hands-on lesson |
+| N5 | Hands-on coding with visible execution results | Implemented and verified (runner + results panel) | per-test titles and teaching assertion messages shown |
+| N6 | Encouraging feedback; mistakes are information; real output never hidden | In progress | UI agent task: feedback layer over real RunResult |
+| N7 | Achievements from real evidence only | In progress | engagement engine (pure function over stored events) |
+| N8 | Streaks and skill milestones that reflect real practice and real mastery states | In progress | engagement engine + dashboard |
+| N9 | Realistic connecting projects | In progress | Phase 2 Shop Inspector; larger projects Phase 6 |
+| N10 | No compromise of depth for gamification | Ongoing review rule | every achievement maps to validated evidence; every activity validated by the runner or a scored quiz |

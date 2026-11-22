@@ -7,12 +7,22 @@
       "stage": 7,
       "legacyLevel": 6,
       "section": "playwright-academy",
-      "languages": ["js", "ts"],
+      "languages": [
+        "js",
+        "ts"
+      ],
       "prerequisites": [],
-      "skills": ["pw-locators-js", "pw-locators-ts"],
+      "skills": [
+        "locators"
+      ],
       "minutes": 40,
       "depth": "hands-on",
-      "exerciseIds": ["locators-login-guided", "locators-login-debug", "locators-login-challenge"]
+      "exerciseIds": [
+        "locators-login-guided",
+        "locators-login-debug",
+        "locators-login-challenge"
+      ],
+      "topic": "s07-locators-user-facing"
     }
   ]
 }

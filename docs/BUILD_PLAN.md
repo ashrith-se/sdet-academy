@@ -145,3 +145,11 @@ After a completeness audit against all three specs, the full curriculum is now d
 - **Phase 7** also owns the searchable Knowledge Library UI; content for it accrues from Phase 2.
 - **Phase 2 start tasks:** add `tsc --strict` output to the runner for the TS track; add a lesson-template conformance test.
 Rule: add a topic to the inventory before writing any lesson for it. A lesson must attach to exactly one inventory topic (enforced by `tests/content/inventory.test.ts`).
+
+## Amendment 2 (2026-11-22): user decisions, learning experience, Phase 2 start
+- **BDD and Cucumber are excluded entirely** (MB Level 22): no content, no dependency. Recorded as an excluded level, not silently dropped.
+- **Mini-project moved to Phase 2** as "Shop Inspector": a small, playful end-to-end project using only Stage 0-5 skills (plain JS/TS test robot against the practice-shop API, two planted bugs to catch). The Playwright e-commerce project stays in Phase 6.
+- **Level 13 (API testing, Stage 18) and Level 17 (databases/SQL, Stage 13), plus Level 23 (Playwright Library, Stage 17), are all in the baseline** (Phases 4, 3 and 3).
+- **Learning experience is the top product requirement**: interactive, playful, visual, instant feedback, achievements/streaks/milestones from real evidence, debug missions, no loss of technical depth. See `docs/CONTENT_GUIDE.md` and `docs/REQUIREMENTS_TRACEABILITY.md` section N.
+- **Platform work done at Phase 2 start (lead):** fast Node run mode (about 1 s feedback; 7 real-run tests), quiz engine and API, skill registry reconciled with mastery (50 skills, JS/TS expanded), lessons declare their inventory `topic`, curriculum fragments (`content/curriculum.d/`), per-author work areas and `scripts/content-tool.ts`.
+- **Phase 2 fan-out:** 1 engagement/UI agent (quiz UI, inline markers, feedback layer, achievements, streaks, milestones) and 4 content authors (Stages 0+1, Stage 2, Stage 3, Stage 4+5 incl. mini-project). The lead reviews and verifies all of it; reports are not trusted.

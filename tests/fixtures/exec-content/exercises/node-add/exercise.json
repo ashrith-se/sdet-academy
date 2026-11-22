@@ -1,0 +1,1 @@
+{"id":"node-add","title":"Node add","kind":"guided","lessonId":"x","languages":["js","ts"],"instructions":"x","skills":[],"hints":[],"learnerFile":{"js":"add.js","ts":"add.ts"},"mutants":[],"timeoutMs":20000,"mode":"node"}

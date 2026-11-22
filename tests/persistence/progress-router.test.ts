@@ -18,7 +18,7 @@ const lessons: LessonMeta[] = [
   { id: 'l1', title: 'L1', stage: 0, section: 's', languages: ['js', 'ts'], prerequisites: [], skills: ['loc'], minutes: 5, depth: 'hands-on', exerciseIds: ['c1'] },
 ];
 const exercises: ExerciseDef[] = [
-  { id: 'c1', title: 'C1', kind: 'challenge', lessonId: 'l1', languages: ['js', 'ts'], instructions: '', skills: ['loc'], hints: [], learnerFile: {}, mutants: [], timeoutMs: 1000 },
+  { id: 'c1', title: 'C1', kind: 'challenge', lessonId: 'l1', languages: ['js', 'ts'], instructions: '', skills: ['loc'], hints: [], learnerFile: {}, mutants: [], timeoutMs: 1000, mode: 'playwright' },
 ];
 
 beforeEach(async () => {

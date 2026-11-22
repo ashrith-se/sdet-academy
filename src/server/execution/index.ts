@@ -272,7 +272,7 @@ export function createRunner(opts: { contentDir: string; workspaceRoot: string; 
       throw new ExecError('invalid', 'Exercise has no learner file for this language');
     }
     let validateSrc: { name: string; content: string } | undefined;
-    const vname = `validate.spec.${req.language}`;
+    const vname = def.mode === 'node' ? `validate.node.${req.language}` : `validate.spec.${req.language}`;
     try {
       validateSrc = { name: vname, content: await readFile(path.join(dir, vname), 'utf8') };
     } catch {
@@ -304,6 +304,61 @@ export default defineConfig({
   },
 });
 `;
+  }
+
+  // Fast path for fundamentals: runs the hidden node:test file (which imports the learner module) in a plain Node
+  // process. Same safety rules as the Playwright path: shell:false, sanitised env, timeout, output cap, throwaway workspace.
+  const HARNESS = `import { run } from 'node:test';
+import { writeFileSync } from 'node:fs';
+const tests = [];
+const ms = (d) => Math.round(d?.details?.duration_ms ?? 0);
+const stream = run({ files: [process.argv[2]], concurrency: false });
+stream.on('test:pass', (d) => { if (d.details?.type !== 'suite') tests.push({ title: d.name, status: 'passed', durationMs: ms(d) }); });
+stream.on('test:fail', (d) => {
+  if (d.details?.type === 'suite') return;
+  const e = d.details?.error;
+  const msg = String(e?.cause?.message ?? e?.message ?? e);
+  tests.push({ title: d.name, status: 'failed', durationMs: ms(d), error: msg.slice(0, 4000) });
+});
+stream.on('test:stdout', (d) => process.stdout.write(d.message));
+stream.on('test:stderr', (d) => process.stderr.write(d.message));
+for await (const _ of stream) { /* drain */ }
+writeFileSync('node-results.json', JSON.stringify(tests));
+process.exit(tests.length > 0 && tests.every((t) => t.status === 'passed') ? 0 : 1);
+`;
+  // Adds the planted-bug header to fetch() when a mutant is active, so a plain Node "test robot" can be validated against the bugs.
+  const PRELOAD = `const orig = globalThis.fetch;
+globalThis.fetch = (input, init = {}) => {
+  const m = process.env.MUTANT_ID;
+  if (!m) return orig(input, init);
+  const h = new Headers(init.headers ?? (typeof Request !== 'undefined' && input instanceof Request ? input.headers : undefined));
+  h.set('x-mutant', m);
+  return orig(input, { ...init, headers: h });
+};
+`;
+
+  async function nodePhase(ws: string, env: NodeJS.ProcessEnv, validateName: string, timeoutMs: number, mutant?: string): Promise<Phase> {
+    await rm(path.join(ws, 'node-results.json'), { force: true });
+    const nenv: NodeJS.ProcessEnv = { ...env, PRACTICE_URL: opts.practiceBaseUrl, NODE_OPTIONS: '--import=./academy-preload.mjs' };
+    if (mutant) nenv.MUTANT_ID = mutant;
+    const r = await runProcess(['academy-harness.mjs', validateName], ws, nenv, timeoutMs);
+    const phase: Phase = { status: 'error', exitCode: r.exitCode, stdout: r.stdout, stderr: r.stderr, truncated: r.truncated, tests: [], reportErrors: [] };
+    if (r.spawnError) {
+      phase.stderr += `\n${r.spawnError}`;
+      return phase;
+    }
+    try {
+      phase.tests = JSON.parse(await readFile(path.join(ws, 'node-results.json'), 'utf8')) as Test[];
+    } catch {
+      /* no results file: the process crashed before finishing */
+    }
+    if (r.timedOut) {
+      phase.status = 'timeout';
+      phase.exitCode = null;
+    } else if (r.exitCode === 0 && phase.tests.length > 0) phase.status = 'passed';
+    else if (phase.tests.some((t) => t.status === 'failed')) phase.status = 'failed';
+    else phase.status = 'error';
+    return phase;
   }
 
   async function playwrightPhase(ws: string, env: NodeJS.ProcessEnv, file: string, timeoutMs: number, mutant?: string): Promise<Phase> {
@@ -380,6 +435,38 @@ export default defineConfig({
       await writeFile(path.join(ws, learnerFile), req.code);
       const env = sanitisedEnv(ws);
       const timeoutMs = def.timeoutMs > 0 ? def.timeoutMs : 60000;
+
+      if (def.mode === 'node') {
+        if (!validateSrc) throw new ExecError('invalid', 'Exercise is misconfigured: node exercise has no validate.node file');
+        await writeFile(path.join(ws, validateSrc.name), validateSrc.content);
+        await writeFile(path.join(ws, 'academy-harness.mjs'), HARNESS);
+        await writeFile(path.join(ws, 'academy-preload.mjs'), PRELOAD);
+        const nodeTypeErrors = req.language === 'ts' ? await typeCheck(ws, env, learnerFile) : [];
+        const nodeMain = await nodePhase(ws, env, validateSrc.name, timeoutMs);
+        const nodeMutants: RunResult['mutantsCaught'] = [];
+        for (const m of def.mutants) {
+          if (nodeMain.status !== 'passed') {
+            nodeMutants.push({ mutant: m, caught: false });
+            continue;
+          }
+          const mp = await nodePhase(ws, env, validateSrc.name, timeoutMs, m);
+          nodeMutants.push({ mutant: m, caught: mp.status === 'failed' });
+        }
+        const nodeWs = ws;
+        return {
+          runId,
+          status: nodeMain.status,
+          exitCode: nodeMain.exitCode,
+          durationMs: Date.now() - started,
+          tests: nodeMain.tests,
+          stdout: nodeMain.stdout,
+          stderr: nodeMain.stderr,
+          truncated: nodeMain.truncated,
+          typeErrors: nodeTypeErrors.map((l) => l.split(nodeWs).join('<workspace>')),
+          mutantsCaught: nodeMutants,
+          validated: nodeMain.status === 'passed' && nodeTypeErrors.length === 0 && nodeMutants.every((m) => m.caught),
+        };
+      }
 
       const learnerIsSpec = /\.(spec|test)\.[cm]?[jt]s$/.test(learnerFile);
       // If the learner file is a plain module, the hidden spec is the test entry point.

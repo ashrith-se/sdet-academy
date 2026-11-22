@@ -7,6 +7,7 @@ import { loadContent } from './content/loader.js';
 import { createRunner, ExecError } from './execution/index.js';
 import { openStore } from './persistence/index.js';
 import { progressRouter } from './routes/progress.js';
+import { quizRouter } from './routes/quizzes.js';
 import { startPracticeApp } from '../practice-app/index.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -78,6 +79,7 @@ export async function startServer(opts: StartOptions = {}) {
       res.status(500).json({ error: 'internal error' });
     }
   });
+  app.use('/api', quizRouter({ store, getQuiz: (id) => content.quiz(id), getPublic: (id) => content.quizPublic(id) }));
   app.use(
     '/api',
     progressRouter({

@@ -1,41 +1,296 @@
 {
-  "projectRequirements": ["requirements", "synthetic data", "local app/API", "starter tests", "acceptance criteria", "guided milestones", "independent challenges", "automated validation", "final independent assessment", "failure scenarios", "review checklist"],
+  "projectRequirements": [
+    "requirements",
+    "synthetic data",
+    "local app/API",
+    "starter tests",
+    "acceptance criteria",
+    "guided milestones",
+    "independent challenges",
+    "automated validation",
+    "final independent assessment",
+    "failure scenarios",
+    "review checklist"
+  ],
   "graduationEvidence": [
-    {"id": "g01", "title": "JavaScript fundamentals assessment", "phase": 2, "source": "MB §9.1", "topics": ["s02-js-assessment"]},
-    {"id": "g02", "title": "TypeScript fundamentals assessment", "phase": 2, "source": "MB §9.1", "topics": ["s03-ts-assessment"]},
-    {"id": "g03", "title": "Playwright locator and interaction exercises", "phase": 3, "source": "MB §9.1", "topics": ["s07-locators-dynamic-strictness", "s07-actions-advanced"]},
-    {"id": "g04", "title": "Assertions and synchronisation exercises", "phase": 3, "source": "MB §9.1", "topics": ["s07-assertions", "s07-sync-autowaiting"]},
-    {"id": "g05", "title": "Authentication and network exercises", "phase": 4, "source": "MB §9.1", "topics": ["s09-auth-roles-sessions", "s19-mock-scenarios"]},
-    {"id": "g06", "title": "API test suite", "phase": 4, "source": "MB §9.1", "topics": ["s18-api-assertions-validation"]},
-    {"id": "g07", "title": "Framework build using POM and fixtures", "phase": 3, "source": "MB §9.1", "topics": ["s12-framework-structure", "s11-fixtures-practical"]},
-    {"id": "g08", "title": "Debugging of broken tests", "phase": 3, "source": "MB §9.1", "topics": ["s14-flaky-diagnosis"]},
-    {"id": "g09", "title": "Parallel execution and CI/CD exercise", "phase": 6, "source": "MB §9.1", "topics": ["s10-parallel-retries-timeouts", "s16-github-actions-pipeline"]},
-    {"id": "g10", "title": "At least three mock interviews", "phase": 7, "source": "MB §9.1", "topics": []},
-    {"id": "g11", "title": "Capstone project", "phase": 6, "source": "MB §9.1", "topics": ["s20-test-strategy"]},
-    {"id": "g12", "title": "Explain design choices without relying on AI", "phase": 7, "source": "MB §9.1", "topics": ["s12-framework-review"]}
+    {
+      "id": "g01",
+      "title": "JavaScript fundamentals assessment",
+      "phase": 2,
+      "source": "MB §9.1",
+      "topics": [
+        "s02-js-assessment"
+      ]
+    },
+    {
+      "id": "g02",
+      "title": "TypeScript fundamentals assessment",
+      "phase": 2,
+      "source": "MB §9.1",
+      "topics": [
+        "s03-ts-assessment"
+      ]
+    },
+    {
+      "id": "g03",
+      "title": "Playwright locator and interaction exercises",
+      "phase": 3,
+      "source": "MB §9.1",
+      "topics": [
+        "s07-locators-dynamic-strictness",
+        "s07-actions-advanced"
+      ]
+    },
+    {
+      "id": "g04",
+      "title": "Assertions and synchronisation exercises",
+      "phase": 3,
+      "source": "MB §9.1",
+      "topics": [
+        "s07-assertions",
+        "s07-sync-autowaiting"
+      ]
+    },
+    {
+      "id": "g05",
+      "title": "Authentication and network exercises",
+      "phase": 4,
+      "source": "MB §9.1",
+      "topics": [
+        "s09-auth-roles-sessions",
+        "s19-mock-scenarios"
+      ]
+    },
+    {
+      "id": "g06",
+      "title": "API test suite",
+      "phase": 4,
+      "source": "MB §9.1",
+      "topics": [
+        "s18-api-assertions-validation"
+      ]
+    },
+    {
+      "id": "g07",
+      "title": "Framework build using POM and fixtures",
+      "phase": 3,
+      "source": "MB §9.1",
+      "topics": [
+        "s12-framework-structure",
+        "s11-fixtures-practical"
+      ]
+    },
+    {
+      "id": "g08",
+      "title": "Debugging of broken tests",
+      "phase": 3,
+      "source": "MB §9.1",
+      "topics": [
+        "s14-flaky-diagnosis"
+      ]
+    },
+    {
+      "id": "g09",
+      "title": "Parallel execution and CI/CD exercise",
+      "phase": 6,
+      "source": "MB §9.1",
+      "topics": [
+        "s10-parallel-retries-timeouts",
+        "s16-github-actions-pipeline"
+      ]
+    },
+    {
+      "id": "g10",
+      "title": "At least three mock interviews",
+      "phase": 7,
+      "source": "MB §9.1",
+      "topics": []
+    },
+    {
+      "id": "g11",
+      "title": "Capstone project",
+      "phase": 6,
+      "source": "MB §9.1",
+      "topics": [
+        "s20-test-strategy"
+      ]
+    },
+    {
+      "id": "g12",
+      "title": "Explain design choices without relying on AI",
+      "phase": 7,
+      "source": "MB §9.1",
+      "topics": [
+        "s12-framework-review"
+      ]
+    }
   ],
   "readinessGates": [
-    {"id": "r01", "area": "JavaScript", "source": "EX §29"}, {"id": "r02", "area": "TypeScript", "source": "EX §29"},
-    {"id": "r03", "area": "Node.js and npm", "source": "EX §29"}, {"id": "r04", "area": "Test design", "source": "EX §29"},
-    {"id": "r05", "area": "Playwright UI", "source": "EX §29"}, {"id": "r06", "area": "Interactive elements", "source": "EX §29"},
-    {"id": "r07", "area": "API testing", "source": "EX §29"}, {"id": "r08", "area": "Network mocking", "source": "EX §29"},
-    {"id": "r09", "area": "Framework", "source": "EX §29"}, {"id": "r10", "area": "Debugging", "source": "EX §29"},
-    {"id": "r11", "area": "CI/CD", "source": "EX §29"}, {"id": "r12", "area": "Integrated project", "source": "EX §29"},
-    {"id": "r13", "area": "Explaining trade-offs without copied answers", "source": "EX §29"}
+    {
+      "id": "r01",
+      "area": "JavaScript",
+      "source": "EX §29"
+    },
+    {
+      "id": "r02",
+      "area": "TypeScript",
+      "source": "EX §29"
+    },
+    {
+      "id": "r03",
+      "area": "Node.js and npm",
+      "source": "EX §29"
+    },
+    {
+      "id": "r04",
+      "area": "Test design",
+      "source": "EX §29"
+    },
+    {
+      "id": "r05",
+      "area": "Playwright UI",
+      "source": "EX §29"
+    },
+    {
+      "id": "r06",
+      "area": "Interactive elements",
+      "source": "EX §29"
+    },
+    {
+      "id": "r07",
+      "area": "API testing",
+      "source": "EX §29"
+    },
+    {
+      "id": "r08",
+      "area": "Network mocking",
+      "source": "EX §29"
+    },
+    {
+      "id": "r09",
+      "area": "Framework",
+      "source": "EX §29"
+    },
+    {
+      "id": "r10",
+      "area": "Debugging",
+      "source": "EX §29"
+    },
+    {
+      "id": "r11",
+      "area": "CI/CD",
+      "source": "EX §29"
+    },
+    {
+      "id": "r12",
+      "area": "Integrated project",
+      "source": "EX §29"
+    },
+    {
+      "id": "r13",
+      "area": "Explaining trade-offs without copied answers",
+      "source": "EX §29"
+    }
   ],
   "interviewBands": [
-    {"id": "junior", "label": "Junior (0-2 years)"}, {"id": "intermediate", "label": "Intermediate (2-5 years)"},
-    {"id": "senior", "label": "Senior (5-8 years)"}, {"id": "lead", "label": "Lead (8+ years)"}
+    {
+      "id": "junior",
+      "label": "Junior (0-2 years)"
+    },
+    {
+      "id": "intermediate",
+      "label": "Intermediate (2-5 years)"
+    },
+    {
+      "id": "senior",
+      "label": "Senior (5-8 years)"
+    },
+    {
+      "id": "lead",
+      "label": "Lead (8+ years)"
+    }
   ],
   "interviewAreas": [
-    "Computer/terminal basics", "Node.js and npm", "JavaScript and async programming", "TypeScript", "HTML/CSS/DOM/browser",
-    "HTTP and testing fundamentals", "Git", "Playwright setup, locators, actions, assertions and UI elements", "API testing and authentication",
-    "Network mocking", "Fixtures, POM and framework design", "Debugging and flaky tests", "CI/CD and YAML", "Real SDET scenarios and coding rounds",
+    "Computer/terminal basics",
+    "Node.js and npm",
+    "JavaScript and async programming",
+    "TypeScript",
+    "HTML/CSS/DOM/browser",
+    "HTTP and testing fundamentals",
+    "Git",
+    "Playwright setup, locators, actions, assertions and UI elements",
+    "API testing and authentication",
+    "Network mocking",
+    "Fixtures, POM and framework design",
+    "Debugging and flaky tests",
+    "CI/CD and YAML",
+    "Real SDET scenarios and coding rounds",
     "Framework architecture and communication"
   ],
-  "interviewFeatures": ["Competency being assessed shown per question", "Attempt before revealing a suggested answer", "Coding and reasoning tasks reusing the runner", "Why common wrong approaches fail", "Performance tracking and new questions for weak areas", "Timed mock interviews: coding, debugging, design, verbal", "Honest readiness gaps; no job guarantee"],
-  "knowledgeLibrary": ["Quick references", "Locator guide", "Assertion guide", "CLI cheat sheet", "Common errors", "Framework patterns", "Interview notes"],
-  "learningModes": ["Learn", "Practice", "Challenge", "Debug", "Project", "Interview"],
-  "defectCatalogue": ["Missing await", "Incorrect locator", "Weak assertion", "Fixed sleep", "Wrong timeout", "Incorrect fixture scope", "Shared data causing parallel failures", "Wrong API endpoint or payload"],
-  "lessonTemplateSections": ["Why it matters and real SDET use case", "Prerequisites and links", "Plain-language explanation with acronyms defined", "Local demonstration", "Code walkthrough", "JavaScript example", "TypeScript example", "Guided practice", "Real execution", "Expected result and assertion", "Failure lab", "Debugging task", "Independent challenge", "Knowledge check", "Interview connection", "Mastery evidence"]
+  "interviewFeatures": [
+    "Competency being assessed shown per question",
+    "Attempt before revealing a suggested answer",
+    "Coding and reasoning tasks reusing the runner",
+    "Why common wrong approaches fail",
+    "Performance tracking and new questions for weak areas",
+    "Timed mock interviews: coding, debugging, design, verbal",
+    "Honest readiness gaps; no job guarantee"
+  ],
+  "knowledgeLibrary": [
+    "Quick references",
+    "Locator guide",
+    "Assertion guide",
+    "CLI cheat sheet",
+    "Common errors",
+    "Framework patterns",
+    "Interview notes"
+  ],
+  "learningModes": [
+    "Learn",
+    "Practice",
+    "Challenge",
+    "Debug",
+    "Project",
+    "Interview"
+  ],
+  "defectCatalogue": [
+    "Missing await",
+    "Incorrect locator",
+    "Weak assertion",
+    "Fixed sleep",
+    "Wrong timeout",
+    "Incorrect fixture scope",
+    "Shared data causing parallel failures",
+    "Wrong API endpoint or payload"
+  ],
+  "lessonTemplateSections": [
+    "Why it matters and real SDET use case",
+    "Prerequisites and links",
+    "Plain-language explanation with acronyms defined",
+    "Local demonstration",
+    "Code walkthrough",
+    "JavaScript example",
+    "TypeScript example",
+    "Guided practice",
+    "Real execution",
+    "Expected result and assertion",
+    "Failure lab",
+    "Debugging task",
+    "Independent challenge",
+    "Knowledge check",
+    "Interview connection",
+    "Mastery evidence"
+  ],
+  "engagementFeatures": [
+    "Interactive lessons: short explanations, visual diagrams, relatable analogies, real-world scenarios",
+    "A small challenge after every concept, with instant feedback and an explanation of why",
+    "Progressive difficulty: quick win, guided, debug mission, independent challenge",
+    "Debugging missions and practical puzzles in every phase",
+    "Visible execution results for all code, with real pass/fail",
+    "Encouraging, specific feedback; mistakes framed as information, never as failure; real output is never hidden",
+    "Achievements earned only from real evidence (validated runs, hint-free challenges, debug missions solved, bounce-backs)",
+    "Streaks and skill milestones that reflect real practice days and real mastery states",
+    "Realistic projects that connect concepts (Shop Inspector in Phase 2, then larger projects)",
+    "Gamification never replaces technical depth: every activity teaches and validates a genuine skill"
+  ]
 }

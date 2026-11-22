@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { Curriculum } from '../src/shared/schemas.js';
+import { loadContent } from '../src/server/content/loader.js';
 import { loadInventory, renderInventoryDoc, checkInventory } from '../src/server/content/inventory.js';
 
 const contentDir = path.resolve('content');
-const curriculum = Curriculum.parse(JSON.parse(fs.readFileSync(path.join(contentDir, 'curriculum.json'), 'utf8')));
+const curriculum = loadContent(contentDir).curriculum;
 const inv = loadInventory(contentDir);
 const problems = checkInventory(inv, curriculum.lessons);
 if (problems.length) {

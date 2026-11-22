@@ -1,0 +1,1 @@
+{"id":"node-hang","title":"Node hang","kind":"guided","lessonId":"x","languages":["js"],"instructions":"x","skills":[],"hints":[],"learnerFile":{"js":"loop.js"},"mutants":[],"timeoutMs":3000,"mode":"node"}

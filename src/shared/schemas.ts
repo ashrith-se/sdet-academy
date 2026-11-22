@@ -19,6 +19,7 @@ export const LessonMeta = z.object({
   title: z.string(),
   stage: z.number().int().min(0).max(23), // Expansion stage
   legacyLevel: z.number().int().min(1).max(24).optional(), // original brief level mapping
+  topic: z.string().optional(), // inventory topic id (content/inventory); enforced by tests/content/inventory.test.ts
   section: z.string(), // nav section id, e.g. "playwright-academy"
   languages: z.array(Language).min(1), // which tracks the lesson supports
   prerequisites: z.array(z.string()),
@@ -53,10 +54,45 @@ export const ExerciseDef = z.object({
   learnerFile: z.object({ js: z.string().optional(), ts: z.string().optional() }), // fixed file name in workspace, e.g. "login.spec.js"
   mutants: z.array(z.string()).default([]), // practice-app defect ids that the learner's test must FAIL against
   timeoutMs: z.number().int().default(60000),
+  // 'playwright' = real browser run (about 20 s cold start). 'node' = plain Node run of the learner module plus a hidden node:test file
+  // (validate.node.js|ts): used for fundamentals where instant feedback matters. Both are real process runs; exit code decides.
+  mode: z.enum(['playwright', 'node']).default('playwright'),
 });
 export type ExerciseDef = z.infer<typeof ExerciseDef>;
 // Files on disk per exercise: exercise.json, starter.js|ts, solution.js|ts (never sent to client until reveal),
 // validate.spec.js|ts (hidden, optional).
+
+/* ---------- Quizzes (content/quizzes/<id>.json) ---------- */
+export const QuizQuestion = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  type: z.enum(['single', 'multi']),
+  prompt: z.string(), // markdown; may contain a code fence for predict-the-output questions
+  options: z.array(z.string()).min(2).max(8),
+  answer: z.array(z.number().int().min(0)).min(1), // indexes into options
+  explanation: z.string(), // always shown after answering: teaches, never just "wrong"
+  optionNotes: z.record(z.string(), z.string()).optional(), // option index -> why that choice is tempting but wrong
+});
+export type QuizQuestion = z.infer<typeof QuizQuestion>;
+export const Quiz = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  lessonId: z.string(),
+  title: z.string(),
+  skills: z.array(z.string()),
+  questions: z.array(QuizQuestion).min(1),
+});
+export type Quiz = z.infer<typeof Quiz>;
+/** What the client receives: no answers, no explanations (those come back after the learner commits to a choice). */
+export type QuizPublic = { id: string; lessonId: string; title: string; questions: Pick<QuizQuestion, 'id' | 'type' | 'prompt' | 'options'>[] };
+export const QuizCheckRequest = z.object({
+  answers: z.record(z.string(), z.array(z.number().int().min(0))),
+  final: z.boolean().optional(), // true = the learner finished: score is recorded as quiz evidence
+});
+export type QuizCheckResult = {
+  scorePct: number;
+  answered: number;
+  total: number;
+  results: { questionId: string; correct: boolean; correctAnswer: number[]; explanation: string; optionNotes: Record<string, string> }[];
+};
 
 /* ---------- Execution API ---------- */
 export const RunRequest = z.object({
@@ -126,6 +162,8 @@ GET  /api/exercises/:id?lang=js|ts    -> { def: ExerciseDef (no solution), start
 POST /api/exercises/:id/solution      -> { solution: string }   (records a 'solution revealed' attempt flag)
 POST /api/run                         -> RunResult    (409 if a run is in progress, 400 invalid, 503 execution disabled)
 GET  /api/skills                      -> Skill[]
+GET  /api/quizzes/:id                 -> QuizPublic
+POST /api/quizzes/:id/check           -> QuizCheckResult   (body QuizCheckRequest; final=true records a quiz evidence event)
 GET  /api/progress                    -> { attempts: AttemptRecord[], completedLessons: {lessonId,language}[], viewedLessons: string[] }
 POST /api/progress/event              -> 204, body EvidenceEvent
 GET  /api/mastery                     -> SkillStatus[]
