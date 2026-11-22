@@ -1,0 +1,27 @@
+{
+  "id": "s04-auth-basics-who-am-i",
+  "title": "Log in, then ask the server who you are",
+  "kind": "guided",
+  "lessonId": "s04-auth-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Authentication is two steps in practice: **prove who you are** (log in, get a token), then **show the token** on later requests. Finish `whoAmI(email, password)`:\n\n1. `POST /api/login` with JSON `{ email, password }`.\n2. If login fails, return `null` (do not throw, do not continue).\n3. Otherwise call `GET /api/me` with the header `Authorization: Bearer <token>` and return the `email` from its JSON.\n\n`whoAmI('user@example.test', 'Password123!')` returns `'user@example.test'`. A wrong password returns `null`.\n\nDone looks like: valid credentials give the email, wrong ones give `null`, and the hidden tests also try a broken copy of the app that accepts any password.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Check `res.ok` (true for every 2xx) on the login response before reading the token.",
+    "The login response body is `{ token: '...' }`. Read it with `await res.json()`.",
+    "For `/api/me` build the header: `{ authorization: `Bearer ${token}` }`. No body, no content-type needed for a GET.",
+    "Return `(await me.json()).email`."
+  ],
+  "learnerFile": {
+    "js": "whoami.js"
+  },
+  "mutants": [
+    "login-accepts-any-password"
+  ],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

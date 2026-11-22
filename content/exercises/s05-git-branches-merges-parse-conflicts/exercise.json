@@ -1,0 +1,25 @@
+{
+  "id": "s05-git-branches-merges-parse-conflicts",
+  "title": "Read the conflict markers",
+  "kind": "guided",
+  "lessonId": "s05-git-branches-merges",
+  "languages": [
+    "js"
+  ],
+  "instructions": "When two branches change the same lines, Git cannot choose and writes **conflict markers** into the file:\n\n```\ncolor=red\n<<<<<<< HEAD\ntitle=Welcome\n=======\ntitle=Hello\n>>>>>>> feature/greeting\nfooter=thanks\n```\n- Between `<<<<<<< HEAD` and `=======` is **your side** (the branch you are on, \"ours\").\n- Between `=======` and `>>>>>>> feature/greeting` is the **other side** (\"theirs\"); the name after `>>>>>>>` is the branch being merged.\n- Everything outside the markers is not in conflict.\n\nWrite `parseConflicts(text)` that returns an array with one object per conflict block:\n\n```js\n[{ oursLabel: 'HEAD', ours: 'title=Welcome', theirsLabel: 'feature/greeting', theirs: 'title=Hello' }]\n```\n- `ours` and `theirs` are the lines of each side joined with `\\n` (an empty side gives `''`).\n- A file without conflicts gives `[]`.\n\nDone looks like: files with zero, one or several conflicts are parsed correctly, including blocks where one side is empty.",
+  "skills": [
+    "git"
+  ],
+  "hints": [
+    "Walk through `text.split('\\n')` line by line, remembering which section you are in: outside, ours, or theirs.",
+    "`line.startsWith('<<<<<<< ')` starts a block (the rest of the line is the ours label). `line === '======='` switches to theirs. `line.startsWith('>>>>>>> ')` ends the block (rest of the line is the theirs label).",
+    "Collect lines into two arrays while inside a block; on the end marker push `{ oursLabel, ours: ours.join('\\n'), theirsLabel, theirs: theirs.join('\\n') }`.",
+    "Lines outside any block are simply ignored."
+  ],
+  "learnerFile": {
+    "js": "conflicts.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

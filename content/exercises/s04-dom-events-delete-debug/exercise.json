@@ -1,0 +1,25 @@
+{
+  "id": "s04-dom-events-delete-debug",
+  "title": "Debug mission: the trash icon opens the wrong panel",
+  "kind": "debug",
+  "lessonId": "s04-dom-events-propagation",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Two bugs were reported on the orders page:\n\n1. \"When I click the trash icon in an order row, the order is deleted, but the order details panel also pops open.\" (Clicking anywhere on a row opens the details panel.)\n2. \"When the form has an error, the page still reloads and my typing is lost.\"\n\n`handlers.js` has the two handlers. `event` is a real-style event object (it has `stopPropagation()` and `preventDefault()`); `api` is what the page offers (`api.removeRow()`, `api.isFormValid()`, `api.submitToServer()`).\n\nFind the reasons and fix both. Done looks like: the delete handler removes the row without letting the click bubble up, and the submit handler blocks the browser's default reload only when the form is invalid (when valid, it posts via `api.submitToServer()` without a reload).",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Bug 1: the click on the trash icon bubbles up to the row, which has its own click handler. How do you stop an event from travelling further up?",
+    "Bug 2: a form submit has a default action (reload / navigate). Which method cancels a default action? When should it be cancelled?",
+    "In fact the page should NEVER reload for this form: it sends data with `submitToServer()` when valid, and shows errors when invalid. Think about what the default action would do in both cases.",
+    "onDelete: event.stopPropagation(); api.removeRow(). onSubmit: event.preventDefault(); if (api.isFormValid()) api.submitToServer();"
+  ],
+  "learnerFile": {
+    "js": "handlers.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

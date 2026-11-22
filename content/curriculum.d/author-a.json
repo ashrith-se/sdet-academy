@@ -97,8 +97,8 @@
       "minutes": 30,
       "depth": "hands-on",
       "exerciseIds": [
-        "s00-env-path-split",
         "s00-env-path-expand",
+        "s00-env-path-split",
         "s00-env-path-order-debug",
         "s00-env-path-boss"
       ],
@@ -176,8 +176,8 @@
       "depth": "hands-on",
       "exerciseIds": [
         "s00-web-urls-dissect",
-        "s00-web-urls-secure-debug",
         "s00-web-urls-dns",
+        "s00-web-urls-secure-debug",
         "s00-web-urls-boss"
       ],
       "quizId": "s00-web-urls-quiz"
@@ -394,6 +394,34 @@
         "s01-npm-practice-project-boss"
       ],
       "quizId": "s01-npm-practice-project-quiz"
+    },
+    {
+      "id": "s01-debugging-basics",
+      "title": "Debugging basics: reading errors and stack traces",
+      "topic": "s01-debugging-basics",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s01-npm-practice-project"
+      ],
+      "skills": [
+        "nodejs",
+        "debugging-trace"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-debugging-basics-stack",
+        "s01-debugging-basics-trace-debug",
+        "s01-debugging-basics-log-debug",
+        "s01-debugging-basics-error-debug",
+        "s01-debugging-basics-boss"
+      ],
+      "quizId": "s01-debugging-basics-quiz"
     }
   ]
 }

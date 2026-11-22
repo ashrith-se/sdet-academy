@@ -10,7 +10,9 @@
       "languages": [
         "js"
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "s00-web-urls"
+      ],
       "skills": [
         "testing-test-design"
       ],
@@ -296,7 +298,9 @@
       ],
       "prerequisites": [
         "s05-equivalence-boundaries",
-        "s05-defect-reports"
+        "s05-defect-reports",
+        "s02-async-await",
+        "s00-web-http"
       ],
       "skills": [
         "integrated-projects",

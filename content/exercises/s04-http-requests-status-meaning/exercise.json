@@ -1,0 +1,25 @@
+{
+  "id": "s04-http-requests-status-meaning",
+  "title": "Decode the status code",
+  "kind": "guided",
+  "lessonId": "s04-http-requests",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The first digit of an HTTP status code tells you the story. Finish `describeStatus(code)` so it returns `{ family, fault }`:\n\n| Range | `family` | `fault` |\n|---|---|---|\n| 100-199 | `'informational'` | `'nobody'` |\n| 200-299 | `'success'` | `'nobody'` |\n| 300-399 | `'redirect'` | `'nobody'` |\n| 400-499 | `'client error'` | `'client'` |\n| 500-599 | `'server error'` | `'server'` |\n| anything else | `'unknown'` | `'nobody'` |\n\nThen finish `reason(code)`, which returns the standard phrase for these codes (and `'Unknown'` for others):\n`200 OK`, `201 Created`, `204 No Content`, `301 Moved Permanently`, `302 Found`, `400 Bad Request`, `401 Unauthorized`, `403 Forbidden`, `404 Not Found`, `409 Conflict`, `429 Too Many Requests`, `500 Internal Server Error`, `503 Service Unavailable`.\n\nDone looks like: every code in those tables gives the right answer.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Compare ranges: `code >= 200 && code < 300` is a success. Or use `Math.floor(code / 100)`.",
+    "`switch (Math.floor(code / 100))` with cases 1 to 5 keeps the code short.",
+    "For `reason`, an object `{ 200: 'OK', 201: 'Created', ... }` is simpler than many ifs. Use `?? 'Unknown'` for the rest.",
+    "Remember the edge cases: 99 and 600 are 'unknown'."
+  ],
+  "learnerFile": {
+    "js": "status.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

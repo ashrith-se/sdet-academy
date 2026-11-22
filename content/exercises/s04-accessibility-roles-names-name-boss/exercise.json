@@ -1,0 +1,26 @@
+{
+  "id": "s04-accessibility-roles-names-name-boss",
+  "title": "Boss: compute the accessible name",
+  "kind": "challenge",
+  "lessonId": "s04-accessibility-roles-names",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Build a simplified version of the **accessible name** algorithm. Export `accessibleName(el)` where `el` is a plain object:\n\n```js\n{ tag, attrs: {...}, text: 'inner text', labelText: 'text of a connected <label>' or undefined,\n  labelledByText: 'text of the element(s) named in aria-labelledby' or undefined }\n```\n\nUse the first source that gives a non-empty (after trimming) answer, in this order:\n1. `labelledByText` (this is what `aria-labelledby` points at)\n2. `attrs['aria-label']`\n3. `labelText` (native label, for form fields)\n4. `attrs.alt` (for `img` and `input type=\"image\"`)\n5. `text` for elements named from content: `button`, `a`, `h1`-`h6`, `li`, and anything with role button, link, heading or tab\n6. `attrs.title`\n7. `attrs.placeholder` (only for `input` and `textarea`; a weak last resort)\n8. otherwise `''`\n\nAlways collapse runs of whitespace into single spaces and trim the result: `'  Pay\\n   now '` becomes `'Pay now'`.\n\nDone looks like: the hidden scenarios (precedence, whitespace, icon-only buttons, images, empty results) all pass.",
+  "skills": [
+    "html-css-dom",
+    "a11y-compat"
+  ],
+  "hints": [
+    "Write a small helper `clean(s)` that returns `''` for undefined, and otherwise `s.replace(/\\s+/g, ' ').trim()`.",
+    "Walk the sources in order and return the first non-empty one.",
+    "Content naming (step 5) only applies to some elements: a plain `div` with text has NO name from content. Check `tag` and `attrs.role`.",
+    "`const contentNamed = ['button','a','li'].includes(el.tag) || /^h[1-6]$/.test(el.tag) || ['button','link','heading','tab'].includes(el.attrs?.role);`"
+  ],
+  "learnerFile": {
+    "js": "name.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

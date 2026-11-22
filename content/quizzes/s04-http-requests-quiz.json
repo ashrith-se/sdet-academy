@@ -1,0 +1,126 @@
+{
+  "id": "s04-http-requests-quiz",
+  "lessonId": "s04-http-requests",
+  "title": "Check yourself: URLs, methods and status codes",
+  "skills": [
+    "web-http"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "In `https://shop.example.test:8443/products/7?q=tea#reviews`, which part is the **query string**?",
+      "options": [
+        "`/products/7`",
+        "`q=tea`",
+        "`#reviews`",
+        "`8443`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The query string follows `?` and carries parameters as key=value pairs. `/products/7` is the path, `#reviews` the fragment (never sent to the server) and 8443 the port.",
+      "optionNotes": {
+        "2": "The fragment stays in the browser; the server never sees it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which method would you normally use to create a new order?",
+      "options": [
+        "GET",
+        "POST",
+        "DELETE",
+        "HEAD"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "POST sends data to create something. GET only reads and must not change anything.",
+      "optionNotes": {
+        "0": "GET is for reading. Creating things with GET is risky because links and crawlers can trigger it."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A request returns `404`. What does that tell you?",
+      "options": [
+        "The server crashed",
+        "The server understood the request but found nothing at that address",
+        "You are not logged in",
+        "Everything worked"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "404 Not Found is a client-side family (4xx) answer: that address has nothing. A crash would be 5xx. Not logged in would be 401."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which of these is a **server** error?",
+      "options": [
+        "400",
+        "404",
+        "500",
+        "403"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "5xx means the server failed. 4xx means the request was wrong (bad input, missing, forbidden)."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "`POST /api/cart` with quantity `0` returns `400`. Is this a bug in the server?",
+      "options": [
+        "Yes, a 500 would be better",
+        "No, 400 Bad Request is the right answer to invalid input",
+        "Yes, it should return 200 with an error message",
+        "No, but it should be 404"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Rejecting invalid input with 400 is correct behaviour and exactly what a good API test should check for.",
+      "optionNotes": {
+        "2": "200 means success. Returning 200 for failure hides errors from clients and tests."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A login attempt with the wrong password returns `200` and a token. As a tester what do you do?",
+      "options": [
+        "Nothing, 200 is a good code",
+        "File a defect: wrong credentials must be rejected (401)",
+        "Change your test to expect 200",
+        "Ignore it because the UI still shows an error"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A server that accepts a wrong password is a serious security defect, whatever the UI shows. Your tests should assert the status code AND the message."
+    },
+    {
+      "id": "q7",
+      "type": "multi",
+      "prompt": "Which are true for the statuses 301 and 302? Select all that apply.",
+      "options": [
+        "They belong to the 3xx redirect family",
+        "They tell the client to look at a different URL",
+        "They mean the server crashed",
+        "The new address is given in the Location header"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Redirects send the browser elsewhere; the destination is in the Location response header. 5xx is for crashes. "
+    }
+  ]
+}

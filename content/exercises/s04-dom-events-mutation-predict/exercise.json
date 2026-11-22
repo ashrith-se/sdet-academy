@@ -1,0 +1,25 @@
+{
+  "id": "s04-dom-events-mutation-predict",
+  "title": "Predict the page: HTML source versus the live DOM",
+  "kind": "guided",
+  "lessonId": "s04-dom-events-propagation",
+  "languages": [
+    "js"
+  ],
+  "instructions": "This page starts with one task in the list. Its script (read it, then predict!):\n\n```html\n<ul id=\"todos\"><li>Write test</li></ul>\n<button id=\"add\">Add</button> <button id=\"clear\">Clear</button>\n<script>\n  let n = 1;\n  add.onclick = () => {            // each click adds a new item\n    n++;\n    const li = document.createElement('li');\n    li.textContent = 'Task ' + n;\n    todos.appendChild(li);\n  };\n  clear.onclick = () => todos.replaceChildren();   // removes every item\n</script>\n```\n\nFill in `answers.js`:\n1. `afterThreeAdds`: after clicking **Add** 3 times, how many `li` are in the list (`count`) and what is the text of the last one (`lastText`)?\n2. `afterClearThenAdd`: then click **Clear**, then **Add** once. How many `li` (`count`) and what is the text of the first one (`firstText`)?\n3. `sourceHasTask2`: the original HTML source text contains the string `Task 2`: true or false? (The script creates it later.)\n\nThe academy performs the real clicks in a real browser and compares. Done looks like: all three answers match.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "The variable `n` only goes up, and Clear does not reset it. Count: start n = 1; each Add makes n bigger BEFORE it names the item.",
+    "After three adds the items are \"Write test\", \"Task 2\", \"Task 3\", \"Task 4\". Now Clear empties the list, but n is still 4.",
+    "The source text is what the server sent. The script only builds \"Task 2\" later, inside the browser's live DOM.",
+    "afterThreeAdds: { count: 4, lastText: 'Task 4' }, afterClearThenAdd: { count: 1, firstText: 'Task 5' }, sourceHasTask2: false"
+  ],
+  "learnerFile": {
+    "js": "answers.js"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

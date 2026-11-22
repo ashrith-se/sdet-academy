@@ -1,0 +1,25 @@
+{
+  "id": "s04-browser-navigation-viewport-history-boss",
+  "title": "Boss: build the Back button",
+  "kind": "challenge",
+  "lessonId": "s04-browser-navigation-viewport",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Build the browser's history list. Export a class `BrowserHistory`:\n\n- `new BrowserHistory(start = 'about:blank')`: the first entry.\n- `visit(url)`: go to a new page. It adds a new entry after the current one and **throws away every \"forward\" entry**. Visiting the page you are already on does nothing.\n- `back()`: moves one entry back and returns `true`; at the very first entry it does nothing and returns `false`.\n- `forward()`: moves one entry forward and returns `true`; at the last entry it returns `false`.\n- `replace(url)`: replaces the current entry without adding one.\n- Properties `current` (the current URL), `canGoBack`, `canGoForward`, and `entries` (a copy of the list of URLs).\n\nExample: start at A, visit B, visit C, back (now B), visit D: entries are `[A, B, D]` and forward is no longer possible.\n\nDone looks like: every scenario in the hidden checks behaves like a real browser.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Keep an array of URLs and an index pointing at the current one.",
+    "`visit`: cut the array with `this.#entries.splice(this.#index + 1)` before pushing the new URL; then move the index to the end.",
+    "`back` and `forward` only move the index, never change the array. Check the bounds first.",
+    "Return a copy from `entries`: `[...this.#entries]`, so callers cannot change your list by accident."
+  ],
+  "learnerFile": {
+    "js": "history.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

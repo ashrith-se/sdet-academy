@@ -1,0 +1,108 @@
+{
+  "id": "s04-specificity-xpath-quiz",
+  "lessonId": "s04-specificity-xpath",
+  "title": "Check yourself: specificity and XPath",
+  "skills": [
+    "html-css-dom"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Two rules style the same button. Which colour wins?\n\n```css\n#save { color: red; }\n.toolbar .actions .btn { color: blue; }\n```",
+      "options": [
+        "Blue, because it has more parts",
+        "Red, because an id outranks any number of classes",
+        "Blue, because it is more specific written",
+        "It depends on which file loads first"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Specificity is compared place by place as [ids, classes, tags]. #save is [1,0,0], the other is [0,3,0]. One id beats any number of classes. Order only matters on an exact tie.",
+      "optionNotes": {
+        "0": "Number of parts is not the rule; the TYPE of part matters."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is the specificity of `ul.menu > li a:hover` ?",
+      "options": [
+        "[0, 2, 3]",
+        "[0, 1, 3]",
+        "[1, 2, 3]",
+        "[0, 3, 2]"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": ".menu and :hover are class-level (2); ul, li and a are tags (3). The > scores nothing.",
+      "optionNotes": {
+        "1": "Do not forget that :hover (a pseudo-class) counts at class level."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Two rules have exactly the same specificity and both set the font size. Which wins?",
+      "options": [
+        "The first in the file",
+        "The one with the shorter selector",
+        "The one that comes later",
+        "Neither; the browser shows an error"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "On an exact tie, the later rule wins. That is the \"cascading\" in Cascading Style Sheets."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You need \"the form that contains the input named coupon\". Which tool can climb UP to a parent?",
+      "options": [
+        "A CSS child combinator `>`",
+        "XPath, with `ancestor::form`",
+        "A CSS class selector",
+        "A CSS sibling combinator `+`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "CSS selectors (without the newer :has) only look downward; XPath can move in any direction, including up with `..` or `ancestor::`."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are good reasons to prefer a role, label or CSS selector over XPath in most tests? Select all that apply.",
+      "options": [
+        "Shorter and easier to read",
+        "Closer to what the user sees (labels, roles)",
+        "Absolute XPaths such as /html/body/div[2]/div[1]/button break when the layout changes",
+        "XPath does not work in browsers"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "XPath works fine in browsers, but copy-pasted absolute paths are the most fragile locators you can write. Keep XPath for the cases where you truly need text + structure or to move upward."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which XPath finds the button inside the table row whose first cell says Cake?",
+      "options": [
+        "`//button[Cake]`",
+        "`//tr[td='Cake']//button`",
+        "`//td//Cake/button`",
+        "`//tr[1]//button`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`//tr[td='Cake']` is a row having a td with that text; `//button` below it finds the button. `//tr[1]` is positional and breaks when rows move. "
+    }
+  ]
+}

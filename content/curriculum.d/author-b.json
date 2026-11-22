@@ -10,7 +10,9 @@
       "languages": [
         "js"
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "s01-node-run"
+      ],
       "skills": [
         "javascript"
       ],
@@ -193,7 +195,8 @@
         "js"
       ],
       "prerequisites": [
-        "s02-objects-modern"
+        "s02-objects-modern",
+        "s01-json-basics"
       ],
       "skills": [
         "javascript"

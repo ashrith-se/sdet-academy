@@ -1,0 +1,108 @@
+{
+  "id": "s05-git-basics-commits-quiz",
+  "lessonId": "s05-git-basics-commits",
+  "title": "Check yourself: Git basics",
+  "skills": [
+    "git"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You edit `app.js` and run `git status`. It lists `app.js` under \"Changes not staged for commit\". What is the state?",
+      "options": [
+        "It is already part of the next commit",
+        "Git sees the change in the working tree, but it is not yet in the staging area",
+        "The file is deleted",
+        "The change is committed"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Three places: working tree (your files), staging area (what the next commit will contain), repository (history). git add moves a change from the first to the second; git commit records the second into the third."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "After `git add a.txt` you edit `a.txt` again and run `git status --short`. What do you see for it?",
+      "options": [
+        "`A  a.txt`",
+        "`MM a.txt`",
+        "`AM a.txt`",
+        "`?? a.txt`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The file was NEW (never committed), so the first letter is A (staged addition); you then changed it again, so the second letter is M (modified in the working tree). If a.txt had been tracked before, this would show MM.",
+      "optionNotes": {
+        "1": "MM is for a file that already existed in the last commit. This file was brand new, so its staged state is A."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You want to see what you have staged but not yet committed. Which command?",
+      "options": [
+        "`git diff`",
+        "`git diff --staged`",
+        "`git log`",
+        "`git status --long`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`git diff` compares the working tree with the staging area (unstaged changes). `git diff --staged` compares the staging area with the last commit.",
+      "optionNotes": {
+        "0": "Plain git diff shows only changes that are NOT staged yet."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which commit message is best?",
+      "options": [
+        "`update`",
+        "`fixed stuff`",
+        "`Fix rounding of order total with discounts`",
+        "`asdf`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A good message says what changed and why in a few words. Future you (and reviewers) use it to understand history."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You run `git commit -m \"Fix login\"` but get \"nothing added to commit but untracked files present\". What does that mean?",
+      "options": [
+        "Git is broken",
+        "You created new files but never staged them with git add",
+        "The message is too short",
+        "You must push first"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Untracked files are not committed until you git add them (modified tracked files can also be committed with git commit -a, but new files cannot)."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which commands only READ the repository and never change it? Select all that apply.",
+      "options": [
+        "`git status`",
+        "`git log --oneline`",
+        "`git diff`",
+        "`git add .`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "status, log and diff only show information. add changes the staging area and commit changes history. "
+    }
+  ]
+}

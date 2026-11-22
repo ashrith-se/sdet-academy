@@ -1,0 +1,25 @@
+{
+  "id": "s04-css-selectors-debug",
+  "title": "Debug mission: four selectors that point at the wrong door",
+  "kind": "debug",
+  "lessonId": "s04-css-selectors",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The page (loaded in a real browser):\n\n```html\n<nav><ul id=\"menu\">\n  <li><span><a href=\"/tea\">Tea</a></span></li>\n  <li><span><a href=\"/cake\">Cake</a></span></li>\n  <li><span><a href=\"/jam\">Jam</a></span></li>\n</ul></nav>\n<div class=\"card\"><button class=\"btn-primary\">Buy</button></div>\n<div class=\"card featured\"><button class=\"btn-primary\">Buy</button></div>\n<div class=\"card\"><button class=\"btn-primary\">Buy</button></div>\n<p>Total: <span id=\"order-total\">$27</span></p>\n<form>\n  <input type=\"text\" name=\"nickname\">\n  <input type=\"email\" name=\"email\">\n</form>\n```\n\nYour teammate's selectors in `selectors.js` each match the wrong number of elements (some none at all). The targets:\n- `total`: the total amount\n- `buy`: the Buy button of the **featured** card only\n- `menuLinks`: all three menu links\n- `emailField`: the email input\n\nDone looks like: every selector matches exactly its target(s) and nothing else.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Check each selector one at a time. How many elements should it match? How many does it actually match?",
+    "`total`: look carefully at the id in the HTML and compare it with the one in the selector.",
+    "`menuLinks`: `>` means DIRECT child. Is the link a direct child of the li? A plain space reaches any depth.",
+    "buy: `.card.featured .btn-primary` (two classes on the same element, no space between them). emailField: `input[type=\"email\"]`."
+  ],
+  "learnerFile": {
+    "js": "selectors.js"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

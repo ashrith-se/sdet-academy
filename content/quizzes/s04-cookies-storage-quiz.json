@@ -1,0 +1,108 @@
+{
+  "id": "s04-cookies-storage-quiz",
+  "lessonId": "s04-cookies-storage",
+  "title": "Check yourself: cookies and browser storage",
+  "skills": [
+    "web-http"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which storage is sent to the server automatically with every matching request?",
+      "options": [
+        "localStorage",
+        "sessionStorage",
+        "Cookies",
+        "None of them"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Cookies ride along in the Cookie header. localStorage and sessionStorage live only in the browser; scripts must read them and send the values themselves."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A learner logs in, then opens the same site in a **new tab** and is asked to log in again. The app keeps the login token in `sessionStorage`. Is that a bug?",
+      "options": [
+        "Yes, sessionStorage is shared between tabs",
+        "No, sessionStorage is private to one tab, so a new tab starts empty",
+        "Yes, sessionStorage is wiped on reload",
+        "No, but it means cookies are broken"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "sessionStorage lives per tab (and survives reloads of that tab). localStorage is shared across tabs of the same site and survives restarts.",
+      "optionNotes": {
+        "2": "sessionStorage survives reloads. It disappears when the tab closes."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which cookie attribute keeps page JavaScript from reading the cookie (limiting damage from injected scripts)?",
+      "options": [
+        "Secure",
+        "HttpOnly",
+        "SameSite",
+        "Path"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "HttpOnly hides the cookie from `document.cookie`. Secure limits to https; SameSite limits cross-site sending; Path limits which URLs it applies to."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Where should an access token that page scripts must read on every call be stored if it must survive closing the browser (and you accept the trade-offs)?",
+      "options": [
+        "sessionStorage",
+        "localStorage",
+        "An HttpOnly cookie",
+        "In the URL"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "localStorage is readable by scripts and persistent. The trade-off: any injected script can read it too. An HttpOnly cookie would not be readable by scripts at all, which is a different design.",
+      "optionNotes": {
+        "3": "Never put tokens in URLs; they end up in logs and history."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A test needs to start already logged in. What is the most efficient approach?",
+      "options": [
+        "Log in through the UI in every single test",
+        "Log in once, keep the browser's storage state (cookies and storage), and reuse it",
+        "Skip authentication",
+        "Ask the user to log in manually"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Saving and reusing authenticated state keeps tests fast and independent. You will do exactly that in the Playwright stages."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which statements about cookies are true? Select all that apply.",
+      "options": [
+        "They are small: about 4 KB each",
+        "They can expire or be session-only",
+        "They can be restricted with Secure, HttpOnly and SameSite",
+        "They are encrypted by the browser by default"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Cookies are small, have lifetimes and protective attributes, but they are NOT encrypted on their own. Treat their contents as readable. "
+    }
+  ]
+}

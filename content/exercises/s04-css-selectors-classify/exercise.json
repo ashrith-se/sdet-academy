@@ -1,0 +1,25 @@
+{
+  "id": "s04-css-selectors-classify",
+  "title": "Read the address: what kind of selector is this?",
+  "kind": "guided",
+  "lessonId": "s04-css-selectors",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Every CSS selector has a \"shape\". Finish `kind(selector)` so it returns the shape name:\n\n| Selector | Returns |\n|---|---|\n| `#login` | `'id'` |\n| `.btn` | `'class'` |\n| `[type=\"email\"]` | `'attribute'` |\n| `button` | `'tag'` |\n| `form input` (space) | `'descendant'` |\n| `ul > li` or `ul>li` | `'child'` |\n| `h2 + p` | `'adjacent-sibling'` |\n| `h2 ~ p` | `'general-sibling'` |\n| `h1, h2` (comma) | `'group'` |\n\nYou only need these nine shapes (no mixed ones like `button.primary`). Check combinators and commas first, then look at the first character.\n\nDone looks like: all nine shapes are recognised.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Start with the strongest signals: a comma means a group. Then look for `>`, `+`, `~`.",
+    "After those, if the selector still contains whitespace it is a descendant selector.",
+    "For a single simple selector, look at the first character: `#`, `.`, `[`; otherwise it is a tag name.",
+    "Order: includes(',') -> group; /\\s*>\\s*/ -> child; /\\s*\\+\\s*/ -> adjacent-sibling; /\\s*~\\s*/ -> general-sibling; /\\s/ -> descendant; then first character."
+  ],
+  "learnerFile": {
+    "js": "classify.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

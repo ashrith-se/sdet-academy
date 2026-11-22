@@ -1,0 +1,28 @@
+{
+  "id": "s04-http-headers-checkout-boss",
+  "title": "Boss: the checkout robot",
+  "kind": "challenge",
+  "lessonId": "s04-http-headers-bodies",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Build a small robot that shops through the API. Export an async function `checkout({ email, password, items })` where `items` is a list of `{ productId, qty }`.\n\nSteps: log in; add each item to the cart; place the order.\n- On success return `{ ok: true, orderId, total, itemCount }`: `orderId` and `total` come from the order response; `itemCount` is the total quantity you ordered.\n- On any failed step return `{ ok: false, error }` where `error` is the message in the failing response's JSON body (the field called `error`). Do not throw, and do not continue after a failure.\n- With an empty `items` list the server refuses the order: report that error too.\n\nAPI facts: `POST /api/login` gives `{ token }`; `POST /api/cart` and `POST /api/orders` need `Authorization: Bearer <token>`; JSON bodies need `content-type: application/json`; the order answers 201 `{ id, items, total }`.\n\nDone looks like: a normal shopping trip works, and every failure is reported cleanly. (The hidden tests also run against broken copies of the app, so your robot must really check what the server says.)",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Write a small helper that sends a request and returns `{ ok: res.ok, status, json }`. `res.ok` is true for any 2xx status.",
+    "After each call, if it was not ok, return `{ ok: false, error: json.error }` straight away.",
+    "Sum the quantities with `items.reduce((n, i) => n + i.qty, 0)`.",
+    "The order call is `POST /api/orders` with the token and no body. Success gives `{ id, total }`."
+  ],
+  "learnerFile": {
+    "js": "checkout.js"
+  },
+  "mutants": [
+    "login-accepts-any-password",
+    "login-wrong-error-text"
+  ],
+  "timeoutMs": 45000,
+  "mode": "node"
+}

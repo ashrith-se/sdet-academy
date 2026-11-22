@@ -1,0 +1,25 @@
+{
+  "id": "s05-git-remotes-gitignore-order-debug",
+  "title": "Debug mission: the .gitignore that ignores the wrong things",
+  "kind": "debug",
+  "lessonId": "s05-git-remotes-gitignore",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The team wants this behaviour:\n- ignore every `*.log` file **except** `important.log`\n- ignore the build folder `dist/` at the **top of the repository only** (there is real source code in `src/dist/helper.js` that must stay tracked)\n- ignore `.DS_Store` files anywhere\n\nTheir `.gitignore` (`patterns` in `ignore2.js`) does not do that: `important.log` is ignored and `src/dist/helper.js` disappears from `git status`. Find the two reasons and fix the list.\n\nHints from the rules: the **last matching** pattern wins, and a pattern with a leading `/` is anchored to the repository root.\n\nDone looks like: the table below holds.\n\n| ignored | tracked |\n|---|---|\n| `app.log`, `logs/x.log`, `dist/a.js`, `sub/.DS_Store` | `important.log`, `src/dist/helper.js`, `src/app.js` |",
+  "skills": [
+    "git"
+  ],
+  "hints": [
+    "Imagine Git reading your list top to bottom for `important.log`: which patterns match it, and which one is last?",
+    "A `!` exception must come AFTER the pattern it overrides, because the last match wins.",
+    "`dist/` has no slash in the middle, so it matches a `dist` directory at any depth. How do you say \"only at the root\"?",
+    "['*.log', '!important.log', '/dist/', '.DS_Store']"
+  ],
+  "learnerFile": {
+    "js": "ignore2.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "s04-dom-events-propagation-quiz",
+  "lessonId": "s04-dom-events-propagation",
+  "title": "Check yourself: the DOM and events",
+  "skills": [
+    "html-css-dom"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You choose View Page Source on a page and cannot find the text \"3 items in your cart\", but you can see it on the page. What is the most likely reason?",
+      "options": [
+        "The browser is lying",
+        "JavaScript added it to the live DOM after the page loaded",
+        "The text is hidden by CSS only",
+        "The server has a bug"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The source is the text the server sent. The DOM is the live tree in the browser, which scripts keep changing. Test tools interact with the live DOM, so they must wait for such elements to appear.",
+      "optionNotes": {
+        "2": "Hidden text would still be in the source."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A tester finds an element, then the page re-renders the list. Clicking the saved element fails with \"element is detached\". What happened?",
+      "options": [
+        "The element was removed from the DOM and replaced by a new one",
+        "The element became invisible",
+        "The element moved to another page",
+        "The click was too fast"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Re-rendering often throws away old nodes and creates new ones that look identical. Re-find the element (Playwright locators do this on every action) instead of holding on to an old reference."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A click on a button inside a `div` that also has a click handler. Which runs first with default settings (no capture)?",
+      "options": [
+        "The div handler, then the button handler",
+        "The button handler, then the div handler",
+        "Only the button handler",
+        "Only the div handler"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Default listeners run while the event bubbles UP from the target. The button is the target, so it runs first.",
+      "optionNotes": {
+        "0": "That is the capture order, which needs `capture: true`."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does `event.stopPropagation()` do?",
+      "options": [
+        "Cancels the browser's default action, such as following a link",
+        "Stops the event from travelling on to other elements",
+        "Removes the element",
+        "Stops all JavaScript on the page"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "It stops the event reaching further nodes. `preventDefault()` is the one that cancels default actions like link navigation or form submission.",
+      "optionNotes": {
+        "0": "That is preventDefault."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "A click lands on a small trash icon inside a table row. Both the icon and the row have click listeners. Which statements are true? Select all that apply.",
+      "options": [
+        "Without stopping, the icon handler runs first, then the row handler",
+        "Calling stopPropagation in the icon handler keeps the row handler from running",
+        "Calling preventDefault in the icon handler keeps the row handler from running",
+        "The row handler runs first because it is bigger"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Bubbling goes target to ancestors. stopPropagation ends the trip; preventDefault only cancels the browser's own default action and does not affect other listeners. "
+    }
+  ]
+}

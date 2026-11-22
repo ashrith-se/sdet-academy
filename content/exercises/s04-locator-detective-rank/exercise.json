@@ -1,0 +1,25 @@
+{
+  "id": "s04-locator-detective-rank",
+  "title": "Score the suspects: rank selectors by robustness",
+  "kind": "guided",
+  "lessonId": "s04-locator-detective",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A good detective ranks suspects. Teach the computer to rank **candidate selectors** for the same element from most robust to most fragile. Finish `rankSelectors(candidates)` using this scoring rubric:\n\n**Base score (the strongest feature present wins; do not add these together):**\n- contains `data-testid`: **100**\n- else contains any attribute selector `[...]` (for example `[name=\"q\"]`, `[aria-label=\"Search\"]`, `[type=\"submit\"]`): **70**\n- else contains an `#id`: **60**\n- else contains a `.class`: **40**\n- else (tag only): **20**\n\n**Penalties (subtract):**\n- **20** for each `:nth-child(`, `:nth-of-type(`, `:first-child` or `:last-child`\n- **5** for each combinator (a space or `>` between parts: `ul li` has 1, `div > ul > li` has 2)\n- **30** if the selector contains something that looks auto-generated: 4 or more digits in a row, or a token like `css-1x9fz2` / `sc-` followed by letters or digits (`/(css|sc|ember)-?[a-z0-9]{4,}/i`)\n\nReturn the candidates as a new array sorted by score, highest first; **ties keep their original order**. Do not change the input array.\n\nDone looks like: the three hidden suspect line-ups come out in the right order.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Write a function `score(selector)` first. Test it on a single selector with `console.log`.",
+    "Count combinators after temporarily removing attribute brackets: `selector.replace(/\\[[^\\]]*\\]/g, '')`, then `split(/\\s*>\\s*|\\s+/)` and count the pieces minus one.",
+    "Use `[...candidates].sort((a, b) => score(b) - score(a))`. Modern JavaScript sorting is stable, so ties keep their order.",
+    "Precedence for the base: testid, then any `[`, then `#`, then `.`, otherwise tag."
+  ],
+  "learnerFile": {
+    "js": "rank.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

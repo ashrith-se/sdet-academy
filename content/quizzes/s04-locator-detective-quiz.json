@@ -1,0 +1,104 @@
+{
+  "id": "s04-locator-detective-quiz",
+  "lessonId": "s04-locator-detective",
+  "title": "Check yourself: choosing robust locators",
+  "skills": [
+    "html-css-dom"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which locator is most robust for the primary button of a checkout form?",
+      "options": [
+        "`div.container > div:nth-child(3) > button`",
+        "`.btn.btn-green`",
+        "`getByRole('button', { name: 'Pay now' })` or `[data-testid=\"pay\"]`",
+        "`/html/body/div[2]/button`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Role-plus-name and test ids describe purpose, not layout. Position chains and styling classes break during any redesign."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A selector matches 3 elements, but your action needs exactly one. What should you do?",
+      "options": [
+        "Use `.first()` and move on",
+        "Narrow it with a stable attribute or a stable ancestor scope until it matches one element",
+        "Add more `div` levels",
+        "Accept the flaky result"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Picking the first of several hides the real problem and breaks silently when the order changes. Scope to the container you mean (for example the checkout form).",
+      "optionNotes": {
+        "0": ".first() depends on order, which is exactly what changes in a redesign."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which of these is a **promise** (unlikely to change) rather than a **styling detail**?",
+      "options": [
+        "A class like `css-1x9fz2`",
+        "The `name=\"email\"` attribute of an input",
+        "The third child of a div",
+        "The tag layering `div > div > div`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Names, types, labels, roles, data-testid and hrefs are contracts with the server and assistive technology. Generated classes and nesting depth change with every build."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You rely on `#ember1234`. After a rebuild the id is `#ember5678` and the test fails. What was the mistake?",
+      "options": [
+        "Ember is a bad framework",
+        "The id was auto-generated, not meaningful; a generated value is not a stable locator",
+        "Ids can never be used",
+        "The test ran too fast"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Auto-generated ids and classes change between builds. Ask the team for a `data-testid`, or use a role, label or name."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "You find the clues `class=\"btn-x92kd\"`, `aria-label=\"Add Cake to cart\"`, `div:nth-child(3)` and `data-testid=\"add-cake\"`. Which clues would you consider for a robust locator? Select all that apply.",
+      "options": [
+        "`aria-label=\"Add Cake to cart\"`",
+        "`data-testid=\"add-cake\"`",
+        "`div:nth-child(3)`",
+        "`class=\"btn-x92kd\"`"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "The accessibility label and the test id are meant to identify the element. A generated class and a position will not survive."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A teammate says \"use XPath copied from the browser, it always works\". What is the best response?",
+      "options": [
+        "Agree; it is the most precise",
+        "Disagree: copied absolute paths describe today's layout exactly and break at the first change; prefer short, meaningful locators",
+        "Agree if the page has few elements",
+        "Disagree: XPath never works in Playwright"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "XPath is fine when written by intent (text, relationships). Copy-pasted absolute paths are the most fragile locators there are. "
+    }
+  ]
+}

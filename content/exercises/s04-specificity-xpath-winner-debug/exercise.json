@@ -1,0 +1,25 @@
+{
+  "id": "s04-specificity-xpath-winner-debug",
+  "title": "Debug mission: why is the button still grey?",
+  "kind": "debug",
+  "lessonId": "s04-specificity-xpath",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A designer wrote the rule `#save { color: red }` and then an intern added `.toolbar .actions .btn { color: blue }` below it. The designer says \"ids are stronger, the button must be red\". Our tool `winner(rules)` should predict which colour wins, but it says blue. Who is right, the designer or the tool?\n\n`winner(rules)` takes rules in file order, each `{ selector, color }`, and returns the colour of the rule that wins: the highest specificity wins; on an exact tie, the **later** rule wins.\n\nFix the comparison. Do not touch `specificity()`, it is correct.\n\nDone looks like: `#save` beats three classes, and ties go to the later rule.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Look at how the two scores are compared. Adding the three numbers up loses information: is 1 id worth the same as 1 class?",
+    "Compare place by place: ids first; only if ids are equal compare classes; only then tags.",
+    "Write a function `compare(a, b)` that returns a positive number if `a` is stronger, negative if weaker and 0 on a tie.",
+    "for (let i = 0; i < 3; i++) { if (a[i] !== b[i]) return a[i] - b[i]; } return 0;"
+  ],
+  "learnerFile": {
+    "js": "winner.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

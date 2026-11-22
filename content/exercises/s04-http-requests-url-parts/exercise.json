@@ -1,0 +1,25 @@
+{
+  "id": "s04-http-requests-url-parts",
+  "title": "Take a URL apart, put a URL together",
+  "kind": "guided",
+  "lessonId": "s04-http-requests",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Browsers and tests split URLs into parts all the time. JavaScript has a built-in `URL` class for it. Finish two functions in `urls.js`:\n\n**`describeUrl(text)`** returns an object:\n```js\ndescribeUrl('https://shop.example.test:8443/products/7?q=tea&page=2#reviews')\n// { protocol: 'https', host: 'shop.example.test', port: '8443',\n//   path: '/products/7', query: { q: 'tea', page: '2' }, hash: 'reviews' }\n```\n- `protocol` has no colon, `hash` has no `#`.\n- `port` is `''` when the URL does not name one.\n- `query` is a plain object of text values.\n\n**`buildUrl(base, path, params)`** joins them and encodes the query safely:\n```js\nbuildUrl('http://localhost:4320', '/api/products', { q: 'coffee mug', page: 2 })\n// 'http://localhost:4320/api/products?q=coffee+mug&page=2'\n```\nWith no params there is no `?` at all.\n\nDone looks like: both functions give exactly these outputs.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "`const u = new URL(text)` gives you `u.protocol`, `u.hostname`, `u.port`, `u.pathname`, `u.search`, `u.hash` and `u.searchParams`.",
+    "`u.protocol` is `'https:'` (with colon) and `u.hash` is `'#reviews'` (with #). Remove them with `.slice(0, -1)` / `.slice(1)`.",
+    "`Object.fromEntries(u.searchParams)` turns the query into an object.",
+    "For buildUrl: `const u = new URL(path, base); for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v); return u.toString();`"
+  ],
+  "learnerFile": {
+    "js": "urls.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

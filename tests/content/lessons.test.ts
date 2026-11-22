@@ -8,7 +8,7 @@ const contentDir = path.resolve(process.env.ACADEMY_CONTENT_DIR ?? 'content');
 const content = loadContent(contentDir);
 const LEGACY_STYLE = new Set(['locators-login']); // Phase 1 lesson predates the lesson template
 // Project lessons are a sequence of missions plus a final boss; bug-hunting is their whole point, so no separate debug exercise is required.
-const PROJECT_TOPICS = /mini-project/;
+const PROJECT_TOPICS = /mini-project|assessment/; // assessments are mixed graduation evidence; debugging is practised in the lessons before them
 
 describe('lesson template conformance', () => {
   for (const meta of content.curriculum.lessons) {

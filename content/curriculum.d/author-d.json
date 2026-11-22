@@ -10,7 +10,9 @@
       "languages": [
         "js"
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "s00-devtools-ide"
+      ],
       "skills": [
         "html-css-dom"
       ],
@@ -48,6 +50,397 @@
         "s04-html-forms-tables-boss"
       ],
       "quizId": "s04-html-forms-semantic-quiz"
+    },
+    {
+      "id": "s04-css-selectors",
+      "title": "CSS selectors: address labels for elements",
+      "topic": "s04-css-selectors-xpath",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-html-forms-semantic"
+      ],
+      "skills": [
+        "html-css-dom"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-css-selectors-classify",
+        "s04-css-selectors-debug",
+        "s04-css-selectors-boss"
+      ],
+      "quizId": "s04-css-selectors-quiz"
+    },
+    {
+      "id": "s04-specificity-xpath",
+      "title": "Specificity and XPath",
+      "topic": "s04-css-selectors-xpath",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-css-selectors"
+      ],
+      "skills": [
+        "html-css-dom"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-specificity-xpath-calculator",
+        "s04-specificity-xpath-winner-debug",
+        "s04-specificity-xpath-boss"
+      ],
+      "quizId": "s04-specificity-xpath-quiz"
+    },
+    {
+      "id": "s04-dom-events-propagation",
+      "title": "The live DOM and how events travel",
+      "topic": "s04-dom-events-shadow",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-css-selectors"
+      ],
+      "skills": [
+        "html-css-dom"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-dom-events-mutation-predict",
+        "s04-dom-events-order-predict",
+        "s04-dom-events-delete-debug",
+        "s04-dom-events-dispatch-boss"
+      ],
+      "quizId": "s04-dom-events-propagation-quiz"
+    },
+    {
+      "id": "s04-shadow-dom",
+      "title": "Shadow DOM: the private room inside an element",
+      "topic": "s04-dom-events-shadow",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-dom-events-propagation"
+      ],
+      "skills": [
+        "html-css-dom"
+      ],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-shadow-dom-hunt",
+        "s04-shadow-dom-walker-debug",
+        "s04-shadow-dom-reach"
+      ],
+      "quizId": "s04-shadow-dom-quiz"
+    },
+    {
+      "id": "s04-http-requests",
+      "title": "HTTP requests: URLs, methods and status codes",
+      "topic": "s04-http-storage-auth",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-web-http"
+      ],
+      "skills": [
+        "web-http"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-http-requests-url-parts",
+        "s04-http-requests-status-meaning",
+        "s04-http-requests-login-debug",
+        "s04-http-requests-probe-boss"
+      ],
+      "quizId": "s04-http-requests-quiz"
+    },
+    {
+      "id": "s04-http-headers-bodies",
+      "title": "HTTP headers and bodies: reading and building messages",
+      "topic": "s04-http-storage-auth",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-http-requests"
+      ],
+      "skills": [
+        "web-http"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-http-headers-parse-response",
+        "s04-http-headers-peek",
+        "s04-http-headers-cart-debug",
+        "s04-http-headers-checkout-boss"
+      ],
+      "quizId": "s04-http-headers-bodies-quiz"
+    },
+    {
+      "id": "s04-cookies-storage",
+      "title": "Cookies, localStorage and sessionStorage",
+      "topic": "s04-http-storage-auth",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-http-headers-bodies"
+      ],
+      "skills": [
+        "web-http"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-cookies-storage-parse-cookies",
+        "s04-cookies-storage-where-to-keep",
+        "s04-cookies-storage-inspect",
+        "s04-cookies-storage-session-debug",
+        "s04-cookies-storage-set-cookie-boss"
+      ],
+      "quizId": "s04-cookies-storage-quiz"
+    },
+    {
+      "id": "s04-auth-basics",
+      "title": "Authentication basics: tokens, 401 and 403",
+      "topic": "s04-http-storage-auth",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-cookies-storage"
+      ],
+      "skills": [
+        "web-http"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-auth-basics-who-am-i",
+        "s04-auth-basics-token-debug",
+        "s04-auth-basics-authorize-boss"
+      ],
+      "quizId": "s04-auth-basics-quiz"
+    },
+    {
+      "id": "s04-browser-navigation-viewport",
+      "title": "The browser: navigation, tabs, frames and screen sizes",
+      "topic": "s04-browser-navigation-viewport",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-html-forms-semantic"
+      ],
+      "skills": [
+        "html-css-dom",
+        "web-http"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-browser-navigation-viewport-breakpoint-debug",
+        "s04-browser-navigation-viewport-predict",
+        "s04-browser-navigation-viewport-history-boss"
+      ],
+      "quizId": "s04-browser-navigation-viewport-quiz"
+    },
+    {
+      "id": "s04-accessibility-roles-names",
+      "title": "Accessibility: roles and accessible names",
+      "topic": "s04-accessibility-basics",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-html-forms-semantic"
+      ],
+      "skills": [
+        "html-css-dom",
+        "a11y-compat"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-accessibility-roles-names-implicit-role",
+        "s04-accessibility-roles-names-identify",
+        "s04-accessibility-roles-names-fix-debug",
+        "s04-accessibility-roles-names-name-boss"
+      ],
+      "quizId": "s04-accessibility-roles-names-quiz"
+    },
+    {
+      "id": "s04-locator-detective",
+      "title": "Project 1: the Locator Detective",
+      "topic": "s04-inspect-and-choose-locators",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-specificity-xpath",
+        "s04-accessibility-roles-names",
+        "s04-css-selectors"
+      ],
+      "skills": [
+        "html-css-dom"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s04-locator-detective-rank",
+        "s04-locator-detective-fragile-debug",
+        "s04-locator-detective-case-files"
+      ],
+      "quizId": "s04-locator-detective-quiz"
+    },
+    {
+      "id": "s05-git-basics-commits",
+      "title": "Git basics: the three places and your first commits",
+      "topic": "s05-git-basics",
+      "stage": 5,
+      "legacyLevel": 1,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-terminal-basics"
+      ],
+      "skills": [
+        "git"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-git-basics-commits-status-reader",
+        "s05-git-basics-commits-plan",
+        "s05-git-basics-commits-oops-debug",
+        "s05-git-basics-commits-boss"
+      ],
+      "quizId": "s05-git-basics-commits-quiz"
+    },
+    {
+      "id": "s05-git-remotes-gitignore",
+      "title": "Remotes and .gitignore",
+      "topic": "s05-git-basics",
+      "stage": 5,
+      "legacyLevel": 1,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-git-basics-commits"
+      ],
+      "skills": [
+        "git",
+        "security-test-data"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-git-remotes-gitignore-sync",
+        "s05-git-remotes-gitignore-patterns",
+        "s05-git-remotes-gitignore-order-debug",
+        "s05-git-remotes-gitignore-matcher-boss"
+      ],
+      "quizId": "s05-git-remotes-gitignore-quiz"
+    },
+    {
+      "id": "s05-git-branches-merges",
+      "title": "Branches, merges and conflicts",
+      "topic": "s05-git-branching-safety",
+      "stage": 5,
+      "legacyLevel": 1,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-git-remotes-gitignore"
+      ],
+      "skills": [
+        "git"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-git-branches-merges-branch-plan",
+        "s05-git-branches-merges-parse-conflicts",
+        "s05-git-branches-merges-resolve-debug",
+        "s05-git-branches-merges-resolve-boss"
+      ],
+      "quizId": "s05-git-branches-merges-quiz"
+    },
+    {
+      "id": "s05-git-safe-commits",
+      "title": "Safe commits: no secrets, no junk",
+      "topic": "s05-git-branching-safety",
+      "stage": 5,
+      "legacyLevel": 1,
+      "section": "testing-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s05-git-branches-merges"
+      ],
+      "skills": [
+        "git",
+        "security-test-data"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s05-git-safe-commits-unsafe-files",
+        "s05-git-safe-commits-spot-secrets",
+        "s05-git-safe-commits-leak-debug",
+        "s05-git-safe-commits-guard-boss"
+      ],
+      "quizId": "s05-git-safe-commits-quiz"
     }
   ]
 }

@@ -1,0 +1,105 @@
+{
+  "id": "s04-http-headers-bodies-quiz",
+  "lessonId": "s04-http-headers-bodies",
+  "title": "Check yourself: headers and bodies",
+  "skills": [
+    "web-http"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does the request header `Content-Type: application/json` tell the server?",
+      "options": [
+        "The reply should be JSON",
+        "The body of THIS request is JSON",
+        "The user is logged in",
+        "The page is cached"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Content-Type describes the format of the body that comes with the message. For asking the server to answer JSON you would use `Accept`.",
+      "optionNotes": {
+        "0": "That is the Accept header's job."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A POST request returns 400 although the JSON looks right. The request had no Content-Type header. What is the likely cause?",
+      "options": [
+        "The server could not tell the body was JSON, so it never parsed it",
+        "The URL is too long",
+        "The server is overloaded",
+        "POST cannot have a body"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Many servers only parse bodies they are told about. Missing or wrong Content-Type is a classic reason for \"my body was ignored\"."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which header carries a login token in the format used by the practice app?",
+      "options": [
+        "`Cookie: token`",
+        "`Authorization: Bearer <token>`",
+        "`Accept: <token>`",
+        "`Host: <token>`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A bearer token goes in the Authorization header after the word Bearer."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You see `Cache-Control: no-store` on an API response. What does it mean?",
+      "options": [
+        "Clients and caches must not keep a copy of this response",
+        "The store is closed",
+        "The response is stored forever",
+        "The response is encrypted"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "no-store tells browsers and caches not to save the response. Useful for data that must always be fresh."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which part of a message is **not** the body?",
+      "options": [
+        "`{\"email\":\"a@b.test\"}` in a POST request",
+        "`HTTP/1.1 200 OK` at the top of a response",
+        "The JSON list a GET returns",
+        "An HTML page"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The first line (the status line) and the headers are metadata about the message. The body is the content after the blank line."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "A test for `POST /api/orders` should check which of these? Select all that apply.",
+      "options": [
+        "The status code (201)",
+        "That the body holds an order id and the right total",
+        "That the Content-Type response header says JSON",
+        "The colour of the Order button"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "API tests check status, headers when they matter, and body content. Colour belongs to UI tests. "
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "s01-debugging-basics-trace-debug",
+  "title": "Debug mission 1: follow the trace",
+  "kind": "debug",
+  "lessonId": "s01-debugging-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Calling `totalPrice([{ price: 5, qty: 2 }])` crashes with this trace:\n\n```\nTypeError: Cannot read properties of undefined (reading 'price')\n    at totalPrice (cart.js:5:23)\n```\n\nRead it like a detective: **type** `TypeError`, **message** says something was `undefined` when `price` was read from it, **location** line 5, column 23. Open the starter, go to line 5 and ask: *what value could be undefined here?*\n\n`totalPrice(items)` must add up `price * qty` for every item (0 for an empty list).",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Which variable is read just before `.price` on line 5? What is its value on the very last loop pass?",
+    "Count: an array with 1 item has indexes 0 only. What does the loop condition allow for `i`?",
+    "The condition uses `<=` where it should use `<`.",
+    "for (let i = 0; i < items.length; i++) ..."
+  ],
+  "learnerFile": {
+    "js": "cart.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "s04-accessibility-roles-names-quiz",
+  "lessonId": "s04-accessibility-roles-names",
+  "title": "Check yourself: roles and accessible names",
+  "skills": [
+    "html-css-dom",
+    "a11y-compat"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is an **accessible name**?",
+      "options": [
+        "The CSS class of an element",
+        "The text that assistive technology (and getByRole) uses to identify an element",
+        "The element's id",
+        "The page title"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The accessible name is what a screen reader announces (\"Pay now, button\"). It is computed from aria-labelledby, aria-label, labels, alt text, content and so on.",
+      "optionNotes": {
+        "2": "ids are for code, not users; they are not part of the accessible name."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "`<div class=\"btn\" onclick=\"pay()\">Pay now</div>`. Why can `getByRole('button', { name: 'Pay now' })` not find it?",
+      "options": [
+        "The name is wrong",
+        "A div has no button role; `<button>` (or role=\"button\") is needed",
+        "onclick is forbidden",
+        "Because of the class"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The role comes from the element or the role attribute. A plain div is generic. The first rule of ARIA: use the native element when one exists."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "An icon-only button (`<button><svg/></button>`) has no text. What gives it an accessible name?",
+      "options": [
+        "Nothing is needed",
+        "`aria-label=\"Close dialog\"` on the button",
+        "A CSS class named close",
+        "A larger icon"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Without text, the button needs aria-label (or aria-labelledby) so screen reader users and getByRole know what it does."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "`<button aria-label=\"Close dialog\">X</button>`: what does the screen reader announce?",
+      "options": [
+        "X, button",
+        "Close dialog, button",
+        "Both",
+        "Nothing"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "aria-label overrides the content for the accessible name.",
+      "optionNotes": {
+        "0": "The visible X is replaced by the aria-label in the name calculation."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Why does knowing roles and names make you a better test author?",
+      "options": [
+        "Role and name locators describe elements the way users perceive them, so they survive redesigns and double as accessibility checks",
+        "They make tests slower on purpose",
+        "They avoid the need for assertions",
+        "They only work on mobile"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "getByRole(role, { name }) finds `button \"Pay now\"` regardless of classes or structure. If it cannot find the element, a real user with assistive technology likely cannot either."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which are good accessibility practices for forms? Select all that apply.",
+      "options": [
+        "Connect each input to a `<label>`",
+        "Use a placeholder as the only label",
+        "Use a real `<button>` for actions",
+        "Give images meaningful `alt` text (or `alt=\"\"` for decorative ones)"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Placeholders disappear on typing and are not dependable names. Labels, real buttons and alt text give robust names and roles. "
+    }
+  ]
+}

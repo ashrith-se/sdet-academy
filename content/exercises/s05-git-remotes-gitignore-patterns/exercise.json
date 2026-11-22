@@ -1,0 +1,26 @@
+{
+  "id": "s05-git-remotes-gitignore-patterns",
+  "title": "Write the .gitignore",
+  "kind": "guided",
+  "lessonId": "s05-git-remotes-gitignore",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A `.gitignore` file lists patterns for files Git must **never track**: dependencies, build output, logs, test reports and secrets. Write the `patterns` list (one string per line of the file) in `ignore.js`.\n\nHow patterns work (this is exactly what the checker implements):\n- `*` matches any characters except `/`; `?` matches one character.\n- A pattern **without** a slash matches at any depth: `*.log` ignores `debug.log` and `logs/today.log`.\n- A pattern ending in `/` matches only directories (and everything inside them): `dist/`.\n- A pattern **with** a slash in the middle or at the start is anchored to the repository root: `auth/state.json` or `/auth/` only match at the top level.\n- `!pattern` re-includes something; the **last matching** pattern wins.\n\nYour repository contains:\n\n| Must be ignored | Must stay tracked |\n|---|---|\n| `node_modules/pkg/index.js` | `src/app.js` |\n| `debug.log`, `logs/today.log` | `src/app.test.js` |\n| `.env` | `.env.example` |\n| `dist/bundle.js` | `README.md` |\n| `playwright-report/index.html` | `docs/auth/notes.md` |\n| `test-results/run1/trace.zip` | |\n| `auth/state.json` (a saved login state: secret!) | |\n\nDone looks like: exactly the left column is ignored and the right column is tracked. (Watch out for `docs/auth/notes.md`: a careless pattern would ignore it.)",
+  "skills": [
+    "git",
+    "security-test-data"
+  ],
+  "hints": [
+    "Start with one pattern per left-column row, then check what each one would also catch.",
+    "`.env` ignores exactly `.env`; `.env.example` is a different name, so it stays tracked.",
+    "To ignore only the top-level auth folder file, anchor it: `auth/state.json` (has a slash, so it matches from the root).",
+    "['node_modules/', '*.log', '.env', 'dist/', 'playwright-report/', 'test-results/', 'auth/state.json']"
+  ],
+  "learnerFile": {
+    "js": "ignore.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

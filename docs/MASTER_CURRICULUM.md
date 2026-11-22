@@ -4,7 +4,7 @@ _Generated from `content/inventory/*.json` by `npm run curriculum:doc`. Do not e
 
 This is the curriculum baseline. Every topic required by the Master Brief (MB), the Expansion (EX) and the Execution Prompt (EP) is listed here with its build phase. A topic is only "done" when a lesson attached to it exists at the stated depth; the **Built** column reflects the real lessons in `content/curriculum.json`.
 
-**Totals:** 122 topics, 50 skills, 10 projects. Topics with a built lesson: 1. Topics not yet built: 121.
+**Totals:** 122 topics, 50 skills, 10 projects. Topics with a built lesson: 48. Topics not yet built: 74.
 
 ## Phase map
 
@@ -108,35 +108,35 @@ Section: `getting-started` · Build phase: 2 · Source: EX §4
 
 ### s00-computer-os-files: Computer, operating system, files and paths
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s00-os-files-basics (hands-on), s00-paths-cwd (hands-on)
 - Skills: computer-os-files · Sources: EX §4, EP §4
 - Subtopics: What an operating system does; Windows, macOS and Linux differences; Files, folders, extensions, hidden files, file permissions; Absolute and relative paths; current working directory; Text files versus executable files; ZIP archives and project folders
 - Practice and assessment: Path-resolution exercises (given a cwd, resolve relative paths); Interpret a folder tree and identify hidden/executable files
 
 ### s00-processes-ports-env: Processes, ports, localhost, environment variables and PATH
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s00-processes-ports (hands-on), s00-env-path (hands-on)
 - Skills: computer-os-files, terminal-shell · Sources: EX §4, MB L1
 - Subtopics: Processes and applications; Ports and localhost; Environment variables and PATH; How to stop a local process safely
 - Practice and assessment: Scenario: which process owns port 4320 and how to stop it safely; PATH troubleshooting scenario ('command not found')
 
 ### s00-terminal-shell: Terminal and shell
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s00-terminal-basics (hands-on), s00-terminal-output (hands-on)
 - Skills: terminal-shell · Sources: EX §4, MB L1, EP §4
 - Subtopics: Terminal, shell, command, argument, flag; Open a terminal in a project directory; Navigate; list, create, view, copy, rename, remove files and folders; PowerShell versus Linux/macOS command differences; stdout, stderr and exit codes; Run commands, interpret output, stop a process; Paths containing spaces; Inspect environment variables; Troubleshoot 'command not found' / 'not recognised'; Destructive commands: explain before use, no casual recursive delete or privilege escalation
 - Practice and assessment: Scenario and output-interpretation exercises (a browser UI cannot safely give a shell; documented limitation); Command-builder exercise validated structurally
 
 ### s00-web-big-picture: How the web works: client, server, URL, HTTP
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s00-web-urls (hands-on), s00-web-http (hands-on)
 - Skills: web-http · Sources: EX §4
 - Subtopics: Internet, web application, browser, client, server; Frontend versus backend; URL: scheme, host, port, path, query, fragment; HTTP versus HTTPS; DNS conceptually; Localhost and loopback; Roles of HTML, CSS and JavaScript
 - Practice and assessment: Dissect URLs into parts (validated); Trace a page load request/response scenario
 
 ### s00-devtools-ide: Browser developer tools and the editor/IDE
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 4 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 4 · Built: s00-devtools-ide (hands-on)
 - Skills: html-css-dom, web-http · Sources: EX §4, MB L1, MB L4
 - Subtopics: DevTools: Elements, Console, Network, Storage/Application; What the DOM is and how it changes; IDE basics and VS Code workflow
 - Practice and assessment: Inspect the local practice app and answer questions from real DOM/Network evidence
@@ -148,35 +148,35 @@ Section: `getting-started` · Build phase: 2 · Source: EX §5
 
 ### s01-node-runtime: Node.js: what it is and how to run code
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s01-node-run (hands-on), s01-node-modules-async (hands-on)
 - Skills: nodejs · Sources: EX §5, MB L1
 - Subtopics: What Node.js is; why Playwright uses it; JavaScript language versus Node.js runtime; browser JS versus Node; What a runtime is; node --version; run a .js file; console.log, errors, stack traces, process exit; Built-in modules, file and path concepts; Async operations in Node; What a local server is; how Node runs tools and test commands
 - Practice and assessment: Run learner JS in the real runner and inspect exit code and output; Predict-the-output tasks
 
 ### s01-npm-packages: npm and package management
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s01-npm-concepts (hands-on), s01-npm-commands (hands-on)
 - Skills: npm · Sources: EX §5, MB L1
 - Subtopics: npm versus Node.js; Package and dependency; runtime versus dev dependency; package.json purpose and key fields; package-lock.json and reproducibility; node_modules: contents and why generated; npm init / npm init -y; npm install, install named package, --save-dev, uninstall; npm run and package scripts; npx and how it differs from npm; Semantic versioning and version ranges; Local versus global installs; What happens during install; Install failures, network/proxy/permission restrictions, approved installation; Why dependencies should be minimal and reviewed
 - Practice and assessment: Read and repair a package.json (validated structurally); Predict what npm run <script> executes
 
 ### s01-npm-practice-project: Practice project: create a package, add a script, run it
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s01-npm-practice-project (hands-on)
 - Skills: npm, nodejs · Sources: EX §5, MB L1
 - Subtopics: Project and folder structure; Create a package, read package.json, add a script, run it; Does not assume package installation is allowed on a managed computer
 - Practice and assessment: Author package.json and a script file, validated by running them in the real runner
 
 ### s01-json-basics: JSON basics
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 2 · Built: s01-json-basics (hands-on)
 - Skills: nodejs, javascript · Sources: MB L1, MB L2
 - Subtopics: JSON syntax, objects, arrays, types; Common JSON mistakes (trailing commas, quotes)
 - Practice and assessment: Fix invalid JSON; read a value from nested JSON
 
 ### s01-debugging-basics: Debugging basics: reading errors
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 2 · Built: s01-debugging-basics (hands-on)
 - Skills: nodejs, debugging-trace · Sources: MB L1, EX §6
 - Subtopics: Read an error message and stack trace; console output debugging; Node inspector concept; Common error categories
 - Practice and assessment: Diagnose three broken scripts from their stack traces
@@ -188,84 +188,84 @@ Section: `programming-foundations` · Build phase: 2 · Source: EX §6
 
 ### s02-values-types-variables: Values, types, variables and operators
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-values-variables (hands-on), s02-strings-operators (hands-on)
 - Skills: javascript · Sources: EX §6, MB L2
 - Subtopics: Values, expressions, statements; let, const, var (prefer const); Primitive types and reference values; Type conversion and coercion; Strings, template literals, string methods; Numbers, booleans, operators and comparisons
 - Practice and assessment: Predict coercion results; Fix var/const bugs; String manipulation tasks (validated by hidden tests)
 
 ### s02-control-flow: Conditions and loops
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-control-flow (hands-on)
 - Skills: javascript · Sources: EX §6, MB L2
 - Subtopics: if / else / switch; for, while, for...of
 - Practice and assessment: Implement classification and iteration functions validated by hidden tests
 
 ### s02-functions-scope-closures: Functions, scope, closures and higher-order functions
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-functions-scope (hands-on), s02-closures-hof (hands-on)
 - Skills: javascript · Sources: EX §6, MB L2
 - Subtopics: Functions, parameters, return values; Arrow functions; Scope; Closures; Higher-order functions; Callbacks
 - Practice and assessment: Closure counter/factory tasks; Refactor loops into higher-order calls
 
 ### s02-arrays-objects: Arrays, objects and modern syntax
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-arrays (hands-on), s02-objects-modern (hands-on)
 - Skills: javascript · Sources: EX §6, MB L2
 - Subtopics: Arrays; map, filter, find, some, every, reduce; Objects; Destructuring, spread and rest; Optional chaining and nullish coalescing
 - Practice and assessment: Transform and aggregate test-data arrays; Safe nested access tasks
 
 ### s02-modules-json: Modules and JSON in code
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-modules-json (hands-on)
 - Skills: javascript · Sources: EX §6, MB L2
 - Subtopics: import / export; CommonJS versus ES modules awareness; JSON.parse / JSON.stringify
 - Practice and assessment: Split a script into modules; round-trip data through JSON
 
 ### s02-errors-debugging: Exceptions, stack traces and debugging
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-errors (hands-on), s02-stack-traces (hands-on)
 - Skills: javascript, debugging-trace · Sources: EX §6, MB L2
 - Subtopics: try / catch / finally / throw; Reading stack traces; Diagnosing common errors; Debugging techniques
 - Practice and assessment: Add error handling to a function; diagnose broken snippets
 
 ### s02-callbacks-event-loop: Callbacks and the event loop
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-event-loop (hands-on)
 - Skills: javascript · Sources: EX §6, MB L2
 - Subtopics: Callbacks; Event loop and asynchronous execution at a practical level; Ordering of sync, microtask and timer work
 - Practice and assessment: Predict execution order puzzles (validated by running)
 
 ### s02-promises-async-await: Promises and async/await
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-promises (hands-on), s02-async-await (hands-on)
 - Skills: javascript · Sources: EX §6, MB L2
 - Subtopics: Promises; async / await; Sequential versus parallel work; Promise.all and other combinators; Error propagation
 - Practice and assessment: Write reusable async functions; Convert callback code to async/await
 
 ### s02-async-pitfalls: Async pitfalls (special emphasis)
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-async-pitfalls-await (hands-on), s02-async-pitfalls-races (hands-on)
 - Skills: javascript, flaky-diagnosis · Sources: EX §6, EP §4
 - Subtopics: Missing await; Confusing a Promise with its resolved value; Race conditions; Unhandled rejections; Sequential versus parallel operations
 - Practice and assessment: Debug five deliberately broken async snippets; Independent challenge: fix a flaky async utility
 
 ### s02-classes-oop: Classes, inheritance and composition
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-classes (hands-on)
 - Skills: javascript · Sources: EX §6
 - Subtopics: Classes and constructors; Inheritance; Composition over inheritance
 - Practice and assessment: Model a small page-object-like class; Refactor inheritance to composition
 
 ### s02-dates-regex: Dates and regular expressions
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-dates (hands-on), s02-regex (hands-on)
 - Skills: javascript · Sources: EX §6
 - Subtopics: Date objects and pitfalls; Regular expressions for validation and extraction
 - Practice and assessment: Parse dates and match patterns (validated)
 
 ### s02-js-assessment: JavaScript fundamentals assessment
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-js-assessment (hands-on)
 - Skills: javascript · Sources: MB §9.1, EX §30
 - Subtopics: Graduation evidence: JavaScript fundamentals assessment
 - Practice and assessment: Multi-part coding assessment validated by hidden tests; explain-your-approach response
@@ -277,63 +277,63 @@ Section: `programming-foundations` · Build phase: 2 · Source: EX §7
 
 ### s03-ts-intro-compiler: What TypeScript is; compiler and tooling
 
-- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-ts-why-compiler (hands-on)
 - Skills: typescript · Sources: EX §7, MB L3
 - Subtopics: Why TypeScript; Relationship to JavaScript; Compiler / transpilation concepts; Running TypeScript in this academy (tsc --noEmit, strict)
 - Practice and assessment: Run tsc on a snippet and read the diagnostics
 
 ### s03-types-basics: Types: annotations, inference and primitives
 
-- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-types-annotations (hands-on), s03-special-types (hands-on)
 - Skills: typescript · Sources: EX §7, MB L3
 - Subtopics: Type annotations and inference; string, number, boolean, null, undefined; Arrays and tuples; any, unknown, never, void
 - Practice and assessment: Add types to untyped snippets; fix compiler errors
 
 ### s03-object-types-unions: Object types, unions, literals and enums
 
-- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-object-shapes (hands-on), s03-unions-literals (hands-on)
 - Skills: typescript · Sources: EX §7, MB L3
 - Subtopics: Type aliases and interfaces; Optional and readonly properties; Function and object typing; Union, intersection and literal types; Enums and alternatives
 - Practice and assessment: Model API and test-data shapes
 
 ### s03-narrowing-guards: Narrowing and type guards
 
-- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-narrowing-guards (hands-on)
 - Skills: typescript · Sources: EX §7, MB L3
 - Subtopics: Type narrowing; Type guards; unknown versus any in practice
 - Practice and assessment: Narrow an unknown API response safely
 
 ### s03-generics-utility: Generics, utility types and type operators
 
-- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-generics (hands-on), s03-utility-types (hands-on), s03-advanced-types (hands-on)
 - Skills: typescript · Sources: EX §7, MB L3
 - Subtopics: Generics; Partial, Pick, Omit, Record, Readonly; keyof, typeof, indexed access types; Introductory mapped, conditional and template literal types
 - Practice and assessment: Write a typed data-builder using generics and utility types
 
 ### s03-classes-modules: Classes, modules and assertions in TypeScript
 
-- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-classes (hands-on), s03-modules-assertions (hands-on)
 - Skills: typescript · Sources: EX §7, MB L3
 - Subtopics: Classes, constructors, access modifiers; Inheritance and composition; Static and abstract members; Modules and namespaces; imports; Type assertions, their risks and safer alternatives
 - Practice and assessment: Typed page-object skeleton
 
 ### s03-tsconfig-strict: tsconfig, strict mode and common compiler errors
 
-- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-tsconfig-strict (hands-on), s03-compiler-errors (hands-on)
 - Skills: typescript · Sources: EX §7, MB L3
 - Subtopics: tsconfig.json; Strict mode and important compiler options; Common compiler errors and fixes
 - Practice and assessment: Fix a project that fails strict mode
 
 ### s03-typed-async-test-data: Typed async code, API models and test data
 
-- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-typed-async (hands-on), s03-js-to-ts (hands-on)
 - Skills: typescript · Sources: EX §7, MB L3
 - Subtopics: Typed async functions and Promises; API models and test data; Convert JavaScript utility code to TypeScript and explain type choices
 - Practice and assessment: Convert the JS utility library from Stage 2 to strict TS
 
 ### s03-ts-assessment: TypeScript fundamentals assessment
 
-- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-ts-assessment (hands-on)
 - Skills: typescript · Sources: MB §9.1, EX §30
 - Subtopics: Graduation evidence: TypeScript fundamentals assessment
 - Practice and assessment: Typed coding assessment plus explain-your-type-choices response
@@ -345,49 +345,49 @@ Section: `web-foundations` · Build phase: 2 · Source: EX §8
 
 ### s04-html-structure-forms: HTML structure, forms, tables and lists
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s04-html-anatomy (hands-on), s04-html-forms-semantic (hands-on)
 - Skills: html-css-dom · Sources: EX §8, MB L4
 - Subtopics: Document structure, elements, tags, attributes, text; Parent, child, sibling relationships; Forms, input types, buttons, links, labels, tables, lists; Semantic HTML
 - Practice and assessment: Read real HTML from the practice app and answer structure questions
 
 ### s04-css-selectors-xpath: CSS selectors, specificity and basic XPath
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s04-css-selectors (hands-on), s04-specificity-xpath (hands-on)
 - Skills: html-css-dom · Sources: EX §8, MB L4
 - Subtopics: Selectors: tag, class, ID, attribute, combinators; Specificity; Basic XPath; when not to overuse it
 - Practice and assessment: Write selectors validated by running them against a real DOM
 
 ### s04-dom-events-shadow: DOM, events and shadow DOM concept
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s04-dom-events-propagation (hands-on), s04-shadow-dom (hands-on)
 - Skills: html-css-dom · Sources: EX §8, MB L4
 - Subtopics: DOM tree and dynamic DOM changes; Browser events and propagation basics; Shadow DOM concept
 - Practice and assessment: Observe DOM mutations on a live page
 
 ### s04-http-storage-auth: HTTP in the browser, storage and authentication basics
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s04-http-requests (hands-on), s04-http-headers-bodies (hands-on), s04-cookies-storage (hands-on), s04-auth-basics (hands-on)
 - Skills: web-http · Sources: EX §8, MB L4
 - Subtopics: HTTP methods and status codes; Headers, request and response bodies; Cookies, localStorage, sessionStorage; Authentication basics
 - Practice and assessment: Inspect requests, cookies and storage on the practice app login
 
 ### s04-browser-navigation-viewport: Browser architecture, navigation, frames and responsive layout
 
-- Phase 2 · target depth: content · tracks: shared · original levels: 4 · Built: not built
+- Phase 2 · target depth: content · tracks: shared · original levels: 4 · Built: s04-browser-navigation-viewport (hands-on)
 - Skills: html-css-dom, web-http · Sources: EX §8, MB L4
 - Subtopics: Browser architecture; Navigation, history, tabs, windows, frames; Responsive layouts and viewport sizes
 - Practice and assessment: Scenario questions; viewport inspection on the practice app
 
 ### s04-accessibility-basics: Accessibility roles and accessible names
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s04-accessibility-roles-names (hands-on)
 - Skills: html-css-dom, a11y-compat · Sources: EX §8, MB L4
 - Subtopics: Semantic HTML and ARIA roles; Accessible names; Why this drives getByRole
 - Practice and assessment: Identify role and name for elements in a live page
 
 ### s04-inspect-and-choose-locators: Practice: inspect a local page and choose robust locators
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s04-locator-detective (hands-on)
 - Skills: html-css-dom · Sources: EX §8, EX §28, MB L4
 - Subtopics: Project 1: web fundamentals playground (HTML pages, forms, links, buttons, lists, tables, locators)
 - Practice and assessment: Rank candidate selectors by robustness for several elements; justified answers
@@ -399,63 +399,63 @@ Section: `testing-foundations` · Build phase: 2 · Source: EX §9
 
 ### s05-testing-fundamentals: Testing, QA and requirements fundamentals
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 16 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 16 · Built: s05-what-is-testing (hands-on), s05-requirements-cases (hands-on)
 - Skills: testing-test-design · Sources: EX §9, EP §4
 - Subtopics: QA, QC, testing and quality engineering; SDLC and STLC; Requirement analysis and acceptance criteria; Test scenario versus test case; Preconditions, test data, expected and actual results
 - Practice and assessment: Turn a requirement into acceptance criteria and test cases
 
 ### s05-test-types-levels: Test types and levels
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 16 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 16 · Built: s05-test-types (hands-on), s05-test-levels (hands-on)
 - Skills: testing-test-design, risk-test-strategy · Sources: EX §9
 - Subtopics: Positive, negative and boundary testing; Smoke, sanity, regression, functional, integration, acceptance; Unit, component, integration, system and end-to-end; Test pyramid, shift-left, continuous testing
 - Practice and assessment: Classify scenarios by type and level; justify the level
 
 ### s05-test-design-techniques: Test design techniques
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 16 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 16 · Built: s05-equivalence-boundaries (hands-on), s05-decisions-states (hands-on), s05-explore-risk-pairwise (hands-on)
 - Skills: testing-test-design, risk-test-strategy · Sources: EX §9, MB L16
 - Subtopics: Equivalence partitioning; Boundary value analysis; Decision tables; State transition testing; Exploratory testing; Risk-based testing; Pairwise testing
 - Practice and assessment: Generate test data sets by technique, checked against expected partitions
 
 ### s05-defects-reporting: Defects, severity, priority and defect reports
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 16 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 16 · Built: s05-defect-triage (hands-on), s05-defect-reports (hands-on)
 - Skills: testing-test-design, interview-communication · Sources: EX §9
 - Subtopics: Defect lifecycle; Severity and priority; Reproducible defect reports; Test coverage and its limitations
 - Practice and assessment: Write a defect report from a failing run; rubric-checked
 
 ### s05-test-design-practice: Test design practice: from requirement to automation decision
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 16 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 16 · Built: s05-design-practice (hands-on)
 - Skills: testing-test-design, risk-test-strategy · Sources: EX §9, EP §4
 - Subtopics: Identify ambiguities and risks in a requirement; Positive/negative/boundary scenarios and data; Choose the test level; What should and should not be automated; Avoid redundant end-to-end tests; Manual testing and exploratory sessions
 - Practice and assessment: Scenario-based design tasks scored against rubric, not keywords
 
 ### s05-quality-awareness-intro: Accessibility, performance, security, compatibility and reliability awareness (intro)
 
-- Phase 2 · target depth: content · tracks: shared · original levels: 19 · Built: not built
+- Phase 2 · target depth: content · tracks: shared · original levels: 19 · Built: s05-quality-awareness (content)
 - Skills: a11y-compat, performance-awareness, security-test-data · Sources: EX §9
 - Subtopics: What each quality attribute means and who owns it; Where Playwright helps and where other tools are needed
 - Practice and assessment: Scenario classification questions
 
 ### s05-git-basics: Git basics (local, no remote account required)
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s05-git-basics-commits (hands-on), s05-git-remotes-gitignore (hands-on)
 - Skills: git · Sources: EX §9, MB L1
 - Subtopics: Repository, working tree, staging, commit; git status, add, commit, log, diff; Clone, pull, push, fetch (conceptual with local remote-free practice); .gitignore
 - Practice and assessment: Git scenario and output-interpretation exercises (no host shell); validated structurally
 
 ### s05-git-branching-safety: Branches, merges, conflicts and safe commits
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s05-git-branches-merges (hands-on), s05-git-safe-commits (hands-on)
 - Skills: git, security-test-data · Sources: EX §9, MB L1
 - Subtopics: Branch and merge; Merge conflicts and resolution; Safe commits: never commit credentials or generated artifacts
 - Practice and assessment: Resolve a conflict in a supplied file; spot secrets in a diff
 
 ### s05-mini-project-shop-inspector: Mini-project: Shop Inspector, build a tiny test robot
 
-- Phase 2 · target depth: hands-on · tracks: both · original levels: 21, 16 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: both · original levels: 21, 16 · Built: s05-mini-project-shop-inspector (hands-on)
 - Skills: integrated-projects, testing-test-design, javascript, typescript · Sources: MB §0.3 item 12, MB §10 Milestone 7, EX §28
 - Subtopics: A small, playful end-to-end project using only Stage 0-5 skills: write a plain JS/TS script that logs in to the practice shop API, searches products and checks the cart; Design the checks with boundary and equivalence thinking from Stage 5; Use async/await, fetch, JSON and error handling from Stages 1-3; Hunt two planted bugs: the robot must pass on the healthy app and FAIL when a bug is switched on; Celebrate: earn the Test Robot badge, then see the same checks rebuilt with Playwright in Phase 3
 - Practice and assessment: Three short missions (login check, search check, cart check) plus a final independent mission; validated by running the robot against the real practice app and against its planted bugs; Satisfies MB Definition of Done item 12 (small end-to-end mini-project)

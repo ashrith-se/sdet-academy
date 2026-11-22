@@ -10,7 +10,9 @@
       "languages": [
         "ts"
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "s02-functions-scope"
+      ],
       "skills": [
         "typescript"
       ],
@@ -376,7 +378,8 @@
         "ts"
       ],
       "prerequisites": [
-        "s03-typed-async"
+        "s03-typed-async",
+        "s02-async-await"
       ],
       "skills": [
         "typescript"

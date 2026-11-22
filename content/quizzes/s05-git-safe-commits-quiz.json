@@ -1,0 +1,124 @@
+{
+  "id": "s05-git-safe-commits-quiz",
+  "lessonId": "s05-git-safe-commits",
+  "title": "Check yourself: safe commits",
+  "skills": [
+    "git",
+    "security-test-data"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You accidentally committed a file containing an API token and pushed. What is the FIRST thing to do?",
+      "options": [
+        "Delete the file and push again",
+        "Revoke or rotate the token, because anyone who saw it must be assumed to have it",
+        "Delete the repository",
+        "Nothing: the file is deleted now"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Removing the file in a new commit does not remove it from history. The only reliable fix is to make the leaked value worthless by rotating it, then clean up.",
+      "optionNotes": {
+        "0": "The old commit still contains the token, and anyone who cloned already has it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which should be committed to the repository?",
+      "options": [
+        "`.env` with real tokens",
+        "`.env.example` listing variable names with fake or empty values",
+        "`auth/state.json` (saved logged-in session)",
+        "`node_modules/`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A template shows which variables are needed without exposing values. Real secrets, saved sessions and installed dependencies stay out."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Where should test credentials come from?",
+      "options": [
+        "Hard-coded in each test file",
+        "Environment variables or an uncommitted config, using synthetic accounts",
+        "A comment at the top of the test",
+        "The commit message"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Hard-coded credentials end up in history. Read them from the environment, and use synthetic test accounts so a leak harms nothing."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You added `.env` to `.gitignore`, but `git status` still lists changes to `.env`. Why?",
+      "options": [
+        "The .gitignore is broken",
+        "`.env` was committed earlier, and .gitignore does not affect already-tracked files",
+        "Git ignores .gitignore on Windows",
+        "You must restart Git"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Run `git rm --cached .env` to stop tracking it (the local file stays), commit, and treat the secret as leaked. Verified in a practice folder: after the removal commit, the file still exists locally but history still contains the old value."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are generated artifacts that should not be committed in a Playwright project? Select all that apply.",
+      "options": [
+        "`playwright-report/`",
+        "`test-results/` (traces, screenshots, videos)",
+        "`package-lock.json`",
+        "`node_modules/`"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Generated output is recreated by running tests and installing dependencies. The lock file records exact dependency versions and must be committed.",
+      "optionNotes": {
+        "2": "Lock files give reproducible installs for everyone; commit them."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "You are reading a diff. Which added line is a leaked secret (synthetic example)?",
+      "options": [
+        "`+  password: process.env.PASSWORD,`",
+        "`+  apiKey: 'FAKE-sk_live_51Habcdef0123456789',`",
+        "`+  timeoutMs: 5000,`",
+        "`+const passwordInput = page.getByLabel('Password');`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A long literal value assigned to a secret-sounding name is the danger sign. References to environment variables, plain numbers and locators for a password field are fine."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which habit best prevents accidental commits of secrets?",
+      "options": [
+        "Always use `git add .` so nothing is forgotten",
+        "Review `git status` and `git diff --staged` before every commit, and keep a good .gitignore",
+        "Commit only on Fridays",
+        "Use very short commit messages"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Reading what is staged takes seconds and catches the file you did not mean to include. A pre-commit check can automate it. "
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s04-http-headers-parse-response",
+  "title": "Read a raw HTTP response",
+  "kind": "guided",
+  "lessonId": "s04-http-headers-bodies",
+  "languages": [
+    "js"
+  ],
+  "instructions": "This is what a server really sends, as plain text:\n\n```\nHTTP/1.1 404 Not Found\nContent-Type: application/json\nCache-Control: no-store\n\n{\"error\":\"Not found\"}\n```\n\nWrite `parseResponse(raw)` that returns:\n```js\n{ version: 'HTTP/1.1', status: 404, reason: 'Not Found',\n  headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },\n  body: '{\"error\":\"Not found\"}',\n  json: { error: 'Not found' } }\n```\n- The first line is `version status reason` (the reason may have several words).\n- Header names become lowercase (`Content-Type` becomes `content-type`); values are trimmed. Split each header line at the **first** colon only (values such as dates contain more colons).\n- A blank line separates headers from the body. Lines may end with `\\n` or `\\r\\n`.\n- `json` is the parsed body when the content type contains `json`, otherwise `null`. No body means `body: ''`.\n\nDone looks like: the hidden samples (including one with no body and one with a date header) parse correctly.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Normalise line endings first: `raw.replace(/\\r\\n/g, '\\n')`. Then `const [head, ...rest] = text.split('\\n\\n')`; the body is `rest.join('\\n\\n')`.",
+    "`const [statusLine, ...headerLines] = head.split('\\n')`. For the status line: `const [version, status, ...reason] = statusLine.split(' ')`, with `reason.join(' ')`.",
+    "For each header line: `const i = line.indexOf(':')`; name = `line.slice(0, i).trim().toLowerCase()`; value = `line.slice(i + 1).trim()`.",
+    "json: `(headers['content-type'] ?? '').includes('json') && body ? JSON.parse(body) : null`"
+  ],
+  "learnerFile": {
+    "js": "response.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s04-specificity-xpath-calculator",
+  "title": "Build a specificity calculator",
+  "kind": "guided",
+  "lessonId": "s04-specificity-xpath",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Specificity is a three-number score `[ids, classes, tags]` for a selector:\n\n- **ids**: each `#id`\n- **classes**: each `.class`, each `[attribute]` and each pseudo-class like `:hover`\n- **tags**: each tag name (`p`, `li`) and each pseudo-element like `::before`\n- `*` and combinators (`>`, `+`, `~`, space) score nothing.\n\nFinish `specificity(selector)` so it returns that array of three numbers:\n\n- `p` gives `[0, 0, 1]`\n- `.a.b` gives `[0, 2, 0]`\n- `#login .btn` gives `[1, 1, 0]`\n- `a[href]:hover` gives `[0, 2, 1]`\n- `ul > li::before` gives `[0, 0, 3]`\n- `*` gives `[0, 0, 0]`\n\nDone looks like: all examples (and a few hidden ones) match. A single selector at a time; no commas.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Count the easy ones with regular expressions: ids with `/#[\\w-]+/g`, classes with `/\\.[\\w-]+/g`.",
+    "Count and remove the attribute selectors `[...]` and the `::pseudo-elements` first, otherwise the `:` and `.` characters inside confuse the other counters. Then pseudo-classes (single colon).",
+    "After removing everything above, split what is left on spaces and combinators; each remaining word that starts with a letter is a tag.",
+    "Use `(text.match(re) || []).length` to count safely when nothing matches."
+  ],
+  "learnerFile": {
+    "js": "specificity.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

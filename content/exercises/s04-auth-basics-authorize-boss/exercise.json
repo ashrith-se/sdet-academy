@@ -1,0 +1,25 @@
+{
+  "id": "s04-auth-basics-authorize-boss",
+  "title": "Boss: be the bouncer (401 or 403?)",
+  "kind": "challenge",
+  "lessonId": "s04-auth-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Boss time: write the bouncer logic a server runs before every protected request. Export `authorize(headers, requiredRole, sessions)` and return `{ status, body }`.\n\n- `headers`: an object of request headers (names in any letter case, for example `Authorization` or `authorization`).\n- `requiredRole`: `null` for a public route, or `'user'` / `'admin'`.\n- `sessions`: known tokens, e.g. `{ abc123: { email: 'a@example.test', role: 'user' } }`.\n\nRules, in this order:\n1. Public route (`requiredRole` is `null`): `{ status: 200, body: { public: true } }`.\n2. No Authorization header: `{ status: 401, body: { error: 'Missing token' } }`.\n3. Header is not exactly `Bearer <token>` (the word `Bearer`, one space, a token with no spaces): `401` with `{ error: 'Malformed Authorization header' }`.\n4. Token not in `sessions`: `401` with `{ error: 'Invalid token' }`.\n5. Known token, but the role is not allowed: `403` with `{ error: 'Forbidden' }`. An `'admin'` may use everything; a `'user'` may only use routes requiring `'user'`.\n6. Otherwise: `200` with `{ email }` of the session.\n\nRemember: **401 = I do not know who you are** (authentication failed). **403 = I know who you are, and the answer is no** (authorization failed).\n\nDone looks like: all the hidden cases give the right status and body.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Header names can be any case: build a lowercase copy with `Object.fromEntries(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v]))`.",
+    "Use the regular expression `/^Bearer (\\S+)$/` on the header value. `match` returns null when it is malformed.",
+    "Check in the order of the rules; return early at every failure.",
+    "Role check: `if (session.role !== 'admin' && session.role !== requiredRole) return 403`."
+  ],
+  "learnerFile": {
+    "js": "authorize.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "s04-accessibility-roles-names-implicit-role",
+  "title": "Which role does this element have?",
+  "kind": "guided",
+  "lessonId": "s04-accessibility-roles-names",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Native HTML elements come with a **built-in (implicit) role**. Write `roleOf(tag, attrs = {})`:\n\n| Element | Role |\n|---|---|\n| `a` with an `href` | `link` (without href: `generic`) |\n| `button` | `button` |\n| `input` with type `text`, `email`, `password`, `search` or no type | `textbox` |\n| `input type=\"checkbox\"` / `radio` | `checkbox` / `radio` |\n| `input type=\"submit\"` or `button` | `button` |\n| `select` | `combobox` |\n| `h1` to `h6` | `heading` |\n| `img` | `img` (but an empty `alt=\"\"` makes it `presentation`) |\n| `ul`, `ol` / `li` | `list` / `listitem` |\n| `nav`, `main` | `navigation`, `main` |\n| `table` | `table` |\n| `div`, `span`, anything else | `generic` |\n\nIf the element has an explicit `role` attribute, **that wins**: `roleOf('div', { role: 'button' })` is `'button'`.\n\nDone looks like: every row above (and explicit `role` overrides) gives the right answer.",
+  "skills": [
+    "html-css-dom",
+    "a11y-compat"
+  ],
+  "hints": [
+    "Check `attrs.role` first: an explicit role overrides everything.",
+    "A `switch` on the tag name is a clean way to start. Inside `a` and `input`, look at the attributes.",
+    "Headings: `/^h[1-6]$/.test(tag)`.",
+    "Input type defaults to text: `const type = attrs.type ?? 'text'`."
+  ],
+  "learnerFile": {
+    "js": "roles.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s05-git-basics-commits-oops-debug",
+  "title": "Debug mission: the commit that took the secret notes along",
+  "kind": "debug",
+  "lessonId": "s05-git-basics-commits",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A teammate wanted to commit their fix, `app.js` and its test `app.test.js`, and leave their private draft `todo-draft.md` out. They ran the commands in `oops.js`. Git answered with an error for one of them, and the commit that did go through would have included the draft.\n\nThe repository: `app.js` (modified), `app.test.js` (new, untracked), `todo-draft.md` (new, untracked).\n\nFind what is wrong and fix the `commands` list so it makes **one** commit with exactly `app.js` and `app.test.js` and a real message.\n\nDone looks like: one commit, two files, the draft still untracked.",
+  "skills": [
+    "git"
+  ],
+  "hints": [
+    "Read each command out loud. What does `git add .` stage? What does `-m \"\"` give the commit?",
+    "`git add .` means \"everything here\", including the draft. Name the files you want instead.",
+    "A commit needs a message that says what changed and why: `git commit -m \"Fix total rounding\"`.",
+    "['git add app.js app.test.js', 'git commit -m \"Fix total rounding\"']"
+  ],
+  "learnerFile": {
+    "js": "oops.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

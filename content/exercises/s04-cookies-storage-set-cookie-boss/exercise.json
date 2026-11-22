@@ -1,0 +1,25 @@
+{
+  "id": "s04-cookies-storage-set-cookie-boss",
+  "title": "Boss: the Set-Cookie decoder",
+  "kind": "challenge",
+  "lessonId": "s04-cookies-storage",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Servers create cookies with a `Set-Cookie` response header. Write `parseSetCookie(line)` that returns `{ name, value, attrs }`.\n\n```\nparseSetCookie('session=abc123; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=3600')\n// { name: 'session', value: 'abc123',\n//   attrs: { path: '/', httponly: true, secure: true, samesite: 'Lax', 'max-age': 3600 } }\n```\n\nRules:\n- The first piece is `name=value`; the value is URL-decoded.\n- Every later piece is an attribute. Attribute names become **lowercase** keys.\n- An attribute without `=` is a flag: `true`.\n- `max-age` becomes a **number**. All other values stay text (for example `expires`, `domain`, `path`, `samesite`).\n- Split pieces at `;`, and each piece at the **first** `=` (an `Expires=Wed, 21 Oct 2026 07:28:00 GMT` value contains commas and colons but no semicolons).\n\nDone looks like: the hidden samples (a bare cookie, a long one, an encoded value) all decode correctly.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "`line.split(';')` and trim every piece. The first piece is the cookie itself; `shift()` takes it off.",
+    "For each remaining piece find `=` with `indexOf`. No `=` means a flag, value `true`.",
+    "`key.toLowerCase()` for the attribute names; convert only `max-age` with `Number(...)`.",
+    "Decode the cookie value with `decodeURIComponent`, but do NOT decode attribute values."
+  ],
+  "learnerFile": {
+    "js": "setCookie.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

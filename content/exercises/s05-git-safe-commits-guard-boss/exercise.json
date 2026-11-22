@@ -1,0 +1,26 @@
+{
+  "id": "s05-git-safe-commits-guard-boss",
+  "title": "Boss: the pre-commit guard",
+  "kind": "challenge",
+  "lessonId": "s05-git-safe-commits",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Boss time: build the guard that checks a commit **before** it happens. Export `preCommitCheck({ stagedFiles, diff })` returning `{ ok, problems }`.\n\n- `stagedFiles` is a list of `{ path, size }` (size in bytes).\n- `diff` is the staged diff text.\n- `problems` is a list of objects, in this order: first, for each staged file in the given order, an `{ type: 'unsafe-file', path }` entry if the file must never be committed, and an `{ type: 'large-file', path }` entry if its `size` is **greater than 1,000,000**; then one `{ type: 'secret', line }` per secret line found in the diff, in line order.\n- `ok` is `true` only when `problems` is empty.\n\n**Unsafe files** are: `.env` and `.env.*` (except `.env.example` and `.env.sample`); names ending `.pem`, `.key`, `.p12`; top-level `auth/*.json`; anything under `node_modules/` (any depth) or under top-level `dist/`, `test-results/`, `playwright-report/`, `.runtime/`; names ending `.log`.\n\n**Secret lines** are added diff lines (start with `+`, not `+++`) that contain a private key header `-----BEGIN ... PRIVATE KEY-----`, or a name containing password/passwd/pwd/secret/token/api_key (any case) followed by `:` or `=` and a quoted string of 8 or more characters, or an env-style `NAME=value` line (NAME containing PASSWORD, SECRET, TOKEN or API_KEY, value of 8+ non-space characters). Placeholders and references are NOT secrets: values starting with `process.env`, `${` or `<`, or containing `example`, `changeme`, `placeholder` or `your-` (any case). Line numbers are 1-based within the diff text.\n\nYou may reuse the ideas of the two previous exercises. The hidden checks combine everything.\n\nDone looks like: clean commits pass, and every kind of problem is reported exactly.",
+  "skills": [
+    "git",
+    "security-test-data"
+  ],
+  "hints": [
+    "Split the work in three small helpers: `isUnsafe(path)`, `findSecretLines(diff)`, and the main function that assembles the list.",
+    "Build `problems` in the stated order: file problems (unsafe then large per file), then secrets.",
+    "`ok` is just `problems.length === 0`.",
+    "A staged file can be both unsafe and large: report both entries (unsafe first)."
+  ],
+  "learnerFile": {
+    "js": "guard.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

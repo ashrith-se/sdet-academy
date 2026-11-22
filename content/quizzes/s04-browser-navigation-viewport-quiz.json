@@ -1,0 +1,107 @@
+{
+  "id": "s04-browser-navigation-viewport-quiz",
+  "lessonId": "s04-browser-navigation-viewport",
+  "title": "Check yourself: browser, navigation and screen sizes",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Chrome-based browsers run each tab (and often each site) in its own process. What is the main testing-relevant benefit?",
+      "options": [
+        "Faster downloads",
+        "A crash or hang in one tab does not take down the others, and sites are isolated from each other",
+        "Tabs share cookies automatically",
+        "Pages cannot use JavaScript"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Process isolation improves stability and security. In automation it also means each browser context can be independent and clean.",
+      "optionNotes": {
+        "2": "Cookies are shared per browser profile, not because of process design."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A tester clicks a link that opens in a **new tab** (`target=\"_blank\"`). The test keeps looking at the old tab and finds nothing new. Why?",
+      "options": [
+        "The click failed",
+        "Automation tools stay on the page object they were given; the new tab is a different page you must switch to",
+        "New tabs are not supported",
+        "The link was blocked by CSS"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Every tab/window is its own page. Tests must capture the new page (Playwright emits a `page` event on the context) and use that object."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A button inside an `<iframe>` cannot be found with a normal page locator. What is the fix?",
+      "options": [
+        "Use XPath instead",
+        "Enter the frame first (in Playwright, `page.frameLocator(...)`)",
+        "Reload the page",
+        "Wait longer"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "An iframe is a separate document inside the page. Locators must be scoped to that frame.",
+      "optionNotes": {
+        "3": "Waiting does not help: the element is not in this document at all."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why test several viewport sizes?",
+      "options": [
+        "Because browsers have different colours",
+        "Responsive CSS can hide, move or collapse elements at certain widths (for example a menu becomes a burger button)",
+        "To make tests slower",
+        "Viewport size never changes the DOM or visibility"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The same page can expose different elements at different widths. A test that clicks the menu link at 1280 px may fail at 500 px where the link is hidden."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "CSS says `@media (max-width: 600px) { #menu { display: none } }`. At a viewport exactly 600 px wide, is the menu visible?",
+      "options": [
+        "Yes",
+        "No",
+        "Only after a reload",
+        "It depends on the browser vendor"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "max-width: 600px is inclusive: 600 and narrower. At exactly 600 the rule applies and the menu is hidden."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "After visiting A, B, C, pressing Back (now on B) and then visiting D, what happens to C?",
+      "options": [
+        "It stays after D in the Forward list",
+        "It is discarded from the history",
+        "It becomes the current page",
+        "It is moved to the start"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A new navigation after going back cuts off the \"forward\" entries, just like a real browser. "
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s05-git-remotes-gitignore-matcher-boss",
+  "title": "Boss: build the .gitignore matcher",
+  "kind": "challenge",
+  "lessonId": "s05-git-remotes-gitignore",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Boss time: build the engine that decides whether a file is ignored. Export `isIgnored(path, patterns)`, where `path` is a file path such as `'src/dist/helper.js'` (always a file, with `/` separators) and `patterns` is the list of lines of a `.gitignore`.\n\nRules to implement:\n1. Trailing spaces are removed. Blank lines and lines starting with `#` are skipped.\n2. `*` matches any characters except `/`; `?` matches one character except `/`. (No `**` needed.)\n3. A trailing `/` means \"directories only\" (and therefore everything inside them).\n4. A pattern with a `/` in the middle or at the start is anchored to the repository root; a leading `/` is just the anchor and is dropped. A pattern without a `/` (apart from a trailing one) matches the name at **any depth**.\n5. A leading `!` re-includes: among all patterns that match, the **last one** decides.\n6. A parent directory that is ignored hides everything inside it: a file inside an ignored directory stays ignored even if a later `!` pattern names the file.\n\nDone looks like: the hidden checks pass, including the tricky ones (anchoring, order, the parent-directory rule, comments).",
+  "skills": [
+    "git"
+  ],
+  "hints": [
+    "Turn each pattern into an object: `{ negate, dirOnly, anchored, regex }`. Convert the glob to a regular expression by escaping `.` and turning `*` into `[^/]*`.",
+    "Check every prefix of the path (\"a\", \"a/b\", \"a/b/c.txt\"). A prefix before the last segment is a directory.",
+    "For each prefix, run through all rules in order and remember the last match: `ignored = !rule.negate`. If any prefix ends up ignored, the whole path is ignored.",
+    "Unanchored rule: test only the last segment (the name). Anchored rule: test the whole prefix path."
+  ],
+  "learnerFile": {
+    "js": "matcher.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

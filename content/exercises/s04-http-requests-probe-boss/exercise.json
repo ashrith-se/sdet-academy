@@ -1,0 +1,27 @@
+{
+  "id": "s04-http-requests-probe-boss",
+  "title": "Boss: the API status detective",
+  "kind": "challenge",
+  "lessonId": "s04-http-requests",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Boss time: ask the real practice app ten questions and report the status codes it really gives. Export an async function `probe()` that makes these requests (base URL is `process.env.PRACTICE_URL`) and returns an object with one status number per key:\n\n| Key | Request |\n|---|---|\n| `health` | `GET /health` |\n| `products` | `GET /api/products` |\n| `oneProduct` | `GET /api/products/3` |\n| `missingProduct` | `GET /api/products/9999` |\n| `noSuchRoute` | `GET /api/does-not-exist` |\n| `meWithoutToken` | `GET /api/me` with no Authorization header |\n| `loginWrong` | `POST /api/login` with `user@example.test` and password `wrong` |\n| `loginRight` | `POST /api/login` with `user@example.test` / `Password123!` |\n| `addBadQuantity` | `POST /api/cart` with the token from `loginRight`, body `{ productId: 1, qty: 0 }` |\n| `addGood` | `POST /api/cart` with the token, body `{ productId: 1, qty: 2 }` |\n\nAuth header format: `Authorization: Bearer <token>`. JSON bodies need a `content-type: application/json` header. Do not hard-code the numbers: your function must really make the requests. (The hidden checks run it against deliberately broken copies of the app.)\n\nDone looks like: all ten statuses are the real ones.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Write a tiny helper `call(method, path, { token, body })` that returns `res.status`. You will use it ten times.",
+    "Log in first and keep the token. Use it for the two cart calls only.",
+    "The helper needs `headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }` only when a token exists.",
+    "POST bodies: `JSON.stringify(body)`. GET requests must not send a body."
+  ],
+  "learnerFile": {
+    "js": "probe.js"
+  },
+  "mutants": [
+    "login-accepts-any-password"
+  ],
+  "timeoutMs": 45000,
+  "mode": "node"
+}

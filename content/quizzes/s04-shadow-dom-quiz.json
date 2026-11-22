@@ -1,0 +1,85 @@
+{
+  "id": "s04-shadow-dom-quiz",
+  "lessonId": "s04-shadow-dom",
+  "title": "Check yourself: shadow DOM",
+  "skills": [
+    "html-css-dom"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is the main purpose of the shadow DOM?",
+      "options": [
+        "To hide pages from search engines",
+        "To give a component its own private sub-tree, so its HTML and styles do not clash with the rest of the page",
+        "To make pages load faster",
+        "To store cookies"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Shadow DOM is encapsulation for web components: markup and CSS inside do not leak out and outside CSS does not leak in."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "`document.querySelector('.follow')` finds nothing, although a Follow button with that class is visible inside `<user-card>`. Why?",
+      "options": [
+        "The class name is wrong",
+        "The button is inside a shadow root, and document.querySelector does not cross shadow boundaries",
+        "Buttons cannot have classes",
+        "The page has not loaded"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The built-in querySelector stops at shadow boundaries. Playwright's CSS selectors pierce open shadow roots, but still not closed ones."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which is true for Playwright locators?",
+      "options": [
+        "CSS selectors pierce open shadow roots; XPath does not",
+        "XPath pierces open shadow roots; CSS does not",
+        "Neither can ever see inside shadow roots",
+        "Both pierce closed roots too"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Playwright's CSS engine walks into open shadow DOM. XPath does not. Closed roots are hidden from tools."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You use the selector `.follow` in Playwright on a page with three Follow buttons: one in the page, two in shadow roots. How many matches?",
+      "options": [
+        "1, only the light DOM one",
+        "3, because CSS pierces open shadow roots",
+        "2",
+        "0"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Because the CSS engine pierces open roots, a bare class can match inside many components. Scope it with a stable ancestor or host attribute."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Why might a team use a closed shadow root?",
+      "options": [
+        "To prevent outside code (and tools) from reaching into the component's internals",
+        "To make the page accessible",
+        "To improve test speed",
+        "Closed roots are how the cookie banner is built"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Closed mode means `element.shadowRoot` is null from outside. It is rare and makes testing harder; test through the component's public behaviour. "
+    }
+  ]
+}

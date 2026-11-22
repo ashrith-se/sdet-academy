@@ -1,0 +1,25 @@
+{
+  "id": "s04-browser-navigation-viewport-breakpoint-debug",
+  "title": "Debug mission: the tablet that thinks it is a phone",
+  "kind": "debug",
+  "lessonId": "s04-browser-navigation-viewport",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The test suite picks screen sizes by name using `deviceClass(width)`. The design rules are:\n\n- width **below 600** is `'mobile'`\n- **600 up to (not including) 1024** is `'tablet'`\n- **1024 and wider** is `'desktop'`\n\nQA reports: \"At exactly 600 px the app shows the phone layout, but the tablet layout should start at 600. Also, a negative width produced a 'mobile' screenshot instead of failing.\" Find both problems.\n\nInvalid widths (not a finite number, or zero or less) must throw a `RangeError`.\n\nDone looks like: the boundary values 599, 600, 1023 and 1024 are classified exactly as the rules say, and bad input throws.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Boundaries are where off-by-one bugs live. Compare `<` against `<=` for the value 600.",
+    "\"Below 600\" is `width < 600`. \"Up to but not including 1024\" is `width < 1024`.",
+    "Validate first: `if (!Number.isFinite(width) || width <= 0) throw new RangeError(...)`.",
+    "Check mobile first, then tablet, then everything else is desktop."
+  ],
+  "learnerFile": {
+    "js": "viewport.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

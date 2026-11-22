@@ -1,0 +1,26 @@
+{
+  "id": "s01-debugging-basics-boss",
+  "title": "Boss: the error triage desk",
+  "kind": "challenge",
+  "lessonId": "s01-debugging-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Combine everything. Export `triageError(stackText)` returning `{ category, where }`.\n\n`stackText` is an `error.stack` text (header line plus `at` lines, as in the first exercise). `where` is `{ file, line, column }` of the **first frame that is your code** (not a `node:` internal frame and not inside `node_modules`), or `null`.\n\n`category` is the first match of:\n\n1. `\"module-not-found\"`: code `ERR_MODULE_NOT_FOUND`, or the message contains `Cannot find module` / `Cannot find package`\n2. `\"syntax\"`: the type is `SyntaxError`\n3. `\"not-defined\"`: the type is `ReferenceError`\n4. TypeError (type is `TypeError`): `\"undefined-access\"` when the message matches `Cannot read properties of undefined` or `of null`; `\"not-a-function\"` when it contains `is not a function`; `\"const-assignment\"` when it contains `Assignment to constant variable`; otherwise `\"wrong-type\"`\n5. `\"range\"`: type `RangeError`\n6. `\"assertion\"`: type `AssertionError` (or code `ERR_ASSERTION`)\n7. `\"file-not-found\"`: message contains `ENOENT`\n8. `\"network\"`: message contains `ECONNREFUSED`, `ENOTFOUND` or `ETIMEDOUT`\n9. `\"other\"`\n\nFrame lines may use `file:///` URLs; report plain paths (`file:///work/a.mjs` gives `/work/a.mjs`).",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Start by writing a small parser like in the first exercise (you can reuse the same code, pasted).",
+    "Header regex: /^([A-Za-z_$][\\w$]*)(?: \\[([A-Z0-9_]+)\\])?(?:: (.*))?$/",
+    "Apply the category rules in order with early returns.",
+    "`where`: the first frame whose file does not start with `node:` and does not include `node_modules`, and which has line and column numbers."
+  ],
+  "learnerFile": {
+    "js": "triage.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

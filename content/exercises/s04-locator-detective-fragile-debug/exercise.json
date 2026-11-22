@@ -1,0 +1,25 @@
+{
+  "id": "s04-locator-detective-fragile-debug",
+  "title": "Debug mission: the redesign that broke four tests",
+  "kind": "debug",
+  "lessonId": "s04-locator-detective",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Yesterday all four selectors below worked. Then the designers shipped a redesign and the whole suite went red. Your job: replace each fragile selector with one that works on the **old page and the new page**.\n\nOld page (abridged):\n```html\n<div class=\"wrapper\">\n  <div class=\"header\"><a class=\"logo\" href=\"/\">Shop</a>\n    <div class=\"nav-links\"><a href=\"/products\">Products</a><a href=\"/cart\">Cart</a></div></div>\n  <div class=\"login-box\"><h2>Sign in</h2>\n    <div class=\"field\"><input type=\"email\" name=\"email\" placeholder=\"Email\" class=\"inp\"></div>\n    <div class=\"field\"><input type=\"password\" name=\"password\" class=\"inp\"></div>\n    <button class=\"btn btn-green\" data-testid=\"login-submit\">Sign in</button></div>\n</div>\n```\nTargets: `emailField`, `passwordField`, `submit` (the Sign in button), `cartLink`.\n\nThe new page has different class names, extra wrappers and swapped link order. Things the designers promised not to change: `name` attributes, `data-testid`, link `href`, and input `type`.\n\nDone looks like: every selector matches exactly its target on both pages.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "For each fragile selector ask: which part is styling (class, position, wrapper) and which part is a promise (name, data-testid, href)?",
+    "Replace position-based `:nth-child` chains with the element's own attributes.",
+    "The Cart link can be found by where it goes: `a[href=\"/cart\"]`.",
+    "emailField: input[name=\"email\"]; passwordField: input[name=\"password\"]; submit: [data-testid=\"login-submit\"]; cartLink: a[href=\"/cart\"]"
+  ],
+  "learnerFile": {
+    "js": "selectors.js"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

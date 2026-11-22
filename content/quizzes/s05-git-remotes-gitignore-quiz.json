@@ -1,0 +1,105 @@
+{
+  "id": "s05-git-remotes-gitignore-quiz",
+  "lessonId": "s05-git-remotes-gitignore",
+  "title": "Check yourself: remotes and .gitignore",
+  "skills": [
+    "git"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `git clone <url>` do?",
+      "options": [
+        "Uploads your commits to a server",
+        "Makes a full local copy of a repository, including its history, and remembers where it came from",
+        "Deletes the remote repository",
+        "Updates only the current branch"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "clone downloads the whole repository and sets `origin` to point back at the source."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is the difference between `git fetch` and `git pull`?",
+      "options": [
+        "They are identical",
+        "fetch downloads new commits without touching your files; pull fetches and then merges them into your branch",
+        "pull only downloads tags",
+        "fetch uploads your changes"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "fetch is the safe look: it updates your picture of the remote (origin/main). pull = fetch + merge, which changes your working branch.",
+      "optionNotes": {
+        "0": "fetch is the careful half of pull."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "`git status` says \"Your branch is ahead of 'origin/main' by 2 commits\". What next?",
+      "options": [
+        "`git pull`",
+        "`git push`",
+        "`git clone`",
+        "Nothing is needed ever"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Ahead means you have commits the remote does not: push them. Behind means pull."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You committed `.env` by mistake last week and now add `.env` to `.gitignore`. Does Git stop tracking it?",
+      "options": [
+        "Yes, immediately",
+        "No: .gitignore only affects files Git is not already tracking; you must remove it from tracking too, and treat the secret as leaked",
+        "Yes, but only after a push",
+        "No, and it is impossible"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": ".gitignore never untracks files. Use `git rm --cached .env` to stop tracking while keeping your local copy, and rotate any real secret in it, because the old commits still contain it. (More in the safe-commits lesson.)"
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which pattern ignores `build/` only at the top of the repository?",
+      "options": [
+        "`build`",
+        "`build/`",
+        "`/build/`",
+        "`*build*`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A leading slash anchors the pattern to the repository root. `build/` would also match `packages/web/build/`."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which of these belong in `.gitignore` for a Playwright project? Select all that apply.",
+      "options": [
+        "`node_modules/`",
+        "`test-results/` and `playwright-report/`",
+        "Saved login state files such as `auth/state.json`",
+        "`package.json`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Dependencies, generated reports and saved sessions (which contain tokens) must stay out of the repository. package.json and lock files must be committed so others can install the same dependencies. "
+    }
+  ]
+}

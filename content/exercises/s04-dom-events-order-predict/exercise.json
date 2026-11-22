@@ -1,0 +1,25 @@
+{
+  "id": "s04-dom-events-order-predict",
+  "title": "Predict the bubble: who hears the click, and in what order?",
+  "kind": "guided",
+  "lessonId": "s04-dom-events-propagation",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Three nested boxes each log their name when clicked:\n\n```html\n<div id=\"outer\">            <!-- also has a CAPTURE listener that logs 'outer-capture' -->\n  <div id=\"middle\">        <!-- logs 'middle' -->\n    <button id=\"inner\">Go</button>   <!-- logs 'inner' -->\n  </div>\n</div>                      <!-- outer also logs 'outer' (normal, bubbling listener) -->\n```\n\nFill in `order.js` with the list of log entries, in order, for each scenario:\n1. `clickInner`: the user clicks the **button**.\n2. `clickMiddle`: the user clicks the middle box itself, outside the button.\n3. `clickInnerStopped`: same as 1, but the `middle` handler calls `event.stopPropagation()`.\n\nDone looks like: the arrays match what the real browser logs.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "An event travels down from the top (capture phase), reaches the target, then bubbles back up. Normal listeners run on the way UP.",
+    "Capture listeners run on the way DOWN, before the target. So `outer-capture` always comes first.",
+    "`stopPropagation()` stops the event from travelling to the NEXT element. The handler that called it still finishes.",
+    "clickInner: ['outer-capture','inner','middle','outer']; clickMiddle: ['outer-capture','middle','outer']; clickInnerStopped: ['outer-capture','inner','middle']"
+  ],
+  "learnerFile": {
+    "js": "order.js"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

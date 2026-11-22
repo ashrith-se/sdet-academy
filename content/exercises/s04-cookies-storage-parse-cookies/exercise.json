@@ -1,0 +1,25 @@
+{
+  "id": "s04-cookies-storage-parse-cookies",
+  "title": "Read the Cookie header",
+  "kind": "guided",
+  "lessonId": "s04-cookies-storage",
+  "languages": [
+    "js"
+  ],
+  "instructions": "When a browser has cookies for a site, it sends them on every request in ONE header:\n\n```\nCookie: theme=dark; lang=en; name=Ann%20Lee\n```\n\nWrite `parseCookies(header)` that turns the header value into an object:\n\n```js\nparseCookies('theme=dark; lang=en; name=Ann%20Lee')\n// { theme: 'dark', lang: 'en', name: 'Ann Lee' }\n```\n\n- Pairs are separated by `;` (with optional spaces).\n- Split each pair at the **first** `=` only; values may contain more `=`.\n- Decode values with `decodeURIComponent` (`%20` is a space).\n- An empty header gives `{}`.\n\nDone looks like: all hidden samples parse correctly.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "`header.split(';')` gives the pairs. Trim each one and skip empty pieces.",
+    "For each pair: `const i = pair.indexOf('=')`, name = `pair.slice(0, i)`, value = `pair.slice(i + 1)`.",
+    "Wrap the value: `decodeURIComponent(value)`.",
+    "A pair without `=` can simply be skipped."
+  ],
+  "learnerFile": {
+    "js": "cookies.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

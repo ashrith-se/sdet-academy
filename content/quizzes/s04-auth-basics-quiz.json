@@ -1,0 +1,105 @@
+{
+  "id": "s04-auth-basics-quiz",
+  "lessonId": "s04-auth-basics",
+  "title": "Check yourself: authentication basics",
+  "skills": [
+    "web-http"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is the difference between authentication and authorization?",
+      "options": [
+        "They are the same thing",
+        "Authentication proves WHO you are; authorization decides WHAT you may do",
+        "Authorization proves who you are; authentication decides what you may do",
+        "Authentication is for servers, authorization is for browsers"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Authentication = identity (log in). Authorization = permission (may this identity open the admin page?)."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A user is logged in as a normal user and opens an admin-only API. Which status should the server return?",
+      "options": [
+        "200",
+        "401",
+        "403",
+        "404"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The server knows who you are (so not 401) but you are not allowed (403). Some systems return 404 to hide the page's existence, but 403 is the standard answer.",
+      "optionNotes": {
+        "1": "401 is for \"who are you?\". This user did authenticate."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A request to `/api/me` has no `Authorization` header. What do you expect?",
+      "options": [
+        "200 with an empty body",
+        "401",
+        "403",
+        "500"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Without credentials the server cannot identify you: 401 Unauthorized (the name is historic; it really means unauthenticated)."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why is `Authorization: Bearer undefined` a classic bug?",
+      "options": [
+        "The code read the wrong field from the login response, so the token variable is undefined",
+        "Bearer is not a valid word",
+        "undefined is a valid token",
+        "The server is down"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The string \"undefined\" appears when a variable that was never set is put into text. The server correctly rejects it. Debug by printing what you got from login."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which practice is safest for test automation?",
+      "options": [
+        "Hard-code a real person's password in the test file",
+        "Use synthetic accounts, keep credentials in environment variables or config that is not committed, and never print tokens",
+        "Commit the saved login state file so teammates have it",
+        "Log the whole login request for debugging"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Test data must be synthetic. Credentials and saved login state are secrets: keep them out of the repository and out of logs."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which are examples of authentication (proving identity)? Select all that apply.",
+      "options": [
+        "Entering a password",
+        "Sending a valid bearer token",
+        "Checking whether a user has the admin role",
+        "Presenting a signed-in session cookie"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Passwords, tokens and session cookies prove identity. Checking the admin role is authorization, which happens after identity is known. "
+    }
+  ]
+}

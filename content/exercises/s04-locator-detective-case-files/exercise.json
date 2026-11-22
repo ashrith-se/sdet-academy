@@ -1,0 +1,25 @@
+{
+  "id": "s04-locator-detective-case-files",
+  "title": "Boss: the Locator Detective case files",
+  "kind": "challenge",
+  "lessonId": "s04-locator-detective",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The shop page has seven suspects to catch. Study the HTML (like a detective, with developer tools), then write one selector per case in `cases.js`. Any string that Playwright's `page.locator()` accepts works: CSS, `xpath=//...`, `role=button[name=\"Search\"]`, `text=...`, `article:has-text(\"Cake\")`.\n\n```html\n<header class=\"hd\"><a class=\"brand\" href=\"/\">TestShop</a>\n  <form role=\"search\" class=\"srch\">\n    <input type=\"search\" name=\"q\" aria-label=\"Search products\" class=\"s-in\">\n    <button type=\"submit\" class=\"s-btn\" aria-label=\"Search\">&#128269;</button></form>\n  <a href=\"/cart\" class=\"cart-link\">Cart <span class=\"badge\" data-testid=\"cart-count\">2</span></a></header>\n<section class=\"grid\">\n  <article class=\"card\"><h3>Tea</h3><p class=\"price\">$3.00</p><button class=\"btn buy\" aria-label=\"Add Tea to cart\">Add</button></article>\n  <article class=\"card\"><h3>Cake</h3><p class=\"price\">$4.50</p><button class=\"btn buy\" aria-label=\"Add Cake to cart\">Add</button></article>\n  <article class=\"card\"><h3>Jam</h3><p class=\"price\">$2.20</p><button class=\"btn buy\" aria-label=\"Add Jam to cart\">Add</button></article>\n</section>\n<div class=\"notice err\" role=\"alert\">Payment failed. Try again.</div>\n<table class=\"cart\"><tbody>\n  <tr><td>Tea</td><td><a href=\"#remove-tea\" class=\"rm\">Remove</a></td></tr>\n  <tr><td>Jam</td><td><a href=\"#remove-jam\" class=\"rm\">Remove</a></td></tr></tbody></table>\n<footer><form class=\"news\"><input type=\"email\" name=\"email\" placeholder=\"Newsletter\"><button type=\"submit\">Subscribe</button></form></footer>\n```\n\n**The cases:**\n- `searchBox`: the product search field\n- `searchButton`: the search submit button (not the footer's Subscribe button)\n- `cartBadge`: the number next to Cart\n- `addCake`: Cake's add-to-cart button\n- `jamPrice`: the price paragraph of Jam\n- `paymentError`: the payment error message\n- `removeJam`: Remove link of the Jam line in the cart\n\n**The twist:** the page is later **restyled** (different tags and classes, reordered cards, a list instead of a table, extra wrappers). Your selectors must catch the same suspects on the new page too. Choose the clue that is meant to stay (names, roles, labels, data attributes, hrefs, visible text) and avoid the clues that change (classes, positions, tag layers).\n\nDone looks like: all seven selectors match exactly one correct element, on both pages.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "Which attribute was added to each element *for people and tools* rather than for styling? Look for `aria-label`, `data-testid`, `role`, `name` and `href`.",
+    "`addCake`: `[aria-label=\"Add Cake to cart\"]`; `searchButton`: `button[aria-label=\"Search\"]`; `removeJam`: `a[href=\"#remove-jam\"]`; `paymentError`: `[role=\"alert\"]`.",
+    "`jamPrice` has no special attribute of its own. Describe it by its relationship: the price that belongs to the card whose heading says Jam. The container tag changes in the redesign (article becomes div) but the heading (h3) and the price paragraph (p) stay.",
+    "One robust option for the price: `xpath=//h3[normalize-space()='Jam']/following-sibling::p[1]`. The tag names h3 and p are stable in the redesign. searchBox: `input[name=\"q\"]`; cartBadge: `[data-testid=\"cart-count\"]`."
+  ],
+  "learnerFile": {
+    "js": "cases.js"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

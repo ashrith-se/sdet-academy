@@ -1,0 +1,25 @@
+{
+  "id": "s05-git-branches-merges-branch-plan",
+  "title": "Branch out, merge back",
+  "kind": "guided",
+  "lessonId": "s05-git-branches-merges",
+  "languages": [
+    "js"
+  ],
+  "instructions": "As in the earlier Git lesson, you write commands as text and a checker plays them on a simulated repository (supporting `git switch [-c]`, `git branch [-d]`, `git add`, `git commit -m`, `git merge`, and read-only `status`/`log`/`diff`). Then try the same commands in your own practice folder.\n\nFill `plan.js` with a command list for each scenario:\n\n1. `scenario1`: you are on `main` with a new file `search.js` not yet committed. Create a branch `feature/search`, and commit `search.js` **on that branch**. `main` must stay untouched.\n2. `scenario2`: you are on `feature/search`, which has one commit that `main` lacks. Bring it into `main` and delete the finished branch.\n3. `scenario3`: you are on `feature/cart`. `main` got a teammate's commit while you worked. Bring `main`'s new work **into your feature branch** (do not touch `main`).\n\nDone looks like: the final branches and the current branch match each goal.",
+  "skills": [
+    "git"
+  ],
+  "hints": [
+    "`git switch -c <name>` creates a branch from where you are AND moves you to it. Uncommitted changes come along.",
+    "Merging pulls another branch INTO the branch you are on. So switch to the branch that should receive the work first.",
+    "Scenario 3: you are already on the branch that should receive the new work. One command is enough: which branch do you merge?",
+    "scenario2: ['git switch main', 'git merge feature/search', 'git branch -d feature/search']"
+  ],
+  "learnerFile": {
+    "js": "plan.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

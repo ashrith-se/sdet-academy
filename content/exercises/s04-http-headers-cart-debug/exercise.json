@@ -1,0 +1,27 @@
+{
+  "id": "s04-http-headers-cart-debug",
+  "title": "Debug mission: the cart that never fills",
+  "kind": "debug",
+  "lessonId": "s04-http-headers-bodies",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`addToCart(token, productId, qty)` should add products to the practice app's cart and return `{ status, body }`. A teammate says: \"It returns 401, and when I fixed that it returned 400 'Invalid product or quantity' even though the numbers are fine!\"\n\nTwo different mistakes are hiding in the request. Run it, read each response, fix one at a time.\n\nHow the API works: `POST /api/cart` needs the header `Authorization: Bearer <token>` and a JSON body `{ productId, qty }` that the server can only read when the request says `content-type: application/json`. Success is `201` with `{ items, count, total }`.\n\nDone looks like: adding 2 of product 1 gives status 201 and count 2; adding 1 of product 2 then gives count 3; quantity 0 gives 400.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "401 means \"I do not know who you are\". Compare the header you send with the format the instructions give. What word comes before the token?",
+    "After fixing the header you get 400: the body arrived but the server could not read it as JSON. What header tells a server what format the body is in?",
+    "Both header problems are in the same `headers` object. The body is already `JSON.stringify(...)`-ed correctly.",
+    "headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }"
+  ],
+  "learnerFile": {
+    "js": "cart.js"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

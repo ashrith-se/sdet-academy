@@ -1,0 +1,25 @@
+{
+  "id": "s04-shadow-dom-walker-debug",
+  "title": "Debug mission: the finder that cannot see inside",
+  "kind": "debug",
+  "lessonId": "s04-shadow-dom",
+  "languages": [
+    "js"
+  ],
+  "instructions": "We model a page as plain objects: `{ tag, classes: [], children: [...], shadow: null | { mode: 'open' | 'closed', children: [...] } }`.\n\n`countByClass(node, className)` should count how many nodes in the whole tree have that class, **including nodes inside open shadow roots**, but NOT inside closed roots (tools cannot see those). Right now it finds nothing inside any component. Run it, compare with the expectation, and fix the walker.\n\nDone looks like: open shadow content is counted (at any depth), closed shadow content is not.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "The function visits `node.children` but never looks at `node.shadow`. A component's real content lives there.",
+    "When `node.shadow` exists and `node.shadow.mode === 'open'`, also visit `node.shadow.children`.",
+    "Closed roots must be skipped on purpose. Do not count them.",
+    "Treat the shadow children just like normal children: recurse into each of them."
+  ],
+  "learnerFile": {
+    "js": "walker.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

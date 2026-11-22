@@ -1,0 +1,26 @@
+{
+  "id": "s01-debugging-basics-log-debug",
+  "title": "Debug mission 2: print your way to the truth",
+  "kind": "debug",
+  "lessonId": "s01-debugging-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "No crash this time, just a wrong answer, which is harder. `average([\"10\", \"20\", \"30\"])` should be `20` but returns `34010`.\n\nThe classic technique: **print the values** with `console.log` at the suspicious place (`console.log(typeof n, n, sum)` inside the loop) and read the real values. (Output from `console.log` appears in the run log.) Then fix the function:\n\n- numbers given as numbers or as numeric text must both work\n- an empty list gives `0`\n- an item that is not numeric (like `\"abc\"`) must make the function throw an `Error`.",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Add `console.log(typeof n, n, sum)` inside the loop and look at the first lines of output.",
+    "The values are strings: `0 + \"10\"` is the text `\"010\"`. The `+` joins text.",
+    "Convert each item with `Number(n)` before adding. A conversion that fails gives `NaN`: check with `Number.isNaN`.",
+    "if (Number.isNaN(value)) throw new Error(\"Not a number: \" + n);"
+  ],
+  "learnerFile": {
+    "js": "average.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

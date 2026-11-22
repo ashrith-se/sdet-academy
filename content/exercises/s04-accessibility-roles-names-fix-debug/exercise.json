@@ -1,0 +1,26 @@
+{
+  "id": "s04-accessibility-roles-names-fix-debug",
+  "title": "Debug mission: the page getByRole cannot read",
+  "kind": "debug",
+  "lessonId": "s04-accessibility-roles-names",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A tester writes locators the way users see the page, for example `getByRole('button', { name: 'Search' })`. None of them work on this page, and a screen-reader user cannot use it either. Fix the HTML in `page.js` so that all of these find exactly one element:\n\n- `getByRole('navigation', { name: 'Main' })`\n- `getByRole('link', { name: 'Cart' })`\n- `getByRole('textbox', { name: 'Search products' })`\n- `getByRole('button', { name: 'Search' })`\n- `getByRole('img', { name: 'Shop logo' })`\n\nKeep the page looking the same (you may add attributes and change elements).\n\nDone looks like: all five locators match exactly one element.",
+  "skills": [
+    "html-css-dom",
+    "a11y-compat"
+  ],
+  "hints": [
+    "Each defect is a missing name or a missing role. For each locator ask: what role does the element have today, and where would its name come from?",
+    "A `div` that is clicked is not a button. And an icon-only control (just a magnifier) needs a name from `aria-label`.",
+    "Inputs get names from `<label>` or `aria-label`. A placeholder is not a reliable name. Images need `alt`.",
+    "nav: add aria-label=\"Main\". Search input: aria-label=\"Search products\". Search control: <button aria-label=\"Search\">. Logo: alt=\"Shop logo\". The cart link text \"Cart\" must be in the link."
+  ],
+  "learnerFile": {
+    "js": "page.js"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

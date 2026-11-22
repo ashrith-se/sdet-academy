@@ -1,0 +1,115 @@
+{
+  "id": "s01-debugging-basics-quiz",
+  "lessonId": "s01-debugging-basics",
+  "title": "Check yourself: reading errors",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Given this output, which line should you open first?\n\n```\nTypeError: Cannot read properties of undefined (reading 'price')\n    at totalPrice (/work/cart.js:5:23)\n    at checkout (/work/shop.js:12:9)\n    at node:internal/modules/run_main:123:5\n```",
+      "options": [
+        "`node:internal/modules/run_main` line 123",
+        "`/work/cart.js` line 5",
+        "`/work/shop.js` line 12",
+        "None: the message is enough"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The top frame is where the error was thrown; the lines below show who called it. Start at the first frame that is YOUR code (cart.js:5:25), then walk down the call chain if the cause is a bad argument. `node:internal` lines are Node's own machinery.",
+      "optionNotes": {
+        "2": "That is the caller. Look there second, if the arguments were wrong."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which error category does each message point to? `ReferenceError: nmae is not defined`",
+      "options": [
+        "The code is malformed and cannot even be parsed.",
+        "A name was used that does not exist in scope: a typo or a missing declaration/import.",
+        "A value has the wrong type.",
+        "A file is missing."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ReferenceError: unknown name. SyntaxError: malformed code, found before anything runs. TypeError: the value exists but cannot do what you asked (a property of undefined, calling a non-function, changing a const). RangeError: a number outside its allowed range. ENOENT: file not found.",
+      "optionNotes": {
+        "0": "That is a SyntaxError."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A function returns `NaN` instead of crashing. What is the most useful first step?",
+      "options": [
+        "Reinstall Node.",
+        "Print the input values and their types just before the calculation (`console.log(typeof x, x)`) and compare with what you expect.",
+        "Delete the function.",
+        "Wrap everything in try/catch and ignore the error."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Console debugging answers \"what are the real values?\". Add temporary logs at the suspicious spot, run, read, remove them. It is the fastest tool in your kit; remember to delete the logs afterwards.",
+      "optionNotes": {
+        "3": "Hiding an error is not fixing it."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is the Node **inspector**?",
+      "options": [
+        "A tool that deletes bugs automatically.",
+        "A built-in debugging interface: run `node --inspect-brk script.js` (or start a debug session in VS Code) to pause at breakpoints, step line by line and look at variables.",
+        "A kind of package.",
+        "Another name for npm."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Concept to remember: you are not limited to logging. A debugger lets you pause execution, step through code and inspect variables live. VS Code has a one-click \"Run and Debug\" panel; Chrome DevTools can attach too. Playwright adds its own tools later (trace viewer, UI mode)."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which good habits belong to debugging?",
+      "options": [
+        "Read the error message and type before changing anything.",
+        "Change one thing at a time and re-run.",
+        "Reproduce the problem with the smallest possible example.",
+        "Change five things at once to save time."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Method beats luck: understand the message, shrink the problem, one change per experiment. Mistakes are information; each error you read teaches you something about the code.",
+      "optionNotes": {
+        "3": "Then you never know which change mattered."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "You get `Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/work/helpers.js' imported from /work/app.js`. What is the most likely cause?",
+      "options": [
+        "Node is too old.",
+        "The imported file does not exist at that path: wrong file name, wrong folder, missing extension, or different capitalisation.",
+        "The terminal is broken.",
+        "The port is busy."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The message says which file imports what. In ES modules the import must include the file extension (`./helpers.js`) and the exact name. The trace only shows internal frames because the failure happens while Node resolves imports, before your code runs."
+    }
+  ]
+}

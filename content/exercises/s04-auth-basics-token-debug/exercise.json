@@ -1,0 +1,25 @@
+{
+  "id": "s04-auth-basics-token-debug",
+  "title": "Debug mission: logged in, yet always a stranger",
+  "kind": "debug",
+  "lessonId": "s04-auth-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`createSession(email, password)` should log in and return an object with a method `me()` that asks the server who we are, plus `isAuthenticated()`. The login clearly works (status 200), yet every `me()` call answers **401 Unauthorized**, and a teammate argues \"the server must be broken\". Is it?\n\nRun it, look at what is really sent, and find the bug. Do not change the server; the fix is in `session.js`.\n\nDone looks like: `me()` returns `{ status: 200, email }` after a good login, and `{ status: 401 }` for a session that never logged in.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Print the token right after login: `console.log(token)`. What does it say?",
+    "Open the login response in your mind: it looks like `{ \"token\": \"...\" }`. Which field name does the code read?",
+    "Sending `Bearer undefined` is a classic. A 401 is the server correctly refusing a token it never issued.",
+    "Read `data.token`, not `data.access_token`."
+  ],
+  "learnerFile": {
+    "js": "session.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

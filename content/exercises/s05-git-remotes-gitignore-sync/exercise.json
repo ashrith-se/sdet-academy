@@ -1,0 +1,25 @@
+{
+  "id": "s05-git-remotes-gitignore-sync",
+  "title": "Ahead, behind or diverged?",
+  "kind": "guided",
+  "lessonId": "s05-git-remotes-gitignore",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A **remote** is another copy of the repository (a server, or a folder). Your repo remembers where the remote was last seen (`origin/main`). Comparing the two histories tells you what to do next.\n\nHistories are arrays of commit ids, **oldest first**. Write `syncState(local, remote)` returning `{ state, action }`:\n\n| Situation | `state` | `action` |\n|---|---|---|\n| identical | `'up-to-date'` | `null` |\n| remote is a prefix of local (you have extra commits) | `'ahead'` | `'git push'` |\n| local is a prefix of remote (they have extra commits) | `'behind'` | `'git pull'` |\n| both have commits the other lacks | `'diverged'` | `'git pull'` (merge first, then push) |\n\nExamples:\n- `syncState(['a','b'], ['a','b'])` gives `{ state: 'up-to-date', action: null }`\n- `syncState(['a','b','c'], ['a','b'])` gives `{ state: 'ahead', action: 'git push' }`\n- `syncState(['a','b'], ['a','b','x'])` gives `{ state: 'behind', action: 'git pull' }`\n- `syncState(['a','b','c'], ['a','b','x'])` gives `{ state: 'diverged', action: 'git pull' }`\n\nThis is exactly what `git status` tells you with \"Your branch is ahead of / behind / have diverged from 'origin/main'\".\n\nDone looks like: all four situations (and empty histories) are classified correctly.",
+  "skills": [
+    "git"
+  ],
+  "hints": [
+    "Write a helper `isPrefix(short, long)`: is `short` equal to the first `short.length` items of `long`?",
+    "Check identical first, then `isPrefix(remote, local)` (ahead), then `isPrefix(local, remote)` (behind). Everything else is diverged.",
+    "Compare items one by one with a loop or `every`.",
+    "Empty histories: `[]` is a prefix of everything."
+  ],
+  "learnerFile": {
+    "js": "sync.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

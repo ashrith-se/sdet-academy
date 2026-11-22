@@ -1,0 +1,25 @@
+{
+  "id": "s04-cookies-storage-inspect",
+  "title": "Where did the login token go?",
+  "kind": "guided",
+  "lessonId": "s04-cookies-storage",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Open `/login.html` on the practice app, log in as `user@example.test` / `Password123!`, and look at what the page stored. (Tip: open developer tools with F12, go to **Application** > **Storage**, or read `login.js`.)\n\nFill in `answers.js`:\n- `tokenStore`: where is the token kept: `'cookie'`, `'localStorage'` or `'sessionStorage'`?\n- `tokenKey`: the key name under which it is stored\n- `cookiesSet`: how many cookies does the browser hold for the site after login (a number)?\n- `survivesReload`: is the token still there after reloading the page (true or false)?\n- `newTabHasToken`: does a brand-new tab on the same site see the token (true or false)?\n\nThe academy performs the login in a real browser and checks your answers against reality. Done looks like: all five answers match.",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Open the browser's storage inspector or read the page script: it contains a line like `xxxStorage.setItem('token', ...)`.",
+    "sessionStorage belongs to ONE tab: it survives a reload of that tab, but a new tab starts empty. localStorage is shared by all tabs.",
+    "The server answered with JSON containing the token. Did it send any `Set-Cookie` header? The page only reads JSON.",
+    "tokenStore: 'sessionStorage', tokenKey: 'token', cookiesSet: 0, survivesReload: true, newTabHasToken: false"
+  ],
+  "learnerFile": {
+    "js": "answers.js"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

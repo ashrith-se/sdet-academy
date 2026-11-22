@@ -1,0 +1,120 @@
+{
+  "id": "s05-git-branches-merges-quiz",
+  "lessonId": "s05-git-branches-merges",
+  "title": "Check yourself: branches, merges and conflicts",
+  "skills": [
+    "git"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is a branch in Git?",
+      "options": [
+        "A full copy of the project folder",
+        "A lightweight movable pointer to a commit, so you can work on a line of history in parallel",
+        "A backup on a server",
+        "A kind of commit message"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Branches are cheap pointers. Creating one copies nothing, which is why Git encourages one branch per piece of work."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You are on `main` and run `git merge feature/login`. Where does the work flow?",
+      "options": [
+        "From main into feature/login",
+        "From feature/login into main (the branch you are on receives it)",
+        "Both ways",
+        "Nowhere until you push"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`git merge X` brings X into the CURRENT branch. Always check where you are first (`git status` says \"On branch ...\")."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You started editing files while on `main` by mistake and have not committed. What is the safest fix?",
+      "options": [
+        "Delete the files",
+        "`git switch -c fix/my-change` then add and commit there (uncommitted edits travel with you)",
+        "Commit on main and hope nobody notices",
+        "Re-clone the repository"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Creating the branch before committing moves your edits onto it, leaving main clean. No work is lost."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why did Git stop with `CONFLICT (content): Merge conflict in settings.txt`?",
+      "options": [
+        "A file was too large",
+        "Both branches changed the same lines differently, and Git cannot choose",
+        "The branch name was wrong",
+        "The remote is offline"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Git merges automatically when changes do not overlap. When the same lines changed on both sides, a human must decide."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Right after a conflicted merge you are unsure and want to go back to how things were before. Which command?",
+      "options": [
+        "`git push --force`",
+        "`git merge --abort`",
+        "`git reset --hard origin/main` (it always keeps your work)",
+        "Delete the repository"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`git merge --abort` returns to the state before the merge started. (Verified in a practice folder: afterwards `git status` says \"nothing to commit, working tree clean\".)",
+      "optionNotes": {
+        "2": "reset --hard throws away uncommitted work. Never use it as a first reaction."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "After fixing the conflict markers in a file, which steps finish the merge? Select all that apply.",
+      "options": [
+        "Remove the `<<<<<<<`, `=======` and `>>>>>>>` lines and keep the right content",
+        "Run the tests to confirm the merged result works",
+        "`git add <file>` then `git commit`",
+        "Delete the other branch before committing"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Resolve, verify, then mark as resolved by staging and commit. Deleting a branch is not part of finishing the merge, and doing it first loses context."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "The conflict block shows `>>>>>>> feature/login` at the bottom. What does that name tell you?",
+      "options": [
+        "The branch being merged in (the \"theirs\" side)",
+        "The branch you are on",
+        "The remote name",
+        "The author of the commit"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Between `=======` and `>>>>>>> name` is the other branch's version. HEAD labels your side. "
+    }
+  ]
+}

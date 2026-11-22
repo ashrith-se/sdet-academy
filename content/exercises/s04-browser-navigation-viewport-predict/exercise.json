@@ -1,0 +1,26 @@
+{
+  "id": "s04-browser-navigation-viewport-predict",
+  "title": "Predict the browser: screen sizes, frames and the Back button",
+  "kind": "guided",
+  "lessonId": "s04-browser-navigation-viewport",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Part 1: responsive layout and frames.** A page has this CSS and HTML:\n\n```html\n<style>\n  #menu { display: flex; }   #burger { display: none; }\n  @media (max-width: 600px) { #menu { display: none; }  #burger { display: block; } }\n</style>\n<nav id=\"menu\"><a href=\"#\">Home</a></nav>\n<button id=\"burger\">Menu</button>\n<iframe id=\"f\" srcdoc=\"<button id='inner-btn'>Inside</button>\"></iframe>\n```\n\n**Part 2: history.** The browser opens `/login.html`, then `/shop.html` (by typing the address), then presses **Back**, then **Forward**.\n\nFill in `answers.js` (true/false, numbers or text):\n- `menuVisibleAt1200`, `menuVisibleAt600`, `menuVisibleAt500`: is `#menu` visible when the viewport is that many pixels wide? (careful: what does `max-width: 600px` include?)\n- `burgerVisibleAt500`: is `#burger` visible at 500 px?\n- `framesCount`: how many frames does the page have in total, counting the main page itself?\n- `plainLocatorSeesInnerButton`: does a plain `page.locator('#inner-btn')` find the button inside the iframe? (true/false)\n- `frameLocatorSeesInnerButton`: does `page.frameLocator('#f').locator('#inner-btn')` find it? (true/false)\n- `pathAfterBack`: the URL path after pressing Back (for example `/x.html`)\n- `pathAfterForward`: the URL path after pressing Forward\n\nThe academy asks a real browser. Done looks like: every answer matches.",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "hints": [
+    "`max-width: 600px` means \"600 pixels or narrower\", so exactly 600 already counts as small.",
+    "An iframe is a page inside the page with its own document. Plain page locators stop at the iframe edge; a frame locator crosses it.",
+    "frames: the main page is frame 1, the iframe is frame 2.",
+    "Back goes to the previous history entry (/login.html), Forward returns to /shop.html."
+  ],
+  "learnerFile": {
+    "js": "answers.js"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

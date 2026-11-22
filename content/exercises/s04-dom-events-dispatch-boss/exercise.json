@@ -1,0 +1,25 @@
+{
+  "id": "s04-dom-events-dispatch-boss",
+  "title": "Boss: build your own event bus",
+  "kind": "challenge",
+  "lessonId": "s04-dom-events-propagation",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Boss time: re-create how browsers send a click through the tree.\n\nA node is a plain object: `{ name, parent, listeners }` where `parent` is another node or `null`, and `listeners` maps an event type to an array of `{ fn, capture }` (for example `listeners: { click: [{ fn, capture: false }] }`). A node may have no `listeners` property at all.\n\nWrite `dispatch(target, type)`:\n1. **Capture phase:** walk from the root down to the target's parent; on each node run only listeners with `capture: true`.\n2. **Target phase:** on the target itself run all listeners (capture or not) in the order they were added.\n3. **Bubble phase:** walk from the target's parent up to the root; run only listeners with `capture: false`.\n\nEach `fn` is called with an `event` object: `{ type, target, currentTarget, stopPropagation() }`. `currentTarget` is the node whose listener is running now. After `event.stopPropagation()` is called, the **remaining listeners on the same node still run**, but the event moves to no further node.\n\nDone looks like: the hidden scenarios (normal bubbling, capture, stopping, a node with no listeners) all pass.",
+  "skills": [
+    "html-css-dom"
+  ],
+  "hints": [
+    "First build the path: start at `target.parent` and keep going up with a loop, collecting nodes. Reverse it for capture.",
+    "Keep a `stopped` flag outside your loops; `stopPropagation()` sets it to true. Check it BEFORE moving to each next node.",
+    "Make one `event` object up front and update `event.currentTarget` before running each node's listeners. Do not forget `node.listeners?.[type] ?? []`.",
+    "Write a small helper `run(node, filter)` that calls `fn(event)` for each listener passing the filter; reuse it in all three phases."
+  ],
+  "learnerFile": {
+    "js": "dispatch.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}
