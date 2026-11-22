@@ -7,6 +7,7 @@ import { SECTIONS } from '../sections.js';
 import { useApp, useAsync } from '../state.js';
 import { DepthBadge, Empty, ErrorBox, Loading, PageHeader, StatusBadge } from '../components/ui.js';
 import { lessonLanguage, lessonStatus, type LessonStatus, type ProgressData } from '../progress.js';
+import { nextMission } from '../playful.js';
 
 const TRACK_LABEL: Record<OutlineStage['tracks'], string> = {
   js: 'JavaScript course',
@@ -73,6 +74,11 @@ export function SectionPage() {
   const stageVisible = (st: OutlineStage) => st.tracks === 'shared' || st.tracks === 'both' || st.tracks === language;
 
   const shownStages = stages.filter(stageVisible);
+  const doneIds = new Set(P.completedLessons.filter((c) => c.language === language || c.language === 'shared').map((c) => c.lessonId));
+  const mission = nextMission(
+    shownStages.flatMap((st) => st.chapters.flatMap((c) => c.lessonIds)).map((i) => byId.get(i)).filter((l): l is LessonMeta => !!l && lessonLanguage(l, language) !== null),
+    doneIds,
+  );
   const total = shownStages.reduce((n, s) => n + s.chapters.reduce((m, c) => m + c.lessonIds.filter((i) => byId.has(i)).length, 0), 0);
   const shown = shownStages.reduce(
     (n, s) => n + s.chapters.reduce((m, c) => m + c.lessonIds.map((i) => byId.get(i)).filter((l): l is LessonMeta => !!l && lessonVisible(l)).length, 0),
@@ -82,6 +88,16 @@ export function SectionPage() {
   return (
     <>
       <PageHeader title={section.label} subtitle={section.hint} />
+      {mission && (
+        <section className="card mission-card mb-5 flex flex-wrap items-center gap-4" aria-label="Your next mission">
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-wide text-accent">Your next mission</p>
+            <p className="font-bold text-lg">{mission.title}</p>
+            <p className="text-sm text-muted">About {mission.minutes} min - {mission.exerciseIds.length} hands-on task{mission.exerciseIds.length === 1 ? '' : 's'} - earn XP as you go</p>
+          </div>
+          <Link className="btn btn-primary ml-auto" to={`/lesson/${mission.id}`}>{lessonStatus(mission, P, language) === 'in-progress' ? 'Continue mission' : 'Start mission'}</Link>
+        </section>
+      )}
       <div className="flex flex-wrap items-center gap-3 mb-4" role="search">
         <input className="input w-64" type="search" placeholder="Search lessons or skills" aria-label="Search lessons" value={q} onChange={(e) => setQ(e.target.value)} />
         <label className="text-sm flex items-center gap-1">
@@ -192,9 +208,11 @@ function Chapter(props: {
     <li>
       <details open className="card">
         <summary className="cursor-pointer flex flex-wrap items-center gap-3">
+          <span className={`chapter-badge ${done === all.length ? 'chapter-badge-done' : ''}`} aria-hidden="true">{done === all.length ? '✓' : c.number}</span>
           <span className="font-bold text-lg">
             <span className="text-muted font-semibold">Chapter {c.number}.</span> {c.title}
           </span>
+          <span className="text-sm text-muted">about {all.reduce((n, l) => n + l.minutes, 0)} min</span>
           <span className="ml-auto text-sm text-muted" aria-label={`${done} of ${all.length} lessons complete in this chapter`}>
             {done}/{all.length} complete
           </span>

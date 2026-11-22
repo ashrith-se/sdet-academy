@@ -10,6 +10,8 @@ import { QuizPanel } from '../components/Quiz.js';
 import { LessonMarkersProvider, type LessonMarkerContext } from '../components/LessonMarkers.js';
 import { canCompleteLesson, lessonLanguage, lessonStatus } from '../progress.js';
 import { LanguageTabs } from '../components/LanguagePaths.js';
+import { QuestStrip } from '../components/Quest.js';
+import { KIND_ICON, KIND_LABEL } from '../playful.js';
 import { navIdForLesson, sectionLabel } from '../sections.js';
 
 export function LessonPage() {
@@ -109,6 +111,15 @@ export function LessonPage() {
           </div>
         }
       />
+      {supported && exs.length > 0 && (
+        <QuestStrip
+          lesson={meta}
+          exercises={exs.map((e) => ({ id: e.def.id, kind: e.def.kind }))}
+          attempts={P?.attempts ?? []}
+          lang={(effLang ?? language) as Language}
+          complete={status === 'complete'}
+        />
+      )}
       {!supported && (
         <div role="status" className="card mb-4 text-sm flex flex-wrap items-center gap-3">
           <span>This lesson belongs to the {meta.languages.map((l) => (l === 'js' ? 'JavaScript' : 'TypeScript')).join(' / ')} path, and you are on the {language === 'js' ? 'JavaScript' : 'TypeScript'} path.</span>
@@ -153,7 +164,7 @@ export function LessonPage() {
                       tab === i ? 'border-accent text-accent' : 'border-transparent text-muted hover:text-fg'
                     }`}
                   >
-                    {e.def.kind}: {e.def.title}
+                    {KIND_ICON[e.def.kind]} {KIND_LABEL[e.def.kind]}: {e.def.title}
                   </button>
                 ))}
               </div>

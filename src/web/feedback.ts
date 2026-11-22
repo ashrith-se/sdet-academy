@@ -1,4 +1,5 @@
 import type { ExerciseDef, RunResult } from '../shared/schemas.js';
+import { celebrationXp } from './playful.js';
 import type { RunProblem } from './api.js';
 
 /**
@@ -11,6 +12,8 @@ export interface Feedback {
   headline: string;
   lines: string[]; // 1-3 short sentences
   nextStep: string;
+  /** XP earned by this run (first validated run of an exercise only), for the celebration. */
+  xpGain?: number;
 }
 
 type ResultLike = Pick<RunResult, 'status' | 'validated' | 'tests' | 'typeErrors' | 'mutantsCaught' | 'stderr'>;
@@ -88,8 +91,10 @@ export function feedbackForRun(input: FeedbackInput): Feedback {
     const lines = [proved[kind]];
     if (caught > 0) lines.push(`Your test also caught ${plural(caught, 'planted bug')} in the broken versions of the app, which is what makes it trustworthy.`);
     if (hintsUsed === 0 && !hadValidated) lines.push('No hints used: that is the hint-free bonus.');
+    const xpGain = celebrationXp(kind, hintsUsed, hadValidated);
     return {
       tone: 'success',
+      ...(xpGain > 0 ? { xpGain } : {}),
       headline: bounce ? 'You fixed it. That is exactly how debugging works.' : 'Validated! Nicely done.',
       lines: lines.slice(0, 3),
       nextStep: bounce

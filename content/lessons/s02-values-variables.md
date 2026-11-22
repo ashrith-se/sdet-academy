@@ -109,4 +109,4 @@ Seven quick questions are waiting below. The checkpoints above used the same qui
 
 ## What you just unlocked
 
-You can now tell values from expressions from statements, read `typeof` results (and its two lies), pick `const` or `let` on purpose, and avoid the shared-array trap. Next up: strings, numbers and the surprising ways JavaScript converts between them.
+You can now explain what a value, an expression and a statement are, read `typeof` results (and know its two surprises), choose `const` or `let` on purpose, and avoid the shared-array trap. Next up: strings, numbers and the surprising ways JavaScript converts between them.

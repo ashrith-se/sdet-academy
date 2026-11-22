@@ -84,4 +84,4 @@ Then finish the quiz below.
 
 ## What you just unlocked
 
-You can tell source from live DOM, predict handler order, and spot the classic "icon inside clickable row" bug. Next: **shadow DOM**, a private tree inside an element, and how tests reach inside it.
+You can explain the difference between the page source and the live DOM, predict the order in which handlers run, and recognise the classic "icon inside a clickable row" bug. Next: **shadow DOM**, a private tree inside an element, and how tests reach inside it.

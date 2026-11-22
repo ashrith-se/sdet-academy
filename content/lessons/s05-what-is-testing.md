@@ -1,4 +1,4 @@
-> **Mission:** Explain what testing is (and is not), tell QA from QC, place testing inside the software lifecycle, and build a tiny runner that compares expected with actual honestly.
+> **Mission:** Explain what testing is (and is not), explain the difference between QA and QC, place testing inside the software lifecycle, and build a tiny runner that compares expected with actual honestly.
 
 ## Hook
 

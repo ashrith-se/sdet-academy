@@ -12,10 +12,10 @@ export interface NavSection {
 
 /** Sections backed by LessonMeta.section ids. */
 export const SECTIONS: NavSection[] = [
-  { id: 'getting-started', label: 'Getting Started', hint: 'Set up and learn how the academy works' },
+  { id: 'getting-started', label: 'Getting Started', hint: 'Your first missions: how computers, terminals, Node and npm really work' },
   { id: 'js-foundations', label: 'JS Programming Foundation', hint: 'JavaScript from variables to async/await', dataSection: 'programming-foundations', language: 'js' },
   { id: 'ts-foundations', label: 'TS Programming Foundation', hint: 'TypeScript types, generics and strict mode', dataSection: 'programming-foundations', language: 'ts' },
-  { id: 'web-foundations', label: 'Web Foundations', hint: 'HTML, CSS, DOM, HTTP and browsers' },
+  { id: 'web-foundations', label: 'Web Foundations', hint: 'How the web works: URLs, HTML, CSS, the DOM and HTTP' },
   { id: 'testing-foundations', label: 'Testing & SDET Foundations', hint: 'Test design, risk and the testing mindset' },
   { id: 'playwright-academy', label: 'Playwright Academy', hint: 'Locators, assertions, waiting and fixtures' },
   { id: 'interactive-elements', label: 'Interactive Elements Lab', hint: 'Forms, dialogs, uploads, drag and drop' },

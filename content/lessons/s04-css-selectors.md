@@ -1,4 +1,4 @@
-> **Mission:** By the end you can write CSS selectors (tag, class, id, attribute and combinators) that point at exactly the element you mean, and you can tell a sturdy selector from a fragile one.
+> **Mission:** By the end you can write CSS selectors (tag, class, id, attribute and combinators) that point at exactly the element you mean, and you can explain why one selector is sturdy and another is fragile.
 
 **Hook:** A tester writes `div:nth-child(3) > div > button` for the Buy button. It works on Monday. On Tuesday a designer adds a banner and the test points at nothing. The button never moved on screen, but its *address* did. Today you learn to write addresses that stay valid after the furniture moves.
 

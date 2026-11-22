@@ -9,6 +9,7 @@ import { ResultsPanel } from './ResultsPanel.js';
 import { FeedbackCard } from './FeedbackCard.js';
 import { feedbackForProblem, feedbackForRun, type Feedback } from '../feedback.js';
 import { failedAttempts, isExerciseValidated, solutionUnlocked } from '../progress.js';
+import { KIND_BLURB, KIND_ICON, KIND_LABEL } from '../playful.js';
 import { useApp } from '../state.js';
 
 interface Props {
@@ -104,9 +105,10 @@ export function PracticePanel({ def, starter, language, health, attempts, onAtte
     <div className="space-y-4">
       <div className="flex items-center gap-2 flex-wrap">
         <h3 className="text-lg font-bold">{def.title}</h3>
-        <Badge tone="info">{def.kind}</Badge>
+        <Badge tone="info">{KIND_ICON[def.kind]} {KIND_LABEL[def.kind]}</Badge>
         {validated ? <Badge tone="good">validated</Badge> : <Badge>not validated</Badge>}
         <span className="text-xs text-muted ml-auto">file: {def.learnerFile[language] ?? 'n/a'} - {language.toUpperCase()}</span>
+        <p className="text-sm text-muted w-full">{KIND_BLURB[def.kind]} Hints are free.</p>
       </div>
       <div className="card">
         <Markdown source={def.instructions} />

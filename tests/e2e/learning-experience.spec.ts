@@ -178,3 +178,30 @@ test('quiz result review shows your answer, the correct answer text, and opens t
   await expect(result.getByText('Correct answer:').first()).toBeVisible();
   await expect(result.getByText(quiz.questions[0]!.options[quiz.questions[0]!.answer[0]!]!.slice(0, 20)).first()).toBeVisible();
 });
+
+test('playful layer: friendly exercise names, quest trail, +XP celebration from real validation, next-mission card', async ({ page }) => {
+  await page.goto(`/lesson/${LESSON}`);
+  // quest strip: time, XP on offer, steps (ticks come only from validated evidence)
+  const quest = page.getByRole('region', { name: 'Lesson quest' });
+  await expect(quest).toContainText(/About \d+ min/);
+  await expect(quest).toContainText(/Up to \d+ XP on offer/);
+  await expect(quest.getByRole('list', { name: 'Quest steps' }).getByRole('listitem').first()).toContainText('Quick win');
+  // friendly names instead of guided / debug / challenge
+  await expect(page.getByRole('tab', { name: /Quick win/ }).first()).toBeVisible();
+  await expect(page.getByRole('tab', { name: /Debug mission/ }).first()).toBeVisible();
+  await expect(page.getByRole('tab', { name: /Boss challenge/ }).first()).toBeVisible();
+
+  // a real validation shows the XP celebration (once; earlier tests may already have earned this exercise, so use a fresh one)
+  await page.getByRole('tab', { name: /Debug mission/ }).first().click();
+  await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeEnabled({ timeout: 30_000 });
+  await typeIntoEditor(page, fs.readFileSync(path.resolve('content/exercises/s05-what-is-testing-debug/solution.js'), 'utf8'));
+  await page.getByRole('button', { name: 'Run', exact: true }).click();
+  await expect(page.getByText(/Validated/).first()).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('status', { name: /You earned \d+ XP/ })).toBeVisible();
+  await expect(quest.getByText('✓').first()).toBeVisible();
+
+  // section page: a next-mission card leads the way
+  await page.goto('/section/getting-started');
+  await expect(page.getByRole('region', { name: 'Your next mission' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Start mission|Continue mission/ })).toBeVisible();
+});

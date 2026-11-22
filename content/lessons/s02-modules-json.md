@@ -1,4 +1,4 @@
-> **Mission:** By the end you can split code into files with `export` and `import`, tell old CommonJS from modern ES modules, and move data in and out of text with `JSON.parse` and `JSON.stringify`.
+> **Mission:** By the end you can split code into files with `export` and `import`, explain the difference between old CommonJS and modern ES modules, and turn data into text and back again with `JSON.stringify` and `JSON.parse`.
 
 Your test file is 900 lines long and three people edit it. A login helper is copy-pasted into five files. The fix is **modules**: one file per idea, each sharing only what it chooses to. And when tests read fixtures or API responses from disk or network, the data arrives as text called **JSON**. Both are daily tools for an SDET.
 

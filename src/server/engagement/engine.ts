@@ -1,6 +1,7 @@
 import type { ExerciseDef, LessonMeta, MasteryState, Skill, SkillStatus } from '../../shared/schemas.js';
 import type { AchievementCriteria, AchievementDef, AchievementStatus, EngagementSummary } from '../../shared/engagement.js';
 import type { StoredEvent } from '../persistence/index.js';
+import { XP_RULES } from '../../shared/xp.js';
 
 /**
  * Engagement engine. Pure: no I/O and no clock reads (`now` is a parameter).
@@ -21,12 +22,7 @@ import type { StoredEvent } from '../persistence/index.js';
  * STREAK: consecutive LOCAL calendar days (tzOffsetMinutes = minutes EAST of UTC, e.g. 120 for UTC+2) that contain
  * at least one attempt (failed ones count: trying is practice) or one finished quiz. No grace days.
  */
-export const XP_RULES = {
-  exercise: { guided: 10, debug: 20, challenge: 30 },
-  hintFreeBonus: 10,
-  quizMax: 20,
-  lessonComplete: 15,
-} as const;
+export { XP_RULES };
 
 export const xpForLevel = (level: number) => 25 * level * (level - 1);
 export function levelForXp(xp: number): number {

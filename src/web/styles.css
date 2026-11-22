@@ -220,3 +220,25 @@ aside.callout.callout-interview { border-left-color: var(--muted); }
 .achievement.is-earned { border-color: var(--accent); }
 .achievement.is-locked { opacity: 0.92; }
 .toast { position: fixed; right: 1.25rem; bottom: 1.25rem; max-width: 24rem; z-index: 40; background: var(--surface); border: 1px solid var(--accent); border-left-width: 4px; border-radius: 12px; padding: 0.8rem 1rem; box-shadow: 0 6px 24px rgb(0 0 0 / 0.25); }
+
+/* ---- playful layer: quest trail, XP burst, callout icons, chapter badges (presentation only) ---- */
+.quest { border-left: 4px solid var(--accent); }
+.quest-trail { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.quest-step { display: flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; color: var(--muted); }
+.quest-dot { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 9999px; border: 2px solid var(--border); font-size: 0.75rem; font-weight: 700; background: var(--surface); }
+.quest-done { color: var(--fg); }
+.quest-done .quest-dot { background: var(--good); border-color: var(--good); color: #fff; }
+
+.xp-burst { display: inline-block; font-weight: 800; font-size: 1.15rem; color: var(--good); background: var(--good-soft); border-radius: 9999px; padding: 0.15rem 0.85rem; margin-bottom: 0.4rem; animation: xp-pop 0.7s cubic-bezier(.2,1.4,.4,1); }
+@keyframes xp-pop { 0% { transform: scale(0.4) translateY(8px); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .xp-burst { animation: none; } }
+
+.callout-mission .callout-label::before { content: '🎯 '; }
+.callout-analogy .callout-label::before { content: '💡 '; }
+.callout-mistake .callout-label::before { content: '⚠️ '; }
+.callout-interview .callout-label::before { content: '🎤 '; }
+.callout-try .callout-label::before { content: '🧪 '; }
+
+.chapter-badge { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 9999px; background: var(--accent-soft); color: var(--accent); font-weight: 800; flex: none; }
+.chapter-badge-done { background: var(--good); color: #fff; }
+.mission-card { border: 2px solid var(--accent); background: var(--accent-soft); }

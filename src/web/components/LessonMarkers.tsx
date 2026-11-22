@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react';
 import type { AttemptRecord, Language } from '../../shared/schemas.js';
 import { exerciseProgress } from '../progress.js';
 import { Badge } from './ui.js';
+import { KIND_ICON, KIND_LABEL } from '../playful.js';
 
 export interface MarkerExercise {
   id: string;
@@ -50,7 +51,7 @@ export function TryItCard({ exerciseId }: { exerciseId: string }) {
   return (
     <section className="tryit" aria-label={`Try it: ${ex.title}`}>
       <div className="flex items-center gap-2 flex-wrap">
-        <Badge tone="info">{ex.kind}</Badge>
+        <Badge tone="info">{KIND_ICON[ex.kind as keyof typeof KIND_ICON] ?? ''} {KIND_LABEL[ex.kind as keyof typeof KIND_LABEL] ?? ex.kind}</Badge>
         <span className="font-semibold">{ex.title}</span>
         {status === 'validated' ? <Badge tone="good">validated</Badge> : status === 'attempted' ? <Badge tone="warn">attempted</Badge> : <Badge>not tried</Badge>}
         <button className="btn btn-primary ml-auto" onClick={() => ctx.goTo(ex.id)} aria-label={`Open exercise: ${ex.title}`}>
