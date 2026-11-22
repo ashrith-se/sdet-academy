@@ -110,3 +110,27 @@ Put on their own line:
 
 ## 8. Report format (final message of each author)
 List: lessons/exercises/quizzes installed (ids, depth, language), commands you ran with REAL results (counts), subtopics you could not cover and why, anything the UI or runner needed that did not exist, known limitations. Never write "passed" for something you did not run.
+
+## 9. Beginner-first rules (mandatory for Getting Started, Stages 0-1, and any course before JavaScript is taught)
+Why this exists: the first Getting Started version asked absolute beginners to WRITE JavaScript algorithms (tokenizers, PATH search, version-range checkers) before JavaScript was taught, in 36-minute lessons with 4-5 exercises each. The user said it was too hard to follow and not beginner friendly. These rules fix that; all topics and subtopics must still be covered.
+
+**Size and pacing**
+- Lessons are 10-20 minutes. If a topic is bigger, split it into more lessons (keep every existing lesson id; add new ids).
+- At most 3-4 exercises per lesson: one or two Quick wins, one Debug mission, one Mini boss. After EVERY concept put a `{{check:...}}` question (easiest, friendliest practice) or a Quick win.
+- The very first exercises are trivial ("change one word, press Run").
+
+**Plain language**
+- Short sentences (about 20 words max), one idea per paragraph, concrete example BEFORE the definition, say "you". Define every term in plain words the first time it appears. No jargon without a one-line meaning. Each concept explanation under about 120 words. Add a one-line "In plain English:" summary at the end of each concept.
+- Always show what the learner will SEE (expected terminal output, expected page, expected result) before and after they try.
+- Warm, encouraging, never condescending. Mistakes are information.
+
+**Exercises: nobody writes a program from a blank page**
+- Starter code is 80-95% complete and runs. The learner changes ONE marked spot (`// 👉 YOUR TURN`): a value, a string, a number, one short expression, or fixes one obvious typo. At most about 5 changed lines for a Mini boss.
+- No loops, parsing, regex, classes, recursion or async that the learner must invent. If such code is needed, it is already in the starter and the learner only edits a value.
+- Put a tiny "Code you will see" cheat-sheet at the top of any lesson whose exercises use code syntax (quotes for text, `[ ]` lists, `{ }` objects, `return`, `===`), explaining only what that lesson needs.
+- Instructions: Goal (one sentence), Steps (1, 2, 3), "When it works you will see: ...", and a friendly "Stuck? Hints are free" line.
+- Hints: hint 1 names the exact line; hint 2 shows the shape; hint 3 almost gives it away.
+- Hidden tests still check behaviour and every assertion message still teaches ("You wrote X; the question asked for Y; look at ...").
+- Replace heavy algorithm exercises with approachable versions or with scenario quiz questions (predict the output, what-happens-next, pick the right command). The topic must still be taught and checked.
+
+**Keep what is already depended on:** do not rename or delete existing lesson ids (other lessons list them as prerequisites). You may rewrite their content, replace their exercises (list removed exercise/quiz ids in `content/_wip/<author>/remove.json` as `{ "exercises": [...], "quizzes": [...] }`), and add new lessons.

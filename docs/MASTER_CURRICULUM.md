@@ -4,13 +4,13 @@ _Generated from `content/inventory/*.json` by `npm run curriculum:doc`. Do not e
 
 This is the curriculum baseline. Every topic required by the Master Brief (MB), the Expansion (EX) and the Execution Prompt (EP) is listed here with its build phase. A topic is only "done" when a lesson attached to it exists at the stated depth; the **Built** column reflects the real lessons in `content/curriculum.json`.
 
-**Totals:** 122 topics, 50 skills, 10 projects. Topics with a built lesson: 48. Topics not yet built: 74.
+**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 48. Topics not yet built: 75.
 
 ## Phase map
 
 | Phase | Name | Topics |
 |---|---|---|
-| 2 | Foundations | 47 |
+| 2 | Foundations | 48 |
 | 3 | Playwright Academy | 37 |
 | 4 | Specialised labs | 25 |
 | 5 | Skill Mastery | (see other sections) |
@@ -22,7 +22,7 @@ This is the curriculum baseline. Every topic required by the Master Brief (MB), 
 
 | Level | Title | Practical outcome | Topics mapping to it |
 |---|---|---|---|
-| 1 | Developer and tooling foundations | Create a Node project, install a package, run a script, and use Git. | 11 topics |
+| 1 | Developer and tooling foundations | Create a Node project, install a package, run a script, and use Git. | 12 topics |
 | 2 | JavaScript fundamentals | Write reusable asynchronous JavaScript functions and manipulate test data. | 14 topics |
 | 3 | TypeScript fundamentals | Convert JavaScript utility code to strongly typed TypeScript and explain the type choices. | 9 topics |
 | 4 | Web and browser fundamentals | Inspect a web page and identify robust ways to locate and interact with elements. | 9 topics |
@@ -51,7 +51,7 @@ This is the curriculum baseline. Every topic required by the Master Brief (MB), 
 
 | ID | # | Skill | Tracking | Covered by topics |
 |---|---|---|---|---|
-| computer-os-files | S1 | Computer, OS, files and paths | shared | 2 |
+| computer-os-files | S1 | Computer, OS, files and paths | shared | 3 |
 | terminal-shell | S2 | Terminal and shell | shared | 3 |
 | nodejs | S3 | Node.js | shared | 4 |
 | npm | S4 | npm and package management | shared | 2 |
@@ -105,6 +105,13 @@ This is the curriculum baseline. Every topic required by the Master Brief (MB), 
 ## Stage 0: Computer, operating system and terminal basics
 
 Section: `getting-started` · Build phase: 2 · Source: EX §4
+
+### s00-welcome-orientation: Welcome: how to play and learn here
+
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: not built
+- Skills: computer-os-files · Sources: EP §4, EX §31, MB §3.1
+- Subtopics: How the academy is organised: sections, courses, chapters and lessons; The shape of a lesson: mission, concepts, quick wins, debug missions, boss challenges and the quiz; The editor, the Run button, reading results and using hints; XP, streaks and achievements: what they mean and why they come only from real practice; Getting unstuck: hints, revealing a solution, trying again (mistakes are information)
+- Practice and assessment: A tiny first quick win: change one word, press Run, see green (no programming knowledge needed); Checkpoint questions about how the academy works
 
 ### s00-computer-os-files: Computer, operating system, files and paths
 

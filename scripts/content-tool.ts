@@ -47,6 +47,20 @@ fs.rmSync(path.resolve('.runtime', 'sandbox', author), { recursive: true, force:
 copyDir(content, sandbox, (r) => r === '_wip' || r.startsWith('_wip/'));
 const overlaid = copyDir(wip, sandbox);
 
+// An overlay may delete content it replaces: content/_wip/<author>/remove.json = { "exercises": [ids], "quizzes": [ids], "lessons": [ids] }
+function applyRemovals(root: string): number {
+  const file = path.join(wip, 'remove.json');
+  if (!fs.existsSync(file)) return 0;
+  const r = JSON.parse(fs.readFileSync(file, 'utf8')) as { exercises?: string[]; quizzes?: string[]; lessons?: string[] };
+  const ok = (id: string) => /^[a-z0-9-]+$/.test(id);
+  let n = 0;
+  for (const id of r.exercises ?? []) if (ok(id)) { fs.rmSync(path.join(root, 'exercises', id), { recursive: true, force: true }); n++; }
+  for (const id of r.quizzes ?? []) if (ok(id)) { fs.rmSync(path.join(root, 'quizzes', `${id}.json`), { force: true }); n++; }
+  for (const id of r.lessons ?? []) if (ok(id)) { fs.rmSync(path.join(root, 'lessons', `${id}.md`), { force: true }); n++; }
+  return n;
+}
+applyRemovals(sandbox);
+
 // Validate the merged tree exactly as the server would, plus the curriculum baseline rules.
 let problems: string[];
 try {
@@ -65,5 +79,7 @@ if (cmd === 'sandbox') {
   console.log(`sandbox ok (${overlaid} overlay files): ${sandbox}`);
 } else {
   const n = copyDir(wip, content);
-  console.log(`installed ${n} files from ${author} into content/`);
+  const removed = applyRemovals(content);
+  fs.rmSync(path.join(content, 'remove.json'), { force: true });
+  console.log(`installed ${n} files from ${author} into content/ (${removed} removed)`);
 }
