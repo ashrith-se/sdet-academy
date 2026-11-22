@@ -1,6 +1,6 @@
-> **Mission:** By the end you can read and write a `tsconfig.json`, name what `strict` actually switches on, and explain why a project's compiler settings decide how much safety you really get.
+> **Mission:** By the end you can read and write a `tsconfig.json`. You can name what `strict` switches on. You can explain why compiler settings change how much safety you get.
 
-**Hook:** Two teammates open the same file. One sees a red error, the other sees nothing. The code is identical, but one project has `"strict": true` and the other does not. The compiler's behaviour is not magic: it follows a settings file. Learn that file and you can explain (and fix) "works on my machine" type errors.
+**Hook:** Two teammates open the same file. One sees a red error, the other sees nothing. The code is identical, but one project has `"strict": true` and the other does not. The compiler is not magic. It follows a settings file. When you know that file, you can explain and fix errors that appear on one computer but not another.
 
 ## Concept 1: `tsconfig.json`, the compiler's control panel
 
@@ -35,9 +35,9 @@
    extends             inherit another config and tweak it
 ```
 
-> **Analogy:** `tsconfig.json` is the **settings dial on a smoke alarm**: same detector, different sensitivity. Low sensitivity means fewer beeps and more missed fires.
+> **Analogy:** `tsconfig.json` is the **sensitivity dial on a smoke alarm**. It is the same alarm, but a different setting. Low sensitivity gives fewer beeps and more missed fires.
 
-Key options in plain words:
+The key options in plain words:
 
 | Option | Meaning | Common value |
 |---|---|---|
@@ -51,17 +51,21 @@ Key options in plain words:
 | `resolveJsonModule`, `esModuleInterop` | import `.json`, friendlier imports of CommonJS packages | on when needed |
 | `types` | which `@types/*` packages are auto-included | e.g. `["node"]` |
 
-`tsc --init` creates a starter file. Real `tsconfig.json` files may include `//` comments (a format called JSONC), unlike strict JSON. A Playwright project uses the same file; Playwright itself strips types to run tests, so **type errors do not stop a Playwright run**. Running `npx tsc --noEmit` in CI is how teams catch them.
+`tsc --init` creates a starter file.
 
-In this academy the runner uses the equivalent of: `tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --skipLibCheck` on your file.
+A real `tsconfig.json` may include `//` comments. This format is called JSONC. Plain JSON does not allow comments.
+
+A Playwright project uses the same file. Playwright removes the types to run tests. So **type errors do not stop a Playwright run**. Teams run `npx tsc --noEmit` in CI to find them.
+
+In this academy the runner checks your file with this command: `tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --skipLibCheck`.
 
 {{exercise:s03-tsconfig-strict-config}}
 
 {{check:s03-tsconfig-strict-quiz:q2}}
 
-## Concept 2: what `strict` really switches on
+## Concept 2: what `strict` switches on
 
-`strict: true` is shorthand for a family of flags:
+`strict: true` turns on a group of flags at once:
 
 | Flag | Catches | Typical message |
 |---|---|---|
@@ -73,35 +77,47 @@ In this academy the runner uses the equivalent of: `tsc --noEmit --strict --targ
 | `strictFunctionTypes` | unsafe function parameter assignments | `Types of parameters ... are incompatible.` |
 | `strictBindCallApply`, `alwaysStrict` | correct `bind`/`call`/`apply`, emits `"use strict"` | |
 
-Worth adding on top (NOT part of `strict`): **`noUncheckedIndexedAccess`** (array and object indexing gives `T | undefined`), `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noUnusedLocals`/`noUnusedParameters`, `exactOptionalPropertyTypes`.
+You can add more flags on top. They are NOT part of `strict`:
+
+- **`noUncheckedIndexedAccess`**: reading an array or object by index gives `T | undefined`.
+- `noImplicitReturns`
+- `noFallthroughCasesInSwitch`
+- `noUnusedLocals` and `noUnusedParameters`
+- `exactOptionalPropertyTypes`
 
 ```diagram
    strict OFF  ---> compiles, crashes at 2 a.m.
    strict ON   ---> compiler asks the questions at your desk instead
 ```
 
-> **Analogy:** `strict` is **turning on all the smoke detectors at once** instead of the one in the kitchen. Each flag guards one room.
+> **Analogy:** `strict` is **turning on every smoke alarm at once**, not only the one in the kitchen. Each flag guards one room.
 
-> **Common mistake:** migrating an old project by turning `strict` off "temporarily". It never comes back. Better: turn on one flag at a time, or use `// @ts-expect-error` with a comment on the few lines you cannot fix yet.
+> **Common mistake:** turning `strict` off "for now" while you move an old project to TypeScript. It is rarely turned on again. Better: turn on one flag at a time. For the few lines you cannot fix yet, use `// @ts-expect-error` with a comment.
 
 {{exercise:s03-tsconfig-strict-flags}}
 
 ## Debug mission: a tsconfig with four typos
 
-When config files are typed (as here), typos become compiler errors. Plain `tsconfig.json` typos are subtler: an unknown option is *reported*, but an incorrect value such as `"target": "es2022"` is normalised silently by some tools. Practise the reading skill on a typed version.
+Here the config is typed, so typos become compiler errors. In a plain `tsconfig.json`, typos are harder to see. An unknown option is *reported*. But some tools quietly accept a wrong value such as `"target": "es2022"`. Practise reading errors on this typed version.
 
 {{exercise:s03-tsconfig-strict-debug}}
 
 ## Boss challenge: a tsconfig auditor
 
-Your future self will inherit configs from other people. Write the auditor that flags the risky ones, parsing the text as `unknown` and validating every step.
+Later in your career you will inherit configs from other people. Write an auditor that flags the risky ones. Parse the text as `unknown` and check every step.
 
 {{exercise:s03-tsconfig-strict-boss}}
 
 ## Check yourself
 
-> **Interview connection:** "What does `strict` do and why enable it?" A good answer lists the main flags (`noImplicitAny`, `strictNullChecks`, `strictPropertyInitialization`, `useUnknownInCatchVariables`...), says new projects should start strict because adding it later is painful, and mentions optional extras like `noUncheckedIndexedAccess`. "How do you run type-checking in CI?" `tsc --noEmit`.
+> **Interview connection:** "What does `strict` do, and why turn it on?"
+> A good answer:
+> - Names the main flags (`noImplicitAny`, `strictNullChecks`, `strictPropertyInitialization`, `useUnknownInCatchVariables`).
+> - Says new projects should start strict, because adding it later is painful.
+> - Mentions extras such as `noUncheckedIndexedAccess`.
+>
+> "How do you run type checking in CI?" With `tsc --noEmit`.
 
 ## What you just unlocked
 
-Reading and writing a `tsconfig.json`, understanding each part of `strict`, and knowing that running a test and type-checking are different jobs. Next: the **compiler error clinic**: the errors you will see every week and how to fix them fast.
+You can read and write a `tsconfig.json`. You know what each part of `strict` does. You know that running a test and checking types are different jobs. Next: the **compiler error clinic**: the errors you will see every week and how to fix them fast.

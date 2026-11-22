@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "A base class `Page` is provided. Write `LoginPage extends Page`:\n\n- its constructor takes no arguments and calls `super(\"/login\")`\n- `describe()` returns the parent's description followed by `\" (login form)\"`, built with `super.describe()`\n- it has a method `fields()` returning `[\"email\", \"password\"]`",
+  "instructions": "A base class `Page` is provided. Write `LoginPage extends Page`:\n\n- its constructor takes no arguments and calls `super(\"/login\")`.\n- `describe()` returns the parent's description followed by `\" (login form)\"`, built with `super.describe()`.\n- it has a method `fields()` returning `[\"email\", \"password\"]`.",
   "skills": [
     "javascript"
   ],

@@ -6,15 +6,15 @@
   "languages": [
     "js"
   ],
-  "instructions": "Automation is a long-term cost, so each candidate needs a deliberate decision. Choose one of:\n\n- `'automate-unit'`: pure logic that one function can check, many cases, fast;\n- `'automate-api'`: needs the running app and data, but no browser; repeated on every build;\n- `'automate-e2e'`: a critical user journey that only a real browser can verify, run before every release;\n- `'manual-exploratory'`: needs human judgement, or the feature is new and unclear;\n- `'skip'`: little value or used once.\n\nFill in `answers`:\n- `c1`: the shipping-fee rule with 8 combinations of member / coupon / big order\n- `c2`: wrong password is rejected with the standard message, to be checked on every build\n- `c3`: a shopper signs in, searches, adds to the cart and pays: the money path, a release gate\n- `c4`: \"Does the freshly redesigned checkout page feel confusing?\" (nobody has used it yet)\n- `c5`: a one-off data migration check needed once, next Tuesday\n- `c6`: search returns only matching products for ten different terms\n\n**Done looks like:** all six decisions match the rubric, with a reason for each mistake.",
+  "instructions": "Automation costs time to write and to keep up to date. So each candidate needs a clear decision. Choose one of these:\n\n- `'automate-unit'`: pure logic that one function can check. There are many cases, and they run fast.\n- `'automate-api'`: it needs the running app and data, but no browser. It repeats on every build.\n- `'automate-e2e'`: a critical user journey that only a real browser can check. It runs before every release.\n- `'manual-exploratory'`: it needs human judgement, or the feature is new and unclear.\n- `'skip'`: it has little value, or you use it only once.\n\nFill in `answers`:\n- `c1`: the shipping-fee rule with 8 combinations of member, coupon and big order.\n- `c2`: a wrong password is rejected with the standard message, checked on every build.\n- `c3`: a shopper signs in, searches, adds to the cart and pays. This is the money path, and it must pass before a release.\n- `c4`: \"Does the freshly redesigned checkout page feel confusing?\" (nobody has used it yet).\n- `c5`: a one-off data migration check that you need once, next Tuesday.\n- `c6`: search returns only matching products for ten different terms.\n\n**Done looks like:** all six decisions match the answer key. Each mistake gets a reason.",
   "skills": [
     "testing-test-design",
     "risk-test-strategy"
   ],
   "hints": [
-    "Ask three questions: will it run many times? does it need a browser? does it need human judgement?",
+    "Ask three questions. Will it run many times? Does it need a browser? Does it need human judgement?",
     "Business rules with many combinations belong at the bottom of the pyramid. Checks on the running app without a browser are API checks.",
-    "Only the most critical journey earns an end-to-end automated test. New and unclear things need a human first; one-offs are not worth a script.",
+    "Only the most critical journey earns an automated end-to-end test. New and unclear things need a human first. One-off checks are not worth a script.",
     "c1 automate-unit, c2 automate-api, c3 automate-e2e, c4 manual-exploratory, c5 skip, c6 automate-api."
   ],
   "learnerFile": {

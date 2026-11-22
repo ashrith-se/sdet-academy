@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "This small report module was written without strict mode and now shows **six** compiler errors. Fix them all: the practice task is \"fix a project that fails strict mode\".\n\nAlso make the data match this story: `cart` took 340 ms and failed with the message \"timeout\"; `checkout` took 80 ms and passed. Then:\n- `failedNames(results)` returns the names of failed tests,\n- `errorLength(r)` is the length of the error text, or `0` when there is none,\n- `summary(list)` returns text like `\"2/3 passed (67%)\"`; `report` is `summary(results)`.\n\nDo not change the `TestResult` interface. **Done looks like:** tests pass, zero type errors.",
+  "instructions": "This small report module was written without strict mode and now shows **six** compiler errors. Fix them all: the practice task is \"fix a project that fails strict mode\".\n\nAlso make the data match this story: `cart` took 340 ms and failed with the message \"timeout\"; `checkout` took 80 ms and passed. Then:\n- `failedNames(results)` returns the names of failed tests.\n- `errorLength(r)` is the length of the error text, or `0` when there is none.\n- `summary(list)` returns text like `\"2/3 passed (67%)\"`; `report` is `summary(results)`.\n\nDo not change the `TestResult` interface. **Done looks like:** tests pass, zero type errors.",
   "skills": [
     "typescript"
   ],

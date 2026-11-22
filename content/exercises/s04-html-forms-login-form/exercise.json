@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Write the HTML of a sign-in page in `form.js` (the starter has an outline). The academy loads your HTML in a real browser and checks that a user (and a test) can really use it.\n\nYour page needs:\n1. one `<main>` containing an `<h1>` with the text `Sign in` and exactly one `<form>`\n2. an **Email** field: a `<label>` connected to an `<input type=\"email\" required>`\n3. a **Password** field: a `<label>` connected to an `<input type=\"password\" required>`\n4. a submit button with the text `Sign in`, made with the right element\n5. a link with the text `Forgot password?` pointing at `/forgot`\n\nDone looks like: the browser finds each field by its label text, and the button and link by their role.",
+  "instructions": "Write the HTML of a sign-in page in `form.js`. The starter has an outline. The academy loads your HTML in a real browser. It checks that a user, and a test, can really use it.\n\nYour page needs:\n1. One `<main>` that contains an `<h1>` with the text `Sign in` and exactly one `<form>`.\n2. An **Email** field: a `<label>` connected to an `<input type=\"email\" required>`.\n3. A **Password** field: a `<label>` connected to an `<input type=\"password\" required>`.\n4. A submit button with the text `Sign in`. Use the right element for it.\n5. A link with the text `Forgot password?` that points to `/forgot`.\n\nDone looks like: the browser finds each field by its label text, and the button and link by their role.",
   "skills": [
     "html-css-dom"
   ],

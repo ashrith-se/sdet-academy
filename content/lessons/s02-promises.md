@@ -1,10 +1,10 @@
-> **Mission:** By the end you can create promises, chain them with `then`, `catch` and `finally`, understand how errors travel along a chain, and turn a callback-style function into a promise-style one.
+> **Mission:** By the end you can create a promise, chain steps with `then` and `catch`, and turn a callback function into a promise.
 
 You order a coffee and get a numbered ticket. The ticket is not the coffee, but it is a **promise** that coffee will arrive, or that the barista will tell you why it cannot. You can hand the ticket to a friend ("collect it when it is ready") while you do other things. JavaScript promises work exactly like that, and they are what fixes the callback pyramid from the last lesson.
 
 ## Concept 1: what a promise is
 
-A **Promise** is an object representing a value that is not available yet. It is always in one of three states, and it settles only once:
+A **Promise** is an object representing a value that is not available yet. It is always in one of three states. It settles only once. Here are the states:
 
 ```diagram
                  +--> fulfilled (resolved) : has a VALUE
@@ -14,7 +14,7 @@ A **Promise** is an object representing a value that is not available yet. It is
  settled = fulfilled or rejected. Once settled it never changes.
 ```
 
-You create one with `new Promise`, handing it a function with two buttons: `resolve(value)` for success, `reject(error)` for failure.
+You create one with `new Promise`. You give it a function with two buttons. `resolve(value)` means success. `reject(error)` means failure.
 
 ```js
 const delay = (ms, value) =>
@@ -94,13 +94,23 @@ Node ships this ready-made as `util.promisify`, but writing it once yourself sho
 
 ## Boss challenge: timeouts and sequences
 
-Two utilities every test framework needs: a promise that gives up after a time limit, and a runner that executes async tasks strictly one after another. The hidden tests include rejections, empty lists and a task that must never start after a failure.
+Build two tools that every test framework needs. The first is a promise that gives up after a time limit. The second runs async tasks strictly one after another. The hidden tests include rejections, empty lists and a task that must never start after a failure.
 
 {{exercise:s02-promises-boss}}
 
 ## Check yourself
 
-> **Interview connection:** "What are the states of a promise?" (pending, fulfilled, rejected; settled once.) "What does `.then` return?" (A new promise, which is why chaining works.) "How does error handling work in a chain?" (A rejection skips `then`s until the next `catch`.)
+> **Interview connection:** "What are the states of a promise?"
+
+- Answer: Pending, fulfilled and rejected. A promise settles only once.
+
+"What does `.then` return?"
+
+- Answer: A new promise. That is why chaining works.
+
+"How does error handling work in a chain?"
+
+- Answer: A rejection skips every `then` until the next `catch`.
 
 ## What you just unlocked
 

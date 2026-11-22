@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "A mystery! `readAge(json)` compiles with **zero** type errors, yet the tests fail. The culprit: the parsed value is typed `any`, a label that switches the compiler off, so it never noticed:\n\n- sometimes `age` arrives as text, `{\"age\":\"42\"}`, and must still become the number `42`,\n- when `age` is missing or not numeric (`{}` or `{\"age\":\"abc\"}`) the function must **throw an `Error`** instead of returning `undefined` or `NaN`.\n\nRewrite it using `unknown` (not `any`) and check what you really got. **Done looks like:** tests pass, zero type errors, no `any`.",
+  "instructions": "A mystery! `readAge(json)` compiles with **zero** type errors, but the tests fail.\n\nThe cause: the parsed value has the type `any`. That label switches the compiler off, so it never noticed two problems:\n\n- Sometimes `age` arrives as text, such as `{\"age\":\"42\"}`. It must still become the number `42`.\n- When `age` is missing or not a number (`{}` or `{\"age\":\"abc\"}`), the function must **throw an `Error`**. It must not return `undefined` or `NaN`.\n\nRewrite it with `unknown` instead of `any`. Check what you really received. **Done looks like:** tests pass, zero type errors, no `any`.",
   "skills": [
     "typescript"
   ],

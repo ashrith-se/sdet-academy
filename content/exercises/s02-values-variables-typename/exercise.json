@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export a function `typeName(value)` that returns the type of `value` as a lowercase string, with two upgrades over plain `typeof`:\n\n- `null` gives `\"null\"`\n- an array gives `\"array\"`\n- everything else gives exactly what `typeof` gives (`\"number\"`, `\"string\"`, `\"undefined\"`, ...)\n\nDone looks like: `typeName(null)` is `\"null\"`, `typeName([1])` is `\"array\"`, `typeName(42)` is `\"number\"`.",
+  "instructions": "Export a function `typeName(value)`. It returns the type of `value` as a lowercase string. It improves on plain `typeof` in two ways.\n\n- `null` gives `\"null\"`.\n- An array gives `\"array\"`.\n- Everything else gives exactly what `typeof` gives (`\"number\"`, `\"string\"`, `\"undefined\"`, ...).\n\nDone looks like: `typeName(null)` is `\"null\"`, `typeName([1])` is `\"array\"`, `typeName(42)` is `\"number\"`.",
   "skills": [
     "javascript"
   ],

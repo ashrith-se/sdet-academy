@@ -1,8 +1,8 @@
-> **Mission:** By the end you can explain the three places a change lives (working tree, staging area, repository), read `git status`, and make a commit that contains exactly the files you intend.
+> **Mission:** By the end you can name the three places a change lives, read `git status`, and make a commit with exactly the files you want.
 
 **Hook:** It is Friday evening. You fixed a bug and also left a half-written experiment in another file. You run `git add .` and `git commit`, and the experiment lands in the team's history for everyone to see. Git is not hard, but it does exactly what you tell it. Today you learn to tell it precisely.
 
-> **How this lesson is practised:** the academy never gives a web page a real terminal (a safety rule), so Git is practised through **scenarios**: you predict outputs, read status screens, and write the commands as text that a checker plays against a small simulated repository. Please ALSO try every command in your own terminal, in a throwaway folder. The lesson gives exact, safe commands and the output they really produce (checked with Git 2.55).
+> **How this lesson is practised:** the academy never gives a web page a real terminal. That is a safety rule. So you practise Git with **scenarios**. You predict outputs and read status screens. You write the commands as text, and a checker runs them on a small pretend repository. Please ALSO try every command in your own terminal, in a throwaway folder. The lesson gives exact, safe commands and the output they really produce (checked with Git 2.55).
 
 ## Concept 1: Three places, one flow
 
@@ -43,7 +43,7 @@ Expected: `Initialized empty Git repository in .../git-practice/.git/`. The two 
 | `git diff --staged` | shows staged changes | no |
 | `git restore --staged <file>` | takes a file out of the staging area (edits stay) | staging area |
 
-A full little round, with the real output:
+Here is a full little round, with the real output.
 
 ```
 echo "hello" > notes.txt
@@ -69,7 +69,7 @@ git commit -m "Add notes"
  1 file changed, 1 insertion(+)
  create mode 100644 notes.txt
 ```
-(Your commit id, the short hex number, will differ.) Then:
+(Your commit id will be different.) Then:
 
 ```
 echo "second line" >> notes.txt
@@ -86,7 +86,7 @@ index ce01362..27019c3 100644
  hello
 +second line
 ```
-In a diff, lines starting with `+` were added and `-` removed.
+In a diff, a line that starts with `+` was added. A line that starts with `-` was removed.
 
 > **Common mistake:** `git commit` with nothing staged. Untracked files are not committed until you `git add` them. Read the message Git prints; it tells you exactly what is missing.
 
@@ -108,7 +108,7 @@ AM both.js       new file staged, then edited again
 
 ## Concept 3: Choose what goes into a commit
 
-A good commit is **small and focused**: one idea, with a message that says what and why ("Fix rounding of order total with discounts", not "update"). So stage files by **name**. `git add .` means "everything" and is how experiments, secrets and generated files sneak into history.
+A good commit is **small and focused**. It has one idea. Its message says what changed and why, for example "Fix rounding of order total with discounts", not "update". So stage files by **name**. `git add .` means "everything" and is how experiments, secrets and generated files sneak into history.
 
 ```diagram
  changed:  a.txt (fix)   b.txt (new test)   c.txt (experiment)
@@ -136,7 +136,7 @@ A good commit is **small and focused**: one idea, with a message that says what 
 
 Then finish the quiz below.
 
-> **Interview connection:** "What is the staging area for?" A good answer: it lets you build a commit deliberately, choosing which changes belong together (even parts of files), instead of committing everything at once; that keeps history readable and makes reviews and reverts easier.
+> **Interview connection:** "What is the staging area for?" A good answer: it lets you build a commit on purpose. You choose which changes belong together, even parts of files, instead of committing everything at once. That keeps history easy to read. It also makes reviews and undoing changes easier.
 
 ## What you just unlocked
 

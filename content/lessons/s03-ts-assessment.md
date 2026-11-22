@@ -1,6 +1,8 @@
-> **Mission:** Show, with real code the compiler and the runner both accept, that you can use TypeScript like an SDET: fix errors with the right fixes, validate outside data, design generic and access-controlled code, type async work, and **explain why** you chose each type.
+> **Mission:** By the end you can write TypeScript code that the compiler and the runner both accept. You can fix errors in the right way. You can **explain why** you chose each type.
 
-**This is the TypeScript fundamentals assessment.** It is the graduation evidence for the TypeScript track: four coding parts plus a written-style quiz where you explain your type choices. There is no timer. Use the hints if you need them (the evidence records whether you did, so be honest: using a hint is information, not shame). A part counts only when it is **validated**: the tests pass **and** `tsc --strict` reports zero errors.
+**This is the TypeScript fundamentals assessment.** It is the graduation evidence for the TypeScript track: four coding parts plus a written-style quiz where you explain your type choices. There is no timer. Use the hints if you need them. The record shows whether you used them. Using a hint is fine.
+
+A part counts only when it is **validated**. That means the tests pass **and** `tsc --strict` reports zero errors.
 
 ```diagram
    Part A  compiler triage          (debug)       reading errors, right-kind fixes
@@ -18,7 +20,7 @@
 - Keep the "type tests" at the bottom of the files (the `@ts-expect-error` lines): they prove your types are tight.
 - If something fails and you do not know why, re-read the matching earlier lesson (links in the lesson list: compiler errors, narrowing, generics, classes, async).
 
-> **Analogy:** It is a **driving test, not a quiz show**. The examiner (compiler plus runner) checks that you can handle real roads. Nobody expects a perfect first try; they expect that you read the signs.
+> **Analogy:** This is a **driving test, not a quiz show**. The examiner (compiler plus runner) checks that you can handle real roads. Nobody expects a perfect first try. They expect you to read the signs.
 
 ## Part A: compiler triage
 
@@ -46,10 +48,15 @@ Run tests one after another with timeouts and a typed report.
 
 ## Explain your type choices
 
-Interviews and code reviews reward the reasoning, not just the code. The quiz below asks you to pick the best explanation for decisions like the ones you just made. The wrong answers are realistic: each is something people actually say.
+Interviews and code reviews value your reasoning, not only your code. The quiz below asks you to choose the best explanation for decisions like the ones you just made. The wrong answers are realistic. People really say them.
 
-> **Interview connection:** "Walk me through the types in this module." A strong answer names each choice, says what the alternative would risk, and says what the choice guarantees, for example: "I typed the response as `unknown` and narrowed it with a guard, because `any` would let a malformed body flow into my assertions; the guard makes the failure happen at the boundary with a clear message."
+> **Interview connection:** "Walk me through the types in this module."
+> A strong answer does three things. It names each choice. It says what the other choice would risk. It says what your choice guarantees.
+>
+> Example: "I typed the response as `unknown` and narrowed it with a guard. `any` would let a broken body reach my assertions. The guard makes the failure happen at the boundary, with a clear message."
 
 ## What you just unlocked
 
-If all four parts are validated and the quiz reasoning is solid, you have shown the TypeScript fundamentals: types and inference, objects and unions, narrowing, generics and utility types, classes, configuration and strict mode, errors, and typed async. Next, the TypeScript you learned is used throughout the Playwright stages, with the compiler as a second pair of eyes on your tests.
+Suppose all four parts are validated and your quiz reasoning is solid. Then you have shown the TypeScript basics. These are types and inference, objects and unions, narrowing, generics and utility types, classes, configuration and strict mode, errors, and typed async code.
+
+Next, you will use this TypeScript in the Playwright stages. The compiler will be a second pair of eyes on your tests.

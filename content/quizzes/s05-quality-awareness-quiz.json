@@ -71,7 +71,7 @@
     {
       "id": "q4",
       "type": "single",
-      "prompt": "Match the problem to the attribute: \"The report page works but takes 9 seconds when 500 users open it at 9 a.m.\" What is it, and what kind of tool fits?",
+      "prompt": "The report page works, but it takes 9 seconds when 500 users open it at 9 a.m. Which quality attribute is this, and which kind of tool fits?",
       "options": [
         "Accessibility: use a screen reader",
         "Performance under load: use a load-testing tool, and measure on the real data volume",

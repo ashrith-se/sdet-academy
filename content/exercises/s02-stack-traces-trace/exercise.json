@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Every error has a `stack` string. Export `topFunction(error)` that returns the **name of the function in the first `at` line** of `error.stack` (the one that threw), or `null` if that frame has no function name (for example `at file:///...:10:5`).\n\nExample: for a stack starting `Error: boom\\n    at price (file:///x/shop.js:3:37)\\n    at total (...)` the answer is `\"price\"`.",
+  "instructions": "Every error has a `stack` string. Export `topFunction(error)`. It returns the **name of the function in the first `at` line** of `error.stack`. That is the function that threw. If that frame has no function name, return `null`. An example is `at file:///...:10:5`.\n\nExample: for a stack starting `Error: boom\\n    at price (file:///x/shop.js:3:37)\\n    at total (...)` the answer is `\"price\"`.",
   "skills": [
     "javascript",
     "debugging-trace"

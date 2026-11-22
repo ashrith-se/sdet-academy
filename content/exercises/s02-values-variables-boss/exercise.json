@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export `describe(value)` that returns a one-line string for a test report:\n\n- numbers: `\"number: 42\"`\n- strings: `'string: \"hi\"'` (the text wrapped in double quotes)\n- booleans: `\"boolean: true\"`\n- `null`: `\"null\"` and `undefined`: `\"undefined\"`\n- arrays: `\"array of 3\"` (the length; `\"array of 0\"` when empty)\n- plain objects: `\"object\"`\n- functions: `\"function\"`",
+  "instructions": "Export `describe(value)` that returns a one-line string for a test report:\n\n- numbers: `\"number: 42\"`.\n- strings: `'string: \"hi\"'` (the text wrapped in double quotes).\n- booleans: `\"boolean: true\"`.\n- `null`: `\"null\"` and `undefined`: `\"undefined\"`.\n- arrays: `\"array of 3\"` (the length; `\"array of 0\"` when empty).\n- plain objects: `\"object\"`.\n- functions: `\"function\"`.",
   "skills": [
     "javascript"
   ],

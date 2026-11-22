@@ -1,4 +1,4 @@
-> **Mission:** By the end you can explain a race condition with a timeline, fix the three classic kinds (stale responses, lost updates, duplicate work), choose sequential or parallel on purpose, and replace "sleep and hope" with real waiting.
+> **Mission:** By the end you can explain a race condition with a timeline, fix stale responses and lost updates, and replace "sleep and hope" with real waiting.
 
 A search box shows results for "ab" ... then, a moment later, results for "a" replace them. Nobody typed "a" last. The slow answer to the *first* request simply arrived *after* the fast answer to the second. Welcome to a **race condition**: the result depends on which asynchronous operation happens to finish first, and that changes from run to run, so tests that touch it become flaky.
 
@@ -16,7 +16,7 @@ When several async operations are in flight, **you do not control the order they
 
 > **Analogy:** Two letters posted one after the other. The second may arrive first. If you act on each letter as it arrives, "the latest news" might be older than what you already know.
 
-The standard fix is **latest wins**: remember which request is the newest, and ignore (or cancel) answers from older ones. A counter in a closure does it:
+The standard fix is **latest wins**: remember which request is the newest, and ignore (or cancel) answers from older ones. A counter inside a closure can do this:
 
 ```js
 function createSearch(fetcher) {
@@ -29,7 +29,7 @@ function createSearch(fetcher) {
 }
 ```
 
-Races are why flaky tests exist: a test that passes when response A happens to be fast and fails when it is slow has a race somewhere, in the app or in the test itself.
+Races are why flaky tests exist. A flaky test passes when response A is fast and fails when it is slow. That test has a race somewhere, in the app or in the test.
 
 {{exercise:s02-async-pitfalls-races-latest-wins}}
 
@@ -80,7 +80,7 @@ Now find the lost update in a real-looking bank account:
 Three more everyday traps:
 
 1. **Accidentally sequential:** `for (const id of ids) results.push(await load(id));` takes the sum of all times when the loads are independent. Use `Promise.all(ids.map(load))`.
-2. **Accidentally parallel:** firing 500 requests at once can overload a server or hit rate limits, and operations that depend on each other (create a user, THEN log in) must stay sequential. Choose on purpose: *independent and few: parallel; dependent or many: sequential or limited.*
+2. **Accidentally parallel:** sending 500 requests at once can overload a server or hit its rate limit. Steps that depend on each other must stay in order, such as creating a user and THEN logging in. Choose on purpose: *independent and few: parallel; dependent or many: sequential or limited.*
 3. **Duplicate work:** three parts of a test ask for the same expensive thing at the same moment ("get the admin token"), and each one starts its own request. Cache the **promise**, not the value: the second caller gets the same in-flight promise.
 
 ```js
@@ -107,7 +107,13 @@ This utility has been causing flaky test failures. Read the code, find every fla
 
 ## Check yourself
 
-> **Interview connection:** "What is a race condition? Give an example from UI testing." (Outcome depends on timing: e.g. asserting on a list before the response that fills it arrived, or two responses finishing out of order; fix by waiting for the specific condition, not a sleep.) "Why is a fixed `sleep` a bad fix for a flaky test?" (It hides the race under a guess, slows the suite, and still fails on a slower machine.)
+> **Interview connection:** "What is a race condition? Give an example from UI testing."
+
+- Answer: The result depends on timing. For example, a test checks a list before the response that fills it arrives. Or two responses finish in the wrong order. Fix it by waiting for the exact condition, not for a fixed time.
+
+"Why is a fixed `sleep` a bad fix for a flaky test?"
+
+- Answer: It only hides the race behind a guess. It makes the suite slower. It still fails on a slower machine.
 
 ## What you just unlocked
 

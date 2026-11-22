@@ -4,7 +4,7 @@
 
 ## Concept 1: Specificity, the scoreboard for selectors
 
-When several CSS rules target the same element, the browser needs a winner. It scores each selector with three numbers, compared from left to right:
+When several CSS rules target the same element, the browser needs a winner. It gives each selector a score of three numbers. It compares them from left to right.
 
 ```diagram
    [ ids , classes , tags ]
@@ -14,9 +14,9 @@ When several CSS rules target the same element, the browser needs a winner. It s
    compare left to right; first difference decides
 ```
 
-- **ids** (`#save`): the strongest.
-- **classes, attributes and pseudo-classes** (`.btn`, `[type="email"]`, `:hover`): middle.
-- **tags and pseudo-elements** (`button`, `li`, `::before`): weakest.
+- **Ids** (`#save`): the strongest score.
+- **Classes, attributes and pseudo-classes** (`.btn`, `[type="email"]`, `:hover`): the middle score.
+- **Tags and pseudo-elements** (`button`, `li`, `::before`): the weakest score.
 - `*` and combinators score 0.
 
 Examples: `#save` = [1,0,0]. `.toolbar .actions .btn` = [0,3,0]. The id wins even though the other selector has more pieces.
@@ -27,7 +27,7 @@ If the scores tie exactly, the **later** rule wins (this is the "cascading").
 
 > **Common mistake:** Adding the three numbers into one total. One id is not "worth 100 classes", but it is worth MORE than any number of classes.
 
-Why testers care: high-specificity selectors like `#app .page .row div button` are tied to the styling structure, so they break often; and when a style does not apply on the page, specificity is usually the reason.
+Why testers care: a selector like `#app .page .row div button` is tied to the page structure, so it breaks often. Also, when a style does not apply, specificity is usually the reason.
 
 {{exercise:s04-specificity-xpath-calculator}}
 
@@ -89,7 +89,7 @@ In Playwright a string that starts with `//` is treated as XPath automatically (
 
 Then finish the quiz below.
 
-> **Interview connection:** "CSS or XPath for locators?" A good answer: CSS is faster to read and write, so it is the default; XPath can walk upward and match by text, so use it when needed; avoid absolute and positional XPath either way; prefer role/label/test-id locators when the framework offers them.
+> **Interview connection:** "CSS or XPath for locators?" A good answer: CSS is faster to read and write, so it is the default. XPath can walk upward and match by text, so use it when you need that. Avoid absolute and positional XPath. Prefer role, label or test-id locators when the framework offers them.
 
 ## What you just unlocked
 

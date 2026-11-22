@@ -1,12 +1,22 @@
-> **Mission:** Take a fuzzy feature description, find its ambiguities and risks, design scenarios and data, choose the right level for each, and decide what to automate (and what not to).
+> **Mission:** By the end you can take an unclear feature description, find its gaps and risks, design scenarios, and decide what to automate.
 
 ## Hook
 
-Monday morning, a one-paragraph ticket: "Customers can enter a coupon code at checkout." No design, no examples. A weak tester starts clicking. A strong tester asks four questions, drafts ten scenarios, puts nine of them low in the pyramid, plans one end-to-end journey, and keeps one hour for exploring. This lesson is that whole routine, from requirement to automation decision.
+It is Monday morning. A ticket has one paragraph: "Customers can enter a coupon code at checkout." There is no design and there are no examples.
 
-## Concept 1: find the ambiguities and the risks
+A weak tester starts clicking. A strong tester does this:
 
-Read a requirement the way an editor reads a draft. For each sentence ask:
+- Asks four questions.
+- Drafts ten scenarios.
+- Puts nine of them low in the pyramid.
+- Plans one end-to-end journey.
+- Keeps one hour for exploring.
+
+This lesson teaches that whole routine, from requirement to automation decision.
+
+## Concept 1: find the gaps and the risks
+
+Read a requirement the way an editor reads a draft. For each sentence, ask these questions.
 
 ```diagram
    WHAT  is not written down?      "10% off orders of $20 or more"
@@ -19,15 +29,22 @@ Read a requirement the way an editor reads a draft. For each sentence ask:
    WITH WHAT ELSE does it collide? coupon + member discount + free shipping
 ```
 
-Then list the **risks**: money (a wrong discount costs real revenue), security (can codes be guessed or reused?), data (is the discount stored with the order?), user trust (a confusing error message at the last step of a purchase). Rank them by likelihood x impact, as you learned earlier.
+Then list the **risks**. A risk is something that could go wrong and hurt.
 
-> **Analogy:** a building inspector reading blueprints before a single brick is laid. A missing door on paper is a ten-minute fix; a missing door in the finished building is a demolition.
+- Money: a wrong discount costs real revenue.
+- Security: can people guess or reuse codes?
+- Data: is the discount saved with the order?
+- User trust: a confusing error message at the last step of a purchase.
+
+Rank the risks by likelihood x impact, as you learned earlier.
+
+> **Analogy:** a building inspector reads the blueprints before anyone lays a brick. A missing door on paper takes ten minutes to fix. A missing door in the finished building means knocking down a wall.
 
 {{check:s05-design-practice-quiz:q1}}
 
 ## Concept 2: scenarios, data and the level for each
 
-Turn the answers into scenarios using the techniques you know, then give each scenario a **level** with the rule "the cheapest level that can still catch the bug":
+Turn the answers into scenarios, using the techniques you know. Then give each scenario a **level**. Use this rule: choose the cheapest level that can still catch the bug.
 
 | Scenario | Type | Technique | Best level |
 |---|---|---|---|
@@ -38,13 +55,28 @@ Turn the answers into scenarios using the techniques you know, then give each sc
 | second coupon on one order refused | negative | rule / decision table | api |
 | shopper applies SAVE10 and sees the new total | positive | main journey | **one** e2e |
 
-Notice the shape: it is a pyramid in miniature. Rules and edges sit low; a single browser journey proves the wiring.
+Look at the shape. It is a small pyramid. Rules and edges sit low. A single browser journey proves that everything is connected.
 
 {{check:s05-design-practice-quiz:q2}}
 
-## Concept 3: what to automate, what not to, and avoiding redundant E2E
+## Concept 3: what to automate, what not to, and avoiding repeated E2E tests
 
-Automation is an investment: you pay writing and maintenance cost, you earn speed and repeatability. A good candidate is **repeated often, stable, deterministic, high risk or high value, and checkable by a computer**. A poor candidate is **run once, changing daily, needing human judgement ("does this feel confusing?"), or very hard to set up for little value**.
+Automation is an investment. You pay for writing and maintaining the test. You earn speed and repeatability.
+
+A good candidate for automation has these traits:
+
+- You run it often.
+- It is stable.
+- It gives the same result every time.
+- It is high risk or high value.
+- A computer can check the result.
+
+A poor candidate has these traits:
+
+- You run it only once.
+- It changes every day.
+- It needs human judgement, such as "does this feel confusing?".
+- It is very hard to set up for little value.
 
 ```diagram
                  valuable to automate?
@@ -57,15 +89,26 @@ Automation is an investment: you pay writing and maintenance cost, you earn spee
    critical journey?  --yes--> ONE e2e test      --no--> don't
 ```
 
-**Redundant end-to-end tests** are E2E tests that repeat a rule already proven at a lower level. Each one adds minutes to the pipeline and a new reason to be flaky, while telling you nothing new. The pyramid answer: delete or demote them, but **keep** the critical journeys.
+**Redundant end-to-end tests** are E2E tests that repeat a rule you already proved at a lower level. Each one adds minutes to the pipeline and one more reason to be flaky. It tells you nothing new.
+
+The pyramid answer is to delete or move down these tests. But **keep** the critical journeys.
 
 {{exercise:s05-design-practice-automate}}
 
-> **Common mistake:** "automate everything". 100% automation is neither possible nor wise. Judgement, usability, "does it look right", and brand-new features are where humans beat scripts.
+> **Common mistake:** "automate everything". You cannot automate 100%, and you should not try. People beat scripts at judgement, usability, "does it look right?" and brand-new features.
 
 ## Concept 4: manual testing and exploratory sessions
 
-Manual testing is not a failure to automate: it is where people notice what scripts were never told to look for. A good exploratory session has a **charter** (area + approach + risk), a **time box** (45-90 minutes), **notes** while you work, and a short **debrief**. What you learn feeds back: a confirmed bug becomes a defect report and often a new automated regression test.
+Manual testing is not a failure to automate. It is where people notice what the scripts were never told to look for.
+
+A good exploratory session has four parts:
+
+- A **charter**: the area, your approach and the risk.
+- A **time box**: 45 to 90 minutes.
+- **Notes** while you work.
+- A short **debrief** at the end.
+
+What you learn goes back into the work. A confirmed bug becomes a defect report. It often becomes a new automated regression test too.
 
 {{check:s05-design-practice-quiz:q3}}
 
@@ -75,11 +118,13 @@ A teammate's helper claims to find redundant E2E tests. It flags everything, inc
 
 {{exercise:s05-design-practice-debug}}
 
-Root cause: the inner search let a test count **itself** (and tests of the same level) as "another test covering the rule". A test compared against itself always matches. The fix says exactly what redundancy means: a different test, at a lower level, with the same rule.
+Root cause: the search let a test count **itself** (and tests of the same level) as "another test that covers the rule". A test compared with itself always matches.
+
+The fix says exactly what redundant means: a different test, at a lower level, with the same rule.
 
 ## Boss challenge
 
-Now the whole routine on a new feature: questions, scenarios, levels and automation flags, checked against the design rules you just learned.
+Now run the whole routine on a new feature: questions, scenarios, levels and automation flags. The checker tests your work against the design rules you just learned.
 
 {{exercise:s05-design-practice-boss}}
 
@@ -87,8 +132,8 @@ Now the whole routine on a new feature: questions, scenarios, levels and automat
 
 {{check:s05-design-practice-quiz:q4}}
 
-> **Interview connection:** "Here is a feature: users can apply a discount code. How would you test it?" A strong answer, in order: clarify and challenge the requirement (list assumptions and questions), identify risks (money, abuse, combinations), design scenarios with equivalence classes and boundaries, say which would be unit, API and one E2E journey, say what you would automate and what you would explore by hand, and mention reporting what is NOT covered.
+> **Interview connection:** "Here is a feature: users can apply a discount code. How would you test it?" A strong answer follows this order. First, question the requirement and list your assumptions. Second, name the risks: money, abuse and combinations. Third, design scenarios with equivalence classes and boundaries. Fourth, say which scenarios are unit tests, API tests and one E2E journey. Fifth, say what you would automate and what you would explore by hand. Last, say what you are NOT covering.
 
 ## What you just unlocked
 
-You can run the whole test design routine from requirement to automation decision, which is what most SDET interview exercises ask for. Next: the quality attributes that are not about features, and the final lesson of this stage, your Shop Inspector robot.
+You can run the whole test design routine, from requirement to automation decision. Most SDET interview tasks ask for exactly this. Next come the quality attributes that are not about features, and then the last lesson of this stage, your Shop Inspector robot.

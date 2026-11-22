@@ -1,4 +1,4 @@
-> **Mission:** By the end you can write a function that remembers private state (a closure), pass functions into other functions (callbacks), and replace a hand-written loop with `map` and `filter`.
+> **Mission:** By the end you can write a function that remembers a value (a closure), pass a function into another function, and replace a loop with `map`.
 
 Imagine a helper that hands out unique ids for test users: `user-1`, `user-2`, `user-3`. Where does it keep the count? Not in a global that any test can break, but inside the function itself, like a backpack the function carries around. That backpack is a **closure**, one of the most useful (and most asked about) ideas in JavaScript.
 
@@ -104,7 +104,13 @@ Two utilities that real test suites contain: a `once` wrapper and a step logger 
 
 ## Check yourself
 
-> **Interview connection:** "What is a closure? Give a practical use." (A function plus the variables from where it was defined; use: private state, factories, memoisation, callbacks that remember context.) "Why do all callbacks print the same number in a `var` loop?" (They share one function-scoped variable; `let` fixes it.)
+> **Interview connection:** "What is a closure? Give a practical use."
+
+- Answer: A function plus the variables from the place where it was written. Use it for private state, for functions that build other functions, and for callbacks that remember a value.
+
+"Why do all callbacks print the same number in a `var` loop?"
+
+- Answer: They share one variable for the whole function. Using `let` gives each loop turn its own variable and fixes it.
 
 ## What you just unlocked
 

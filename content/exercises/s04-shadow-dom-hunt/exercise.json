@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "The page has two **user cards**. Each card is a custom element whose inside lives in an open shadow root:\n\n```html\n<div id=\"sidebar\"><button class=\"follow\">Follow everyone</button></div>   <!-- normal page -->\n\n<user-card data-user=\"ann\">\n  #shadow-root (open)\n     <span class=\"name\">Ann</span>\n     <button class=\"follow\">Follow</button>\n</user-card>\n<user-card data-user=\"bob\">\n  #shadow-root (open)\n     <span class=\"name\">Bob</span>\n     <button class=\"follow\">Follow</button>\n</user-card>\n```\n\nWrite selectors (Playwright CSS selectors can see inside open shadow roots):\n- `annFollow`: Ann's Follow button\n- `bobName`: Bob's name\n- `allNames`: both names (2 elements)\n- `sidebarFollow`: the \"Follow everyone\" button in the sidebar ONLY (not the card buttons: they share the class!)\n\nDone looks like: each selector matches exactly its target(s).",
+  "instructions": "The page has two **user cards**. Each card is a custom element. Its inside lives in an open shadow root:\n\n```html\n<div id=\"sidebar\"><button class=\"follow\">Follow everyone</button></div>   <!-- normal page -->\n\n<user-card data-user=\"ann\">\n  #shadow-root (open)\n     <span class=\"name\">Ann</span>\n     <button class=\"follow\">Follow</button>\n</user-card>\n<user-card data-user=\"bob\">\n  #shadow-root (open)\n     <span class=\"name\">Bob</span>\n     <button class=\"follow\">Follow</button>\n</user-card>\n```\n\nWrite the selectors below. Playwright CSS selectors can see inside open shadow roots.\n- `annFollow`: Ann's Follow button.\n- `bobName`: Bob's name.\n- `allNames`: both names (2 elements).\n- `sidebarFollow`: the \"Follow everyone\" button in the sidebar ONLY. Do not match the card buttons. They have the same class!\n\nDone looks like: each selector matches exactly its target(s).",
   "skills": [
     "html-css-dom"
   ],
@@ -14,7 +14,7 @@
     "Playwright's CSS engine walks into open shadow roots automatically, so a plain descendant selector works across the boundary: `user-card .name`.",
     "To target one specific card, use the host element's attribute: `user-card[data-user=\"ann\"] .follow`.",
     "`.follow` alone matches three buttons because the CSS engine pierces shadow roots. Scope the sidebar one with its container id.",
-    "annFollow: user-card[data-user=\"ann\"] .follow; bobName: user-card[data-user=\"bob\"] .name; allNames: user-card .name; sidebarFollow: #sidebar .follow"
+    "Answer: annFollow: user-card[data-user=\"ann\"] .follow; bobName: user-card[data-user=\"bob\"] .name; allNames: user-card .name; sidebarFollow: #sidebar .follow"
   ],
   "learnerFile": {
     "js": "selectors.js"

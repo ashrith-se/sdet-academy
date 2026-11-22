@@ -1,4 +1,4 @@
-> **Mission:** By the end you can look at almost any common TypeScript error, say in plain words what it means, pick the right kind of fix (not just any fix), and clear a whole failing file quickly.
+> **Mission:** By the end you can read a common TypeScript error and say what it means. You can choose the right fix. You can clear a whole failing file.
 
 **Hook:** You open a file and see twelve red squiggles. Beginners see twelve problems. Experienced engineers see **three causes** and a bunch of echoes. This lesson is your clinic: the errors you will meet every week, what they mean, and the fix that is *right* rather than merely *quiet*.
 
@@ -63,7 +63,15 @@ Six errors in one file. Apply the method: top to bottom, one decision each.
 
 {{exercise:s03-compiler-errors-debug}}
 
-> **Root causes:** `"340"` (a number in quotes), a missing property in the data, a property typo (`nam`), an optional field used as if present, an untyped parameter, and a call with an extra argument. Each is one of the rows in the table above.
+> **Root causes:**
+> - `"340"` is a number in quotes.
+> - A property is missing in the data.
+> - A property name has a typo (`nam`).
+> - An optional field is used as if it is always there.
+> - A parameter has no type.
+> - A call has one argument too many.
+>
+> Each cause is one row in the table above.
 
 ## Boss challenge: parse the compiler's own output
 
@@ -73,7 +81,13 @@ Real tools (CI dashboards, editors) parse `tsc` text. Write a small, typed parse
 
 ## Check yourself
 
-> **Interview connection:** "You inherit a project with 200 TypeScript errors after enabling strict mode. How do you approach it?" A good answer: group errors by code, fix root causes first (shared types, API models), enable flags incrementally or fix by folder, avoid blanket `any`/`!`/`@ts-ignore`, use `@ts-expect-error` with comments for the rare unavoidable case, and keep `tsc --noEmit` in CI so errors never return.
+> **Interview connection:** "You inherit a project with 200 TypeScript errors after you turn on strict mode. What do you do?"
+> A good answer has these steps:
+> - Group the errors by code.
+> - Fix the root causes first (shared types, API models).
+> - Turn flags on one at a time, or fix one folder at a time.
+> - Do not hide errors with `any`, `!` or `@ts-ignore`. For the rare case you cannot avoid, use `@ts-expect-error` with a comment.
+> - Keep `tsc --noEmit` in CI so the errors do not come back.
 
 ## What you just unlocked
 

@@ -6,15 +6,15 @@
   "languages": [
     "js"
   ],
-  "instructions": "The shop's **bulk discount rule** (the requirement):\n\n- quantity must be a whole number from 1 to 99, otherwise the order is **invalid** (no discount is defined);\n- 1 to 9 items: 0% discount; 10 to 49 items: 5%; 50 to 99 items: 10%.\n\nWrite `partitions()` that returns an array of quantities to test: **exactly one representative per equivalence class** (one spoonful of each soup). Remember that invalid inputs form classes too, and that there are SIX classes in total.\n\n**Done looks like:** your list has 6 to 8 numbers and, when the hidden test runs them against five buggy versions of the rule, every bug is caught by at least one of your inputs. Failures tell you which bug lived in a class you never visited.",
+  "instructions": "The shop's **bulk discount rule** (the requirement):\n\n- The quantity must be a whole number from 1 to 99. Otherwise the order is **invalid**, and no discount is defined.\n- 1 to 9 items: 0% discount. 10 to 49 items: 5%. 50 to 99 items: 10%.\n\nWrite `partitions()`. It returns an array of quantities to test, with **exactly one example from each equivalence class**. A class is a group of inputs that the rule treats in the same way. Invalid inputs form classes too. There are SIX classes in total.\n\n**Done looks like:** your list has 6 to 8 numbers. The hidden test runs them against five buggy versions of the rule. Every bug must be caught by at least one of your inputs. A failure tells you which bug lived in a class you never tried.",
   "skills": [
     "testing-test-design"
   ],
   "hints": [
-    "A class is a group of inputs the rule treats the same way. Name them first: below the minimum, 0%, 5%, 10%, above the maximum, ...?",
-    "Four classes are about whole numbers in or around the valid range. A fifth class is whole numbers above 99. What kind of invalid input is left? Think about what `Number.isInteger` rejects.",
+    "A class is a group of inputs that the rule treats in the same way. Name them first: below the minimum, 0%, 5%, 10%, above the maximum, and what else?",
+    "Four classes are whole numbers in or near the valid range. A fifth class is whole numbers above 99. Which kind of invalid input is left? Think about what `Number.isInteger` rejects.",
     "The sixth class is a quantity that is not a whole number, such as a half item.",
-    "One example set: [-5, 5, 20, 70, 150, 2.5]. Any value from the same class works equally well."
+    "One example set: [-5, 5, 20, 70, 150, 2.5]. Any value from the same class works just as well."
   ],
   "learnerFile": {
     "js": "partitions.js"

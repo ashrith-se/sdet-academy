@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "Three compiler errors, each guarding against a real test-data bug:\n\n- one object has a property the type does not know (a typo that would be silently ignored),\n- one object is missing a required property,\n- `displayName` crashes for users without a nickname.\n\nMake `fromApi.nickname` equal `\"ada\"`, make `draft` a valid user (its email is `\"draft@example.test\"`), and make `displayName` return the nickname in upper case, or the part of the email before the `@` when there is no nickname. **Done looks like:** tests pass, zero type errors. Change the code, not the `ApiUser` interface.",
+  "instructions": "Three compiler errors, each guarding against a real test-data bug:\n\n- One object has a property that the type does not know. It is a typo that would be silently ignored.\n- One object is missing a required property.\n- `displayName` crashes for users who have no nickname.\n\nDo three things:\n\n1. Make `fromApi.nickname` equal `\"ada\"`.\n2. Make `draft` a valid user. Its email is `\"draft@example.test\"`.\n3. Make `displayName` return the nickname in upper case. When there is no nickname, return the part of the email before the `@`.\n\n**Done looks like:** tests pass, zero type errors. Change the code, not the `ApiUser` interface.",
   "skills": [
     "typescript"
   ],

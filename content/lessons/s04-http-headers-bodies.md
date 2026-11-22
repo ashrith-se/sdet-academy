@@ -1,4 +1,4 @@
-> **Mission:** By the end you can read a raw HTTP message, explain the job of the common headers, build a JSON request that the server accepts, and write a small robot that completes a real checkout through the API.
+> **Mission:** By the end you can read a raw HTTP message, explain what common headers do, and write a small robot that completes a checkout.
 
 **Hook:** The cart API answers `401`. You swear you sent the token. The fix is one word, `Bearer`, in one header. Headers are the "notes on the envelope" of every HTTP message; once you can read them, a huge class of mysterious failures turns into a two-minute fix.
 
@@ -86,7 +86,7 @@ Bring it together: login, cart, order, and clean failure reports.
 
 Then finish the quiz below.
 
-> **Interview connection:** "What do you check in an API test besides the status code?" A good answer: response headers where they matter (content type, caching), the body's fields and types, error messages for bad input, and behaviour with a missing or invalid token.
+> **Interview connection:** "What do you check in an API test besides the status code?" A good answer: check the response headers that matter, such as content type and caching. Check the body's fields and types. Check the error messages for bad input. Check what happens with a missing or invalid token.
 
 ## What you just unlocked
 

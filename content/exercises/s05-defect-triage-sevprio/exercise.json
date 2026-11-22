@@ -6,16 +6,16 @@
   "languages": [
     "js"
   ],
-  "instructions": "Two different questions:\n\n- **Severity** = how bad is the *technical impact*? `critical` (crash, data loss, security hole, or a core flow completely blocked), `major` (a feature does not work and there is no sensible workaround), `minor` (works partly, or an easy workaround exists), `trivial` (cosmetic).\n- **Priority** = how soon should the *business* have it fixed? `high` (now), `medium` (this release), `low` (later or never).\n\nFill in `answers` for each defect with `{ severity, priority }`:\n\n- `d1`: Every customer's payment fails on launch day.\n- `d2`: The organization name on the home page is misspelled; the CEO is giving a press demo tomorrow. (Everything works.)\n- `d3`: A rarely used admin import page crashes the server process, but that feature is scheduled to be deleted next month.\n- `d4`: One footer link has a slightly different colour on one page.\n- `d5`: Search results appear in a slightly wrong order, but all results are present and users can sort them.\n- `d6`: The coupon field accepts expired codes, so the shop loses money on every order today.\n\n**Done looks like:** all six triaged as the rubric expects; each wrong answer explains the reasoning.",
+  "instructions": "Severity and priority answer two different questions.\n\n- **Severity** asks: how bad is the *technical damage*?\n  - `critical`: a crash, data loss, a security hole, or a main flow that is completely blocked.\n  - `major`: a feature does not work, and there is no sensible workaround.\n  - `minor`: it works in part, or there is an easy workaround.\n  - `trivial`: it only looks wrong (cosmetic).\n- **Priority** asks: how soon does the *business* need it fixed?\n  - `high`: now. `medium`: in this release. `low`: later or never.\n\nFill in `answers` for each defect with `{ severity, priority }`:\n\n- `d1`: Every customer's payment fails on launch day.\n- `d2`: The organization name on the home page is misspelled. The CEO gives a press demo tomorrow. (Everything works.).\n- `d3`: A rarely used admin import page crashes the server process. That feature will be deleted next month.\n- `d4`: One footer link has a slightly different colour on one page.\n- `d5`: Search results appear in a slightly wrong order. All results are there, and users can sort them.\n- `d6`: The coupon field accepts expired codes, so the shop loses money on every order today.\n\n**Done looks like:** all six defects are triaged as the answer key expects. Each wrong answer explains the reason.",
   "skills": [
     "testing-test-design",
     "interview-communication"
   ],
   "hints": [
-    "Do severity and priority separately: first ask \"what does it break technically?\", then \"how urgent is it for the business?\".",
-    "d2 and d3 are the classic opposites: one is cosmetic but urgent, one is a crash that nobody will meet soon.",
-    "d1: critical/high. d2: trivial/high. d3: critical/low (a crash is critical, but the feature is going away).",
-    "d4: trivial/low. d5: minor/medium. d6: major/high."
+    "Answer severity and priority separately. First ask \"what does it break technically?\". Then ask \"how urgent is it for the business?\".",
+    "d2 and d3 are the classic opposites. One only looks wrong but is urgent. The other is a crash that nobody will meet soon.",
+    "Part one: d1 is critical/high; d2 is trivial/high; d3 is critical/low (a crash is critical, but the feature is going away).",
+    "Part two: d4 is trivial/low; d5 is minor/medium; d6 is major/high."
   ],
   "learnerFile": {
     "js": "triage.js"

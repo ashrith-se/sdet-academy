@@ -1,20 +1,20 @@
 {
   "id": "s05-git-safe-commits-spot-secrets",
-  "title": "Spot the secrets in the diff",
+  "title": "Find the secrets in the diff",
   "kind": "guided",
   "lessonId": "s05-git-safe-commits",
   "languages": [
     "js"
   ],
-  "instructions": "Before you commit, read the diff. Write `findSecrets(diff)` that returns the **1-based line numbers** (within the diff text) of lines that add a secret.\n\nOnly look at **added lines**: lines starting with `+` but not `+++` (which names a file). Removed (`-`) and context lines are not checked. An added line is a secret when:\n\n1. **A named secret with a quoted value:** a name containing `password`, `passwd`, `pwd`, `secret`, `token` or `api_key`/`apikey`/`api-key` (any letter case, as part of a longer name such as `dbPassword` is fine), then `:` or `=`, then a quoted string of **8 or more** characters.\n2. **An env-style line:** `NAME=value` at the start of the added line where NAME contains PASSWORD, SECRET, TOKEN or API_KEY (any case) and the value has 8 or more non-space characters.\n3. **A private key:** the line contains `-----BEGIN` followed by `PRIVATE KEY-----`.\n\n**Not secrets** (placeholders and references): values starting with `process.env` or `${` or `<`, and values containing `example`, `changeme`, `placeholder` or `your-` (any case).\n\nExample: `+  dbPassword: \"hunter2hunter2\",` is a secret; `+  password: process.env.PASSWORD,` is not. All the secrets in this exercise are synthetic.\n\nDone looks like: the hidden diff gives exactly the right list of line numbers, in order.",
+  "instructions": "Before you commit, read the diff. Write `findSecrets(diff)` that returns the **1-based line numbers** (within the diff text) of lines that add a secret.\n\nOnly look at **added lines**. These start with `+` but not `+++`, which names a file. Do not check removed (`-`) lines or context lines. An added line is a secret when it matches one of these rules:\n\n1. **A named secret with a quoted value.** The name contains `password`, `passwd`, `pwd`, `secret`, `token` or `api_key`/`apikey`/`api-key`. Any letter case is fine. The name can be part of a longer name such as `dbPassword`. Then comes `:` or `=`. Then comes a quoted string of **8 or more** characters.\n2. **An env-style line.** It is `NAME=value` at the start of the added line. NAME contains PASSWORD, SECRET, TOKEN or API_KEY (any case). The value has 8 or more characters that are not spaces.\n3. **A private key.** The line contains `-----BEGIN` followed by `PRIVATE KEY-----`.\n\n**Not secrets** are placeholders and references. Their values start with `process.env`, `${` or `<`. Or they contain `example`, `changeme`, `placeholder` or `your-` (any case).\n\nExample: `+  dbPassword: \"hunter2hunter2\",` is a secret. `+  password: process.env.PASSWORD,` is not. All the secrets in this exercise are fake.\n\nDone looks like: the hidden diff gives exactly the right list of line numbers, in order.",
   "skills": [
     "git",
     "security-test-data"
   ],
   "hints": [
-    "Split the diff with `split('\\n')`; the array index plus 1 is the line number.",
+    "Split the diff with `split('\\n')`. The array index plus 1 is the line number.",
     "Skip anything that does not start with `+` or that starts with `+++`.",
-    "A regular expression for rule 1: `/(password|passwd|pwd|secret|token|api[_-]?key)\\w*[\"']?\\s*[:=]\\s*([\"'])([^\"']{8,})\\2/i`. Then check that the captured value is not a placeholder.",
+    "Here is a regular expression for rule 1: `/(password|passwd|pwd|secret|token|api[_-]?key)\\w*[\"']?\\s*[:=]\\s*([\"'])([^\"']{8,})\\2/i`. Then check that the captured value is not a placeholder.",
     "Rule 2: `/^\\+\\s*[A-Za-z0-9_]*(PASSWORD|SECRET|TOKEN|API_?KEY)[A-Za-z0-9_]*\\s*=\\s*(\\S{8,})\\s*$/i`. Always run the placeholder check on the value too."
   ],
   "learnerFile": {

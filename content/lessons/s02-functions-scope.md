@@ -96,7 +96,13 @@ A reusable helper with defaults, validation and rounding. Hidden tests probe def
 
 ## Check yourself
 
-> **Interview connection:** "What is the difference between a parameter and an argument?" (Parameter: the name in the definition; argument: the value you pass in the call.) "How do arrow functions differ from normal ones?" (Shorter syntax with implicit return; they also handle `this` differently, which you meet in the classes lesson.)
+> **Interview connection:** "What is the difference between a parameter and an argument?"
+
+- Answer: A parameter is the name in the function definition. An argument is the value you pass in the call.
+
+"How do arrow functions differ from normal ones?"
+
+- Answer: They have shorter syntax and can return a value without the word `return`. They also handle `this` differently. You meet that in the classes lesson.
 
 ## What you just unlocked
 

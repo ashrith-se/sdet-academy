@@ -1,6 +1,6 @@
-> **Mission:** By the end you can predict what JavaScript does when it mixes strings and numbers, build text with template literals and string methods, and compare values without being fooled by `==`.
+> **Mission:** By the end you can predict what JavaScript does when it mixes text and numbers, build text with template literals, and compare values with `===`.
 
-A cart page shows the total as the text `"$10.10"`. Your test reads it, adds a second price, and the result is `"10.1020.20"`. No error, no crash, just quietly wrong data. This lesson teaches you why, so you can spot it in seconds.
+A cart page shows the total as the text `"$10.10"`. Your test reads it, adds a second price, and the result is `"10.1020.20"`. No error, no crash, just quietly wrong data. This lesson teaches you why, so you can find it quickly.
 
 ## Concept 1: type conversion and coercion
 
@@ -17,7 +17,7 @@ A cart page shows the total as the text `"$10.10"`. Your test reads it, adds a s
  Number("12px") -> NaN  (NaN = "Not a Number", a number-typed failure)
 ```
 
-Rule of thumb: `+` is the troublemaker, because it means both "add" and "join text". The cure is explicit conversion: `Number(text)`, `String(n)`, `Boolean(x)`. Check for failed conversion with `Number.isNaN(x)`, because `NaN === NaN` is `false` (it is not even equal to itself).
+The main troublemaker is `+`, because it means both "add" and "join text". The cure is to convert on purpose: `Number(text)`, `String(n)`, `Boolean(x)`. Check for a failed conversion with `Number.isNaN(x)`. Do not use `===` for this, because `NaN === NaN` is `false`. It is not even equal to itself.
 
 Predict first, then let the real engine judge you.
 
@@ -27,7 +27,7 @@ Predict first, then let the real engine judge you.
 
 ## Concept 2: strings and template literals
 
-A **string** is text in quotes. A **template literal** uses backticks and lets you plug values in with `${ }`, even whole expressions:
+A **string** is text in quotes. A **template literal** uses backticks. You can plug values into it with `${ }`, even whole expressions. Here is an example.
 
 ```js
 const user = "Ada";
@@ -36,7 +36,7 @@ const tries = 3;
 // "Hello Ada, you have 4 tries left"
 ```
 
-Strings come with ready-made tools called **methods** (a function attached to a value, called with a dot):
+Strings come with ready-made tools called **methods**. A method is a function attached to a value, and you call it with a dot. Here are some examples.
 
 ```diagram
  const s = "  Login Works  ";
@@ -59,7 +59,7 @@ Chain methods left to right, each working on the previous result.
 
 ## Concept 3: numbers, booleans and operators
 
-JavaScript has one number type for whole numbers and decimals alike. Computers store decimals in binary, so some come out slightly off:
+JavaScript has one number type for whole numbers and decimals alike. Computers store decimals in binary, so some answers are slightly off. Here is an example.
 
 ```js
 0.1 + 0.2            // 0.30000000000000004
@@ -68,7 +68,12 @@ Math.round(0.1 + 0.2) // 0
 Math.round((0.1 + 0.2) * 100) / 100 // 0.3
 ```
 
-Operators you will use constantly: arithmetic `+ - * / %` (`%` is the remainder: `7 % 3` is `1`) and `**` (power); assignment shortcuts `+=`, `++`; logic `&&` (and), `||` (or), `!` (not); and comparisons `< > <= >=`.
+You will use these operators all the time:
+
+- Arithmetic: `+ - * / %` and `**` (power). `%` is the remainder, so `7 % 3` is `1`.
+- Assignment shortcuts: `+=` and `++`.
+- Logic: `&&` (and), `||` (or) and `!` (not).
+- Comparison: `< > <= >=`.
 
 **Equality: always use `===` and `!==`.** The strict versions never convert. The loose `==` coerces: `0 == false` and `null == undefined` are both `true`. Be careful with `<` on text: `"10" < "9"` is `true` (alphabetical!) while `10 < 9` is `false`.
 
@@ -97,7 +102,17 @@ Build a function that turns raw numbers (that may arrive as text!) into a tidy r
 
 ## Check yourself
 
-> **Interview connection:** "What is the output of `'5' + 3` and `'5' - 3`?" (`"53"` and `2`; `+` prefers string joining, `-` forces numbers.) "Why use `===`?" (No hidden type conversion, so fewer surprises.) "Why is `0.1 + 0.2 !== 0.3`?" (binary floating point; compare with a tolerance or round.)
+> **Interview connection:** "What is the output of `'5' + 3` and `'5' - 3`?"
+
+- Answer: `"53"` and `2`. `+` prefers to join text. `-` always turns the values into numbers.
+
+"Why use `===`?"
+
+- Answer: It does no hidden type conversion, so you get fewer surprises.
+
+"Why is `0.1 + 0.2 !== 0.3`?"
+
+- Answer: Decimals are stored in binary, so the result is slightly off. Compare with a small tolerance, or round first.
 
 ## What you just unlocked
 

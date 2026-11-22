@@ -1,4 +1,4 @@
-> **Mission:** By the end you can look at a staged change and decide whether it is safe: no credentials, no saved sessions, no generated artifacts, no huge files, and you know exactly what to do if a secret slips through.
+> **Mission:** By the end you can check a staged change for secrets, saved logins and huge files, and say what to do if a secret gets in.
 
 **Hook:** A tester pushes a branch with a helpful saved login file, `auth/state.json`, so teammates can skip logging in. The file contains a working session token. Within an hour a bot scanning public repositories has found it. This is not a movie plot; it happens to real teams every week. Your habit of reading what you stage is the cheapest security tool there is.
 
@@ -14,7 +14,10 @@
 | **Large binaries** | videos, database dumps | slow every clone forever |
 | **Personal drafts** | `todo-draft.md`, scratch files | noise and sometimes private |
 
-What SHOULD be committed: source code, tests, config, `package.json` **and** the lock file, and a template like `.env.example` that lists variable names with fake values.
+What SHOULD be committed:
+- source code, tests and config.
+- `package.json` **and** the lock file.
+- a template like `.env.example`, which lists variable names with fake values.
 
 > **Analogy:** A repository is a glass-walled archive that remembers everything. Whatever you put in, someone can read it, including years later. You would not tape your house key to the glass.
 
@@ -26,13 +29,16 @@ For test automation, the safe pattern is: **synthetic test accounts**, credentia
 
 ## Concept 2: Read the diff before you commit
 
-Make a habit of two commands before every commit:
+Run two commands before every commit:
 
 ```
 git status --short
 git diff --staged
 ```
-The first lists what is staged; the second shows every added (`+`) and removed (`-`) line. You are looking for: names like `password`, `token`, `secret`, `api_key` with long literal values; `-----BEGIN PRIVATE KEY-----`; and files you did not mean to include.
+The first lists what is staged. The second shows every added (`+`) and removed (`-`) line. Look for three things:
+- names like `password`, `token`, `secret` or `api_key` with a long real value.
+- the text `-----BEGIN PRIVATE KEY-----`.
+- files you did not mean to include.
 
 ```diagram
  +  apiKey: 'FAKE-sk_live_51Habcdef0123456789',   <- STOP: literal secret
@@ -50,7 +56,7 @@ The first lists what is staged; the second shows every added (`+`) and removed (
 
 ## Concept 3: If a secret escapes
 
-Real transcript of the safe cleanup commands in a practice folder (the synthetic key lives in `.env`):
+Here is a real transcript of the safe cleanup commands in a practice folder. The fake key lives in `.env`:
 
 ```
 git rm --cached .env
@@ -63,7 +69,7 @@ rm '.env'
 D  .env
 A  .gitignore
 ```
-After `git commit -m "Stop tracking .env"` the file still exists in your folder (it was only removed from tracking), but `git show HEAD~1:.env` still prints the old line: **history keeps it**. That is why the order of recovery is:
+After `git commit -m "Stop tracking .env"` the file still exists in your folder. It was only removed from tracking. But `git show HEAD~1:.env` still prints the old line. **History keeps it**. That is why the order of recovery is:
 
 1. **Rotate** the secret (revoke and replace). This is what actually protects you.
 2. Stop tracking and ignore the file; commit and push the fix.
@@ -88,7 +94,7 @@ Automate the habit: a guard that stops an unsafe commit before it exists.
 
 Then finish the quiz below.
 
-> **Interview connection:** "What would you do if you found a password in the repository?" A good answer: treat it as compromised and rotate it first, remove it from tracking and add ignore rules, inform the owner/security, and add prevention (templates, environment variables, secret scanning or a pre-commit check). Mention that deleting the file does not remove history.
+> **Interview connection:** "What would you do if you found a password in the repository?" A good answer: treat the password as stolen and change it first. Remove the file from tracking and add ignore rules. Tell the owner or the security team. Then add protection, such as templates, environment variables, secret scanning or a pre-commit check. Mention that deleting the file does not remove history.
 
 ## What you just unlocked
 

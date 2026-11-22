@@ -6,13 +6,13 @@
   "languages": [
     "js"
   ],
-  "instructions": "**The mystery.** The order lifecycle (the requirement):\n\n```\ncreated --pay--> paid --ship--> shipped --deliver--> delivered\ncreated --cancel--> cancelled      paid --cancel--> cancelled\n```\n\nEvery other event, from any other state, must be **rejected** and the order stays where it was.\n\nA teammate wrote the cases in `cases()`. When the suite ran against the real service three tests failed, and the teammate blamed the service. But the service follows the requirement. **Three expectations in the list are wrong.** Find them and fix them.\n\n**Done looks like:** every `expected` matches the lifecycle (a state name, or `'rejected'`), and all the valid transitions are still covered.",
+  "instructions": "**The mystery.** The order life cycle (the requirement):\n\n```\ncreated --pay--> paid --ship--> shipped --deliver--> delivered\ncreated --cancel--> cancelled      paid --cancel--> cancelled\n```\n\nEvery other event, from any other state, must be **rejected**. The order stays where it was.\n\nA teammate wrote the cases in `cases()`. They ran the suite against the real service, and three tests failed. The teammate blamed the service. But the service follows the requirement. **Three expectations in the list are wrong.** Find them and fix them.\n\n**Done looks like:** every `expected` matches the life cycle (a state name, or `'rejected'`), and all the valid transitions are still covered.",
   "skills": [
     "testing-test-design"
   ],
   "hints": [
-    "Walk each case on the diagram with your finger. Is there an arrow from `from` labelled `event`? If not the expectation is `'rejected'`.",
-    "One case expects you can cancel an order that has already shipped. Another expects an order you cancelled to be payable again. A third expects to skip a step.",
+    "Follow each case on the diagram with your finger. Is there an arrow from `from` with the label `event`? If not, the expectation is `'rejected'`.",
+    "One case expects that you can cancel an order that has already shipped. Another expects that you can pay for an order you cancelled. A third expects a step to be skipped.",
     "Suspects: cancel on shipped, pay on cancelled, deliver on paid.",
     "Those three should all be `'rejected'`."
   ],

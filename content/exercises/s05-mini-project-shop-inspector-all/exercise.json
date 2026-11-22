@@ -7,7 +7,7 @@
     "js",
     "ts"
   ],
-  "instructions": "The three gremlins are loose at once. Time to run the whole inspection and write a report you would trust at 2 a.m.\n\nWrite `runAllChecks(baseUrl)` that runs `checkLogin`, `checkSearch`, `checkCart` and returns\n`{ ok, passedCount, failedCount, summary, checks }` where `checks` is the list of the three results in that order.\n\n- `ok` is true only if every check passed; `summary` is exactly `\"<passed>/<total> checks passed\"`;\n- a check that throws must become a failed entry (name + error in details), not stop the others;\n- **no hardcoded results**: your report is tested against the healthy shop, each planted bug (the culprit check, and ONLY that one, must fail), all bugs together, an unreachable shop, and a second fake shop with different bugs.",
+  "instructions": "The three gremlins are loose at once. Now run the whole inspection and write a report that you would trust at 2 a.m.\n\nWrite `runAllChecks(baseUrl)`. It runs `checkLogin`, `checkSearch` and `checkCart`. It returns `{ ok, passedCount, failedCount, summary, checks }`. `checks` is the list of the three results, in that order.\n\n- `ok` is true only if every check passed.\n- `summary` is exactly `\"<passed>/<total> checks passed\"`.\n- A check that throws must become a failed entry, with the name and the error in details. It must not stop the other checks.\n- **No results written in advance.** Your report is tested against many shops. These are the healthy shop, each planted bug, all bugs together, a shop that cannot be reached, and a second fake shop with different bugs. For each planted bug, the check that is to blame, and ONLY that one, must fail.",
   "skills": [
     "integrated-projects",
     "testing-test-design",
@@ -15,10 +15,10 @@
     "typescript"
   ],
   "hints": [
-    "Build `checks` by calling each check function and pushing its result: `checks.push(await checkLogin(baseUrl))`.",
-    "Wrap each call in `try/catch` so one explosion becomes `{ name, passed: false, details }`.",
-    "`passedCount = checks.filter((c) => c.passed).length`; `failedCount = checks.length - passedCount`; `ok = failedCount === 0`.",
-    "summary: `${passedCount}/${checks.length} checks passed`. Names must be exactly login, search, cart."
+    "Build `checks` by calling each check function and adding its result: `checks.push(await checkLogin(baseUrl))`.",
+    "Wrap each call in `try/catch`. Then one crash becomes `{ name, passed: false, details }`.",
+    "`passedCount = checks.filter((c) => c.passed).length`. `failedCount = checks.length - passedCount`. `ok = failedCount === 0`.",
+    "summary: `${passedCount}/${checks.length} checks passed`. The names must be exactly login, search and cart."
   ],
   "learnerFile": {
     "js": "robot.js",

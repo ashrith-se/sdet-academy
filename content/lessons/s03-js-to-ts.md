@@ -1,6 +1,8 @@
-> **Mission:** By the end you can take a plain JavaScript utility file, convert it to strict TypeScript step by step, and explain every type choice (why a generic, why `unknown`, why `| undefined`) the way you would in a code review or an interview.
+> **Mission:** By the end you can turn a JavaScript utility file into strict TypeScript. You can explain each type you chose. You can say why the compiler found bugs.
 
-**Hook:** You inherit `utils.js`: ten helpers copied from project to project, no types, no tests. Everyone uses them, nobody dares touch them. Converting them to strict TypeScript is the classic first task of a test engineer joining a team: the compiler becomes your reviewer and finds bugs that were there all along. It is also the best interview exercise there is: "here is some JavaScript, make it strict and tell me why."
+**Hook:** You inherit `utils.js`: ten helpers copied from project to project, no types, no tests. Everyone uses them, nobody dares touch them. Converting them to strict TypeScript is a common first task for a new test engineer. The compiler becomes your reviewer. It finds bugs that were always there.
+
+Interviewers like this task too. They say: "Here is some JavaScript. Make it strict and explain why."
 
 ## Concept 1: a safe conversion recipe
 
@@ -18,7 +20,7 @@ Do not start by sprinkling `any`. Work from the outside in:
 
 > **Analogy:** It is **renovating a house room by room with the electrics switched on**: the compiler is the electrician's tester. It beeps at every loose wire (an untyped parameter) and you decide what each wire connects to.
 
-How to choose the type at each spot:
+How to choose a type:
 
 | You see in the JS | Likely type | Why |
 |---|---|---|
@@ -36,7 +38,7 @@ How to choose the type at each spot:
 
 ## Concept 2: the compiler as bug finder
 
-When you add honest types, things you never noticed surface:
+Honest types show you new problems:
 
 - `rows.sort(...)` quietly **mutates** the array you passed in.
 - `list[0].name` crashes on an empty list; the type says `[0]` exists, the runtime disagrees.
@@ -73,13 +75,21 @@ Practise with the quiz below: the questions are the ones interviewers actually a
 
 ## Boss challenge: a typed test-helper toolkit
 
-Retry flaky async work, memoize expensive calls, de-duplicate by key, parse JSON without throwing: all four typed generically, with no `any` and no `as`.
+Write four helpers. One retries flaky async work. One remembers (memoizes) the result of slow calls. One removes duplicates by key. One parses JSON without throwing. Type all four with generics. Use no `any` and no `as`.
 
 {{exercise:s03-js-to-ts-boss}}
 
 ## Check yourself
 
-> **Interview connection:** "Take this JavaScript function and make it strict TypeScript. Explain your types." A good answer follows the recipe: start from the data shapes, annotate the boundaries, choose `unknown` plus a guard for external data, use generics where input and output types are linked, use `| undefined` for lookups that can fail, avoid `any` and assertions (or justify the rare one out loud), and mention you would add tests and run `tsc --noEmit` in CI.
+> **Interview connection:** "Take this JavaScript function and make it strict TypeScript. Explain your types."
+> A good answer follows the recipe:
+> - Start from the data shapes.
+> - Add types to parameters and return values.
+> - Use `unknown` plus a guard for outside data.
+> - Use generics when the input type and output type are linked.
+> - Use `| undefined` for lookups that can fail.
+> - Avoid `any` and assertions. If you need one, explain why out loud.
+> - Say that you would add tests and run `tsc --noEmit` in CI.
 
 ## What you just unlocked
 

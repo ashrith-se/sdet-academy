@@ -7,7 +7,7 @@
     "js",
     "ts"
   ],
-  "instructions": "This test was written against an older version of the page and now fails. Run it, read the error, and work out **why** it fails. Then replace the fragile CSS selector with a locator based on role and name, so it survives page layout changes.",
+  "instructions": "This test was written for an older version of the page, and now it fails. Run it and read the error. Work out **why** it fails.\n\nThen replace the fragile CSS selector with a locator that uses role and name. Then the test still works when the page layout changes.",
   "skills": [
     "locators"
   ],

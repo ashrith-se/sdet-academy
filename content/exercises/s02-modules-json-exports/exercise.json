@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "This file has useful helpers, but nothing is shared yet. Make the file a proper module:\n\n- export `slugify` and `add` as **named** exports\n- export `formatTitle` as the **default** export\n- keep `INTERNAL_KEY` private (do NOT export it)",
+  "instructions": "This file has useful helpers, but nothing is shared yet. Make the file a proper module:\n\n- export `slugify` and `add` as **named** exports.\n- export `formatTitle` as the **default** export.\n- keep `INTERNAL_KEY` private (do NOT export it).",
   "skills": [
     "javascript"
   ],

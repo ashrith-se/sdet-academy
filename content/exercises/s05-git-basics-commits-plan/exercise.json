@@ -1,20 +1,20 @@
 {
   "id": "s05-git-basics-commits-plan",
-  "title": "Plan the commit: pick the right files",
+  "title": "Plan the commit: choose the right files",
   "kind": "guided",
   "lessonId": "s05-git-basics-commits",
   "languages": [
     "js"
   ],
-  "instructions": "Git is practised here with **scenarios**: the academy never gives a web page a real shell. You write the commands as text, and the checker plays them against a small simulated repository (supporting `git add`, `git restore --staged`, `git commit -m \"...\"`, and the read-only `git status` / `git diff` / `git log`). Then try the same commands in your own terminal (see the lesson).\n\nYour repository contains three changed files: `a.txt` (modified), `b.txt` (new, untracked) and `c.txt` (modified).\n\nFill in `plan.js` with a list of command strings for each scenario:\n\n1. `scenario1`: make **one** commit containing exactly `a.txt` and `b.txt`. `c.txt` must stay modified but not committed.\n2. `scenario2`: you ran `git add .` earlier, so all three files are **staged**. Make one commit with only `a.txt` and `b.txt`; `c.txt` must end up unstaged (still modified).\n3. `scenario3`: make **two commits**: first one with only `a.txt`, then one with only `b.txt`. `c.txt` untouched.\n\nEach command is a string such as `'git add a.txt'` or `'git commit -m \"Fix login\"'` (commit messages must not be empty).\n\nDone looks like: all three scenarios end in the right state.",
+  "instructions": "You practise Git here with **scenarios**. The academy never gives a web page a real shell. You write the commands as text. The checker runs them on a small pretend repository. It understands `git add`, `git restore --staged`, `git commit -m \"...\"`, and the read-only `git status`, `git diff` and `git log`. Then try the same commands in your own terminal (see the lesson).\n\nYour repository contains three changed files: `a.txt` (modified), `b.txt` (new, untracked) and `c.txt` (modified).\n\nFill in `plan.js` with a list of command strings for each scenario:\n\n1. `scenario1`: make **one** commit with exactly `a.txt` and `b.txt`. `c.txt` must stay modified but not committed.\n2. `scenario2`: you ran `git add .` earlier, so all three files are **staged**. Make one commit with only `a.txt` and `b.txt`. `c.txt` must end up unstaged and still modified.\n3. `scenario3`: make **two commits**. The first has only `a.txt`. The second has only `b.txt`. Leave `c.txt` alone.\n\nEach command is a string such as `'git add a.txt'` or `'git commit -m \"Fix login\"'` (commit messages must not be empty).\n\nDone looks like: all three scenarios end in the right state.",
   "skills": [
     "git"
   ],
   "hints": [
-    "Staging decides what a commit contains: `git add <file>` puts a file in the next commit; `git commit` records whatever is staged.",
+    "Staging decides what a commit contains. `git add <file>` puts a file in the next commit. `git commit` saves whatever is staged.",
     "Scenario 2: to take a file OUT of the staging area (without losing your edits) use `git restore --staged c.txt`.",
     "Scenario 3 means add, commit, add, commit.",
-    "scenario1: ['git add a.txt b.txt', 'git commit -m \"Update a and add b\"']"
+    "Answer for scenario1: ['git add a.txt b.txt', 'git commit -m \"Update a and add b\"']"
   ],
   "learnerFile": {
     "js": "plan.js"

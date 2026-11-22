@@ -1,4 +1,4 @@
-> **Mission:** By the end you can read a stack trace from the top, match the five most common JavaScript error messages to their causes, and apply a short debugging routine instead of guessing.
+> **Mission:** By the end you can read a stack trace from the top, match common error messages to their causes, and follow a short debugging routine.
 
 A red wall of text appears in the terminal. Beginners see noise. Senior engineers see a **map** that says "this function, in this file, on this line, called by that one". Reading it takes ten seconds once you know the layout, and it is the single most valuable debugging habit.
 
@@ -71,7 +71,7 @@ Debugging is detective work, not guessing. A reliable routine:
 1. **Reproduce** it reliably, with the smallest example you can (a **minimal reproduction**).
 2. **Read** the error and trace fully before touching code.
 3. **Form a hypothesis**: "I think `items` is empty here".
-4. **Check the hypothesis** with evidence: `console.log("items:", items)` (label your logs!), `console.table(rows)` for lists of objects, `typeof`, or a `debugger;` statement with the debugger attached (`node --inspect-brk file.js`, then open the browser DevTools; VS Code can do the same with breakpoints).
+4. **Check the hypothesis** with evidence: `console.log("items:", items)` (label your logs!), `console.table(rows)` for lists of objects, `typeof`, or a `debugger;` statement with the debugger attached. To attach it, run `node --inspect-brk file.js`, then open the browser DevTools. VS Code can do the same with breakpoints.
 5. **Fix one thing**, then re-run. If it did not help, undo, and go back to step 3.
 6. **Divide and conquer**: halve the code (comment out half, or log in the middle) until the bad value is isolated.
 
@@ -83,7 +83,7 @@ Debugging is detective work, not guessing. A reliable routine:
                                                        ^ the bug is between B and C
 ```
 
-Two bonus habits: add a failing test BEFORE you fix a bug (so it can never silently come back), and read the *whole* error message, because it often names the exact property.
+Two bonus habits help a lot. First, add a failing test BEFORE you fix a bug. Then the bug cannot come back without anyone noticing. Second, read the *whole* error message. It often names the exact property.
 
 Use the routine on a real chain of three functions:
 
@@ -93,13 +93,19 @@ Use the routine on a real chain of three functions:
 
 ## Boss challenge: build an error reporter
 
-Write the helper that a test framework needs: run a function, and turn whatever it throws into a tidy report that includes the call chain. Strings, objects and `null` can be thrown too, so the hidden tests try those.
+Write a helper that a test framework needs. It runs a function. It turns whatever the function throws into a tidy report with the call chain. Strings, objects and `null` can be thrown too, so the hidden tests try those.
 
 {{exercise:s02-stack-traces-boss}}
 
 ## Check yourself
 
-> **Interview connection:** "A test fails with 'Cannot read properties of undefined'. What do you do?" (Read the trace top-down to the first line of my code; find what was undefined; check what produced it; reproduce minimally; add a log or breakpoint to confirm; fix the source, add a test.) "How do you debug a flaky failure?" (Reproduce under the same conditions, capture logs/trace, look for timing and shared state, which the async lessons cover.)
+> **Interview connection:** "A test fails with 'Cannot read properties of undefined'. What do you do?"
+
+- Answer: Read the trace from the top to the first line of my own code. Find what was undefined. Check what produced it. Reproduce it with the smallest example. Add a log or breakpoint to confirm. Fix the source and add a test.
+
+"How do you debug a flaky failure?"
+
+- Answer: Reproduce it under the same conditions. Capture the logs and the trace. Look for timing problems and shared state. The async lessons cover these.
 
 ## What you just unlocked
 

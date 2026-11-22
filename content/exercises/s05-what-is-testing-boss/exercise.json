@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Testing is comparing **expected** with **actual** and reporting honestly. Build that loop.\n\n`verdictReport(cases, fn)` runs every case `{ id, input, expected }` through `fn(input)` and returns:\n\n`{ total, passed, failed, summary, failures }`\n\n- `failures` lists only the failing cases as `{ id, expected, actual }`;\n- `summary` is `\"<passed>/<total> passed\"`;\n- a case passes only if `actual` is `===` to `expected`, or both are arrays/objects with identical JSON text;\n- a case where `fn` throws fails with `actual` set to `threw: <message>`, and the other cases still run;\n- an empty list gives zeros and the summary `\"0/0 passed\"`.\n\n**Done looks like:** the hidden tests try green runs, red runs, crashing functions, arrays and an empty list.",
+  "instructions": "Testing means comparing **expected** with **actual** and reporting honestly. Build that loop.\n\n`verdictReport(cases, fn)` runs every case `{ id, input, expected }` through `fn(input)`. It returns `{ total, passed, failed, summary, failures }`.\n\n- `failures` lists only the failing cases, as `{ id, expected, actual }`.\n- `summary` is `\"<passed>/<total> passed\"`.\n- A case passes only if `actual` is `===` to `expected`. It also passes if both are arrays or objects with identical JSON text.\n- If `fn` throws, that case fails and `actual` is `threw: <message>`. The other cases still run.\n- An empty list gives zeros and the summary `\"0/0 passed\"`.\n\n**Done looks like:** the hidden tests try green runs, red runs, crashing functions, arrays and an empty list.",
   "skills": [
     "testing-test-design",
     "javascript"

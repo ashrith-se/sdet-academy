@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export two functions:\n\n- `sortAscending(nums)` returns a NEW array of the numbers from smallest to largest. The input array must stay unchanged. (`[10, 9, 1]` becomes `[1, 9, 10]`, not `[1, 10, 9]`.)\n- `lastItem(list)` returns the last item, or `undefined` for an empty array.",
+  "instructions": "Export two functions:\n\n- `sortAscending(nums)` returns a NEW array of the numbers from smallest to largest. The input array must stay unchanged. (`[10, 9, 1]` becomes `[1, 9, 10]`, not `[1, 10, 9]`.).\n- `lastItem(list)` returns the last item, or `undefined` for an empty array.",
   "skills": [
     "javascript"
   ],

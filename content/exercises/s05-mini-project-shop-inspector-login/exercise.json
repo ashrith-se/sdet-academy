@@ -7,7 +7,7 @@
     "js",
     "ts"
   ],
-  "instructions": "Welcome, Inspector! The Shop has gremlins, and your first job is the front door.\n\nWrite `checkLogin(baseUrl)` in `robot` so that it answers ONE question: **is the door guarded properly?** That means two things, not one:\n1. the valid user (`user@example.test` / `Password123!`) is let in: status `200` and a string `token`;\n2. a **wrong password** is turned away: status `401`.\n\nReturn `{ name: 'login', passed, details }`. `details` is one sentence about what the robot saw (\"wrong password should be rejected with 401, got 200\"). If the shop cannot be reached at all, do not crash: return `passed: false`.\n\n**Done looks like:** passes on the healthy shop, **fails** when the gremlin `login-accepts-any-password` is switched on, and fails if the valid login is refused. The helper `requestJson` is already written: read how it works before you use it.",
+  "instructions": "Welcome, Inspector! The shop has gremlins, and your first job is the front door.\n\nWrite `checkLogin(baseUrl)` in `robot`. It must answer ONE question: **is the door guarded properly?** That means two things, not one.\n1. The valid user (`user@example.test` / `Password123!`) is let in. The status is `200` and there is a `token` that is a string.\n2. A **wrong password** is turned away. The status is `401`.\n\nReturn `{ name: 'login', passed, details }`. `details` is one sentence about what the robot saw, for example \"wrong password should be rejected with 401, got 200\". If the shop cannot be reached at all, do not crash. Return `passed: false`.\n\n**Done looks like:** your robot passes on the healthy shop. It **fails** when the gremlin `login-accepts-any-password` is switched on. It also fails if the valid login is refused. The helper `requestJson` is already written. Read how it works before you use it.",
   "skills": [
     "integrated-projects",
     "testing-test-design",
@@ -15,10 +15,10 @@
     "typescript"
   ],
   "hints": [
-    "Two requests, two expectations. Call `requestJson(baseUrl, '/api/login', { method: 'POST', body: { email, password } })`: it gives back `{ status, data }`.",
-    "First request uses GOOD_EMAIL and GOOD_PASSWORD: expect `status === 200` and `typeof data.token === 'string'`.",
-    "Second request uses the good email and a made-up password: expect `status === 401`. A robot that only checks the happy path cannot see the gremlin.",
-    "return { name, passed: false, details: `...` } the moment an expectation fails; at the end return passed: true."
+    "Two requests, two expectations. Call `requestJson(baseUrl, '/api/login', { method: 'POST', body: { email, password } })`. It gives back `{ status, data }`.",
+    "The first request uses GOOD_EMAIL and GOOD_PASSWORD. Expect `status === 200` and `typeof data.token === 'string'`.",
+    "The second request uses the good email and a made-up password. Expect `status === 401`. A robot that only checks the happy path cannot see the gremlin.",
+    "As soon as an expectation fails, return { name, passed: false, details: `...` }. At the end, return passed: true."
   ],
   "learnerFile": {
     "js": "robot.js",

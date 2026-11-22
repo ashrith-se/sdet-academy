@@ -6,14 +6,14 @@
   "languages": [
     "js"
   ],
-  "instructions": "Two bugs were reported on the orders page:\n\n1. \"When I click the trash icon in an order row, the order is deleted, but the order details panel also pops open.\" (Clicking anywhere on a row opens the details panel.)\n2. \"When the form has an error, the page still reloads and my typing is lost.\"\n\n`handlers.js` has the two handlers. `event` is a real-style event object (it has `stopPropagation()` and `preventDefault()`); `api` is what the page offers (`api.removeRow()`, `api.isFormValid()`, `api.submitToServer()`).\n\nFind the reasons and fix both. Done looks like: the delete handler removes the row without letting the click bubble up, and the submit handler blocks the browser's default reload only when the form is invalid (when valid, it posts via `api.submitToServer()` without a reload).",
+  "instructions": "Two bugs were reported on the orders page:\n\n1. A user clicks the trash icon in an order row. The order is deleted, but the details panel also opens. Clicking anywhere on a row opens the details panel.\n2. A user sees an error in the form, but the page still reloads and the typing is lost.\n\n`handlers.js` has the two handlers. `event` is an event object like the browser gives you. It has `stopPropagation()` and `preventDefault()`. `api` is what the page offers: `api.removeRow()`, `api.isFormValid()` and `api.submitToServer()`.\n\nFind the reasons and fix both. Done looks like: the delete handler removes the row and does not let the click bubble up. The submit handler stops the browser's default reload when the form is invalid. When the form is valid, it sends the data with `api.submitToServer()` and does not reload.",
   "skills": [
     "html-css-dom"
   ],
   "hints": [
     "Bug 1: the click on the trash icon bubbles up to the row, which has its own click handler. How do you stop an event from travelling further up?",
-    "Bug 2: a form submit has a default action (reload / navigate). Which method cancels a default action? When should it be cancelled?",
-    "In fact the page should NEVER reload for this form: it sends data with `submitToServer()` when valid, and shows errors when invalid. Think about what the default action would do in both cases.",
+    "Bug 2: a form submit has a default action. The browser reloads or goes to another page. Which method cancels a default action? When should you cancel it?",
+    "In fact the page should NEVER reload for this form. It sends data with `submitToServer()` when the form is valid, and shows errors when it is not. Think about what the default action would do in both cases.",
     "onDelete: event.stopPropagation(); api.removeRow(). onSubmit: event.preventDefault(); if (api.isFormValid()) api.submitToServer();"
   ],
   "learnerFile": {

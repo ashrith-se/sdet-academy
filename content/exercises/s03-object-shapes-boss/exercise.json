@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "Model a test case record and some helpers. In `testcase.ts`, **export**:\n\n- `interface TestCase` with: `readonly id: string`, `title: string`, `steps: string[]`, and an optional `tags` (array of strings),\n- `type StepRunner = (step: string, index: number) => string`,\n- `makeTestCase(id, title, steps, tags?)` returning a `TestCase` (omit `tags` from the object when none are given),\n- `hasTag(tc, tag)` returning a boolean (a case with no tags has no tag),\n- `runSteps(tc, runner)` returning the array of the runner's results, one per step in order.\n\nNo `any`. **Done:** tests pass and zero type errors.",
+  "instructions": "Model a test case record and some helpers. In `testcase.ts`, **export**:\n\n- `interface TestCase` with: `readonly id: string`, `title: string`, `steps: string[]`, and an optional `tags` (array of strings).\n- `type StepRunner = (step: string, index: number) => string`.\n- `makeTestCase(id, title, steps, tags?)` returning a `TestCase` (omit `tags` from the object when none are given).\n- `hasTag(tc, tag)` returning a boolean (a case with no tags has no tag).\n- `runSteps(tc, runner)` returning the array of the runner's results, one per step in order.\n\nNo `any`. **Done:** tests pass and zero type errors.",
   "skills": [
     "typescript"
   ],

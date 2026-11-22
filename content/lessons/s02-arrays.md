@@ -1,4 +1,4 @@
-> **Mission:** By the end you can store lists of test data in arrays, and pick the right tool among `map`, `filter`, `find`, `some`, `every` and `reduce` to transform and summarise them.
+> **Mission:** By the end you can store a list of test data in an array, change it with `map` and `filter`, and add it up with `reduce`.
 
 Your suite produced 500 test results, each with a name, a status and a duration. Your manager asks: "How many failed? Which was slowest? Did everything in the smoke group pass?" You answer each question in one line of code. That is the power of arrays plus their built-in methods.
 
@@ -25,7 +25,7 @@ browsers.join(", ")    // "chromium, firefox, webkit, edge"
  value: "chromium" "firefox" "webkit"   "edge"
 ```
 
-Some methods **mutate** (change the array itself): `push`, `pop`, `shift`, `unshift`, `splice`, `sort`, `reverse`. Others return a new array and leave the original alone: `map`, `filter`, `slice`, `concat`. Mutation is the source of many sneaky test bugs, so know which kind you are calling. When in doubt copy first: `[...list]`.
+Some methods **mutate** (change the array itself): `push`, `pop`, `shift`, `unshift`, `splice`, `sort`, `reverse`. Others return a new array and leave the original alone: `map`, `filter`, `slice`, `concat`. Mutation causes many hard-to-find test bugs, so know which kind you are calling. If you are not sure, copy the array first: `[...list]`.
 
 A big trap: `sort()` with no argument sorts as **text**, so numbers go wrong: `[10, 9, 1].sort()` gives `[1, 10, 9]`. Pass a comparison function: `nums.sort((a, b) => a - b)` (negative means "a first").
 
@@ -58,7 +58,7 @@ tests.some((t) => t.status === "fail");          // true
 tests.every((t) => t.status === "pass");         // false
 ```
 
-> **Analogy:** A conveyor belt of parcels. `map` repaints every parcel, `filter` pulls off the ones that do not match, `find` grabs the first matching parcel and stops, `some` shouts "yes!" when it sees one match, `every` shouts "stop!" when it sees one mismatch.
+> **Analogy:** A conveyor belt of parcels. `map` repaints every parcel. `filter` pulls off the parcels that do not match. `find` grabs the first matching parcel and stops. `some` shouts "yes!" when it sees one match. `every` shouts "stop!" when it sees one parcel that does not match.
 
 > **Common mistake:** `every` on an empty array is `true` ("nothing broke the rule") and `some` on an empty array is `false`. Also, a `map` callback with `{ }` braces needs an explicit `return`, otherwise you get an array of `undefined`.
 
@@ -108,8 +108,14 @@ Combine everything: one function that summarises a whole test run. The hidden te
 
 ## Check yourself
 
-> **Interview connection:** "What is the difference between `map` and `forEach`?" (`map` returns a new array of results; `forEach` returns nothing and is for side effects.) "When would you use `reduce`?" (Folding a list into one value: sums, groupings, lookups; but a `filter`/`map` chain is often clearer.)
+> **Interview connection:** "What is the difference between `map` and `forEach`?"
+
+- Answer: `map` returns a new array of results. `forEach` returns nothing. Use it to do an action for each item.
+
+"When would you use `reduce`?"
+
+- Answer: To turn a list into one value, such as a sum or a count per status. A `filter` and `map` chain is often easier to read.
 
 ## What you just unlocked
 
-You can wrangle any list of test data. Next: objects, destructuring, spread and safe access to nested data.
+You can now work with any list of test data. Next: objects, destructuring, spread and safe access to nested data.

@@ -1,4 +1,4 @@
-> **Mission:** By the end you can predict the exact order in which synchronous code, timers and promise callbacks run, and explain it with the call stack, the microtask queue and the task queue.
+> **Mission:** By the end you can predict the order in which normal code, timers and promise callbacks run, and explain it with three queues.
 
 A test clicks "Save", then immediately checks the result, and fails. Run it again: it passes. Nothing changed except timing. Almost every flaky test traces back to one question: **what runs now, and what runs later?** The answer is the event loop, and once you can see it, a whole family of mysteries stops being mysterious.
 
@@ -81,7 +81,7 @@ Puzzles are the best practice. In each exercise the code is already written; you
 
 {{check:s02-event-loop-quiz:q1}}
 
-Now a harder one with nested microtasks, an async function and several timers. Take it slowly, step by step: first the synchronous lines, then the microtask queue in order (remember new microtasks join the END of the queue), then each timer, draining microtasks after each.
+Now a harder one with nested microtasks, an async function and several timers. Take it slowly, step by step. First write the synchronous lines. Then write the microtask queue in order. New microtasks join the END of the queue. Last, run each timer, and empty the microtasks after each one.
 
 {{exercise:s02-event-loop-order-hard}}
 
@@ -99,7 +99,13 @@ Browsers and Playwright are full of events: `page.on("response", cb)`. Build the
 
 ## Check yourself
 
-> **Interview connection:** "What is the output of this snippet with `setTimeout` 0 and a resolved promise?" (Sync first, then promise microtask, then the timer: say it with the three-queue model.) "Is JavaScript single-threaded? How does it handle async work?" (One thread for your code; the runtime handles timers and I/O outside and the event loop feeds callbacks back when the stack is empty.)
+> **Interview connection:** "What is the output of this snippet with `setTimeout` 0 and a resolved promise?"
+
+- Answer: Normal code first. Then the promise microtask. Then the timer. Explain it with the three queues.
+
+"Is JavaScript single-threaded? How does it handle async work?"
+
+- Answer: Yes, one thread runs your code. The runtime handles timers and input and output on its own. The event loop sends each callback back when the call stack is empty.
 
 ## What you just unlocked
 

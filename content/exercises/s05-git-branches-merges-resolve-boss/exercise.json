@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Two teammates edited the `scripts` of `package.json`. Merging `feature/lint` into your branch left this conflicted file:\n\n```\n{\n  \"name\": \"academy-tests\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n<<<<<<< HEAD\n    \"test\": \"playwright test\",\n    \"test:ui\": \"playwright test --ui\"\n=======\n    \"test\": \"playwright test --reporter=html\",\n    \"lint\": \"eslint .\"\n>>>>>>> feature/lint\n  },\n  \"devDependencies\": {\n    \"@playwright/test\": \"1.63.0\"\n  }\n}\n```\n\nThe team decision: **`test` uses the html reporter** (the feature branch's version), and we keep **both** the new `test:ui` script (yours) and the new `lint` script (theirs). Nothing else changes.\n\nWrite the resolved file as a string: `export const resolved = \\`...\\`` in `resolved.js` (a template literal; no quotes problems). It must have **no conflict markers**, must be **valid JSON** (watch the commas!), and must follow the decision above.\n\nDone looks like: the JSON parses, contains exactly the three scripts with the right values, and name, version and devDependencies are unchanged.",
+  "instructions": "Two teammates edited the `scripts` of `package.json`. Merging `feature/lint` into your branch left this conflicted file:\n\n```\n{\n  \"name\": \"academy-tests\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n<<<<<<< HEAD\n    \"test\": \"playwright test\",\n    \"test:ui\": \"playwright test --ui\"\n=======\n    \"test\": \"playwright test --reporter=html\",\n    \"lint\": \"eslint .\"\n>>>>>>> feature/lint\n  },\n  \"devDependencies\": {\n    \"@playwright/test\": \"1.63.0\"\n  }\n}\n```\n\nThe team decision has three parts. **`test` uses the html reporter**, which is the feature branch's version. We keep the new `test:ui` script (yours). We keep the new `lint` script (theirs). Nothing else changes.\n\nWrite the resolved file as a string in `resolved.js`: `export const resolved = \\`...\\``. This is a template literal, so quotes are no problem. The file must have **no conflict markers**. It must be **valid JSON**, so watch the commas! It must also follow the team decision above.\n\nDone looks like: the JSON parses and has exactly the three scripts with the right values. The name, version and devDependencies are unchanged.",
   "skills": [
     "git"
   ],
@@ -14,7 +14,7 @@
     "Delete the three marker lines. Then decide, line by line, which of the four script lines survive.",
     "Keep: `\"test\"` with `--reporter=html`, plus `\"test:ui\"` and `\"lint\"`. Drop the old plain `\"test\"` line.",
     "JSON needs a comma between entries and none after the last one. After removing the markers, check each line end.",
-    "Paste the result into a JSON checker mentally: `{ \"scripts\": { \"test\": ..., \"test:ui\": ..., \"lint\": ... } }`."
+    "Check the result in your head. It should have this shape: `{ \"scripts\": { \"test\": ..., \"test:ui\": ..., \"lint\": ... } }`."
   ],
   "learnerFile": {
     "js": "resolved.js"

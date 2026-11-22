@@ -1,4 +1,4 @@
-> **Mission:** By the end you can read (and write simple) mapped, conditional and template literal types, so library types and compiler messages stop looking like alien text.
+> **Mission:** By the end you can read a mapped type, a conditional type and a template literal type. You can also write simple ones.
 
 **Hook:** You hover over `Partial<User>` and see `{ id?: number; email?: string; ... }`. Where did that come from? And what is that strange error about `` `/api/${string}` ``? The answer is three small ideas: **loop over keys**, **choose with a ternary**, and **build text types**. This lesson is optional-depth: you will use these rarely, but you will read them often.
 
@@ -51,11 +51,14 @@ Type-level code gets the same kind of errors as ordinary code: a wrong name, a w
 
 {{exercise:s03-advanced-types-debug}}
 
-> **Root causes:** `[K in T]` loops over a type that is not a union of keys (fix: `keyof T`); `Route` was a typo for `Routes`; `number[]` extends `unknown[]`, so `IsArray<number[]>` is `true`.
+> **Root causes:**
+> - `[K in T]` loops over a type that is not a union of keys. Fix: use `keyof T`.
+> - `Route` was a typo for `Routes`.
+> - `number[]` extends `unknown[]`, so `IsArray<number[]>` is `true`.
 
 ## Boss challenge: typed event handlers
 
-Combine a mapped type with **key remapping** (`as`) and a template literal type: turn event names into handler names, with the payload type following automatically.
+Combine a mapped type with **key remapping** (`as`, which renames each key) and a template literal type. Turn event names into handler names. The payload type follows automatically.
 
 {{exercise:s03-advanced-types-boss}}
 

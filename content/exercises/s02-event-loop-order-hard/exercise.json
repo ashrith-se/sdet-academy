@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Same task, harder puzzle. Do NOT change the code; fill in `prediction` with the final contents of `log`.\n\nMethod: (1) write the synchronous output, including the start of the async function up to its `await`; (2) list the microtask queue in order, remembering that new microtasks join the END; (3) take timers one at a time (smaller delay first, ties in order of registration) and drain microtasks after each timer.",
+  "instructions": "Same task, harder puzzle. Do NOT change the code; fill in `prediction` with the final contents of `log`.\n\nMethod:\n\n1. Write the synchronous output. Include the start of the async function, up to its `await`.\n2. List the microtask queue in order. New microtasks join the END.\n3. Run the timers one at a time. The smaller delay goes first. If delays are equal, use the order they were added. Empty the microtasks after each timer.",
   "skills": [
     "javascript"
   ],

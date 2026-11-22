@@ -7,7 +7,7 @@
     "js",
     "ts"
   ],
-  "instructions": "Open the login page and sign in with `user@example.test` / `Password123!`. Fill the **Email** and **Password** fields using `getByLabel`, click **Login** using `getByRole`, then assert the welcome message shown in the `status` region.",
+  "instructions": "Open the login page and sign in with `user@example.test` / `Password123!`.\n\n1. Fill the **Email** and **Password** fields with `getByLabel`.\n2. Click **Login** with `getByRole`.\n3. Check the welcome message that appears in the `status` area.",
   "skills": [
     "locators"
   ],

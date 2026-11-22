@@ -1,4 +1,4 @@
-> **Mission:** By the end you can split code into files with `export` and `import`, explain the difference between old CommonJS and modern ES modules, and turn data into text and back again with `JSON.stringify` and `JSON.parse`.
+> **Mission:** By the end you can split code into files with `export` and `import`, name the two module types, and turn data into text and back with JSON.
 
 Your test file is 900 lines long and three people edit it. A login helper is copy-pasted into five files. The fix is **modules**: one file per idea, each sharing only what it chooses to. And when tests read fixtures or API responses from disk or network, the data arrives as text called **JSON**. Both are daily tools for an SDET.
 
@@ -32,7 +32,11 @@ import * as math from "./math.js";              // everything, as an object
  +----------------+
 ```
 
-Rules to remember: relative paths start with `./` or `../`; in Node you write the file extension (`./math.js`); and named exports must be imported with the *same name* (or renamed with `as`). Playwright test files are modules too: `import { test, expect } from "@playwright/test"` is a named import of a package.
+Rules to remember:
+
+- A relative path starts with `./` or `../`.
+- In Node you write the file extension, such as `./math.js`.
+- Import a named export with the *same name*, or rename it with `as`. Playwright test files are modules too: `import { test, expect } from "@playwright/test"` is a named import of a package.
 
 {{exercise:s02-modules-json-exports}}
 
@@ -51,7 +55,7 @@ JavaScript had no modules for 20 years, so Node invented its own: **CommonJS** (
  globals: __dirname, __filename          import.meta.url instead
 ```
 
-Which one a `.js` file is depends on the nearest `package.json`: `"type": "module"` makes `.js` files ESM, otherwise they are CommonJS. This academy and new Playwright projects use ES modules. You cannot use `require` inside an ES module, and `import` statements are a syntax error in a CommonJS file ("Cannot use import statement outside a module"): when you see that error, check `"type"` and the file extension. There is also dynamic import for loading on demand: `const mod = await import("./math.js")`.
+Which one a `.js` file is depends on the nearest `package.json`: `"type": "module"` makes `.js` files ESM, otherwise they are CommonJS. This academy and new Playwright projects use ES modules. You cannot use `require` inside an ES module. An `import` statement in a CommonJS file is a syntax error ("Cannot use import statement outside a module"). When you see that error, check `"type"` and the file extension. There is also dynamic import for loading on demand: `const mod = await import("./math.js")`.
 
 {{check:s02-modules-json-quiz:q2}}
 
@@ -97,7 +101,13 @@ Write an export/import pair for a results file. It must hide secrets, survive br
 
 ## Check yourself
 
-> **Interview connection:** "What is the difference between `require` and `import`?" (CommonJS vs ES modules: `require` is a synchronous function and `module.exports`; `import` is static syntax; the file type is chosen by `package.json` `"type"` or extension.) "How do you deep-copy a plain object?" (`structuredClone(x)`, or JSON round trip with its limits.)
+> **Interview connection:** "What is the difference between `require` and `import`?"
+
+- Answer: `require` belongs to CommonJS. It is a function that runs one step at a time, and it pairs with `module.exports`. `import` belongs to ES modules and is fixed syntax. The `"type"` in `package.json`, or the file extension, chooses which one a file uses.
+
+"How do you deep-copy a plain object?"
+
+- Answer: Use `structuredClone(x)`. A JSON round trip also works, but it has limits.
 
 ## What you just unlocked
 

@@ -31,7 +31,17 @@ typeof true      // "boolean"
 typeof undefined // "undefined"
 ```
 
-JavaScript has seven **primitive** types you will meet: `string`, `number`, `boolean`, `undefined` (a variable with no value yet), `null` (an intentional "nothing here"), `bigint` (huge whole numbers, written `10n`) and `symbol` (unique labels, rare in tests). Everything else (arrays, objects, functions) is an **object**.
+JavaScript has seven **primitive** types. A primitive is a simple value. These are the seven:
+
+- `string` is text.
+- `number` is a number.
+- `boolean` is `true` or `false`.
+- `undefined` means a variable has no value yet.
+- `null` means "nothing here" on purpose.
+- `bigint` is a huge whole number, written like `10n`.
+- `symbol` is a unique label. It is rare in tests.
+
+Everything else is an **object**. Arrays and functions are objects too.
 
 > **Common mistake:** `typeof null` is `"object"`. This is a famous 30-year-old bug that can never be fixed because the web depends on it. `typeof [1, 2]` is also just `"object"`. To detect an array use `Array.isArray(value)`.
 
@@ -105,8 +115,14 @@ A logging helper must turn any value into a one-line description for a test repo
 
 Seven quick questions are waiting below. The checkpoints above used the same quiz, so you may already have seen two of them.
 
-> **Interview connection:** "What is the difference between `let`, `const` and `var`?" A strong answer: `const` and `let` are block-scoped, `const` cannot be re-assigned (but a `const` object can still be mutated), `var` is function-scoped and hoisted, so we default to `const`. A follow-up favourite: "What does `typeof null` return?" (`"object"`, a historical bug.)
+> **Interview connection:** "What is the difference between `let`, `const` and `var`?"
+
+- Answer: `const` and `let` only exist inside their block. `const` cannot be given a new value, but you can still change the inside of a `const` object. `var` belongs to the whole function and is hoisted. So we use `const` by default.
+
+A common follow-up: "What does `typeof null` return?"
+
+- Answer: `"object"`. This is an old bug in the language.
 
 ## What you just unlocked
 
-You can now explain what a value, an expression and a statement are, read `typeof` results (and know its two surprises), choose `const` or `let` on purpose, and avoid the shared-array trap. Next up: strings, numbers and the surprising ways JavaScript converts between them.
+You can now explain a value, an expression and a statement. You can read `typeof` results and know its two surprises. You can choose `const` or `let` on purpose. You can avoid the shared-array trap. Next up: strings, numbers and the surprising ways JavaScript converts between them.

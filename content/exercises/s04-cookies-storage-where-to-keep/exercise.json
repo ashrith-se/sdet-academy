@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Developers must choose where to keep each small piece of data. Write `whereToKeep(need)` where `need` is `{ sentToServer: boolean, lifetime: 'tab' | 'forever' }` and the answer is one of `'cookie'`, `'localStorage'`, `'sessionStorage'`:\n\n- If the browser must **send it to the server automatically** on every request, use `'cookie'`.\n- Otherwise, if it should vanish when the **tab** closes, use `'sessionStorage'`.\n- Otherwise (it should survive closing the browser), use `'localStorage'`.\n\nExamples: a session id the server needs on every request, `{ sentToServer: true, lifetime: 'forever' }` gives `'cookie'`. A theme preference only the page reads, `{ sentToServer: false, lifetime: 'forever' }` gives `'localStorage'`.\n\nDone looks like: every combination gives the right store.",
+  "instructions": "Developers must choose where to keep each small piece of data. Write `whereToKeep(need)`. The `need` is `{ sentToServer: boolean, lifetime: 'tab' | 'forever' }`. The answer is one of `'cookie'`, `'localStorage'` or `'sessionStorage'`.\n\n- If the browser must **send it to the server by itself** on every request, use `'cookie'`.\n- Otherwise, if it should disappear when the **tab** closes, use `'sessionStorage'`.\n- Otherwise, it should survive closing the browser. Use `'localStorage'`.\n\nExample 1: a session id that the server needs on every request. `{ sentToServer: true, lifetime: 'forever' }` gives `'cookie'`. Example 2: a theme choice that only the page reads. `{ sentToServer: false, lifetime: 'forever' }` gives `'localStorage'`.\n\nDone looks like: every combination gives the right store.",
   "skills": [
     "web-http"
   ],

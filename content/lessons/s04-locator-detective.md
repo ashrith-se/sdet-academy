@@ -65,7 +65,7 @@ Seven suspects, two versions of the page. This is Project 1 of the academy: a sm
 
 Then finish the quiz below.
 
-> **Interview connection:** "Tell me about a time a locator broke, or how do you pick locators?" A good answer: I prefer role and name or test ids because they describe purpose, I scope to a stable container, I avoid positions and generated classes, I check that the locator matches exactly one element, and I ask developers for test ids when the page lacks good hooks.
+> **Interview connection:** "When did a locator break, and how do you choose locators?" A good answer: I prefer role and name, or test ids, because they describe purpose. I start from a stable container. I avoid positions and generated classes. I check that the locator matches exactly one element. I ask developers to add test ids when the page has none.
 
 ## What you just unlocked
 

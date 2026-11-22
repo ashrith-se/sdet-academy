@@ -6,15 +6,15 @@
   "languages": [
     "js"
   ],
-  "instructions": "A **remote** is another copy of the repository (a server, or a folder). Your repo remembers where the remote was last seen (`origin/main`). Comparing the two histories tells you what to do next.\n\nHistories are arrays of commit ids, **oldest first**. Write `syncState(local, remote)` returning `{ state, action }`:\n\n| Situation | `state` | `action` |\n|---|---|---|\n| identical | `'up-to-date'` | `null` |\n| remote is a prefix of local (you have extra commits) | `'ahead'` | `'git push'` |\n| local is a prefix of remote (they have extra commits) | `'behind'` | `'git pull'` |\n| both have commits the other lacks | `'diverged'` | `'git pull'` (merge first, then push) |\n\nExamples:\n- `syncState(['a','b'], ['a','b'])` gives `{ state: 'up-to-date', action: null }`\n- `syncState(['a','b','c'], ['a','b'])` gives `{ state: 'ahead', action: 'git push' }`\n- `syncState(['a','b'], ['a','b','x'])` gives `{ state: 'behind', action: 'git pull' }`\n- `syncState(['a','b','c'], ['a','b','x'])` gives `{ state: 'diverged', action: 'git pull' }`\n\nThis is exactly what `git status` tells you with \"Your branch is ahead of / behind / have diverged from 'origin/main'\".\n\nDone looks like: all four situations (and empty histories) are classified correctly.",
+  "instructions": "A **remote** is another copy of the repository, on a server or in a folder. Your repo remembers where the remote was the last time you looked (`origin/main`). Compare the two histories to see what to do next.\n\nA history is an array of commit ids, **oldest first**. Write `syncState(local, remote)`. It returns `{ state, action }`:\n\n| Situation | `state` | `action` |\n|---|---|---|\n| identical | `'up-to-date'` | `null` |\n| the remote history is the start of the local history (you have extra commits) | `'ahead'` | `'git push'` |\n| the local history is the start of the remote history (they have extra commits) | `'behind'` | `'git pull'` |\n| both have commits the other lacks | `'diverged'` | `'git pull'` (merge first, then push) |\n\nExamples:\n- `syncState(['a','b'], ['a','b'])` gives `{ state: 'up-to-date', action: null }`\n- `syncState(['a','b','c'], ['a','b'])` gives `{ state: 'ahead', action: 'git push' }`\n- `syncState(['a','b'], ['a','b','x'])` gives `{ state: 'behind', action: 'git pull' }`\n- `syncState(['a','b','c'], ['a','b','x'])` gives `{ state: 'diverged', action: 'git pull' }`\n\n`git status` tells you the same thing. It says \"Your branch is ahead of\", \"behind\" or \"have diverged from 'origin/main'\".\n\nDone looks like: all four situations (and empty histories) are classified correctly.",
   "skills": [
     "git"
   ],
   "hints": [
-    "Write a helper `isPrefix(short, long)`: is `short` equal to the first `short.length` items of `long`?",
+    "Write a helper `isPrefix(short, long)`. It checks if `short` is equal to the first `short.length` items of `long`.",
     "Check identical first, then `isPrefix(remote, local)` (ahead), then `isPrefix(local, remote)` (behind). Everything else is diverged.",
     "Compare items one by one with a loop or `every`.",
-    "Empty histories: `[]` is a prefix of everything."
+    "Empty histories: `[]` is the start of every history."
   ],
   "learnerFile": {
     "js": "sync.js"

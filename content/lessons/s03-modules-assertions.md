@@ -1,4 +1,4 @@
-> **Mission:** By the end you can split code into modules with the right imports and exports, explain why namespaces are legacy, and replace risky type assertions (`as`, `!`) with checks the compiler can trust.
+> **Mission:** By the end you can split code into modules with imports and exports. You can explain why namespaces are old. You can replace risky `as` and `!` with checks the compiler can trust.
 
 **Hook:** A teammate writes `const user = await res.json() as User`. The tests are green for a month. The API changes, `user.email` becomes `undefined`, and the failure shows up three files away as "Cannot read properties of undefined". The compiler was told "trust me", and it did. This lesson is about **where code lives (modules)** and **how to avoid lying to the compiler (assertions)**.
 
@@ -43,7 +43,9 @@ Details worth knowing:
 
 ## Concept 2: type assertions, their risks and safer alternatives
 
-A **type assertion** (`value as Type`, or the non-null `value!`) tells the compiler to treat a value as something it cannot prove. It is **erased**: no runtime check, no conversion.
+A **type assertion** is a promise to the compiler. You write `value as Type`, or the non-null form `value!`. The compiler treats the value as that type, even though it cannot prove it.
+
+The assertion is **erased** when the code runs. There is no check and no conversion.
 
 ```diagram
    JSON.parse(text) as Order
@@ -90,7 +92,14 @@ Environment variables are always `string | undefined`: a perfect place to practi
 
 ## Check yourself
 
-> **Interview connection:** "When is a type assertion acceptable?" A good answer: when you know something the compiler cannot (for example narrowing a DOM element you just created), and ideally only on a value you control; never to silence an error on external data; prefer type guards, `satisfies`, `as const` and assertion functions. "Are namespaces still used?" Rarely: modules replaced them; they survive in older code and `declare namespace` in type definitions.
+> **Interview connection:** "When is a type assertion acceptable?"
+> A good answer:
+> - Use it only when you know something the compiler cannot. For example, you just created a DOM element and you know its type.
+> - Use it only on a value you control.
+> - Never use it to hide an error about outside data.
+> - Prefer type guards, `satisfies`, `as const` and assertion functions.
+>
+> "Are namespaces still used?" Rarely. Modules replaced them. You still see them in old code and in `declare namespace` in type definitions.
 
 ## What you just unlocked
 

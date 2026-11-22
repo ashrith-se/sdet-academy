@@ -1,4 +1,4 @@
-> **Mission:** By the end you can write one function or type that works for many types while keeping each use fully type-checked, and you can add constraints when "anything" is too much.
+> **Mission:** By the end you can write one function that works for many types. You can keep every use type-checked. You can add a limit when "anything" is too much.
 
 **Hook:** You write `firstUser(users: User[])`, then `firstProduct(products: Product[])`, then `firstOrder(...)`. Three copies of the same line. Writing `first(items: any[])` fixes the copying but throws away the type: now `first(users).emial` compiles. Generics give you one copy **and** the type back.
 
@@ -53,17 +53,25 @@ You can also give a type parameter a **default**, like a function default value:
 
 ## Debug mission: the stack that forgot about nothing
 
-Generic helpers love to fail in three classic ways: using a member the constraint never promised, forgetting that "nothing" is possible, and feeding the wrong type in. The compiler explains each one.
+Generic helpers often fail in three ways:
+- They use a member that the constraint never promised.
+- They forget that "nothing" is possible.
+- They receive the wrong type.
+
+The compiler explains each one.
 
 {{exercise:s03-generics-debug}}
 
-> **Root causes:** (1) a bare `T` has no `length`; (2) `Array.pop()` is `T | undefined`, since an empty stack has no top; (3) `createStack<number>()` fixes `T` to `number`, so `"7"` is rejected, which is exactly the protection you wanted.
+> **Root causes:**
+> 1. A bare `T` has no `length`.
+> 2. `Array.pop()` gives `T | undefined`, because an empty stack has no top item.
+> 3. `createStack<number>()` fixes `T` to `number`. So `"7"` is rejected. This is the protection you wanted.
 
 ## Concept 3: generics in test code (real SDET use)
 
-Generics show up everywhere you will write tests:
+Generics appear often in test code:
 
-- `Promise<User>`, `Array<string>`, `Record<string, number>` and `Partial<User>` are all generic types from the standard library.
+- `Promise<User>`, `Array<string>`, `Record<string, number>` and `Partial<User>` are all generic types. They come with TypeScript.
 - A **data builder** `build<T>(defaults: T, overrides: Partial<T>): T` creates test objects (next lesson).
 - A **Result** type models "value or error" instead of throwing: `Result<User, string>`.
 
@@ -83,7 +91,11 @@ Write the whole kit generically. The bottom-of-file type tests ensure the compil
 
 ## Check yourself
 
-> **Interview connection:** "What are generics and when would you use them in test code?" A good answer: they let one function or type work with many types while preserving the specific type, such as a typed `fetchJson<T>` or a data builder; versus `any`, they keep refactoring and autocomplete working; constraints (`extends`) limit what `T` may be.
+> **Interview connection:** "What are generics? When do you use them in test code?"
+> A good answer:
+> - One function or type works with many types, and it keeps the exact type. Examples are a typed `fetchJson<T>` or a data builder.
+> - Unlike `any`, generics keep autocomplete and refactoring working.
+> - A constraint (`extends`) limits what `T` may be.
 
 ## What you just unlocked
 

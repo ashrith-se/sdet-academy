@@ -1,4 +1,4 @@
-> **Mission:** By the end you can explain how a browser is organised, predict what navigation, new tabs and iframes do to a test, and choose sensible viewport sizes for responsive pages.
+> **Mission:** By the end you can explain the parts of a browser, predict what new tabs and iframes do to a test, and choose viewport sizes.
 
 **Hook:** A test clicks "Open invoice". The click works, but the next step says "element not found". The page on screen shows the invoice, yet the test is still looking at the previous tab. Another day, the same test passes on a big monitor and fails on a laptop because the menu quietly turned into a burger icon. Knowing how a browser is built explains both.
 
@@ -93,7 +93,7 @@ Your real-browser predictions: screen sizes, frames and the Back button.
 
 Then finish the quiz below.
 
-> **Interview connection:** "How do you test responsive behaviour?" A good answer: run the same checks at chosen viewport sizes (at least mobile and desktop), test breakpoint edges, and use device emulation; separately mention how to handle iframes, new tabs and the Back button.
+> **Interview connection:** "How do you test responsive behaviour?" A good answer: run the same checks at chosen viewport sizes, at least mobile and desktop. Test the breakpoint edges. Use device emulation. Also say how you handle iframes, new tabs and the Back button.
 
 ## What you just unlocked
 

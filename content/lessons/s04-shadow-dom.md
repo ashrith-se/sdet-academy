@@ -16,7 +16,7 @@ Modern pages are often built from **web components**: custom elements such as `<
  document.querySelector cannot see inside
 ```
 
-> **Analogy:** Think of a hotel room. The hotel (the page) can see the door (the host element), but what happens inside the room (the shadow tree) has its own furniture, its own light switches and its own rules.
+> **Analogy:** Think of a hotel room. The hotel (the page) can see the door (the host element). Inside the room (the shadow tree) there is its own furniture, its own light switches and its own rules.
 
 Two modes:
 - **open**: the host exposes `element.shadowRoot`; tools can walk in. Most components use this.
@@ -59,7 +59,7 @@ Models help you understand tools. Here is a tiny version of a finder that forgot
 
 Then finish the quiz below.
 
-> **Interview connection:** "How do you test an element inside a shadow DOM?" A good answer: Playwright's CSS and role/text locators pierce open shadow roots automatically, XPath does not, closed roots cannot be reached so you test the component through its public behaviour; scope selectors to the host to avoid matching other components.
+> **Interview connection:** "How do you test an element inside a shadow DOM?" A good answer: Playwright's CSS, role and text locators go inside open shadow roots by themselves. XPath does not. You cannot reach a closed root, so you test the component through what it does. Start selectors from the host, so they do not match other components.
 
 ## What you just unlocked
 

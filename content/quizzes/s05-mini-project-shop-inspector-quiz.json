@@ -81,7 +81,7 @@
         0,
         1
       ],
-      "explanation": "The strong checks pair a match partition (non-empty AND all relevant) with a no-match partition (empty). Status 200 or a non-empty list alone cannot tell a working search from a broken one.",
+      "explanation": "The strong checks pair a match group (not empty AND all results relevant) with a no-match group (empty). Status 200 alone, or a non-empty list alone, cannot show whether the search works.",
       "optionNotes": {
         "2": "A search that ignores the query also answers 200.",
         "3": "\"Everything\" also has at least one result, so the gremlin would slip through."

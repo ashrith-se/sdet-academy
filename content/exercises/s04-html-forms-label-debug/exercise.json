@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "A teammate's sign-up form looks perfect in the browser, but the test engineer says: \"I cannot find the fields by label, the button is invisible to my tool, and the password shows as plain text.\" There are several defects hiding in `broken-form.js`. Find them all and fix the HTML.\n\nThe page must offer: an **Email** field (type email), a **Password** field (type password), and a submit button named `Create account`.\n\nDone looks like: the browser finds Email and Password by label, the password is hidden, and a real button named `Create account` exists.",
+  "instructions": "A teammate's sign-up form looks perfect in the browser. But the test engineer says three things. \"I cannot find the fields by label.\" \"The button is invisible to my tool.\" \"The password shows as plain text.\" Several defects hide in `broken-form.js`. Find them all and fix the HTML.\n\nThe page must offer: an **Email** field (type email), a **Password** field (type password), and a submit button named `Create account`.\n\nDone looks like: the browser finds Email and Password by label, the password is hidden, and a real button named `Create account` exists.",
   "skills": [
     "html-css-dom"
   ],

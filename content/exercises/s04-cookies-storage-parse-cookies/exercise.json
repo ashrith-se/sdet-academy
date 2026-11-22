@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "When a browser has cookies for a site, it sends them on every request in ONE header:\n\n```\nCookie: theme=dark; lang=en; name=Ann%20Lee\n```\n\nWrite `parseCookies(header)` that turns the header value into an object:\n\n```js\nparseCookies('theme=dark; lang=en; name=Ann%20Lee')\n// { theme: 'dark', lang: 'en', name: 'Ann Lee' }\n```\n\n- Pairs are separated by `;` (with optional spaces).\n- Split each pair at the **first** `=` only; values may contain more `=`.\n- Decode values with `decodeURIComponent` (`%20` is a space).\n- An empty header gives `{}`.\n\nDone looks like: all hidden samples parse correctly.",
+  "instructions": "A browser sends its cookies for a site on every request. It puts them all in ONE header:\n\n```\nCookie: theme=dark; lang=en; name=Ann%20Lee\n```\n\nWrite `parseCookies(header)`. It turns the header value into an object:\n\n```js\nparseCookies('theme=dark; lang=en; name=Ann%20Lee')\n// { theme: 'dark', lang: 'en', name: 'Ann Lee' }\n```\n\n- Pairs are separated by `;`, with optional spaces.\n- Split each pair at the **first** `=` only. A value may contain more `=`.\n- Decode values with `decodeURIComponent`. For example, `%20` is a space.\n- An empty header gives `{}`.\n\nDone looks like: all hidden samples parse correctly.",
   "skills": [
     "web-http"
   ],

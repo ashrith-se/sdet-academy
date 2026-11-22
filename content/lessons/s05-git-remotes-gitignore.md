@@ -1,6 +1,6 @@
-> **Mission:** By the end you can explain clone, fetch, pull and push, tell from `git status` whether you are ahead, behind or diverged, and write a `.gitignore` that keeps dependencies, reports and secrets out of the repository.
+> **Mission:** By the end you can explain clone, fetch, pull and push, read `git status` to see if you are ahead, behind or diverged, and write a `.gitignore`.
 
-**Hook:** A new teammate clones the project and the tests will not even start: the repo is 900 MB because someone committed `node_modules`, and a saved login file with a real session token sits in the history. A five-line `.gitignore` would have prevented both. This lesson is about sharing work safely.
+**Hook:** A new teammate clones the project, and the tests will not even start. The repo is 900 MB because someone committed `node_modules`. A saved login file with a real session token also sits in the history. A five-line `.gitignore` would have prevented both. This lesson is about sharing work safely.
 
 > **Practised through scenarios:** as in the previous lesson, the academy does not run real Git for you. You will classify situations and write patterns that a checker applies. Try the commands in your own throwaway folders too; all commands below are safe and were checked with Git 2.55.
 
@@ -33,18 +33,18 @@ A **remote** is another copy of the same repository, usually on a server (GitHub
 git init -q --bare -b main remote.git
 git clone remote.git my-copy
 ```
-Expected: a warning "You appear to have cloned an empty repository." That is normal: nothing was pushed yet. Make a commit in `my-copy`, then:
+Expected: a warning "You appear to have cloned an empty repository." That is normal: nothing was pushed yet. Make a commit in `my-copy`. Then run this.
 
 ```
 git push -u origin main
 ```
-Expected output (shape):
+You will see output like this.
 ```
 To ../remote.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
 ```
-A teammate then pushes from another clone; in your copy:
+A teammate then pushes from another clone. In your copy, run this.
 
 ```
 git fetch
@@ -61,7 +61,12 @@ nothing to commit, working tree clean
 ```
 and `git pull` brings the commit in (`Fast-forward` in the output).
 
-The status sentence has four forms: *up to date*, *ahead* (you have extra commits: `git push`), *behind* (they have extra commits: `git pull`), and *diverged* (both: pull first, resolve conflicts if any, then push).
+The status sentence has four forms:
+- **Up to date**: nothing to do.
+- **Ahead**: you have extra commits, so run `git push`.
+- **Behind**: they have extra commits, so run `git pull`.
+- **Diverged**: both sides have new commits. Pull first, fix any conflicts, then push.
+
 
 {{exercise:s05-git-remotes-gitignore-sync}}
 
@@ -71,9 +76,9 @@ The status sentence has four forms: *up to date*, *ahead* (you have extra commit
 
 Some files should never enter the repository:
 
-- **Dependencies**: `node_modules/` (anyone can recreate it with `npm install`)
-- **Generated output**: `dist/`, `test-results/`, `playwright-report/`, logs
-- **Secrets and local state**: `.env`, saved login files (`auth/state.json`)
+- **Dependencies**: `node_modules/` (anyone can recreate it with `npm install`).
+- **Generated output**: `dist/`, `test-results/`, `playwright-report/`, logs.
+- **Secrets and local state**: `.env`, saved login files (`auth/state.json`).
 
 A file named `.gitignore` in the repository root lists patterns:
 
@@ -84,7 +89,15 @@ node_modules/
 dist/
 ```
 
-Rules in short: `*` matches any characters except `/`; a pattern without a slash matches at any depth; a trailing `/` means folders only; a slash in the middle or a leading `/` anchors to the root; `!` re-includes; the **last matching** pattern wins; a file inside an ignored folder cannot be re-included.
+Rules in short:
+
+- `*` matches any characters except `/`.
+- A pattern without a slash matches at any depth.
+- A trailing `/` means folders only.
+- A slash in the middle, or a leading `/`, means the top of the repository only.
+- `!` puts a file back in (re-includes it).
+- The **last matching** pattern wins.
+- A file inside an ignored folder cannot be put back.
 
 ```diagram
  *.log           debug.log   logs/today.log      (any depth)
@@ -123,7 +136,7 @@ Be the engine: decide for any path whether Git would ignore it.
 
 Then finish the quiz below.
 
-> **Interview connection:** "What goes in .gitignore for a test automation project?" A good answer: node_modules, reports and traces, test results, local environment files, saved authentication state, OS and editor files; while lock files and config are committed. Bonus: ignoring does not untrack already-committed files.
+> **Interview connection:** "What goes in .gitignore for a test automation project?" A good answer: ignore node_modules, reports, test results and local environment files. Also ignore saved login state and editor files. Commit lock files and config. Bonus: ignoring does not untrack already-committed files.
 
 ## What you just unlocked
 

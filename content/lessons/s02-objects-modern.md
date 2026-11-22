@@ -1,4 +1,4 @@
-> **Mission:** By the end you can model things with objects, unpack and copy data with destructuring, spread and rest, and read deeply nested data without crashing on `undefined`.
+> **Mission:** By the end you can model things with objects, copy and unpack data with spread and destructuring, and read nested data safely.
 
 An API answers with a user: sometimes it has an address, sometimes `address` is missing, sometimes the whole user is `null`. A careless line like `user.address.city` blows up with a red TypeError at 2 a.m. In this lesson you learn the modern syntax that makes such code short and crash-proof.
 
@@ -36,7 +36,7 @@ Turn an object into text with `Object.entries`: each entry is a `[key, value]` p
 
 ## Concept 2: destructuring, spread and rest
 
-**Destructuring** unpacks values from an object or array into variables in one line:
+**Destructuring** unpacks values from an object or array into variables in one line. Here is an example.
 
 ```js
 const { name, role = "guest" } = user;       // name = "Ada", role default
@@ -44,7 +44,7 @@ const [first, second] = ["a", "b", "c"];     // first = "a", second = "b"
 function show({ name, status = "pending" }) {} // unpack parameters
 ```
 
-**Spread** (`...`) copies items out of an array or object into a new one:
+**Spread** (`...`) copies items out of an array or object into a new one. Here is an example.
 
 ```js
 const base = { retries: 0, timeout: 5000 };
@@ -52,7 +52,7 @@ const config = { ...base, timeout: 1000 };  // { retries: 0, timeout: 1000 }
 const all = [...listA, ...listB, "extra"];
 ```
 
-Later properties win, so put the overrides last. **Rest** (`...` in a parameter or destructuring list) *gathers* leftovers:
+Later properties win, so put the overrides last. **Rest** (`...` in a parameter or destructuring list) *gathers* the leftovers. Here is an example.
 
 ```js
 const sum = (...nums) => nums.reduce((a, b) => a + b, 0);  // sum(1,2,3)
@@ -69,7 +69,7 @@ const [head, ...tail] = [1, 2, 3];   // head = 1, tail = [2, 3]
 
 ## Concept 3: optional chaining and nullish coalescing
 
-Reading a property of `undefined` or `null` throws a TypeError. **Optional chaining** `?.` stops and gives `undefined` instead:
+Reading a property of `undefined` or `null` throws a TypeError. **Optional chaining** `?.` stops and gives `undefined` instead. Here is an example.
 
 ```js
 user.address.city          // TypeError if address is missing
@@ -78,14 +78,14 @@ user.getName?.()           // call only if the method exists
 list?.[0]                  // safe index access
 ```
 
-**Nullish coalescing** `??` supplies a fallback ONLY for `null` or `undefined`:
+**Nullish coalescing** `??` supplies a fallback ONLY for `null` or `undefined`. Here is an example.
 
 ```js
 const city = user?.address?.city ?? "unknown";
 const retries = config.retries ?? 3;
 ```
 
-The older `||` replaces ANY falsy value, which breaks legitimate `0`, `""` and `false`:
+The older `||` replaces ANY falsy value, which breaks real values such as `0`, `""` and `false`. Here is an example.
 
 ```diagram
  config.retries = 0
@@ -109,7 +109,13 @@ Real responses are untidy. Normalise a messy user record into a predictable shap
 
 ## Check yourself
 
-> **Interview connection:** "What does the spread operator do, and is it a deep copy?" (Copies own enumerable properties/items into a new object/array; it is shallow, nested objects stay shared.) "What is the difference between `||` and `??`?" (`||` falls back on any falsy value, `??` only on null/undefined.)
+> **Interview connection:** "What does the spread operator do, and is it a deep copy?"
+
+- Answer: It copies the properties or items into a new object or array. It is a shallow copy, so nested objects stay shared.
+
+"What is the difference between `||` and `??`?"
+
+- Answer: `||` uses the fallback for any falsy value. `??` uses it only for `null` and `undefined`.
 
 ## What you just unlocked
 

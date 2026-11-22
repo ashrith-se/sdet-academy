@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export `loadDashboard(loaders)`. `loaders` is an object whose values are functions (sync or async) that produce data, for example `{ user: () => ..., stats: async () => ... }`.\n\nReturn a promise for `{ data, errors }`:\n\n- `data`: the result of each loader that succeeded, under its own key\n- `errors`: the error **message** of each loader that failed (reject or synchronous throw), under its own key\n- all loaders must be started **in parallel**, at the same time\n- the returned promise never rejects because of a loader\n- `loadDashboard({})` gives `{ data: {}, errors: {} }`",
+  "instructions": "Export `loadDashboard(loaders)`. `loaders` is an object whose values are functions (sync or async) that produce data, for example `{ user: () => ..., stats: async () => ... }`.\n\nReturn a promise for `{ data, errors }`:\n\n- `data`: the result of each loader that succeeded, under its own key.\n- `errors`: the error **message** of each loader that failed, under its own key. A loader fails when it rejects or throws.\n- Start all loaders **in parallel**, at the same time.\n- The returned promise never rejects because of a loader.\n- `loadDashboard({})` gives `{ data: {}, errors: {} }`.",
   "skills": [
     "javascript"
   ],

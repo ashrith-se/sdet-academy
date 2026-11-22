@@ -1,10 +1,20 @@
-> **Mission:** Recognise five quality attributes beyond "does the feature work" (accessibility, performance, security, compatibility, reliability), say who owns each, and know where Playwright helps and where you need other tools.
+> **Mission:** By the end you can name five quality attributes beyond "does the feature work". You can say who owns each one. You can say where Playwright helps and where you need other tools.
 
 *This lesson is explanation plus scenario questions. There is no code exercise: depth is "content", and the quiz is the practice.*
 
 ## Hook
 
-The checkout works perfectly in every functional test. Then: a screen-reader user cannot find the Pay button; the page takes nine seconds on a phone; a customer can see another customer's order by changing a number in the URL; it renders as a blank page in Safari; and it fails once in every twenty payments. Not one of those is "the feature does not work", and every one of them loses customers. These are **quality attributes** (also called non-functional qualities), and an SDET is expected to notice them.
+The checkout works perfectly in every functional test. Then these things happen:
+
+- A screen-reader user cannot find the Pay button. (A screen reader reads the page aloud for blind users.).
+- The page takes nine seconds to load on a phone.
+- A customer can see another customer's order by changing a number in the URL.
+- The page is blank in Safari.
+- One payment in twenty fails.
+
+None of these is "the feature does not work". Every one of them loses customers.
+
+These are **quality attributes**. They are also called non-functional qualities, because they describe *how well* the product works, not *what* it does. An SDET is expected to notice them.
 
 ## The five attributes at a glance
 
@@ -20,49 +30,94 @@ The checkout works perfectly in every functional test. Then: a screen-reader use
                    gracefully when things go wrong?
 ```
 
-Everyone shares responsibility. The tester's job is to **notice, raise and, where possible, automate a first line of defence**, not to be the only person who cares.
+Everyone shares the responsibility. The tester's job is to **notice problems, raise them, and automate a first check where possible**. The tester is not the only person who cares.
 
 ## Concept 1: accessibility
 
-**Accessibility** (often written a11y: "a", 11 letters, "y") means people with visual, hearing, motor or cognitive differences can use the product: keyboard-only users, screen-reader users, people with low vision or colour blindness. The widely used guidelines are **WCAG** (Web Content Accessibility Guidelines).
+**Accessibility** is often written a11y ("a", then 11 letters, then "y"). It means that people with different eyesight, hearing, movement or thinking can use the product. Examples are people who use only a keyboard, people who use a screen reader, and people with low vision or colour blindness.
 
-> **Analogy:** a building with a ramp, clear signs and wide doors is usable by everybody. A building with only stairs excludes people without anyone planning to.
+The most used rules are called **WCAG** (Web Content Accessibility Guidelines).
 
-What to look for: every control reachable and usable with the keyboard, visible focus, labels on form fields, text alternatives for images, enough colour contrast, meaningful headings and roles.
+> **Analogy:** a building with a ramp, clear signs and wide doors is usable by everybody. A building with only stairs shuts some people out, even if nobody planned it that way.
 
-**Where Playwright helps:** locators like `getByRole` and `getByLabel` only work when the page exposes proper roles and labels, so a well-written Playwright test is already a small accessibility check. Automated rules engines (the `axe` family, used through an extra package) catch some issues such as missing labels. **Where it does not:** automated tools find only a portion of real problems; judging whether a page is *understandable* with a screen reader needs a human and assistive technology.
+Check these things:
+
+- Every control works with the keyboard.
+- You can see which control has focus.
+- Form fields have labels.
+- Images have a text alternative.
+- Colours have enough contrast.
+- Headings and roles make sense.
+
+**Where Playwright helps:** locators such as `getByRole` and `getByLabel` only work when the page has proper roles and labels. So a well-written Playwright test is already a small accessibility check. Automatic rule checkers, such as the `axe` family (used through an extra package), find some problems, for example missing labels.
+
+**Where it does not help:** automatic tools find only some of the real problems. To judge if a page is *understandable* with a screen reader, you need a person and assistive technology.
 
 {{check:s05-quality-awareness-quiz:q1}}
 
 ## Concept 2: performance
 
-**Performance** is speed and stability: how long does a page take to become usable, how many users can the server handle, does it slow down over time? Types you will hear: *load* testing (expected traffic), *stress* testing (beyond the limit), *endurance* testing (hours), and *front-end performance* (how fast the page renders).
+**Performance** means speed and stability. How long does a page take to become usable? How many users can the server handle? Does it get slower over time?
 
-**Where Playwright helps:** you can measure how long a user action takes in a real browser and fail a test above a generous budget, or capture traces to see slow steps. **Where it does not:** simulating thousands of users needs dedicated load tools (for example k6 or JMeter), and deep front-end analysis uses browser profiling tools.
+You will hear these types:
 
-> **Common mistake:** putting hard, tiny time limits (for example "must load in 200 ms") into functional tests on shared machines. They turn into flaky tests. Use generous budgets in functional tests and dedicated measurement for real performance work.
+- *Load* testing: the traffic you expect.
+- *Stress* testing: more traffic than the system can handle.
+- *Endurance* testing: running for many hours.
+- *Front-end performance*: how fast the page appears in the browser.
+
+**Where Playwright helps:** you can measure how long a user action takes in a real browser. You can fail a test when it takes longer than a generous limit. You can also record traces to see which steps are slow.
+
+**Where it does not help:** simulating thousands of users needs special load tools, for example k6 or JMeter. Deep analysis of the front end uses browser profiling tools.
+
+> **Common mistake:** putting hard, tiny time limits, such as "must load in 200 ms", into functional tests on shared machines. Those tests become flaky, which means they pass and fail at random. Use generous limits in functional tests. Use special measurement for real performance work.
 
 ## Concept 3: security
 
-**Security** testing asks whether data and functions are protected: authentication (who are you?), authorisation (what may you do?), input handling, safe storage and transport. A tester's first-line questions: can I reach another user's data by changing an id (broken access control)? Does the app accept `<script>` text and show it back (cross-site scripting)? Are secrets visible in the page, URL or logs? Does the session end when I log out?
+**Security** testing asks whether data and functions are protected. It looks at these areas:
 
-**Where Playwright helps:** it can check access rules through the UI and the API (an unauthenticated user is redirected; user A cannot open user B's order), and it keeps *test* secrets out of code via environment variables. **Where it does not:** it is not a vulnerability scanner or a penetration test. Security specialists and dedicated tools do that; testers raise the obvious cases early.
+- Authentication: who are you?
+- Authorisation: what are you allowed to do?
+- How the app handles input.
+- How data is stored and sent.
 
-In this course all data is synthetic and credentials are practice-only, which is also a security habit: **never put real personal data or real secrets into tests**.
+A tester can ask these first questions:
+
+- Can I reach another user's data by changing an id? This is called broken access control.
+- Does the app accept `<script>` text and show it back? This is called cross-site scripting.
+- Are secrets visible in the page, the URL or the logs?
+- Does the session end when I log out?
+
+**Where Playwright helps:** it can check access rules through the page and through the API. For example, a user who is not logged in is sent away, and user A cannot open user B's order. It also keeps *test* secrets out of the code by using environment variables.
+
+**Where it does not help:** Playwright is not a vulnerability scanner or a penetration test. Security specialists and special tools do that work. Testers raise the obvious cases early.
+
+In this course all data is made up, and all passwords are for practice only. That is a good security habit too: **never put real personal data or real secrets into tests**.
 
 {{check:s05-quality-awareness-quiz:q2}}
 
 ## Concept 4: compatibility
 
-**Compatibility** means it works across the browsers, operating systems, screen sizes and versions your users actually use. A mobile layout that hides the Pay button is a compatibility defect even though the feature "works" on a laptop.
+**Compatibility** means the product works on the browsers, operating systems, screen sizes and versions that your users really use.
 
-**Where Playwright helps a lot:** it runs the same test on Chromium, Firefox and WebKit (the engine behind Safari) and can emulate device sizes. **Where it does not:** it cannot replace real devices for hardware-specific problems, and the matrix of browser x OS x language is large, which is exactly why you learned **pairwise testing**: choose the combinations by usage data and risk, not by wishful thinking.
+A phone layout that hides the Pay button is a compatibility defect. It is a defect even though the feature "works" on a laptop.
+
+**Where Playwright helps a lot:** it runs the same test on Chromium, Firefox and WebKit (the engine behind Safari). It can also pretend to be a device with a different screen size.
+
+**Where it does not help:** it cannot replace real devices for problems that depend on hardware. The list of browser x operating system x language is also very large. This is why you learned **pairwise testing**. Choose the combinations using usage data and risk, not by guessing.
 
 ## Concept 5: reliability
 
-**Reliability** is consistent behaviour over time and under failure: the payment retries safely, a slow network does not lose the cart, a restart recovers. Related: **resilience** (surviving failures) and **flakiness** (tests that fail randomly, a reliability problem of the *tests*).
+**Reliability** means the product keeps behaving well over time, even when something fails. A payment retries safely. A slow network does not lose the cart. A restart recovers the system.
 
-**Where Playwright helps:** you can simulate failures (a request that fails, a slow response) and verify the page shows a sensible message; repeat runs and traces help to diagnose flaky behaviour. **Where it does not:** long-running stability and infrastructure failures need monitoring, chaos or soak testing outside the browser.
+Two related words:
+
+- **Resilience** is the ability to survive failures.
+- **Flakiness** is when tests fail at random. This is a reliability problem of the *tests*.
+
+**Where Playwright helps:** you can simulate failures, such as a request that fails or a slow answer. Then you check that the page shows a sensible message. Repeated runs and traces help you find the cause of flaky behaviour.
+
+**Where it does not help:** long-term stability and infrastructure failures need monitoring and other kinds of testing outside the browser.
 
 {{check:s05-quality-awareness-quiz:q3}}
 
@@ -70,8 +125,8 @@ In this course all data is synthetic and credentials are practice-only, which is
 
 {{check:s05-quality-awareness-quiz:q4}}
 
-> **Interview connection:** "What non-functional testing have you done, and can you do it with Playwright?" A balanced answer names the attributes, says what Playwright covers well (cross-browser runs, role-based locators as an accessibility signal, simple timing checks, failure simulation), and honestly says which parts need other tools (load testing, scanners, real devices), without pretending one tool does everything.
+> **Interview connection:** "What non-functional testing have you done, and can you do it with Playwright?" A balanced answer names the attributes. It says what Playwright covers well: runs in several browsers, role-based locators as a sign of accessibility, simple timing checks, and failure simulation. It also says honestly which parts need other tools: load testing, scanners and real devices. Do not pretend that one tool does everything.
 
 ## What you just unlocked
 
-You can name the quality attributes behind most real-world failures and choose the right tool for each instead of forcing everything into functional UI tests. Next: your Stage 5 project, the Shop Inspector robot.
+You can name the quality attributes behind many real failures. You can choose the right tool for each one, instead of forcing everything into functional page tests. Next is your Stage 5 project, the Shop Inspector robot.

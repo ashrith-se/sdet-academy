@@ -6,14 +6,14 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export `summarizeLog(text)`. `text` is a multi-line log. A valid line looks like `2024-05-17 10:32:01 ERROR Login failed` (date, time, an upper-case level, then a message that may contain spaces).\n\nReturn `{ byLevel, firstError, spanMinutes, invalid }`:\n\n- `byLevel`: counts of valid lines per level, e.g. `{ INFO: 2, ERROR: 1 }`\n- `firstError`: `{ date, time, message }` of the **earliest** line (by timestamp) whose level is `ERROR`, or `null`\n- `spanMinutes`: whole minutes (rounded down) between the earliest and the latest valid timestamp (UTC), `0` for fewer than two valid lines. The lines may be out of order.\n- `invalid`: how many non-empty lines are not valid. A line is not valid if it does not match the shape **or** its date/time does not exist (for example `2024-13-40 10:00:00 INFO x` or `2024-02-30 ...` or `25:61:61`).\n\nBlank lines are ignored. Windows line endings (`\\r\\n`) must work. Non-string input behaves like empty text.",
+  "instructions": "Export `summarizeLog(text)`. `text` is a log with many lines. A valid line looks like `2024-05-17 10:32:01 ERROR Login failed`. It has a date, a time, a level in capital letters, and then a message. The message may contain spaces.\n\nReturn `{ byLevel, firstError, spanMinutes, invalid }`:\n\n- `byLevel`: the count of valid lines for each level, for example `{ INFO: 2, ERROR: 1 }`.\n- `firstError`: `{ date, time, message }` of the **earliest** line whose level is `ERROR`. Use the timestamp to decide. Use `null` if there is none.\n- `spanMinutes`: the whole minutes between the earliest and the latest valid timestamp (UTC). Round down. Use `0` for fewer than two valid lines. The lines may be out of order.\n- `invalid`: how many non-empty lines are not valid. A line is not valid if it does not match the shape. It is also not valid if its date or time does not exist, for example `2024-13-40 10:00:00 INFO x`, `2024-02-30 ...` or `25:61:61`.\n\nBlank lines are ignored. Windows line endings (`\\r\\n`) must work. Non-string input behaves like empty text.",
   "skills": [
     "javascript"
   ],
   "hints": [
     "Split with `text.split(/\\r?\\n/)`, skip lines that are empty after trim.",
     "One regex with groups for date, time, level and message.",
-    "Validate the date by building `new Date(`${date}T${time}Z`)` and checking that `toISOString()` starts with the same date and time text (it rolls over invalid ones; the Invalid Date case gives NaN).",
+    "Check the date by building `new Date(`${date}T${time}Z`)`. Then check that `toISOString()` starts with the same date and time text. JavaScript rolls an invalid date over to the next valid one. A date that cannot be read at all gives NaN.",
     "Collect valid entries `{ ms, ... }`, then use min/max of `ms` for the span and the smallest `ms` among errors for `firstError`."
   ],
   "learnerFile": {

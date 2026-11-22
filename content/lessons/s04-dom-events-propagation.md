@@ -1,4 +1,4 @@
-> **Mission:** By the end you can explain what the DOM is, predict how a page changes after clicks, and say in what order event handlers run when a click travels through nested elements.
+> **Mission:** By the end you can explain what the DOM is, predict how a click changes a page, and say in what order click handlers run.
 
 **Hook:** A test clicks "Add to cart". The cart badge should say 1, but the test reads the page and finds nothing. A teammate opens View Source and says "the badge isn't even in the HTML!" Both are right. The badge exists only in the *live* page, which JavaScript keeps rewriting. Understanding the difference between the HTML the server sent and the living tree in the browser is the key to most "flaky" stories.
 
@@ -80,8 +80,8 @@ Browsers do this for you every day. Today you build the machine.
 
 Then finish the quiz below.
 
-> **Interview connection:** "What is event bubbling?" A good answer: after the target handles an event, it travels up through its ancestors so their listeners can react too; it allows event delegation (one listener on a list handling clicks for every item); `stopPropagation` ends it; `preventDefault` is a different thing.
+> **Interview connection:** "What is event bubbling?" A good answer: after the target handles an event, the event travels up through its ancestors, so their listeners can react too. This allows event delegation: one listener on a list handles clicks for every item. `stopPropagation` ends the travel. `preventDefault` is a different thing.
 
 ## What you just unlocked
 
-You can explain the difference between the page source and the live DOM, predict the order in which handlers run, and recognise the classic "icon inside a clickable row" bug. Next: **shadow DOM**, a private tree inside an element, and how tests reach inside it.
+You can explain the difference between the page source and the live DOM. You can predict the order of handlers. You can find the classic "icon inside a clickable row" bug. Next: **shadow DOM**, a private tree inside an element, and how tests reach inside it.

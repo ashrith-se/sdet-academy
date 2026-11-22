@@ -27,14 +27,14 @@
       "prompt": "What is the difference between `git fetch` and `git pull`?",
       "options": [
         "They are identical",
-        "fetch downloads new commits without touching your files; pull fetches and then merges them into your branch",
+        "`git fetch` downloads new commits and does not change your files. `git pull` does a fetch and then merges the new commits into your branch",
         "pull only downloads tags",
         "fetch uploads your changes"
       ],
       "answer": [
         1
       ],
-      "explanation": "fetch is the safe look: it updates your picture of the remote (origin/main). pull = fetch + merge, which changes your working branch.",
+      "explanation": "`git fetch` is the safe look. It updates your picture of the remote (origin/main). `git pull` is fetch plus merge, and it changes your working branch.",
       "optionNotes": {
         "0": "fetch is the careful half of pull."
       }

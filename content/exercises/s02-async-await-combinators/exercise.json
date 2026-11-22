@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export three functions that take an array of promises:\n\n- `report(promises)` waits for all of them and returns `{ values: [...], errors: [...] }`: the values of the fulfilled ones and the **messages** of the rejected ones (each array in input order). Use `Promise.allSettled`.\n- `fastest(promises)` returns the value of whichever promise **fulfils first**, ignoring failures (use `Promise.any`).\n- `firstSettled(promises)` settles exactly like the first promise that settles, success or failure (use `Promise.race`).",
+  "instructions": "Export three functions that take an array of promises:\n\n- `report(promises)` waits for all of them. It returns `{ values: [...], errors: [...] }`. `values` holds the results of the promises that succeeded. `errors` holds the **messages** of the promises that failed. Keep both arrays in input order. Use `Promise.allSettled`.\n- `fastest(promises)` returns the value of the first promise that **succeeds**. It ignores failures. Use `Promise.any`.\n- `firstSettled(promises)` does the same as the first promise that finishes, success or failure. Use `Promise.race`.",
   "skills": [
     "javascript"
   ],

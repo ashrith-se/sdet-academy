@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "The compiler does not know what a `Product` is yet: the `interface` is empty, so it complains that `id`, `name` and `price` \"do not exist\". Describe the shape:\n\n- `id`: a number\n- `name`: text\n- `price`: a number\n\nDo not change `mug` or `label`. **Done looks like:** tests pass and zero type errors.",
+  "instructions": "The compiler does not know what a `Product` is yet. The `interface` is empty, so the compiler says that `id`, `name` and `price` \"do not exist\". Describe the shape:\n\n- `id`: a number.\n- `name`: text.\n- `price`: a number.\n\nDo not change `mug` or `label`. **Done looks like:** tests pass and zero type errors.",
   "skills": [
     "typescript"
   ],

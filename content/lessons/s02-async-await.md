@@ -1,4 +1,4 @@
-> **Mission:** By the end you can write `async` functions with `await`, decide when work should run one-after-another or all-at-once, use `Promise.all`, `allSettled`, `race` and `any`, and handle errors with ordinary `try/catch`.
+> **Mission:** By the end you can write `async` functions with `await`, run tasks one after another or all at once, and handle errors with `try/catch`.
 
 Every Playwright test you will ever write is an `async` function full of `await`. Learn the rules now, in plain JavaScript where nothing else can confuse you, and the browser world will feel familiar.
 
@@ -18,7 +18,7 @@ Two rules cover almost everything:
 1. An `async` function **always returns a promise**. Whatever you `return` becomes the fulfilled value; whatever you `throw` becomes the rejection.
 2. `await somePromise` **pauses this function** until the promise settles, then gives you the plain value (or throws the rejection). `await` only works inside `async` functions (and at the top level of ES modules).
 
-> **Analogy:** `await` is "hold my place in the queue": you step out of the line, the world keeps moving (other code runs), and when your ticket number is called you resume exactly where you stopped.
+> **Analogy:** `await` is "hold my place in the queue". You step out of the line. Other code keeps running. When your ticket number is called, you continue exactly where you stopped.
 
 ```diagram
  async function f() {            f() called:
@@ -78,7 +78,12 @@ The family of **combinators**:
  Promise.any(ps)         first FULFILMENT wins; rejects only if ALL reject
 ```
 
-Choose by the question: "I need everything" (`all`), "I want a report of every outcome" (`allSettled`), "whichever settles first, e.g. a timeout" (`race`), "the first success, e.g. mirrors" (`any`).
+Choose by the question you are asking:
+
+- "I need everything": use `all`.
+- "I want a report of every result": use `allSettled`.
+- "I want whichever finishes first, such as a timeout": use `race`.
+- "I want the first one that succeeds, such as a backup server": use `any`.
 
 > **Common mistake:** `await`ing inside a loop (`for (...) { await work(i); }`) is sequential by design. If the items are independent, start them all first (`items.map(work)`) and `await Promise.all(...)`. But when order or rate matters, sequential is the right choice.
 
@@ -117,8 +122,18 @@ A dashboard needs data from several independent sources. One broken source must 
 
 ## Check yourself
 
-> **Interview connection:** "What does an `async` function return?" (Always a promise.) "How do you run several independent async calls at once?" (Start them all, then `await Promise.all`.) "Difference between `Promise.all` and `Promise.allSettled`?" (`all` rejects on the first failure; `allSettled` always waits and reports every outcome.)
+> **Interview connection:** "What does an `async` function return?"
+
+- Answer: Always a promise.
+
+"How do you run several independent async calls at once?"
+
+- Answer: Start them all, then `await Promise.all`.
+
+"What is the difference between `Promise.all` and `Promise.allSettled`?"
+
+- Answer: `all` rejects on the first failure. `allSettled` always waits and reports every result.
 
 ## What you just unlocked
 
-You can write, combine and protect async code. Next: the classic ways it goes wrong (missing `await`, promises mistaken for values, races, unhandled rejections), with a toolkit to spot them.
+You can write, combine and protect async code. Next: the common ways it goes wrong, such as a missing `await`, and how to find them.

@@ -64,7 +64,7 @@
       "answer": [
         2
       ],
-      "explanation": "Assigning the leftover value to `never` is an exhaustiveness check: the error lists what is left unhandled, so adding a case is a guided refactor instead of a hunt for bugs."
+      "explanation": "Assigning the leftover value to `never` checks that every case is handled. The error lists what is left over. So when you add a new case, the compiler shows you each place to update."
     },
     {
       "id": "q5",

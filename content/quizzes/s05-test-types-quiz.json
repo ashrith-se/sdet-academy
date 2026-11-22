@@ -43,7 +43,7 @@
       "explanation": "Cheap and informative first (smoke, sanity), expensive and broad later (regression). Each stage can stop the process early.",
       "optionNotes": {
         "0": "Thorough but slow. Sanity gives an answer in minutes.",
-        "2": "Famous last words: small changes break old behaviour all the time.",
+        "2": "Small changes often break old behaviour.",
         "3": "Valuable, but you also want fast repeatable checks."
       }
     },

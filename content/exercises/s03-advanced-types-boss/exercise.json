@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "A page emits events and a test records them. In `handlers.ts` **export**:\n\n- `type Handlers<E>`: for each key `K` of the event map `E` there is a property named `on` + capitalised `K` (`login` gives `onLogin`) holding a function `(payload: E[K]) => void`. Use a **mapped type with key remapping** (`as`) and the built-in `Capitalize<...>` template helper.\n- `createRecorder()` returns `{ handlers: Handlers<Events>; lines: string[] }`. The handlers push log lines into `lines`: `onLogin({ user: \"ada\" })` pushes `\"login:ada\"`, `onLogout({ user: \"ada\" })` pushes `\"logout:ada\"`, `onError({ message: \"boom\" })` pushes `\"error:boom\"`.\n\n`Events` is given. Keep the type tests (they fail without a correct `Handlers`). **Done:** tests pass, zero type errors.",
+  "instructions": "A page emits events and a test records them. In `handlers.ts` **export**:\n\n- `type Handlers<E>`. For each key `K` of the event map `E`, add a property named `on` plus the capitalised `K`. For example, `login` becomes `onLogin`. Each property holds a function `(payload: E[K]) => void`. Use a **mapped type with key remapping** (`as` renames each key) and the built-in `Capitalize<...>` helper.\n- `createRecorder()` returns `{ handlers: Handlers<Events>; lines: string[] }`. The handlers push log lines into `lines`:\n  - `onLogin({ user: \"ada\" })` pushes `\"login:ada\"`.\n  - `onLogout({ user: \"ada\" })` pushes `\"logout:ada\"`.\n  - `onError({ message: \"boom\" })` pushes `\"error:boom\"`.\n\n`Events` is given. Keep the type tests (they fail without a correct `Handlers`). **Done:** tests pass, zero type errors.",
   "skills": [
     "typescript"
   ],

@@ -1,4 +1,4 @@
-> **Mission:** By the end you can spot a missing `await` in seconds, never confuse a Promise with the value inside it, avoid the `async` callback traps in `forEach`/`filter`, and make sure no rejection is left unhandled.
+> **Mission:** By the end you can find a missing `await`, explain why a Promise is not its value, and fix `async` callbacks in `forEach` and `filter`.
 
 Here is the plot of a thousand flaky test suites. A test clicks a button and checks the result; it passes on the developer's fast laptop and fails on the CI server. The cause is rarely "the app is slow". It is usually *a promise nobody waited for*. This lesson is your field guide. Each pitfall comes with its symptom, so you can recognise it from the failure message alone.
 
@@ -18,7 +18,7 @@ async function checkTotal() {
 
 > **Analogy:** You order a pizza, then immediately open the box on the counter. You are holding the *receipt*, not the pizza. The receipt is "truthy" (it exists!) but not edible.
 
-Symptoms that scream "missing await":
+These symptoms point to a missing `await`:
 
 ```diagram
  symptom                                   what happened
@@ -34,7 +34,7 @@ Symptoms that scream "missing await":
 
 The cure is mechanical: if a function returns a promise (it is `async`, or its docs say so), put `await` in front of it. Linters can enforce this: the ESLint rule `@typescript-eslint/no-floating-promises` flags promises that are neither awaited nor handled. You will see it in the Playwright stage.
 
-Practice the rule on a function whose only job is to filter by an async question:
+Practice the rule on a function that filters a list.
 
 {{exercise:s02-async-pitfalls-await-filter-async}}
 
@@ -42,7 +42,7 @@ Practice the rule on a function whose only job is to filter by an async question
 
 ## Concept 2: a Promise is not its value (and async callbacks do not wait)
 
-Array methods like `forEach`, `map` and `filter` know nothing about promises. When you hand them an `async` callback, they call it, receive a promise, and **move on without waiting**:
+Array methods like `forEach`, `map` and `filter` know nothing about promises. Give them an `async` callback and they call it. They get a promise back. Then they **move on without waiting**:
 
 ```js
 let total = 0;
@@ -63,11 +63,11 @@ const good = ids.filter(async (id) => isOk(id)); // keeps EVERYTHING: promises a
   parallel, all results: const rs = await Promise.all(xs.map(work));
 ```
 
-> **Analogy:** `forEach` is a manager who hands out three tasks and walks out of the door without waiting for anybody to report back. `Promise.all(xs.map(...))` is the manager who stays until all three have reported.
+> **Analogy:** `forEach` is a manager who hands out three tasks and walks out of the door. The manager does not wait for anybody to report back. `Promise.all(xs.map(...))` is the manager who stays until all three people have reported.
 
 Rule: **in a loop that must wait, use `for...of` with `await`; to run in parallel use `Promise.all` over `map`. Never `forEach(async ...)`.**
 
-> **Common mistake:** Also remember `return` and `await` inside a `.then`: a callback that starts a promise but does not return it is a "floating" promise too (the chain does not wait for it).
+> **Common mistake:** Also use `return` and `await` inside a `.then`. A callback that starts a promise but does not return it is a "floating" promise too. The chain does not wait for it.
 
 Time for the first mystery pack: five tiny broken functions, each with a different async bug. Read the symptom list, find the culprit, fix them all.
 
@@ -75,7 +75,7 @@ Time for the first mystery pack: five tiny broken functions, each with a differe
 
 ## Concept 3: unhandled rejections
 
-If a promise rejects and nobody attached a `catch` (or awaited it inside a `try`), the rejection is **unhandled**. Modern Node treats it as a serious problem: by default the process **crashes** with the error, and a test runner reports a failing run, often far from the test that caused it, because the rejection surfaces later.
+If a promise rejects and nobody attached a `catch` (or awaited it inside a `try`), the rejection is **unhandled**. Modern Node treats this as a serious problem. By default the process **crashes** with the error. A test runner reports a failing run. The report is often far from the test that caused it, because the rejection shows up later.
 
 ```js
 async function save() { throw new Error("disk full"); }
@@ -108,7 +108,13 @@ Test frameworks poll: "keep checking until the condition is true or time runs ou
 
 ## Check yourself
 
-> **Interview connection:** "What happens if you forget `await` on an async call in a test?" (The test continues before the action finishes, so assertions run too early and results become timing-dependent; plus an unhandled rejection if it fails.) "Why does `array.forEach(async ...)` not wait?" (`forEach` ignores returned promises; use `for...of` with await, or `Promise.all(map(...))`.)
+> **Interview connection:** "What happens if you forget `await` on an async call in a test?"
+
+- Answer: The test continues before the action finishes. The checks run too early, so the result depends on timing. If the call fails, you also get an unhandled rejection.
+
+"Why does `array.forEach(async ...)` not wait?"
+
+- Answer: `forEach` ignores the promises it gets back. Use `for...of` with `await`, or `Promise.all(map(...))`.
 
 ## What you just unlocked
 

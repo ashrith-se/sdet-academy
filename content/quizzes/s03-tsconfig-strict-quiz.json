@@ -82,7 +82,7 @@
       "answer": [
         0
       ],
-      "explanation": "Running code and type-checking are separate jobs. That is exactly why this academy runs both: a run can behave correctly yet be \"not validated\" because of a type error."
+      "explanation": "Running code and checking types are separate jobs. That is why this academy runs both. A run can work correctly and still be \"not validated\" because of a type error."
     }
   ]
 }

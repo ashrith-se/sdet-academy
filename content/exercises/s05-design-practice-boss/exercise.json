@@ -6,16 +6,16 @@
   "languages": [
     "js"
   ],
-  "instructions": "A new feature arrives with this one-paragraph requirement:\n\n> Customers can enter a coupon code at checkout. `SAVE10` gives 10% off orders of $20 or more. A coupon expires at the end of 2026-12-31. Only one coupon can be applied per order. Codes are not case-sensitive.\n\nExport `plan`, an object with two parts:\n\n1. `questions`: at least 3 clarifying questions for the product owner (each a sentence of 15+ characters ending with `?`): the requirement has gaps;\n2. `scenarios`: 6 to 12 entries `{ name, type, level, automate }` where `type` is `positive`, `negative` or `boundary`; `level` is `unit`, `api`, `e2e` or `manual`; and `automate` is true or false.\n\nDesign rules the hidden checker enforces (they are the lesson in action):\n- all three types appear at least once, and every name is unique and descriptive (10+ characters);\n- **boundary** scenarios are never at `e2e` level (edges belong low in the pyramid);\n- **at most one** `e2e` scenario, and it must be `positive` (the main journey);\n- at least one `manual` scenario (exploratory), and a `manual` scenario has `automate: false` while every other level has `automate: true`;\n- at least two scenarios at `unit` level.\n\n**Done looks like:** every rule above holds. (The checker verifies structure and design rules; whether your questions are clever is for you and your mentor to judge, and the lesson quiz asks which gaps matter.)",
+  "instructions": "A new feature arrives with this one-paragraph requirement:\n\n> Customers can enter a coupon code at checkout. `SAVE10` gives 10% off orders of $20 or more. A coupon expires at the end of 2026-12-31. Only one coupon can be applied per order. Codes are not case-sensitive.\n\nExport `plan`, an object with two parts.\n\n1. `questions`: at least 3 questions for the product owner. The requirement has gaps. Each question is a sentence of 15 or more characters that ends with `?`.\n2. `scenarios`: 6 to 12 entries `{ name, type, level, automate }`.\n   - `type` is `positive`, `negative` or `boundary`.\n   - `level` is `unit`, `api`, `e2e` or `manual`.\n   - `automate` is true or false.\n\nThe hidden checker enforces these design rules. They are the lesson in action.\n- All three types appear at least once. Every name is different and describes the scenario (10 or more characters).\n- **Boundary** scenarios are never at `e2e` level. Edges belong low in the pyramid.\n- There is **at most one** `e2e` scenario, and it must be `positive` (the main journey).\n- There is at least one `manual` scenario (exploratory). A `manual` scenario has `automate: false`. Every other level has `automate: true`.\n- At least two scenarios are at `unit` level.\n\n**Done looks like:** every rule above holds. The checker looks at the structure and the design rules only. You and your mentor can judge whether your questions are clever. The lesson quiz asks which gaps matter.",
   "skills": [
     "testing-test-design",
     "risk-test-strategy"
   ],
   "hints": [
-    "Gaps worth asking: is exactly $20 included? Is 2026-12-31 itself still valid? What happens if the customer already has another discount? What is the message for an invalid code?",
-    "Boundaries: order totals 19.99 and 20.00; the expiry date (2026-12-31 and 2027-01-01); these are best as unit or api scenarios.",
-    "Put the main journey in the single e2e scenario: sign in, apply SAVE10 on a big order, see the discounted total.",
-    "Add one manual exploratory scenario, for example trying odd coupon inputs (spaces, emoji, very long text) and watching how the page behaves."
+    "Gaps worth asking about: is exactly $20 included? Is 2026-12-31 itself still valid? What happens if the customer already has another discount? What message shows for an invalid code?",
+    "Boundaries: order totals 19.99 and 20.00, and the expiry date (2026-12-31 and 2027-01-01). They fit best as unit or api scenarios.",
+    "Put the main journey in the single e2e scenario: sign in, apply SAVE10 on a big order, and see the lower total.",
+    "Add one manual exploratory scenario. For example, try odd coupon inputs (spaces, emoji, very long text) and watch how the page behaves."
   ],
   "learnerFile": {
     "js": "couponPlan.js"

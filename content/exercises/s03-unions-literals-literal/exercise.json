@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "A **literal type** is one exact value: `\"pass\"` is a type containing only the text `\"pass\"`. A union of literals is a tidy \"pick one of these\" list.\n\n1. `results` contains a typo that the compiler spotted (`Type '\"fial\"' is not assignable to type 'Outcome'`). Fix it.\n2. Write `countFails(results)`: how many entries are `\"fail\"`.\n3. Node's built-in TypeScript runner cannot execute `enum`, so use the modern alternative: an `as const` object. Add `as const` to `Role` so its values keep their exact text, then the line `export const first: \"admin\" | \"tester\" | \"guest\" = Role.Admin;` compiles. Write `canDelete(role: Role)` which is `true` only for `Role.Admin`.\n\n**Done looks like:** tests pass, zero type errors.",
+  "instructions": "A **literal type** is one exact value: `\"pass\"` is a type containing only the text `\"pass\"`. A union of literals is a list that says \"choose one of these\".\n\n1. `results` contains a typo. The compiler found it: `Type '\"fial\"' is not assignable to type 'Outcome'`. Fix it.\n2. Write `countFails(results)`: how many entries are `\"fail\"`.\n3. Node's built-in TypeScript runner cannot run `enum`. Use the modern alternative: an `as const` object.\n   - Add `as const` to `Role`. Its values then keep their exact text.\n   - Now this line compiles: `export const first: \"admin\" | \"tester\" | \"guest\" = Role.Admin;`.\n   - Write `canDelete(role: Role)`. It is `true` only for `Role.Admin`.\n\n**Done looks like:** tests pass, zero type errors.",
   "skills": [
     "typescript"
   ],

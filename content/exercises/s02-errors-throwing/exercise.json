@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export `requirePositive(n)`:\n\n- if `n` is not a number (or is `NaN`), throw a `TypeError` whose message contains the received value, such as `Expected a number, got \"abc\"` (use `JSON.stringify` on the value for the quotes)\n- if `n` is a number but `<= 0`, throw a `RangeError` with a message containing the number\n- otherwise return `n`",
+  "instructions": "Export `requirePositive(n)`:\n\n- If `n` is not a number, or is `NaN`, throw a `TypeError`. The message must contain the value it got, such as `Expected a number, got \"abc\"`. Use `JSON.stringify` on the value to add the quotes.\n- If `n` is a number but `<= 0`, throw a `RangeError`. The message must contain the number.\n- Otherwise return `n`.",
   "skills": [
     "javascript",
     "debugging-trace"

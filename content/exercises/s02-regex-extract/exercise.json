@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export two functions:\n\n- `extractIds(text)` returns an array of the **numbers** that follow a `#` in the text, in order: `\"Orders #12, #345 and #6\"` gives `[12, 345, 6]`; no matches gives `[]`.\n- `parseLogLine(line)` parses `\"2024-05-17 10:32:01 ERROR Login failed\"` into `{ date, time, level, message }` (all strings), or returns `null` when the line does not have that shape. The level is one or more capital letters; the message is the rest of the line.",
+  "instructions": "Export two functions:\n\n- `extractIds(text)` returns an array of the **numbers** that follow a `#` in the text, in order. `\"Orders #12, #345 and #6\"` gives `[12, 345, 6]`. No matches gives `[]`.\n- `parseLogLine(line)` turns `\"2024-05-17 10:32:01 ERROR Login failed\"` into `{ date, time, level, message }`. All four are strings. If the line does not have that shape, return `null`. The level is one or more capital letters. The message is the rest of the line.",
   "skills": [
     "javascript"
   ],

@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export an object `answers` with your prediction of what each expression produces. Write the actual value (a string like `\"53\"` or a number like `2`), not the expression.\n\n- `a`: `\"5\" + 3`\n- `b`: `\"5\" - 3`\n- `c`: `true + 1`\n- `d`: `Number(\"12px\")` (hint: it is a special number-typed value)\n- `e`: `\"10\" < \"9\"`\n\nDone looks like: all five match what JavaScript really computes. (Use `NaN` for `d`.)",
+  "instructions": "Export an object `answers` with your prediction of what each expression produces. Write the actual value (a string like `\"53\"` or a number like `2`), not the expression.\n\n- `a`: `\"5\" + 3`.\n- `b`: `\"5\" - 3`.\n- `c`: `true + 1`.\n- `d`: `Number(\"12px\")` (hint: it is a special number-typed value).\n- `e`: `\"10\" < \"9\"`.\n\nDone looks like: all five match what JavaScript really computes. (Use `NaN` for `d`.)",
   "skills": [
     "javascript"
   ],

@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Ana committed `.env` (containing a staging API token) and pushed it. Her proposed recovery plan is in `leak.js`: stop tracking the file, commit, push. Reviewers say that is **not enough**. Fix the plan.\n\nSteps are chosen from this menu (use the ids):\n\n| id | meaning |\n|---|---|\n| `rotate-secret` | revoke the leaked token and create a new one |\n| `untrack-file` | `git rm --cached .env` (stop tracking, keep the local file) |\n| `ignore-file` | add `.env` to `.gitignore` |\n| `commit-fix` | commit the removal and the ignore rule |\n| `push-fix` | push the fix |\n| `tell-team` | tell the team / security contact what happened |\n| `force-push-rewrite` | rewrite the history and force-push (needs team agreement) |\n| `delete-repo` | delete the whole repository |\n\nRules for a good plan: rotate the secret **first** (anything pushed is already exposed, and history still contains it); stop tracking AND ignore the file **before** the commit; commit before push; tell the team; never delete the repository; do not rewrite shared history on your own (rotation already makes the old token useless).\n\nDone looks like: your `steps` list follows all those rules.",
+  "instructions": "Ana committed `.env`, which contains a staging API token, and pushed it. Her recovery plan is in `leak.js`. It stops tracking the file, commits, and pushes. Reviewers say that is **not enough**. Fix the plan.\n\nChoose steps from this menu. Use the ids:\n\n| id | meaning |\n|---|---|\n| `rotate-secret` | revoke the leaked token and create a new one |\n| `untrack-file` | `git rm --cached .env` (stop tracking, keep the local file) |\n| `ignore-file` | add `.env` to `.gitignore` |\n| `commit-fix` | commit the removal and the ignore rule |\n| `push-fix` | push the fix |\n| `tell-team` | tell the team or the security contact what happened |\n| `force-push-rewrite` | rewrite the history and force-push (the team must agree first) |\n| `delete-repo` | delete the whole repository |\n\nRules for a good plan:\n- Rotate the secret **first**. Anything pushed is already exposed, and the history still contains it.\n- Stop tracking AND ignore the file **before** the commit.\n- Commit before you push.\n- Tell the team.\n- Never delete the repository.\n- Do not rewrite shared history on your own. Rotation already makes the old token useless.\n\nDone looks like: your `steps` list follows all those rules.",
   "skills": [
     "git",
     "security-test-data"
@@ -14,8 +14,8 @@
   "hints": [
     "What is the most urgent step, the one that makes the leaked value harmless?",
     "Removing a file in a new commit does not erase it from old commits. Which step makes the old copy useless?",
-    "Ignoring without untracking does nothing for a file that is already tracked, and untracking without ignoring lets it be re-added by accident. You need both before the commit.",
-    "['rotate-secret', 'untrack-file', 'ignore-file', 'commit-fix', 'push-fix', 'tell-team']"
+    "Ignoring a file does nothing if Git already tracks it. Untracking without ignoring lets someone add the file again by accident. You need both before the commit.",
+    "Answer: ['rotate-secret', 'untrack-file', 'ignore-file', 'commit-fix', 'push-fix', 'tell-team']"
   ],
   "learnerFile": {
     "js": "leak.js"

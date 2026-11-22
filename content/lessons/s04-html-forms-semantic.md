@@ -1,6 +1,6 @@
 > **Mission:** By the end you can build and read forms, buttons, links, lists and tables, and you can say why choosing the *right* element makes pages easier to test.
 
-**Hook:** The test engineer says "I can't find the Email field." The developer says "But it's right there!" Both are correct: the field is visible, but nothing connects it to its label, and the "button" is really a painted box. Today you learn the elements that testers touch every day, and the tiny details that make them findable.
+**Hook:** The test engineer says "I can't find the Email field." The developer says "But it's right there!" Both are correct. The field is visible, but nothing connects it to its label. And the "button" is really a painted box. Today you learn the elements that testers touch every day, and the tiny details that make them findable.
 
 ## Concept 1: Forms, labels, buttons and links
 
@@ -72,7 +72,11 @@ with
 <main>...</main>
 ```
 
-Useful semantic elements: `header`, `nav` (navigation), `main` (the one main content area), `section`, `article`, `aside`, `footer`, headings `h1` to `h6` (an outline, not just size), `button`, `a`, `ul`/`ol`, `table`, `label`, `form`.
+Useful semantic elements:
+- `header`, `footer`, `section`, `article`, `aside`.
+- `nav` (navigation) and `main` (the one main content area).
+- Headings `h1` to `h6` (an outline, not just size).
+- `button`, `a`, `ul`/`ol`, `table`, `label`, `form`.
 
 > **Analogy:** Semantic HTML is a building with signs on the doors: "Reception", "Exit", "Stairs". A `div` is an unmarked door. People and robots can use both, but only one is easy.
 
@@ -100,8 +104,10 @@ Generate lists and tables as safe HTML.
 
 Then finish the quiz below.
 
-> **Interview connection:** "Why prefer `<button>` over a clickable `<div>`?" A good answer: it is focusable, keyboard-operable, has the button role for assistive tech, and is findable with `getByRole('button')`; the div needs extra work for all of that. Another favourite: "What is the difference between a link and a button?"
+> **Interview connection:** "Why prefer `<button>` over a clickable `<div>`?" A good answer: a button can get focus and works with the keyboard. It has the button role for screen readers. You can find it with `getByRole('button')`. A div needs extra work for all of that.
+
+Another common question: "What is the difference between a link and a button?"
 
 ## What you just unlocked
 
-You know the everyday elements, how labels connect to fields, how tables and lists are shaped and why semantic elements matter. Next: **CSS selectors**, the address labels that let you point at any element.
+You know the everyday elements. You know how labels connect to fields. You know how tables and lists are built. You know why semantic elements matter. Next: **CSS selectors**, the address labels that let you point at any element.

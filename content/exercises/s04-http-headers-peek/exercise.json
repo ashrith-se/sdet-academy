@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Now see a real response from the practice app. In `peek.js`, finish `peek()` so it calls `GET /api/products?pageSize=2` and returns:\n\n```js\n{ status, contentType, cacheControl, itemCount, total, firstName }\n```\n\n- `status`: the numeric status code\n- `contentType`: the value of the `content-type` response header\n- `cacheControl`: the `cache-control` response header\n- `itemCount`: how many products are in the JSON body's `items` array\n- `total`: the JSON body's `total` field\n- `firstName`: the `name` of the first item\n\nThe base URL is `process.env.PRACTICE_URL`. Tip: add a `console.log` and run it to see the real values first.\n\nDone looks like: the numbers and headers match the real server.",
+  "instructions": "Now see a real response from the practice app. In `peek.js`, finish `peek()` so it calls `GET /api/products?pageSize=2` and returns:\n\n```js\n{ status, contentType, cacheControl, itemCount, total, firstName }\n```\n\n- `status`: the numeric status code.\n- `contentType`: the value of the `content-type` response header.\n- `cacheControl`: the value of the `cache-control` response header.\n- `itemCount`: how many products are in the JSON body's `items` array.\n- `total`: the JSON body's `total` field.\n- `firstName`: the `name` of the first item.\n\nThe base URL is `process.env.PRACTICE_URL`. Tip: add a `console.log` and run the file to see the real values first.\n\nDone looks like: the numbers and headers match the real server.",
   "skills": [
     "web-http"
   ],

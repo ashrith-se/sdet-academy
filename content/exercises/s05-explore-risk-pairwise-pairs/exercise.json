@@ -6,16 +6,16 @@
   "languages": [
     "js"
   ],
-  "instructions": "A web app must work on 3 browsers x 3 operating systems x 3 languages: **27 full combinations**. Most defects are caused by one value or the **interaction of just two** values (for example Firefox with Linux). **Pairwise testing** builds a small set of tests where **every pair of values appears together at least once**.\n\nWrite `pairwiseTests()` returning an array of test objects like `{ browser: 'chrome', os: 'windows', language: 'en' }`.\n\n- browser: `chrome`, `firefox`, `webkit`\n- os: `windows`, `mac`, `linux`\n- language: `en`, `de`, `fr`\n\n**Done looks like:** at most 12 tests, and all 27 value pairs (9 per pair of parameters) are covered. The failure message names the first missing pair. (9 tests is possible!)",
+  "instructions": "A web app must work on 3 browsers x 3 operating systems x 3 languages. That is **27 full combinations**. Most defects come from one value, or from the **interaction of just two** values, for example Firefox with Linux.\n\n**Pairwise testing** builds a small set of tests where **every pair of values appears together at least once**.\n\nWrite `pairwiseTests()`. It returns an array of test objects like `{ browser: 'chrome', os: 'windows', language: 'en' }`.\n\n- Browser: `chrome`, `firefox`, `webkit`.\n- Os: `windows`, `mac`, `linux`.\n- Language: `en`, `de`, `fr`.\n\n**Done looks like:** at most 12 tests, and all 27 value pairs are covered (9 for each pair of parameters). The failure message names the first missing pair. 9 tests are possible!",
   "skills": [
     "testing-test-design",
     "risk-test-strategy"
   ],
   "hints": [
-    "Each test covers 3 pairs at once (browser+os, browser+language, os+language). 27 pairs to cover / 3 per test = at least 9 tests.",
-    "Think of a grid: rows are browsers, columns are operating systems. Fill each cell with a language so every language appears once in every row AND every column.",
-    "Chrome row: en, de, fr. Firefox row: de, fr, en. WebKit row: fr, en, de (each row shifts the languages by one).",
-    "Rows in order of os: windows, mac, linux. So chrome/windows/en, chrome/mac/de, chrome/linux/fr, firefox/windows/de, firefox/mac/fr, firefox/linux/en, webkit/windows/fr, webkit/mac/en, webkit/linux/de."
+    "Each test covers 3 pairs at once: browser+os, browser+language and os+language. There are 27 pairs, and 27 / 3 = 9. So you need at least 9 tests.",
+    "Think of a grid. The rows are browsers and the columns are operating systems. Put a language in each cell, so that every language appears once in every row AND once in every column.",
+    "Chrome row: en, de, fr. Firefox row: de, fr, en. WebKit row: fr, en, de. Each row moves the languages along by one.",
+    "The columns are windows, mac, linux. So: chrome/windows/en, chrome/mac/de, chrome/linux/fr, firefox/windows/de, firefox/mac/fr, firefox/linux/en, webkit/windows/fr, webkit/mac/en, webkit/linux/de."
   ],
   "learnerFile": {
     "js": "pairs.js"

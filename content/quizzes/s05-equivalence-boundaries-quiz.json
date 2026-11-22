@@ -41,7 +41,7 @@
       ],
       "explanation": "Min-1, min, max, max+1 puts one value on each side of both edges. Off-by-one bugs (> vs >=) only show up there.",
       "optionNotes": {
-        "0": "Middle values: they cannot tell >= from >.",
+        "0": "Middle values: they cannot show the difference between >= and >.",
         "1": "Good start but you miss the invalid side of each edge.",
         "3": "Extreme values may be useful for other reasons, but they are not at the edges of the rule."
       }

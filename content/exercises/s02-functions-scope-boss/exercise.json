@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export `finalPrice(price, discountPercent = 0, taxRate = 0.2)`.\n\nResult = `price` reduced by the discount percentage, then increased by the tax rate, rounded to 2 decimals.\n\n- `finalPrice(100)` is `120`, `finalPrice(100, 50)` is `60`, `finalPrice(100, 0, 0)` is `100`\n- If `price` is not a finite number, or is negative: return `null`\n- If the discount is not a number between 0 and 100 (inclusive): return `null`\n- An explicit `undefined` argument must use the default.",
+  "instructions": "Export `finalPrice(price, discountPercent = 0, taxRate = 0.2)`.\n\nResult = `price` reduced by the discount percentage, then increased by the tax rate, rounded to 2 decimals.\n\n- `finalPrice(100)` is `120`, `finalPrice(100, 50)` is `60`, `finalPrice(100, 0, 0)` is `100`.\n- If `price` is not a finite number, or is negative: return `null`.\n- If the discount is not a number between 0 and 100 (inclusive): return `null`.\n- An explicit `undefined` argument must use the default.",
   "skills": [
     "javascript"
   ],

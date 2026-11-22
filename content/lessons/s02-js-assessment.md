@@ -1,6 +1,6 @@
 > **Mission:** Prove, with real code that runs against hidden tests, that you can combine the JavaScript fundamentals: data handling, async control, text and dates, and classes with error handling.
 
-This is the graduation checkpoint for Stage 2. There is no hand-holding: four functions, each mixing several skills from the stage, validated by hidden tests that include edge cases (empty input, `null`, ties, failures). Then a short quiz asks you to **explain your approach** by choosing the best explanation, because an SDET must be able to say *why* the code is built that way, not only write it.
+This is the graduation checkpoint for Stage 2. There is no hand-holding: four functions, each mixing several skills from the stage, validated by hidden tests that include edge cases (empty input, `null`, ties, failures). Then a short quiz asks you to **explain your approach**. You choose the best explanation. An SDET must say *why* the code is built that way, not only write it.
 
 How to work:
 
@@ -37,7 +37,14 @@ Build the core of a tiny test framework: a registry with plugins and a custom er
 
 The quiz below mixes concept questions with "explain your approach" questions. Pick the explanation that a strong engineer would give in a code review or an interview. Finishing all four parts and the quiz is what records the **JavaScript fundamentals assessment** evidence.
 
-> **Interview connection:** Be ready to walk through any of these functions aloud: "what are the edge cases, what could fail, how would you test it, what would you change if the data were 100 times bigger?" A calm structured explanation (inputs, outputs, edge cases, trade-offs) matters as much as the code.
+> **Interview connection:** Be ready to explain any of these functions aloud. Expect questions like these:
+
+- What are the edge cases?
+- What could fail?
+- How would you test it?
+- What would you change if the data were 100 times bigger?
+
+A calm, clear explanation matters as much as the code. Cover the inputs, the outputs and the edge cases.
 
 ## What you just unlocked
 

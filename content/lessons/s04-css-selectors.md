@@ -1,4 +1,4 @@
-> **Mission:** By the end you can write CSS selectors (tag, class, id, attribute and combinators) that point at exactly the element you mean, and you can explain why one selector is sturdy and another is fragile.
+> **Mission:** By the end you can write CSS selectors that point at exactly one element, and explain why one selector is sturdy and another breaks easily.
 
 **Hook:** A tester writes `div:nth-child(3) > div > button` for the Buy button. It works on Monday. On Tuesday a designer adds a banner and the test points at nothing. The button never moved on screen, but its *address* did. Today you learn to write addresses that stay valid after the furniture moves.
 
@@ -88,7 +88,7 @@ Write selectors for a checkout page, then watch them face a redesign.
 
 Then finish the quiz below.
 
-> **Interview connection:** "How do you choose a selector so the test does not break when the UI changes?" A good answer: prefer stable, meaningful attributes (data-testid, name, role/label) over styling classes and positions; keep selectors short; scope to a stable container; check that it matches exactly one element.
+> **Interview connection:** "How do you choose a selector that survives UI changes?" A good answer: choose stable attributes (data-testid, name, role or label) over styling classes and positions. Keep selectors short. Start from a stable container. Check that the selector matches exactly one element.
 
 ## What you just unlocked
 

@@ -1,10 +1,10 @@
-> **Mission:** By the end you can read an element's role and accessible name the way a screen reader (and Playwright's `getByRole`) does, and fix a page whose controls have none.
+> **Mission:** By the end you can read an element's role and name, find it with `getByRole`, and fix a control that has no name.
 
 **Hook:** A blind user opens the shop with a screen reader and hears "button, button, button, link, link". Nothing says what any of them do, because the buttons are icons with no names. The same page makes `getByRole('button', { name: 'Search' })` fail for your test. One missing label hurts the user and the test at once. That is why testers care about accessibility.
 
 ## Concept 1: Roles say what something IS
 
-Assistive technology (a **screen reader** reads the page aloud) needs to know what each element *is*: a button, a link, a heading, a checkbox. That is its **role**. Most roles come for free from semantic HTML:
+A **screen reader** is a tool that reads the page aloud. It needs to know what each element *is*: a button, a link, a heading or a checkbox. That is the element's **role**. Most roles come for free from semantic HTML:
 
 | HTML | Implicit role |
 |---|---|
@@ -56,7 +56,7 @@ Two buttons both have role `button`. The **accessible name** tells them apart. W
   <img src="logo.png" alt="organization logo">   role=img name="organization logo"
 ```
 
-Why testers care: if you cannot name an element, you cannot write a good role-based locator for it, and neither can a user. An empty name is a **finding**.
+Why testers care: if an element has no name, you cannot write a good role-based locator for it. A user cannot find it either. An empty name is a **finding** (a problem to report).
 
 > **Common mistake:** Using a placeholder as the only label. It vanishes when you type and is only a weak fallback name.
 
@@ -66,14 +66,16 @@ Why testers care: if you cannot name an element, you cannot write a good role-ba
 
 ## Concept 3: Why this drives getByRole
 
-Playwright's `getByRole(role, { name })` asks the browser's accessibility tree: "give me the element that is a *button* named *Pay now*". It ignores classes, ids and nesting. That is why role-based locators:
-- survive redesigns (classes can change; roles and names stay)
-- read like what a user does ("click the Pay now button")
-- break loudly when the page is not accessible, which is a free accessibility check
+Playwright's `getByRole(role, { name })` asks the browser: "give me the element that is a *button* named *Pay now*". It ignores classes, ids and nesting. Role-based locators have three good points:
+- They survive redesigns. Classes can change, but roles and names stay.
+- They read like what a user does ("click the Pay now button").
+- They fail loudly when the page is not accessible. That is a free accessibility check.
 
-Use role locators first; fall back to label, text, test id, then CSS (your Stage 7 plan).
+Use role locators first. If they do not work, try label, text, test id, and then CSS (your Stage 7 plan).
 
-Honest note: this lesson teaches the idea with a simplified model of the algorithm. The browser's real computation has more rules; the exercises that load a page use the real browser.
+In plain English: find things the way a user would, by what they are and what they are called.
+
+Honest note: this lesson uses a simple version of the naming rules. The real browser has more rules. The exercises that load a page use the real browser.
 
 ## Debug mission
 
@@ -89,7 +91,7 @@ Honest note: this lesson teaches the idea with a simplified model of the algorit
 
 Then finish the quiz below.
 
-> **Interview connection:** "Why prefer getByRole over CSS selectors?" A good answer: roles and names reflect what users and assistive technology perceive, they are stable across refactors, and failing to find an element by role often reveals a real accessibility defect.
+> **Interview connection:** "Why prefer getByRole over CSS selectors?" A good answer: roles and names match what users and screen readers see. They stay stable when the code changes. If you cannot find an element by role, the page often has a real accessibility problem.
 
 ## What you just unlocked
 

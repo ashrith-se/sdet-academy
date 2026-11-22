@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "`isPhone(text)` should accept exactly phone numbers shaped like `555.123.4567` (three digits, a dot, three digits, a dot, four digits) and nothing else. Two bugs:\n\n- it accepts junk such as `\"555x123y4567\"` or `\"call 555.123.4567 now\"`\n- when called repeatedly with the same valid number, the answers alternate between `true` and `false`\n\nFind both and fix them.",
+  "instructions": "`isPhone(text)` should accept exactly phone numbers shaped like `555.123.4567`. That is three digits, a dot, three digits, a dot and four digits. It should accept nothing else. There are two bugs.\n\n- It accepts junk such as `\"555x123y4567\"` or `\"call 555.123.4567 now\"`.\n- When you call it again and again with the same valid number, the answers switch between `true` and `false`.\n\nFind both and fix them.",
   "skills": [
     "javascript"
   ],

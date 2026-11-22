@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "`scores.ts` has **three** compiler errors, each about a value that does not fit its label. One of them hides a real bug: a score stored as text would be compared and added in surprising ways.\n\nFix the code so that:\n- `scores` is `[90, 85, 70]` (numbers),\n- `addScore(list, s)` adds a **number** to the list and returns the new length,\n- `point` is the 2-number tuple `[3, 4]`.\n\n**Done looks like:** tests pass and zero type errors. Read the messages first!",
+  "instructions": "`scores.ts` has **three** compiler errors, each about a value that does not fit its label. One of them hides a real bug: a score stored as text would be compared and added in surprising ways.\n\nFix the code so that:\n- `scores` is `[90, 85, 70]` (numbers).\n- `addScore(list, s)` adds a **number** to the list and returns the new length.\n- `point` is the 2-number tuple `[3, 4]`.\n\n**Done looks like:** tests pass and zero type errors. Read the messages first!",
   "skills": [
     "typescript"
   ],

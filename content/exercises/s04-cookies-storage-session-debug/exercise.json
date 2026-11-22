@@ -6,13 +6,13 @@
   "languages": [
     "js"
   ],
-  "instructions": "A security review says: \"Your session cookie can be read by any script on the page, travels over plain http, is sent along with requests from other websites, and breaks when the token contains a space or a semicolon.\" The function that builds the `Set-Cookie` header is in `sessionCookie.js`.\n\n`makeSessionCookie(token)` must return a header value for a cookie named `session` with:\n- the value **URL-encoded** (`encodeURIComponent`)\n- `Path=/` (valid for the whole site)\n- `HttpOnly` (scripts cannot read it)\n- `Secure` (only sent over https)\n- `SameSite=Lax` (not sent on most cross-site requests)\n- `Max-Age=3600` (expires after one hour)\n\nAttributes are separated by `; `. The cookie name and value come first.\n\nDone looks like: the header starts with `session=<encoded token>` and contains all five attributes.",
+  "instructions": "A security review found four problems with the session cookie. Any script on the page can read it. It travels over plain http. The browser sends it with requests from other websites. It breaks when the token contains a space or a semicolon. The function that builds the `Set-Cookie` header is in `sessionCookie.js`.\n\n`makeSessionCookie(token)` must return a header value for a cookie named `session`. It needs these parts:\n- The value **URL-encoded** (`encodeURIComponent`).\n- `Path=/` (valid for the whole site).\n- `HttpOnly` (scripts cannot read it).\n- `Secure` (only sent over https).\n- `SameSite=Lax` (not sent on most cross-site requests).\n- `Max-Age=3600` (expires after one hour).\n\nAttributes are separated by `; `. The cookie name and value come first.\n\nDone looks like: the header starts with `session=<encoded token>` and contains all five attributes.",
   "skills": [
     "web-http",
     "security-test-data"
   ],
   "hints": [
-    "Read the review sentence by sentence. Each sentence maps to one attribute or to encoding.",
+    "Read the review one sentence at a time. Each sentence matches one attribute, or the encoding.",
     "Attributes are written after the `name=value` pair, joined by `; `, e.g. `session=abc; Path=/; HttpOnly`.",
     "The value `abc 123;x` must become `abc%20123%3Bx`. Which built-in function does that?",
     "`session=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=3600`"

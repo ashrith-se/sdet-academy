@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "`Page` is an **abstract** class: a partly finished blueprint that cannot be created directly (`Cannot create an instance of an abstract class`) and forces each subclass to fill in the missing parts (`path` and `title()`). `Page.pagesCreated` is **static**: it belongs to the class itself, not to each object.\n\n1. `CartPage extends Page` is empty. The compiler lists what it is missing. Give it `path` = `\"/cart.html\"` and `title()` = `\"Your cart\"`.\n2. `page` tries `new Page(...)`. Create a `CartPage` instead.\n\n**Done looks like:** tests pass, zero type errors.",
+  "instructions": "`Page` is an **abstract** class. It is a partly finished blueprint.\n\n- You cannot create it directly. The compiler says `Cannot create an instance of an abstract class`.\n- Each subclass must fill in the missing parts (`path` and `title()`).\n\n`Page.pagesCreated` is **static**. It belongs to the class itself, not to each object.\n\n1. `CartPage extends Page` is empty. The compiler lists what it is missing. Give it `path` = `\"/cart.html\"` and `title()` = `\"Your cart\"`.\n2. `page` tries `new Page(...)`. Create a `CartPage` instead.\n\n**Done looks like:** tests pass, zero type errors.",
   "skills": [
     "typescript"
   ],

@@ -1,4 +1,4 @@
-> **Mission:** By the end you can explain how a login turns into a token, call a protected API with that token, and say whether a failure should be a 401 or a 403.
+> **Mission:** By the end you can explain how a login gives you a token, call a protected API with it, and choose between 401 and 403.
 
 **Hook:** The new checkout test passes locally and fails in CI with 401 on the very first protected call. Another test of the same suite passes a *normal* user into an admin page and gets 403. Two different numbers, two different problems. This lesson makes the difference obvious for good.
 
@@ -38,7 +38,7 @@ GET  /api/me     Authorization: Bearer <that id>                           -> 20
 GET  /api/me     (no header)                                               -> 401 {"error":"Unauthorized"}
 ```
 
-Other designs exist (session cookies, OAuth, basic auth), but the principle is the same: prove identity once, show a credential afterwards.
+Other designs exist (session cookies, OAuth, basic auth). The idea is the same: prove who you are once, then show a credential after that.
 
 > **Common mistake:** Treating the token like harmless text. Anyone holding it IS you. Never print it in test logs, put it in a URL or commit it.
 
@@ -75,8 +75,8 @@ Good auth tests are **negative** as well as positive: wrong password, no token, 
 
 Then finish the quiz below.
 
-> **Interview connection:** "How would you test a login feature?" A good answer: valid credentials, wrong password, unknown user, empty fields, error message text, protected pages without a session, token expiry/logout, and the 401 versus 403 distinction; with synthetic accounts and no secrets in the repository.
+> **Interview connection:** "How would you test a login feature?" A good answer: test a valid login, a wrong password, an unknown user and empty fields. Check the error message text. Try protected pages without a session. Test token expiry and logout. Check the difference between 401 and 403. Use fake accounts and keep secrets out of the repository.
 
 ## What you just unlocked
 
-You can call protected APIs and tell 401 from 403, which closes the HTTP part of Stage 4. Next: **how the browser itself works**, navigation, tabs, frames and screen sizes.
+You can call protected APIs and explain the difference between 401 and 403. That finishes the HTTP part of Stage 4. Next: **how the browser itself works**, navigation, tabs, frames and screen sizes.

@@ -6,14 +6,14 @@
   "languages": [
     "js"
   ],
-  "instructions": "The sign-up form's requirement:\n\n> A username is 3 to 15 characters long, uses only letters, digits and underscore, and must start with a letter.\n\nWrite `cases()` returning an array of `{ value, valid }`: the input to try and whether the rule says it is **valid**. Combine equivalence classes and boundary values, and remember the input does not have to be a string.\n\n**Done looks like:** at most 16 cases; every `valid` flag agrees with the requirement; and your cases catch nine hidden buggy implementations (wrong length limits, wrong characters, wrong start rule, sloppy type handling). Strings of a given length: `'a'.repeat(15)`.",
+  "instructions": "The sign-up form's requirement:\n\n> A username is 3 to 15 characters long. It uses only letters, digits and underscore. It must start with a letter.\n\nWrite `cases()`. It returns an array of `{ value, valid }`. `value` is the input to try. `valid` says whether the rule accepts it. Combine equivalence classes and boundary values. Remember that the input does not have to be a string.\n\n**Done looks like:**\n- At most 16 cases.\n- Every `valid` flag agrees with the requirement.\n- Your cases catch nine hidden buggy versions. They have wrong length limits, wrong characters, a wrong start rule, or careless handling of types.\n\nTip: `'a'.repeat(15)` makes a string of 15 letters.",
   "skills": [
     "testing-test-design"
   ],
   "hints": [
-    "List the rule's separate ideas: length, allowed characters, first character, type of input. Each idea has valid and invalid classes, and the length idea has edges.",
-    "Length edges: 2, 3, 15, 16 characters. Characters: a digit, an underscore, a hyphen and a space. First character: a digit or an underscore at the start.",
-    "Do not forget inputs that are not strings: a number such as 12345, or an empty string.",
+    "List the separate ideas in the rule: length, allowed characters, first character and type of input. Each idea has valid and invalid classes. The length idea also has edges.",
+    "Length edges: 2, 3, 15 and 16 characters. Characters: a digit, an underscore, a hyphen and a space. First character: a digit or an underscore at the start.",
+    "Do not forget inputs that are not strings, such as the number 12345, or an empty string.",
     "Example set: 'ab' (invalid), 'abc' (valid), 'a'.repeat(15) (valid), 'a'.repeat(16) (invalid), '1abc' (invalid), 'ab-cd' (invalid), 'a_b' (valid), ' abc ' (invalid), 12345 (invalid), '' (invalid)."
   ],
   "learnerFile": {

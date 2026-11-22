@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "`loadConfig(text)` parses JSON settings. When the text is broken it currently just prints a line and returns `undefined`, so callers crash later with a confusing message. Make it fail **honestly**:\n\n- on invalid JSON throw an `Error` whose message starts with `Invalid config:` followed by the original message, and keep the original error as `cause`\n- valid JSON is returned as before",
+  "instructions": "`loadConfig(text)` parses JSON settings. When the text is broken it currently just prints a line and returns `undefined`, so callers crash later with a confusing message. Make it fail **honestly**:\n\n- On invalid JSON, throw an `Error`. Its message starts with `Invalid config:` and then the original message. Keep the original error as `cause`.\n- Valid JSON is returned as before.",
   "skills": [
     "javascript",
     "debugging-trace"

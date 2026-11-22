@@ -29,12 +29,12 @@
         "Yes, sessionStorage is shared between tabs",
         "No, sessionStorage is private to one tab, so a new tab starts empty",
         "Yes, sessionStorage is wiped on reload",
-        "No, but it means cookies are broken"
+        "No, but it means cookies are broken."
       ],
       "answer": [
         1
       ],
-      "explanation": "sessionStorage lives per tab (and survives reloads of that tab). localStorage is shared across tabs of the same site and survives restarts.",
+      "explanation": "sessionStorage belongs to one tab. It survives a reload of that tab. localStorage is shared by all tabs of the same site. It survives a browser restart.",
       "optionNotes": {
         "2": "sessionStorage survives reloads. It disappears when the tab closes."
       }

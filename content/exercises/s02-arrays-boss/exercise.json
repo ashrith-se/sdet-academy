@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export `summarizeRun(tests)`. Each test is `{ name, status, ms }` where status is `\"pass\"`, `\"fail\"` or `\"skip\"`.\n\nReturn an object:\n\n- `total`: how many tests\n- `passed`, `failed`, `skipped`: counts per status\n- `avgMs`: average duration, rounded to a whole number (0 for an empty run)\n- `slowest`: the `name` of the slowest test (the first one if tied), or `null` for an empty run\n- `failedNames`: names of failed tests sorted alphabetically\n\nThe input array must not be modified.",
+  "instructions": "Export `summarizeRun(tests)`. Each test is `{ name, status, ms }` where status is `\"pass\"`, `\"fail\"` or `\"skip\"`.\n\nReturn an object:\n\n- `total`: how many tests.\n- `passed`, `failed`, `skipped`: counts per status.\n- `avgMs`: average duration, rounded to a whole number (0 for an empty run).\n- `slowest`: the `name` of the slowest test (the first one if tied), or `null` for an empty run.\n- `failedNames`: names of failed tests sorted alphabetically.\n\nThe input array must not be modified.",
   "skills": [
     "javascript"
   ],

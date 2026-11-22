@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Time to write HTML the way a browser reads it. Finish the function `tag(name, text, attrs)` so it returns one HTML element as a string.\n\n- `tag('p', 'Hello')` returns `<p>Hello</p>`\n- `tag('a', 'Docs', { href: '/docs' })` returns `<a href=\"/docs\">Docs</a>`\n- Several attributes keep the order you give them: `<a href=\"/docs\" class=\"big\">Docs</a>`\n- Attribute values always go inside double quotes.\n- **Void elements** (`img`, `input`, `br`) never have text or a closing tag: `tag('img', '', { src: 'a.png', alt: 'Logo' })` returns `<img src=\"a.png\" alt=\"Logo\">`\n\nDone looks like: all checks pass and the run shows as validated.",
+  "instructions": "Time to write HTML the way a browser reads it. Finish the function `tag(name, text, attrs)` so it returns one HTML element as a string.\n\n- `tag('p', 'Hello')` returns `<p>Hello</p>`.\n- `tag('a', 'Docs', { href: '/docs' })` returns `<a href=\"/docs\">Docs</a>`.\n- Several attributes keep the order you give them. For example: `<a href=\"/docs\" class=\"big\">Docs</a>`\n- Attribute values always go inside double quotes.\n- **Void elements** are `img`, `input` and `br`. They never have text or a closing tag. `tag('img', '', { src: 'a.png', alt: 'Logo' })` returns `<img src=\"a.png\" alt=\"Logo\">`.\n\nDone looks like: all checks pass and the run shows as validated.",
   "skills": [
     "html-css-dom"
   ],

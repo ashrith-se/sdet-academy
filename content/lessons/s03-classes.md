@@ -1,4 +1,4 @@
-> **Mission:** By the end you can write a typed class with access modifiers, extend an abstract base class, use static members, choose composition over inheritance, and sketch a typed page object.
+> **Mission:** By the end you can write a typed class with access modifiers. You can extend an abstract base class. You can sketch a typed page object.
 
 **Hook:** Your UI test suite has the login steps copy-pasted into forty tests. When the Login button gets a new id, you edit forty files. A **page object** (one class that knows how to drive one page) turns forty edits into one. Classes are the tool, and TypeScript makes the rules (who may touch what) explicit.
 
@@ -32,7 +32,11 @@ Strict mode requires every field to be assigned by the end of the constructor (o
    t.failures = 0   ->  ERROR TS2341: Property 'failures' is private ...
 ```
 
-> **Analogy:** A class is a **shop**. `public` is the shop floor, `protected` is the staff-only corridor shared with sister branches (subclasses), `private` is the till behind the counter, and `readonly` is the price tag: everyone reads it, nobody scribbles on it.
+> **Analogy:** A class is a **shop**.
+> - `public` is the shop floor. Everyone can use it.
+> - `protected` is the staff-only corridor. The shop and its sister branches (subclasses) can use it.
+> - `private` is the till behind the counter. Only the shop can use it.
+> - `readonly` is the price tag. Everyone can read it. Nobody can write on it.
 
 **Two honest caveats.** (1) `private` and `protected` are *compile-time* checks. After type stripping a `private` field is an ordinary property. JavaScript's own `#name` fields are private at runtime too. (2) TypeScript offers a shortcut, `constructor(private email: string) {}`, that declares **and** assigns a field in one go. It is a "parameter property" and, like `enum`, needs generated code, so Node's type stripper cannot run it. Declare the field and assign it in the constructor, as in this lesson: that works everywhere.
 
@@ -71,7 +75,10 @@ The compiler is the building's security guard: it names the door you tried and t
 
 {{exercise:s03-classes-debug}}
 
-> **Root causes:** a `readonly` field cannot be reassigned after construction; `protected` members are hidden from outside code (expose behaviour through a public method, not the raw field); `static` members live on the class (`Run.total`), not on instances.
+> **Root causes:**
+> - A `readonly` field cannot be assigned again after the constructor ends.
+> - `protected` members are hidden from outside code. Add a public method instead of using the raw field.
+> - `static` members live on the class (`Run.total`), not on objects made from it.
 
 ## Boss challenge: a typed page-object skeleton
 
@@ -81,7 +88,10 @@ Combine everything: abstract base, subclass, static selectors, a private helper 
 
 ## Check yourself
 
-> **Interview connection:** "Inheritance or composition for page objects?" A good answer: a small shared base (driver, path) is fine, but pages should *compose* components (header, form, table) rather than inheriting them; it keeps classes small and lets tests substitute fakes. "What do `private` and `protected` guarantee?" Compile-time encapsulation only; use `#field` for runtime privacy.
+> **Interview connection:** "Inheritance or composition for page objects?"
+> A good answer: a small shared base class (driver, path) is fine. But pages should *compose* parts (header, form, table) instead of inheriting them. This keeps classes small. It also lets tests swap in fakes.
+>
+> "What do `private` and `protected` guarantee?" They are checked only when you compile. Use `#field` if you also need privacy when the code runs.
 
 ## What you just unlocked
 

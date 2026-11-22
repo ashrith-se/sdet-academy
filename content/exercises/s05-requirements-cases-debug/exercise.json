@@ -6,14 +6,14 @@
   "languages": [
     "js"
   ],
-  "instructions": "**The mystery.** The requirement:\n\n> `GET /api/products?q=<term>` returns the products whose name contains the term, ignoring capitals. It answers `200` with `total` = how many matched. A term that matches nothing still answers `200` with `total: 0`.\n\nA teammate wrote three test cases, and the suite fails on the healthy shop. Worse, one of them would still pass on the **broken** shop, where the search term is ignored. Each case is `{ title, type, request, expected }` and `expected` holds the status and any body fields (such as `total`) you want to check.\n\nFix `cases()`:\n1. make every expectation true for the healthy shop (read the requirement and check the data: only one product has `mug` in its name);\n2. strengthen weak expectations so the suite goes **red** when the search ignores the term;\n3. keep at least one negative-or-boundary style case (a term that matches nothing).\n\n**Done looks like:** every case passes on the real healthy shop, and the suite fails when the gremlin `shop-search-ignored` is on.",
+  "instructions": "**The mystery.** The requirement:\n\n> `GET /api/products?q=<term>` returns the products whose name contains the term, ignoring capital letters. It answers `200` and a `total`, which is how many products matched. A term that matches nothing still answers `200` with `total: 0`.\n\nA teammate wrote three test cases, and the suite fails on the healthy shop. Worse, one case would still pass on the **broken** shop, where the search term is ignored.\n\nEach case is `{ title, type, request, expected }`. `expected` holds the status and any body fields you want to check, such as `total`.\n\nFix `cases()`:\n1. Make every expectation true for the healthy shop. Read the requirement and check the data. Only one product has `mug` in its name.\n2. Make weak expectations stronger, so the suite goes **red** when the search ignores the term.\n3. Keep at least one case for a negative or boundary input, such as a term that matches nothing.\n\n**Done looks like:** every case passes on the real healthy shop. The suite fails when the gremlin `shop-search-ignored` is on.",
   "skills": [
     "testing-test-design"
   ],
   "hints": [
-    "Run each case in your head against the real shop: `?q=mug` gives how many products? Only one product has that word in its name.",
-    "A case that only expects `{ status: 200 }` passes even when the search is broken: the broken shop still answers 200. What other field proves the search really filtered?",
-    "`total` tells how many products matched. For `mug` expect `total: 1`; for a nonsense term expect `total: 0` and status 200 (not 404).",
+    "Run each case in your head against the real shop. How many products does `?q=mug` give? Only one product has that word in its name.",
+    "A case that only expects `{ status: 200 }` still passes when the search is broken, because the broken shop also answers 200. Which other field proves the search really filtered?",
+    "`total` says how many products matched. For `mug` expect `total: 1`. For a nonsense term expect `total: 0` and status 200 (not 404).",
     "Final cases: `?q=mug` -> { status: 200, total: 1 }, `?q=MUG` -> { status: 200, total: 1 }, `?q=zzz-nothing` -> { status: 200, total: 0 }."
   ],
   "learnerFile": {

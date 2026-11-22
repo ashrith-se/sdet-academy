@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "Config files come from outside, so trust nothing. Write `parseConfig(text: string)` that parses JSON text and returns `{ baseUrl: string; retries: number }`:\n\n- `baseUrl` is required and must be a non-empty string,\n- `retries` is optional: when missing it defaults to `1`; when present it must be a whole number `>= 0`,\n- anything else (invalid JSON, not an object, bad fields) **throws an `Error`**.\n\nUse `unknown` for the parsed data and **no `any`**. **Done:** all tests pass and zero type errors.",
+  "instructions": "Config files come from outside, so trust nothing. Write `parseConfig(text: string)` that parses JSON text and returns `{ baseUrl: string; retries: number }`:\n\n- `baseUrl` is required and must be a non-empty string.\n- `retries` is optional. When it is missing, it defaults to `1`. When it is there, it must be a whole number that is `0` or more.\n- Anything else **throws an `Error`**. This means invalid JSON, a value that is not an object, or bad fields.\n\nUse `unknown` for the parsed data and **no `any`**. **Done:** all tests pass and zero type errors.",
   "skills": [
     "typescript"
   ],

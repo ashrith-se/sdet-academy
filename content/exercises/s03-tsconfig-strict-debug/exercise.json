@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "Someone hand-wrote this config and the compiler (not a build failure at 5 p.m., but right here) found four mistakes: a wrongly cased value, a misspelt option, a value of the wrong type, and a list written as plain text. Read each message and fix the **config**, not the interfaces.\n\nThe finished config must be: target `ES2022`, module `NodeNext`, strict on, skipLibCheck on, outDir `dist`, include the `src` folder. **Done looks like:** tests pass, zero type errors.",
+  "instructions": "Someone wrote this config by hand. The compiler found four mistakes:\n\n1. A value with the wrong upper or lower case letters.\n2. An option with a spelling mistake.\n3. A value of the wrong type.\n4. A list written as plain text.\n\nRead each message. Fix the **config**, not the interfaces.\n\nThe finished config must be: target `ES2022`, module `NodeNext`, strict on, skipLibCheck on, outDir `dist`, include the `src` folder. **Done looks like:** tests pass, zero type errors.",
   "skills": [
     "typescript"
   ],

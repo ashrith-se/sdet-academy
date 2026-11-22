@@ -1,4 +1,4 @@
-> **Mission:** By the end you can take a URL apart, choose the right HTTP method for an action, and read a status code well enough to say who is at fault, the client or the server.
+> **Mission:** By the end you can take a URL apart, choose the right HTTP method, and read a status code to say who made the mistake.
 
 **Hook:** The login test fails with "404 Not Found". The developer says the login page works fine. Who is right? Both: the test asked for the wrong thing in the wrong way, and the server politely said "I have nothing at that address". Once you can read the conversation between browser and server, such mysteries solve themselves.
 
@@ -102,7 +102,7 @@ Now a real conversation with the practice app. This runs `fetch` against the rea
 
 Then finish the quiz below.
 
-> **Interview connection:** "What is the difference between 401 and 403?" A good answer: 401 means not authenticated (the server does not know who you are, e.g. missing or invalid token); 403 means authenticated but not allowed. Also expect "what status would you expect for creating a resource" (201) and "GET vs POST".
+> **Interview connection:** "What is the difference between 401 and 403?" A good answer: 401 means not authenticated. The server does not know who you are, for example because the token is missing or wrong. 403 means the server knows who you are, but you are not allowed. Also expect "what status would you expect for creating a resource" (201) and "GET vs POST".
 
 ## What you just unlocked
 

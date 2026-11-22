@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "Many test helpers need \"a value or an error\" instead of throwing. Build a generic toolkit in `result.ts`. **Export**:\n\n- `type Result<T, E = string> = { ok: true; value: T } | { ok: false; error: E }` (`E` has a default of `string`)\n- `ok<T>(value: T): Result<T, never>` and `err<E>(error: E): Result<never, E>`\n- `mapResult<T, U, E>(r: Result<T, E>, fn: (value: T) => U): Result<U, E>` transforms only a successful value\n- `unwrapOr<T, E>(r: Result<T, E>, fallback: T): T` returns the value, or the fallback for an error\n- `attempt<T>(fn: () => T): Result<T, string>`: runs `fn`; a throw becomes `err(message)` (message of an `Error`, else `String(thrown)`)\n\nKeep the type-test lines at the bottom: they fail to compile if you use `any`. **Done:** tests pass, zero type errors.",
+  "instructions": "Many test helpers need \"a value or an error\" instead of throwing. Build a generic toolkit in `result.ts`. **Export**:\n\n- `type Result<T, E = string> = { ok: true; value: T } | { ok: false; error: E }` (`E` has a default of `string`).\n- `ok<T>(value: T): Result<T, never>` and `err<E>(error: E): Result<never, E>`.\n- `mapResult<T, U, E>(r: Result<T, E>, fn: (value: T) => U): Result<U, E>` transforms only a successful value.\n- `unwrapOr<T, E>(r: Result<T, E>, fallback: T): T` returns the value, or the fallback for an error.\n- `attempt<T>(fn: () => T): Result<T, string>` runs `fn`. If `fn` throws, the result is `err(message)`. The message is the `Error` message, or `String(thrown)` for anything else.\n\nKeep the type-test lines at the bottom. They fail to compile if you use `any`. **Done:** tests pass, zero type errors.",
   "skills": [
     "typescript"
   ],

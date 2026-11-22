@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "The requirement, as the product owner wrote it:\n\n> Orders of $50 or more ship free. Smaller orders pay a flat $4.99 shipping fee. An order total must be more than $0; otherwise the order is rejected.\n\nTurn it into **acceptance criteria** you can check. In `rows`, each entry has the **test data** (`total`) and the **expected result**: the shipping fee as a number (`0` for free), or the text `'rejected'`.\n\nFill in every `expected` (the starter has `null` placeholders). Read the requirement slowly: what does \"$50 or more\" say about exactly $50? And about $49.99?\n\n**Done looks like:** all six expectations match the requirement.",
+  "instructions": "The requirement, as the product owner wrote it:\n\n> Orders of $50 or more ship free. Smaller orders pay a flat $4.99 shipping fee. An order total must be more than $0; otherwise the order is rejected.\n\nTurn it into **acceptance criteria** you can check. In `rows`, each entry has the **test data** (`total`) and the **expected result**. The expected result is the shipping fee as a number (`0` means free), or the text `'rejected'`.\n\nFill in every `expected`. The starter has `null` in each place. Read the requirement slowly. What does \"$50 or more\" say about exactly $50? And about $49.99?\n\n**Done looks like:** all six expected results match the requirement.",
   "skills": [
     "testing-test-design"
   ],

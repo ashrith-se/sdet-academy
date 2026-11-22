@@ -52,7 +52,7 @@
       "answer": [
         2
       ],
-      "explanation": "Stripping and checking are separate jobs. That is why this academy runs `tsc --strict` for you AND runs the code: a program can behave correctly yet still be \"not validated\" because of a type error."
+      "explanation": "Stripping types and checking types are separate jobs. That is why this academy runs `tsc --strict` for you AND runs the code. A program can work correctly and still be \"not validated\" because of a type error."
     },
     {
       "id": "q4",

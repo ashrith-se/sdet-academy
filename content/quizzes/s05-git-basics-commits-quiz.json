@@ -19,7 +19,7 @@
       "answer": [
         1
       ],
-      "explanation": "Three places: working tree (your files), staging area (what the next commit will contain), repository (history). git add moves a change from the first to the second; git commit records the second into the third."
+      "explanation": "There are three places. The working tree holds your files. The staging area holds what the next commit will contain. The repository holds the history. git add moves a change from the first place to the second. git commit saves the second place into the third."
     },
     {
       "id": "q2",

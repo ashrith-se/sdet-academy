@@ -6,16 +6,16 @@
   "languages": [
     "js"
   ],
-  "instructions": "Release day. A fix landed in one area. The pipeline should run the cheap, informative checks first and never run a test twice.\n\nWrite `planRun(tests, changedArea)`. Each test is `{ id, area, critical }`. Return `{ smoke, sanity, regression }`, three arrays of ids:\n\n1. `smoke`: all **critical** tests;\n2. `sanity`: tests in `changedArea` that are **not already in smoke**;\n3. `regression`: every **remaining** test (not in smoke, not in sanity).\n\nKeep the original order inside each list. Do not modify the input. Together the three lists contain every id exactly once.\n\n**Done looks like:** the hidden tests check several test sets (including an area with no tests, no critical tests, and an empty list).",
+  "instructions": "It is release day. A fix landed in one area. The pipeline should run the cheap, useful checks first and never run a test twice.\n\nWrite `planRun(tests, changedArea)`. Each test is `{ id, area, critical }`. Return `{ smoke, sanity, regression }`, which are three arrays of ids.\n\n1. `smoke`: all **critical** tests.\n2. `sanity`: tests in `changedArea` that are **not already in smoke**.\n3. `regression`: every **remaining** test, which is not in smoke and not in sanity.\n\nKeep the original order inside each list. Do not change the input. Together, the three lists contain every id exactly once.\n\n**Done looks like:** the hidden tests check several test sets. They include an area with no tests, a set with no critical tests, and an empty list.",
   "skills": [
     "testing-test-design",
     "risk-test-strategy"
   ],
   "hints": [
-    "Do it in three passes with a `Set` of ids already planned.",
-    "smoke = filter critical. sanity = filter `area === changedArea` and not in smoke. regression = the rest.",
-    "A neat way: loop once over the tests; if critical push to smoke, else if area matches push to sanity, else push to regression.",
-    "for (const t of tests) { if (t.critical) smoke.push(t.id); else if (t.area === changedArea) sanity.push(t.id); else regression.push(t.id); }"
+    "Do it in three passes. Use a `Set` of the ids you already planned.",
+    "smoke = filter critical tests. sanity = filter `area === changedArea` and not in smoke. regression = the rest.",
+    "A simple way: loop once over the tests. If a test is critical, push it to smoke. Else if its area matches, push it to sanity. Else push it to regression.",
+    "Answer: `for (const t of tests) { if (t.critical) smoke.push(t.id); else if (t.area === changedArea) sanity.push(t.id); else regression.push(t.id); }`"
   ],
   "learnerFile": {
     "js": "plan.js"

@@ -1,6 +1,6 @@
 > **Mission:** By the end you can make code choose between paths with `if` and `switch`, repeat work with `for`, `for...of` and `while`, and stop loops early.
 
-A test run finishes with 200 results. You do not want to read them yourself. You want code that goes through them one by one, spots the first failure, and labels each HTTP status code (the three-digit number a server sends back, like `200` for "OK") as success or error. That is control flow: code that decides and repeats.
+A test run finishes with 200 results. You do not want to read them yourself. You want code that goes through them one by one and finds the first failure. It should also label each HTTP status code as success or error. A status code is the three-digit number a server sends back, like `200` for "OK". That is control flow: code that decides and repeats.
 
 ## Concept 1: choosing with `if`, `else` and `switch`
 
@@ -89,7 +89,13 @@ Teams track the longest run of consecutive passes to see how stable a suite is. 
 
 ## Check yourself
 
-> **Interview connection:** "When would you choose `switch` over `if/else`?" (One value compared to several fixed options; remember `break`/`return` and `default`.) "What is the difference between `for...of` and `for...in`?" (`of` walks values of an iterable such as an array; `in` walks an object's property names, and is rarely what you want for arrays.)
+> **Interview connection:** "When would you choose `switch` over `if/else`?"
+
+- Answer: When you compare one value to several fixed options. Remember `break` or `return`, and a `default`.
+
+"What is the difference between `for...of` and `for...in`?"
+
+- Answer: `of` walks the values of a list such as an array. `in` walks the property names of an object. It is rarely what you want for arrays.
 
 ## What you just unlocked
 

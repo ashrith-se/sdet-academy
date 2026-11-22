@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export two functions, each using a regular expression with `.test`:\n\n- `isOrderId(text)`: exactly `ORD-` followed by exactly 5 digits (`\"ORD-12345\"` yes; `\"ORD-123\"`, `\"xORD-12345\"`, `\"ORD-12345 \"` no).\n- `isHexColor(text)`: a `#` followed by exactly 3 or exactly 6 hexadecimal characters (`0-9`, `a-f`, upper or lower case): `\"#fff\"`, `\"#A1b2C3\"` yes; `\"#ffff\"`, `\"fff\"`, `\"#ggg\"` no.\n\nBoth must return `false` for non-string input (use `typeof` first, or `String(text)` carefully).",
+  "instructions": "Export two functions, each using a regular expression with `.test`:\n\n- `isOrderId(text)`: exactly `ORD-` followed by exactly 5 digits. `\"ORD-12345\"` is yes. `\"ORD-123\"`, `\"xORD-12345\"` and `\"ORD-12345 \"` are no.\n- `isHexColor(text)`: a `#` followed by exactly 3 or exactly 6 hexadecimal characters. Those are `0-9` and `a-f`, in upper or lower case. `\"#fff\"` and `\"#A1b2C3\"` are yes. `\"#ffff\"`, `\"fff\"` and `\"#ggg\"` are no.\n\nBoth must return `false` if the input is not a string. Use `typeof` first, or use `String(text)` with care.",
   "skills": [
     "javascript"
   ],

@@ -6,16 +6,16 @@
   "languages": [
     "js"
   ],
-  "instructions": "**The evidence.** Your robot printed this when run against the shop:\n\n```\nFAIL search: searching \"mug\" also returned unrelated products such as \"Test Pyramid Poster\" (24 results)\n```\n\nThe requirement says search returns only products whose name contains the term. Only one product (\"Assertion Mug\") contains `mug`.\n\nComplete the `report` object so a developer can reproduce the problem in one minute:\n- `title`: what is wrong and where (20 to 100 characters);\n- `environment`: where you saw it (at least two text fields);\n- `stepsToReproduce`: at least 3 clear, different steps;\n- `requests`: the machine-readable version of the steps: a list of `{ method, path, body? }`;\n- `expected` and `actual`: what should / did come back, as `{ status, ...field }`; include the wrong field (`total`);\n- `severity` (`major` or `minor`), `severityReason` (one sentence), `priority` (`high` or `medium`).\n\n**Done looks like:** the hidden checker replays your `requests` against the real shop: on the healthy shop it must match your `expected`, and with the search bug switched on it must match your `actual`. A report that cannot be reproduced does not count.",
+  "instructions": "**The evidence.** Your robot printed this when it ran against the shop:\n\n```\nFAIL search: searching \"mug\" also returned unrelated products such as \"Test Pyramid Poster\" (24 results)\n```\n\nThe requirement says that search returns only products whose name contains the term. Only one product (\"Assertion Mug\") contains `mug`.\n\nComplete the `report` object so a developer can reproduce the problem in one minute.\n- `title`: what is wrong and where (20 to 100 characters).\n- `environment`: where you saw it (at least two text fields).\n- `stepsToReproduce`: at least 3 clear steps that are different from each other.\n- `requests`: the steps in a form that a machine can run. It is a list of `{ method, path, body? }`.\n- `expected` and `actual`: what should come back, and what did come back, as `{ status, ...field }`. Include the wrong field (`total`).\n- `severity` (`major` or `minor`), `severityReason` (one sentence), and `priority` (`high` or `medium`).\n\n**Done looks like:** the hidden checker runs your `requests` again on the real shop. On the healthy shop the answer must match your `expected`. With the search bug switched on, it must match your `actual`. A report that cannot be reproduced does not count.",
   "skills": [
     "testing-test-design",
     "interview-communication"
   ],
   "hints": [
-    "The title names the feature and the symptom: for example \"Product search ignores the search term\" plus the visible effect.",
-    "requests: a single GET to `/api/products?q=mug`. The answer has a `total` field: 1 on a healthy shop, 24 when the search is ignored.",
+    "The title names the feature and what goes wrong. Example: \"Product search ignores the search term\", plus what you can see.",
+    "requests: a single GET to `/api/products?q=mug`. The answer has a `total` field. It is 1 on a healthy shop and 24 when the search is ignored.",
     "expected: { status: 200, total: 1 }. actual: { status: 200, total: 24 }.",
-    "Severity: customers cannot narrow down products, but they can still scroll and buy: major or minor are both defensible, you must say why."
+    "Severity: customers cannot narrow down the products, but they can still scroll and buy. Major and minor are both fine, but you must say why."
   ],
   "learnerFile": {
     "js": "report.js"

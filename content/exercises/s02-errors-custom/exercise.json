@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export a class `ValidationError` that extends `Error` and has a `field` property (constructor `(message, field)`) and `name` equal to `\"ValidationError\"`.\n\nExport `validateUser({ email, age })` which throws a `ValidationError` for the first problem it finds, and returns `true` when the user is fine:\n\n- email missing, not a string, or without an `@`: field `\"email\"`\n- age not an integer between 0 and 150 inclusive: field `\"age\"`",
+  "instructions": "Export a class `ValidationError` that extends `Error` and has a `field` property (constructor `(message, field)`) and `name` equal to `\"ValidationError\"`.\n\nExport `validateUser({ email, age })`. It throws a `ValidationError` for the first problem it finds. It returns `true` when the user is fine. These are the problems:\n\n- The email is missing, is not a string, or has no `@`. Use field `\"email\"`.\n- The age is not a whole number from 0 to 150. Use field `\"age\"`.",
   "skills": [
     "javascript",
     "debugging-trace"

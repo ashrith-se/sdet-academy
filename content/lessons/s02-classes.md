@@ -1,6 +1,6 @@
-> **Mission:** By the end you can write a class with a constructor, methods and private data, extend it, explain why `this` sometimes goes missing, and choose composition over inheritance when it makes the code simpler.
+> **Mission:** By the end you can write a class with a constructor and methods, extend it, and fix a lost `this`.
 
-In Playwright test suites, the **Page Object** pattern wraps each page of the app in a class: `loginPage.login(email, password)` instead of ten raw clicks scattered across tests. Under the hood, a page object is an ordinary JavaScript class. This lesson teaches the class machinery, and the design lesson that matters most: *when to use inheritance, and when not to.*
+In Playwright test suites, the **Page Object** pattern puts each page of the app in a class. You write `loginPage.login(email, password)` instead of ten raw clicks in every test. A page object is an ordinary JavaScript class. This lesson teaches how classes work. It also teaches one key choice: when to use inheritance, and when not to.
 
 ## Concept 1: classes and constructors
 
@@ -125,7 +125,13 @@ Model a page-object-like `LoginPage`. It receives a `page` helper (a fake in the
 
 ## Check yourself
 
-> **Interview connection:** "Composition over inheritance: what does it mean and why?" (Build behaviour by combining small objects the class holds, not by deep parent chains; it is more flexible, easier to test with fakes, and avoids fragile hierarchies.) "Why does `this` become `undefined` when you pass a method as a callback?" (Because `this` depends on the call site; bind it or use an arrow function.)
+> **Interview connection:** "Composition over inheritance: what does it mean and why?"
+
+- Answer: Build behaviour by combining small objects that the class holds. Do not build long chains of parent classes. It is more flexible and easier to test with fakes. It also avoids fragile class trees.
+
+"Why does `this` become `undefined` when you pass a method as a callback?"
+
+- Answer: `this` depends on how the function is called. Fix it with `bind` or an arrow function.
 
 ## What you just unlocked
 

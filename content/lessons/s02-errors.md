@@ -1,4 +1,4 @@
-> **Mission:** By the end you can raise your own errors with `throw`, handle them with `try / catch / finally`, and decide when to catch an error and when to let it fly.
+> **Mission:** By the end you can raise your own errors with `throw`, handle them with `try / catch / finally`, and decide when to catch an error.
 
 A login helper receives garbage and returns `undefined`. Five steps later a different function explodes with "Cannot read properties of undefined", far from the real cause. Good code **fails loudly and early** with a clear message. This lesson is about errors as a tool, not an enemy: every error is a message telling you what went wrong.
 
@@ -16,7 +16,13 @@ function requirePositive(n) {
 requirePositive(-3); // RangeError: Expected a positive number, got -3
 ```
 
-An error is an object with a `name` (its type), a `message` and a `stack` (the trail of calls; next lesson). The built-in types you will meet: `Error` (generic), `TypeError` (wrong kind of value), `RangeError` (number out of range), `ReferenceError` (name does not exist), `SyntaxError` (code or JSON text cannot be parsed).
+An error is an object with a `name` (its type), a `message` and a `stack` (the trail of calls; next lesson). These are the built-in types you will meet:
+
+- `Error` is the general type.
+- `TypeError` means the wrong kind of value.
+- `RangeError` means a number is out of range.
+- `ReferenceError` means the name does not exist.
+- `SyntaxError` means code or JSON text cannot be read.
 
 > **Analogy:** Throwing is pulling the fire alarm. Work stops where you are standing and the alarm travels up through the building until someone (a `catch`) handles it. If nobody does, the building evacuates (the program crashes).
 
@@ -66,7 +72,7 @@ Catching is not always right. Catch an error only when you can do something usef
 
 ## Concept 3: your own error types
 
-For errors your code expects (bad input, missing item) it helps to have a named type, so callers can react differently to different problems. A custom error is a class that `extends Error` (classes get a full lesson later; for now treat this as a recipe):
+For errors your code expects (bad input, missing item) it helps to have a named type, so callers can react differently to different problems. A custom error is a class that `extends Error`. Classes get a full lesson later, so for now copy this recipe:
 
 ```js
 class ValidationError extends Error {
@@ -95,13 +101,19 @@ Now a mystery where an error was caught and hidden:
 
 ## Boss challenge: retry with honest errors
 
-Build a retry helper that tries a function a limited number of times, and fails with a clear, informative error when all attempts are used. The hidden tests check bad input, non-Error throws and which attempt succeeds.
+Build a retry helper. It tries a function a limited number of times. When all attempts are used, it fails with a clear error. The hidden tests check bad input, non-Error throws and which attempt succeeds.
 
 {{exercise:s02-errors-boss}}
 
 ## Check yourself
 
-> **Interview connection:** "What does `finally` do and when does it run?" (Always, after try/catch, even when the block returned or threw; used for cleanup.) "When should you catch an error?" (When you can recover or add context; otherwise let it propagate. Never swallow silently.)
+> **Interview connection:** "What does `finally` do and when does it run?"
+
+- Answer: It always runs after `try` and `catch`, even when the block returned or threw. Use it for cleanup.
+
+"When should you catch an error?"
+
+- Answer: When you can recover, or when you can add more detail. Otherwise let it pass up to the caller. Never ignore an error silently.
 
 ## What you just unlocked
 

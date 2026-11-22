@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "A test id can be a **string** (`\"login-7\"`) or a **number** (`42`), so its type is the union `string | number`. TypeScript rightly refuses `id.toUpperCase()`: a number has no such method.\n\nMake `formatId`:\n- for a string: return it in UPPER CASE,\n- for a number: return it padded with zeros to 4 digits (`42` becomes `\"0042\"`).\n\nUse a check on the type so each branch is safe. **Done looks like:** tests pass, zero type errors.",
+  "instructions": "A test id can be a **string** (`\"login-7\"`) or a **number** (`42`), so its type is the union `string | number`. TypeScript rightly refuses `id.toUpperCase()`: a number has no such method.\n\nMake `formatId`:\n- for a string: return it in UPPER CASE.\n- for a number: return it padded with zeros to 4 digits (`42` becomes `\"0042\"`).\n\nUse a check on the type so each branch is safe. **Done looks like:** tests pass, zero type errors.",
   "skills": [
     "typescript"
   ],

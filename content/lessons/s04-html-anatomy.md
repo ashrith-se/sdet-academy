@@ -1,10 +1,10 @@
 > **Mission:** By the end you can read any piece of HTML, name its tags, attributes and text, and draw its family tree (parent, child, sibling) without guessing.
 
-**Hook:** Your teammate pushes a "tiny" change and suddenly the whole footer on the shop page is one giant blue link. No error message, no crash, just a page that looks wrong. The bug is one missing slash in the HTML. Testers who can read HTML spot this in seconds; everyone else stares at the screen. Let's make you the first kind.
+**Hook:** Your teammate pushes a "tiny" change and suddenly the whole footer on the shop page is one giant blue link. No error message, no crash, just a page that looks wrong. The bug is one missing slash in the HTML. Testers who can read HTML find this in seconds. Everyone else stares at the screen. Let's make you the first kind.
 
 ## Concept 1: HTML is the skeleton of the page
 
-**HTML** (HyperText Markup Language) is the text a server sends to the browser to say *what is on the page*: headings, paragraphs, buttons, lists. It does not say how things look (that is CSS, Cascading Style Sheets) or how they behave (that is JavaScript).
+**HTML** (HyperText Markup Language) is the text a server sends to the browser. It says *what is on the page*: headings, paragraphs, buttons and lists. It does not say how things look (that is CSS, Cascading Style Sheets) or how they behave (that is JavaScript).
 
 > **Analogy:** HTML is the skeleton of a building: walls, doors, floors, rooms. CSS is the paint and furniture. JavaScript is the electricity and the lifts. If the skeleton is wrong, no amount of paint fixes it.
 
@@ -25,7 +25,7 @@ Everything in HTML is an **element**. An element usually has three parts:
 - Some elements are **void**: they contain nothing, so they have no closing tag: `<img src="logo.png" alt="Logo">`, `<input>`, `<br>`.
 - A **boolean attribute** has no value: `<button disabled>` means "this button is switched off".
 
-Expected output of a tiny page, so you can see what the browser does with it:
+Here is a tiny page and what the browser shows:
 
 ```html
 <h1>Shop</h1>
@@ -115,7 +115,7 @@ You have read tags, attributes and nesting. Now teach a program to do it.
 
 Then finish the quiz below.
 
-> **Interview connection:** "What is the difference between HTML, CSS and JavaScript?" A good answer: HTML is structure and content, CSS is presentation, JavaScript is behaviour; as an SDET you test the structure (is the element there?), the behaviour (does it react?) and sometimes presentation (is it visible?). Bonus: mention that the browser builds a tree from the HTML (the DOM).
+> **Interview connection:** "What is the difference between HTML, CSS and JavaScript?" A good answer: HTML is structure and content. CSS is looks. JavaScript is behaviour. As an SDET you test the structure (is the element there?), the behaviour (does it react?) and sometimes the looks (is it visible?). Bonus: mention that the browser builds a tree from the HTML (the DOM).
 
 ## What you just unlocked
 

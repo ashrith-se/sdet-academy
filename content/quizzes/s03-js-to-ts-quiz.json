@@ -60,7 +60,7 @@
       "prompt": "In a code review someone asks \"why `unknown` and not `any` for the parsed config?\" What is the best answer?",
       "options": [
         "`unknown` is shorter.",
-        "With `unknown` the compiler forces me to validate before use, so a malformed config fails at the boundary instead of deep inside the test; `any` would let it flow through unchecked.",
+        "With `unknown`, the compiler makes me check the value before I use it. A broken config then fails at the border, not deep inside the test. `any` would let it pass unchecked.",
         "`any` is deprecated.",
         "`unknown` is faster at runtime."
       ],

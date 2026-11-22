@@ -2,7 +2,7 @@
 
 **Hook:** You and a teammate both changed the same line of `settings.txt`. You merge, and Git answers `CONFLICT`. Beginners panic. Experienced engineers see a normal Tuesday: two people disagreed, Git is asking a human to decide, and the answer is three marker lines away. Let's make conflicts boring.
 
-> **Practised through scenarios:** the academy cannot give a web page a real terminal, so you write commands as text for a simulated repository and resolve real conflicted file text in code. Please also repeat the transcripts below in a throwaway folder (every command here is safe; outputs verified with Git 2.55).
+> **Practised through scenarios:** the academy cannot give a web page a real terminal. So you write commands as text for a pretend repository. You also fix real conflicted file text in code. Please also repeat the transcripts below in a throwaway folder (every command here is safe; outputs verified with Git 2.55).
 
 ## Concept 1: Branches let work happen in parallel
 
@@ -30,7 +30,7 @@ A **branch** is a lightweight pointer to a commit: a named line of work. `main` 
 
 > **Analogy:** A branch is a photocopy of a shared document you can scribble on. Merging is the editor combining your copy back into the master.
 
-Expected output in a practice repo with one commit on `main`:
+Start in a practice repo with one commit on `main`. Run these commands.
 
 ```
 git switch -c feature/title
@@ -38,7 +38,7 @@ git switch -c feature/title
 ```
 Switched to a new branch 'feature/title'
 ```
-After committing `title.txt` on it, `git switch main` then `git merge feature/title` prints:
+After committing `title.txt` on it, run `git switch main` and then `git merge feature/title`. It prints:
 
 ```
 Updating 93c22e2..2b405b2
@@ -128,7 +128,7 @@ Resolve a conflict in a realistic file, with judgement about what the team wants
 
 Then finish the quiz below.
 
-> **Interview connection:** "How do you handle a merge conflict?" A good answer: look at git status to see which files conflict, open each, understand both sides (talk to the other author if unclear), produce the right combined content, remove the markers, run the tests, stage and commit; and mention you can abort the merge if you are unsure. Also: keep branches short-lived and pull often to make conflicts smaller.
+> **Interview connection:** "How do you handle a merge conflict?" A good answer: run git status to see which files conflict. Open each file and understand both sides. Ask the other author if it is unclear. Write the right combined content and remove the markers. Run the tests, then stage and commit. You can also say that you can abort the merge if you are unsure. Also say: keep branches short and pull often, so conflicts stay small.
 
 ## What you just unlocked
 

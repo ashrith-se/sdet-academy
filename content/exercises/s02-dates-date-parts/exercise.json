@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export `describeDate(isoText)` which takes an ISO text such as `\"2024-05-17T10:30:00Z\"` and returns an object `{ year, month, day, weekday }` using **UTC** values:\n\n- `month` is the human month number 1 to 12 (May is `5`)\n- `day` is the day of the month\n- `weekday` is the English name: `\"Sunday\"` ... `\"Saturday\"`",
+  "instructions": "Export `describeDate(isoText)`. It takes an ISO date text such as `\"2024-05-17T10:30:00Z\"`. It returns an object `{ year, month, day, weekday }` that uses **UTC** values.\n\n- `month` is the normal month number, 1 to 12. May is `5`..\n- `day` is the day of the month.\n- `weekday` is the English name: `\"Sunday\"` ... `\"Saturday\"`.",
   "skills": [
     "javascript"
   ],

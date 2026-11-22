@@ -6,15 +6,15 @@
   "languages": [
     "js"
   ],
-  "instructions": "Boss time: write a helper that builds a **safe** commit as a list of command strings. Export `commitPlan(changes, include, message)`:\n\n- `changes`: the changed files, such as `[{ path: 'a.txt', state: 'modified' }, { path: 'my notes.txt', state: 'untracked' }]`\n- `include`: the paths to commit (a subset of the changes)\n- `message`: the commit message\n\nIt returns commands: first one `git add` per included path, in the order given, then one `git commit -m \"...\"`.\n\nRules:\n- Never use `git add .` or `git add -A` (they sweep in everything).\n- A path containing a space must be wrapped in double quotes: `git add \"my notes.txt\"`.\n- Double quotes inside the message must be escaped with a backslash: message `Fix \"login\" bug` gives `git commit -m \"Fix \\\"login\\\" bug\"`.\n- Throw an `Error` if `include` is empty, if `message` is empty or only spaces, or if an included path is not in `changes`.\n\nDone looks like: the hidden checker plays your commands against a simulated repository and finds exactly the included files committed with the exact message, and your function throws for all bad inputs.",
+  "instructions": "Boss time. Write a helper that builds a **safe** commit as a list of command strings. Export `commitPlan(changes, include, message)`. It takes three inputs:\n\n- `changes`: the changed files, such as `[{ path: 'a.txt', state: 'modified' }, { path: 'my notes.txt', state: 'untracked' }]`.\n- `include`: the paths to commit. These are some of the changes.\n- `message`: the commit message.\n\nIt returns a list of commands. First come the `git add` commands, one per included path, in the order given. Then comes one `git commit -m \"...\"`.\n\nRules:\n- Never use `git add .` or `git add -A`. They add everything.\n- A path with a space must be wrapped in double quotes: `git add \"my notes.txt\"`.\n- Double quotes inside the message need a backslash in front. The message `Fix \"login\" bug` gives `git commit -m \"Fix \\\"login\\\" bug\"`.\n- Throw an `Error` if `include` is empty. Throw an `Error` if `message` is empty or only spaces. Throw an `Error` if an included path is not in `changes`.\n\nDone looks like: the hidden checker runs your commands on a pretend repository. It finds exactly the included files committed, with the exact message. Your function also throws for all bad inputs.",
   "skills": [
     "git"
   ],
   "hints": [
     "Start with `const known = new Set(changes.map(c => c.path))` to validate includes.",
-    "A helper `q(path)` that wraps in quotes when `/\\s/.test(path)` keeps the add lines tidy.",
+    "A helper `q(path)` can wrap the path in quotes when `/\\s/.test(path)` is true. That keeps the add lines tidy.",
     "Message escaping: `message.replaceAll('\"', '\\\\\"')`, then wrap in double quotes.",
-    "Return `[...include.map((p) => `git add ${q(p)}`), `git commit -m \"${escaped}\"`]`."
+    "Answer: `[...include.map((p) => `git add ${q(p)}`), `git commit -m \"${escaped}\"`]`."
   ],
   "learnerFile": {
     "js": "commitPlan.js"

@@ -46,7 +46,7 @@ Besides cookies, browsers offer two small key-value drawers that scripts can use
 | Readable by page scripts | not if HttpOnly | yes | yes |
 | Typical use | session id | theme, preferences | per-tab temporary state |
 
-> **Analogy:** A cookie is a note stuck to your jacket that every receptionist reads. localStorage is a locker at the gym that stays after you leave. sessionStorage is a tray you carry around the building: when you leave it is gone, and nobody else's tray has your things on it.
+> **Analogy:** A cookie is a note on your jacket that every receptionist reads. localStorage is a locker at the gym. It stays after you leave. sessionStorage is a tray you carry around the building. It is gone when you leave. Nobody else's tray has your things on it.
 
 Honest note about our practice app: it does **not** use cookies. After login it receives `{ token }` as JSON, then saves it with `sessionStorage.setItem('token', ...)` and sends `Authorization: Bearer ...` itself. The cookie exercises that parse text work on the *format* of cookies; the inspection exercise below checks the real app.
 
@@ -58,8 +58,8 @@ Honest note about our practice app: it does **not** use cookies. After login it 
 
 ## Concept 3: Security of what you store
 
-- Cookies without `HttpOnly` can be read by any script on the page, including a malicious one.
-- localStorage and sessionStorage are always readable by scripts on that page.
+- Cookies without `HttpOnly` can be read by any script on the page. That includes a harmful script.
+- Scripts on the page can always read localStorage and sessionStorage.
 - Never log tokens or put them in URLs.
 - In tests, use **synthetic** credentials only, and treat saved login state files like passwords: do not commit them.
 
@@ -77,7 +77,7 @@ Honest note about our practice app: it does **not** use cookies. After login it 
 
 Then finish the quiz below.
 
-> **Interview connection:** "Where would you store a session and why?" A good answer: server-issued session id in a cookie with HttpOnly, Secure and SameSite so scripts cannot read it and it is sent automatically; localStorage only for non-sensitive preferences. In test automation: reuse saved storage state to avoid logging in through the UI each time.
+> **Interview connection:** "Where would you store a session and why?" A good answer: keep the session id in a cookie that the server sets. Use HttpOnly, Secure and SameSite, so scripts cannot read it and the browser sends it by itself. Use localStorage only for harmless settings. In test automation, reuse saved storage state, so you do not log in through the page each time.
 
 ## What you just unlocked
 

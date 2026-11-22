@@ -1,18 +1,18 @@
 {
   "id": "s05-git-basics-commits-status-reader",
-  "title": "Read the status like a pro",
+  "title": "Read the status screen",
   "kind": "guided",
   "lessonId": "s05-git-basics-commits",
   "languages": [
     "js"
   ],
-  "instructions": "`git status --short` prints one line per changed file. Each line starts with **two letters**: the first is the state in the **staging area** (the index), the second is the state in the **working tree**:\n\n```\n M app.js        <- second letter M: modified in the working tree, NOT staged\nM  login.js      <- first letter M: modified and STAGED\nA  new.js        <- A: a new file, staged\nMM both.js       <- staged AND modified again afterwards\n?? notes.txt     <- ?? : untracked (Git does not know it yet)\nD  old.js        <- staged deletion\n```\n(`·` below stands for a space.) Write `readStatus(text)` that returns three sorted lists:\n\n```js\nreadStatus(' M app.js\\nM  login.js\\n?? notes.txt\\nMM both.js')\n// { staged: ['both.js', 'login.js'],\n//   unstaged: ['app.js', 'both.js'],\n//   untracked: ['notes.txt'] }\n```\n- `staged`: first letter is not a space and not `?`\n- `unstaged`: second letter is not a space and not `?`\n- `untracked`: the line starts with `??`\n- A file can be in both `staged` and `unstaged` (like `MM`). Empty text gives three empty lists.\n\nDone looks like: all hidden status screens are read correctly.",
+  "instructions": "`git status --short` prints one line per changed file. Each line starts with **two letters**. The first letter is the state in the **staging area** (also called the index). The second letter is the state in the **working tree**:\n\n```\n M app.js        <- second letter M: modified in the working tree, NOT staged\nM  login.js      <- first letter M: modified and STAGED\nA  new.js        <- A: a new file, staged\nMM both.js       <- staged AND modified again afterwards\n?? notes.txt     <- ?? : untracked (Git does not know it yet)\nD  old.js        <- staged deletion\n```\nIn the next example, `·` stands for a space. Write `readStatus(text)`. It returns three sorted lists:\n\n```js\nreadStatus(' M app.js\\nM  login.js\\n?? notes.txt\\nMM both.js')\n// { staged: ['both.js', 'login.js'],\n//   unstaged: ['app.js', 'both.js'],\n//   untracked: ['notes.txt'] }\n```\n- `staged`: the first letter is not a space and not `?`.\n- `unstaged`: the second letter is not a space and not `?`.\n- `untracked`: the line starts with `??`.\n- A file can be in both `staged` and `unstaged`, like `MM`. Empty text gives three empty lists.\n\nDone looks like: all hidden status screens are read correctly.",
   "skills": [
     "git"
   ],
   "hints": [
-    "Each line looks like `XY path`: `line[0]` is X, `line[1]` is Y, the path starts at index 3: `line.slice(3)`.",
-    "Split with `text.split('\\n')` and ignore empty lines. Do NOT trim the whole line: the leading space is meaningful!",
+    "Each line looks like `XY path`. `line[0]` is X and `line[1]` is Y. The path starts at index 3, so use `line.slice(3)`.",
+    "Split with `text.split('\\n')` and ignore empty lines. Do NOT trim the whole line. The leading space matters!",
     "Untracked is a special case: `X === '?'`. Check it first.",
     "Sort each list with `.sort()` before returning."
   ],

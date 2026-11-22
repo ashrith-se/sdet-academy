@@ -7,7 +7,7 @@
     "js",
     "ts"
   ],
-  "instructions": "Write the tests yourself. Requirements:\n1. A test that logs in with valid credentials and checks the welcome message.\n2. A test that tries a **wrong password** (`user@example.test` / `wrong`) and checks that the error `Invalid email or password` appears and the welcome message does **not**.\n\nUse robust locators (label / role). Your tests must catch broken versions of the app, not just pass on the working one.",
+  "instructions": "Write the tests yourself. These are the requirements.\n1. A test that logs in with valid details and checks the welcome message.\n2. A test that tries a **wrong password** (`user@example.test` / `wrong`). It checks that the error `Invalid email or password` appears, and that the welcome message does **not** appear.\n\nUse locators that last: label or role. Your tests must catch broken versions of the app, not only pass on the working one.",
   "skills": [
     "locators"
   ],

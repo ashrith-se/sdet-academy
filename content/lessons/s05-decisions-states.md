@@ -1,14 +1,22 @@
-> **Mission:** Test rules that combine several conditions with a decision table, and test things that remember their past with state transition testing.
+> **Mission:** By the end you can test a rule with several conditions using a decision table, and test things that remember their past using state transitions.
 
 ## Hook
 
-Checkout says "free shipping for members on big orders, or with a coupon". Three conditions, several outcomes. A tester who tries "a member with a big order" and "a non-member with a small order" feels done, yet six combinations were never touched, and one of them is where the bug lives. The same thing happens with an order that can be *cancelled*: can you cancel it after it shipped? Today you learn two techniques that stop you forgetting cases.
+Checkout says: "Free shipping for members on big orders, or with a coupon." That is three conditions and several results.
+
+A tester tries "a member with a big order" and "a non-member with a small order". They feel done. But six combinations were never tried, and the bug lives in one of them.
+
+The same happens with an order that can be *cancelled*. Can you cancel it after it shipped?
+
+Today you learn two techniques that stop you forgetting cases.
 
 ## Concept 1: decision tables
 
-A **decision table** lists the **conditions** (inputs that are true/false) as columns and the **outcome** for every combination. With *n* yes/no conditions there are 2^n combinations, so three conditions give 8 rows. Writing them all down makes missing rules visible.
+A **decision table** lists the **conditions** (inputs that are true or false) as columns. It also lists the **result** for every combination.
 
-> **Analogy:** a restaurant menu that must have a price for every combination of "size x topping x drink". If you only write the popular ones, the first customer who orders a rare combination gets a surprise bill.
+With *n* yes/no conditions there are 2^n combinations. Three conditions give 8 rows. When you write all of them down, a missing rule becomes easy to see.
+
+> **Analogy:** a restaurant menu that needs a price for every mix of size, topping and drink. If you write only the popular mixes, the first customer who orders a rare mix gets a surprise bill.
 
 ```diagram
  member  coupon  big(>=$50) | shipping fee
@@ -25,19 +33,33 @@ A **decision table** lists the **conditions** (inputs that are true/false) as co
  rows 1,2,5,6 differ only in conditions that "do not matter": a coupon wins.
 ```
 
-Two good habits: list rows systematically (like counting in binary) so none is forgotten, and look for rows where one condition makes the others irrelevant. You can *merge* those rows in a compact table (coupon = yes -> 0), but when you design tests it is safer to start with the full table and only then decide what to merge.
+Two good habits help you:
+
+- List the rows in a fixed order, like counting in binary, so none is forgotten.
+- Look for rows where one condition makes the others not matter.
+
+In a short table you can *merge* such rows (coupon = yes -> 0). But when you design tests, start with the full table. Decide what to merge only after that.
+
+In plain English: a decision table shows every mix of conditions and the right result for each.
 
 {{check:s05-decisions-states-quiz:q1}}
 
 {{exercise:s05-decisions-states-table}}
 
-> **Common mistake:** treating each condition separately ("tested a member, tested a coupon, done"). Bugs hide in the *interaction* of conditions. That is exactly what the table forces you to look at.
+> **Common mistake:** testing each condition alone ("I tested a member, I tested a coupon, done"). Bugs hide where conditions meet. The table makes you look at exactly that.
 
 ## Concept 2: state transition testing
 
-Some things remember where they are: an order, a ticket, a user session, a form wizard. They have **states** and **events** that move them between states. **State transition testing** checks both the moves that are allowed *and* the moves that must be refused.
+Some things remember where they are. Examples are an order, a ticket, a user session and a form with several steps.
 
-> **Analogy:** a vending machine. Insert coin, choose item, receive item: fine. Choose an item *before* inserting a coin, or take two items for one coin: the machine must refuse. A tester presses buttons in the wrong order on purpose.
+Such a thing has **states** (where it is) and **events** (what happens to it). An event can move it to another state.
+
+**State transition testing** checks two things:
+
+- The moves that are allowed.
+- The moves that must be refused.
+
+> **Analogy:** a vending machine. You put in a coin, choose an item and get the item. That is fine. But if you choose an item *before* the coin, or take two items for one coin, the machine must refuse. A tester presses the buttons in the wrong order on purpose.
 
 ```diagram
             pay          ship          deliver
@@ -48,26 +70,30 @@ Some things remember where they are: an order, a ticket, a user session, a form 
  cancelled <----------+
 ```
 
-From this diagram you derive tests in two groups:
+From this diagram you make two groups of tests.
 
-- **valid transitions**: each arrow is at least one test (here 5);
-- **invalid transitions**: pick a (state, event) pair that has *no* arrow and check it is rejected and the state does not change (for example `shipped + cancel`).
+- **Valid transitions**: each arrow needs at least one test. Here that is 5 tests.
+- **Invalid transitions**: choose a pair of (state, event) that has *no* arrow. Check that the move is refused and the state does not change. Example: `shipped + cancel`.
 
-With 5 states and 4 events there are 20 pairs and only 5 are legal, so most of your risk is in the invalid ones. Bugs love them: the code that allows a legal move is usually right, and the code that forgets to block an illegal one is often missing.
+With 5 states and 4 events there are 20 pairs, and only 5 are legal. So most of your risk is in the invalid pairs. The code for a legal move is usually right. The code that should block an illegal move is often missing.
+
+In plain English: test every allowed move, and also try the moves that must be refused.
 
 {{check:s05-decisions-states-quiz:q2}}
 
 ## Debug mission
 
-The order lifecycle above has a teammate's test list with three wrong expectations. The service is right and the tests are wrong. That happens in real life: a bad expectation produces a failing test and a pointless bug report.
+A teammate wrote a test list for the order lifecycle above. It has three wrong expectations. The service is right and the tests are wrong.
+
+This happens in real life. A wrong expectation makes a test fail, and then somebody files a bug report for nothing.
 
 {{exercise:s05-decisions-states-debug}}
 
-The lesson hidden in this bug: **an expectation is a claim about the requirement**. Always derive it from the requirement (or the diagram), never from "what I think the app does".
+The lesson in this bug: **an expectation is a claim about the requirement.** Always take it from the requirement or the diagram. Never take it from "what I think the app does".
 
 ## Boss challenge
 
-A new machine, a support ticket, with fewer hints. You may only use 12 of the 16 possible (state, event) pairs. Spend them like a bug hunter: every legal arrow, plus the illegal pairs a sloppy developer is most likely to allow.
+This time you test a new machine, a support ticket, with fewer hints. You may use only 12 of the 16 possible (state, event) pairs. Spend them like a bug hunter. Test every legal arrow. Then add the illegal pairs that a careless developer is most likely to allow.
 
 {{exercise:s05-decisions-states-boss}}
 
@@ -75,8 +101,8 @@ A new machine, a support ticket, with fewer hints. You may only use 12 of the 16
 
 {{check:s05-decisions-states-quiz:q3}}
 
-> **Interview connection:** "How would you test an order that can be placed, paid, shipped and cancelled?" A strong answer draws the states, lists valid transitions, then spends most of the time on invalid ones (cancel after shipping, pay twice, ship an unpaid order), mentions checking that a rejected event leaves the state unchanged, and notes which of these are cheap at API level.
+> **Interview connection:** "How would you test an order that can be placed, paid, shipped and cancelled?" A strong answer has these parts. Draw the states. List the valid transitions. Then spend most of the time on invalid ones, such as cancel after shipping, pay twice, or ship an unpaid order. Check that a refused event leaves the state unchanged. Say which of these checks are cheap to run at API level.
 
 ## What you just unlocked
 
-You can now turn a rule with several conditions into a complete table, and a lifecycle into valid and invalid transition tests. Next: exploratory testing, risk-based thinking and pairwise testing, for when there are far too many combinations.
+You can turn a rule with several conditions into a full table. You can also turn a life cycle into tests for valid and invalid transitions. Next comes exploratory testing, risk-based thinking and pairwise testing, for when there are far too many combinations.

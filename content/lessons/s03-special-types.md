@@ -1,6 +1,6 @@
-> **Mission:** By the end you can pick the right label among `any`, `unknown`, `void` and `never`, and turn an unchecked value from outside your program into one you can trust.
+> **Mission:** By the end you can choose between `any`, `unknown`, `void` and `never`. You can turn an unchecked outside value into one you can trust.
 
-**Hook:** A test reads `JSON.parse(body).user.age` and the suite is green for a month. Then the API changes `age` to a text field `"42"`, and every age comparison quietly goes wrong. Nobody got a compiler error because `JSON.parse` hands back `any`, a label that means "stop checking". This lesson is about the four special labels, and why one of them is a trap.
+**Hook:** A test reads `JSON.parse(body).user.age` and the suite is green for a month. Then the API changes `age` to a text field `"42"`, and every age comparison quietly goes wrong. Nobody got a compiler error because `JSON.parse` gives back `any`, a label that means "stop checking". This lesson is about four special labels. One of them is a trap.
 
 ```diagram
    any       "anything goes, nothing is checked"      <- the trap
@@ -42,10 +42,12 @@ The scanning tools are **narrowing checks**, which you will study properly soon:
 
 {{check:s03-special-types-quiz:q2}}
 
-## Concept 3: `void` and `never`, two flavours of "nothing"
+## Concept 3: `void` and `never`, two kinds of "nothing"
 
-- **`void`**: the function finishes normally but gives back nothing useful (like a button click handler, or `record(...)` that pushes into a list). At runtime you get `undefined`.
-- **`never`**: the function does **not** finish normally. It throws, or loops forever. Nothing after the call is reachable. It is also the type of an impossible value, which becomes powerful for checking you handled every case (a later lesson).
+- **`void`**: the function finishes normally but gives back nothing useful. Examples are a button click handler, or `record(...)` that adds to a list. When the code runs, you get `undefined`.
+- **`never`**: the function does **not** finish normally. It throws, or it loops forever. Code after the call can never run.
+
+`never` is also the type of an impossible value. Later, you will use it to check that you handled every case.
 
 ```diagram
    function log(): void    ---> runs ---> returns (nothing useful) ---> next line runs
@@ -54,28 +56,34 @@ The scanning tools are **narrowing checks**, which you will study properly soon:
 
 > **Analogy:** `void` is a **delivery that returns with an empty basket** (you still got back). `never` is a **one-way trip**: the courier does not come back.
 
-Compiler messages you will meet: `Type 'string' is not assignable to type 'void'` (you returned something from a void function) and `A function returning 'never' cannot have a reachable end point` (it can finish).
+You will see these compiler messages:
+
+- `Type 'string' is not assignable to type 'void'`. You returned a value from a `void` function.
+- `A function returning 'never' cannot have a reachable end point`. The function can finish, but it must not.
 
 {{exercise:s03-special-types-voidnever}}
 
 ## Debug mission: green compiler, red test
 
-The most dangerous bug is the one the compiler cannot see because you told it to look away. `readAge` compiles perfectly, and returns the wrong thing. Swap the trap (`any`) for the safe door (`unknown`) and let the compiler help you.
+The most dangerous bug is the one the compiler cannot see, because you told it to look away. `readAge` compiles without errors, but it returns the wrong value. Replace the trap (`any`) with the safe door (`unknown`). Then the compiler can help you.
 
 {{exercise:s03-special-types-debug}}
 
-> **Root cause:** `data.age` on an `any` is never checked, so `undefined` and `"42"` flow straight out of a function promised to return `number`. With `unknown` the compiler forces you to prove `age` exists, and you convert and validate it.
+> **Root cause:** `data.age` on an `any` is never checked. So `undefined` and `"42"` pass straight out of a function that promised to return a `number`. With `unknown`, the compiler makes you prove that `age` exists. Then you convert and check it.
 
 ## Boss challenge: a config reader you can trust
 
-Parse JSON text into a typed config object. Everything arriving is `unknown` until *you* have checked it. Invalid input must throw, and `any` is the one tool you may not use.
+Parse JSON text into a typed config object. Every value is `unknown` until *you* check it. Bad input must throw an error. Do not use `any`.
 
 {{exercise:s03-special-types-boss}}
 
 ## Check yourself
 
-> **Interview connection:** "What is the difference between `any` and `unknown`?" A good answer: both accept every value; `any` disables type checking for that value, `unknown` requires narrowing before use. I use `unknown` for external data (API responses, JSON, thrown errors) and narrow it, and I treat `any` as a last resort with a comment.
+> **Interview connection:** "What is the difference between `any` and `unknown`?"
+> A good answer: both accept every value. `any` turns off type checking for that value. `unknown` makes you narrow the value before you use it.
+>
+> I use `unknown` for outside data (API responses, JSON, thrown errors) and narrow it. I use `any` only as a last choice, with a comment.
 
 ## What you just unlocked
 
-You can keep outside data honest with `unknown`, understand `void` versus `never`, and spot the `any` trap. Next: describing the *shape* of objects, with aliases, interfaces and optional or readonly fields.
+You can keep outside data honest with `unknown`. You know the difference between `void` and `never`. You can see why `any` is a trap. Next: describing the *shape* of objects, with aliases, interfaces and optional or readonly fields.

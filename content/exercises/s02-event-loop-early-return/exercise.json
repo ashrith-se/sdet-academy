@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "`fetchTotal(ids, done)` should add up the prices of all `ids` (each looked up with the slow helper `getPrice`) and call `done(total)` once all prices have arrived. Right now `done` gets `0`. Work out why, and fix it.\n\nDone looks like: `fetchTotal([1, 2, 3], done)` calls `done(60)` exactly once, after all the prices came in. An empty list calls `done(0)`.",
+  "instructions": "`fetchTotal(ids, done)` should add up the prices of all `ids`. It looks up each price with the slow helper `getPrice`. It should call `done(total)` once all prices have arrived. Right now `done` gets `0`. Work out why, and fix it.\n\nDone looks like: `fetchTotal([1, 2, 3], done)` calls `done(60)` exactly once, after all the prices came in. An empty list calls `done(0)`.",
   "skills": [
     "javascript"
   ],

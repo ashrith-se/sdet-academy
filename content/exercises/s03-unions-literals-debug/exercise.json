@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "Three calls to `describeRequest(method, path)` fail to compile, all with the same flavour of message (\"Argument of type `string` is not assignable to parameter of type `HttpMethod`\"). The cause is called **widening**: `let method = \"GET\"` is inferred as `string` (the variable may change later), which is wider than `\"GET\"`.\n\nFix the code (not `HttpMethod` or `describeRequest`) so that:\n- `first` describes `GET /api/me`,\n- `second` is the array `[\"POST /api/cart\"]`, built from the `steps` list,\n- `third` describes a `DELETE` of `/api/cart/1`.\n\n**Done looks like:** tests pass, zero type errors.",
+  "instructions": "Three calls to `describeRequest(method, path)` fail to compile. All three show the same kind of message: \"Argument of type `string` is not assignable to parameter of type `HttpMethod`\".\n\nThe cause is called **widening**. TypeScript gives `let method = \"GET\"` the type `string`, because the variable may change later. `string` is wider than `\"GET\"`.\n\nFix the code (not `HttpMethod` or `describeRequest`) so that:\n- `first` describes `GET /api/me`.\n- `second` is the array `[\"POST /api/cart\"]`, built from the `steps` list.\n- `third` describes a `DELETE` of `/api/cart/1`.\n\n**Done looks like:** tests pass, zero type errors.",
   "skills": [
     "typescript"
   ],

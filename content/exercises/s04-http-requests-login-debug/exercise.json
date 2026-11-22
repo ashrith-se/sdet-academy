@@ -6,14 +6,14 @@
   "languages": [
     "js"
   ],
-  "instructions": "A teammate wrote `login(email, password)` to talk to the practice app's API. It returns `{ status, body }`. With the correct credentials (`user@example.test` / `Password123!`) it reports **404 Not Found**, as if the page did not exist. Run it, read what comes back, and fix it.\n\nWhat you know: the login endpoint is `/api/login`, it accepts a **POST** with a **JSON body** `{ email, password }`, and it answers `200 { token }` or `401 { error }`.\n\nDone looks like: valid credentials give status 200 with a token; wrong ones give 401 with an error message.",
+  "instructions": "A teammate wrote `login(email, password)` to talk to the practice app's API. It returns `{ status, body }`. With the correct credentials (`user@example.test` / `Password123!`) it reports **404 Not Found**, as if the page did not exist. Run it, read what comes back, and fix it.\n\nWhat you know: the login endpoint is `/api/login`. It accepts a **POST** with a **JSON body** `{ email, password }`. It answers `200 { token }` or `401 { error }`.\n\nDone looks like: valid credentials give status 200 with a token; wrong ones give 401 with an error message.",
   "skills": [
     "web-http"
   ],
   "hints": [
     "`console.log(await res.text())` to see exactly what the server said. A 404 means \"no such route\". But the route exists...",
     "Routes are defined per method AND path. The server has `POST /api/login`, but no GET one. What method does `fetch` use by default?",
-    "The server also needs to know the body is JSON: send a `content-type: application/json` header, and the body as `JSON.stringify({ email, password })`.",
+    "The server also needs to know the body is JSON. Send a `content-type: application/json` header. Send the body as `JSON.stringify({ email, password })`.",
     "fetch(`${base}/api/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, password }) })"
   ],
   "learnerFile": {

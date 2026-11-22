@@ -6,16 +6,16 @@
   "languages": [
     "js"
   ],
-  "instructions": "The golden rule: **test at the cheapest level that can still catch the bug.** Encode it.\n\n`chooseLevel(feature)` receives an object with true/false facts:\n`{ needsBrowser, userJourney, pureLogic, deployedApp, realDependency }`\n\nand returns `{ level, reason }` where `level` is one of `unit`, `component`, `integration`, `system`, `e2e`, chosen by the first rule that applies:\n\n1. `needsBrowser` **and** `userJourney` -> `e2e`;\n2. `pureLogic` (no I/O at all) -> `unit`;\n3. `deployedApp` (checked over HTTP on the running app, no browser) -> `system`;\n4. `realDependency` (a real database or real other service) -> `integration`;\n5. otherwise -> `component`.\n\n`reason` must be a non-empty sentence (say which rule fired). Missing fields count as `false`. Do not modify the input.\n\n**Done looks like:** the hidden table of features, including conflicting facts where the order of the rules matters, is answered correctly.",
+  "instructions": "The golden rule: **test at the cheapest level that can still catch the bug.** Write that rule as code.\n\n`chooseLevel(feature)` receives an object with true or false facts: `{ needsBrowser, userJourney, pureLogic, deployedApp, realDependency }`.\n\nIt returns `{ level, reason }`. `level` is one of `unit`, `component`, `integration`, `system`, `e2e`. Choose it with the first rule that applies:\n\n1. `needsBrowser` **and** `userJourney` -> `e2e`.\n2. `pureLogic` (no input or output at all) -> `unit`.\n3. `deployedApp` (checked over HTTP on the running app, no browser) -> `system`.\n4. `realDependency` (a real database or another real service) -> `integration`.\n5. Otherwise -> `component`.\n\n`reason` must be a sentence that is not empty. Say which rule applied. A missing fact counts as `false`. Do not change the input.\n\n**Done looks like:** the hidden table of features is answered correctly. It includes features with conflicting facts, where the order of the rules matters.",
   "skills": [
     "testing-test-design",
     "risk-test-strategy"
   ],
   "hints": [
-    "A chain of `if` statements, tested in the order of the list, with an early `return` in each.",
-    "Missing facts should be treated as false: `if (f.needsBrowser && f.userJourney)` already works for undefined.",
+    "Use a chain of `if` statements in the order of the list. Put an early `return` in each.",
+    "Treat a missing fact as false. `if (f.needsBrowser && f.userJourney)` already works when a fact is undefined.",
     "A feature with `pureLogic` AND `needsBrowser` but no user journey must skip rule 1 and land on `unit` (rule 2).",
-    "if (f.needsBrowser && f.userJourney) return { level: 'e2e', reason: '...' }; and so on; the last line is the 'component' default."
+    "Start with `if (f.needsBrowser && f.userJourney) return { level: 'e2e', reason: '...' };` and continue in the same way. The last line is the 'component' default."
   ],
   "learnerFile": {
     "js": "chooser.js"

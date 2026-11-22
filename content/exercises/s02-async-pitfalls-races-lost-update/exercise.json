@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "`createAccount()` returns an account with `deposit(amount)` and `getBalance()`. Saving to the \"disk\" takes a moment. Two deposits started at the same time should add up, but one of them gets lost:\n\n```js\nawait Promise.all([account.deposit(10), account.deposit(5)]);\naccount.getBalance(); // expected 15, actual 5 or 10\n```\n\nFind the race and fix `deposit` (you may add a queue, or restructure so that nothing important happens between the read and the write).",
+  "instructions": "`createAccount()` returns an account with `deposit(amount)` and `getBalance()`. Saving to the \"disk\" takes a moment. Two deposits start at the same time. They should add up, but one of them gets lost.\n\n```js\nawait Promise.all([account.deposit(10), account.deposit(5)]);\naccount.getBalance(); // expected 15, actual 5 or 10\n```\n\nFind the race and fix `deposit`. You can add a queue. Or you can change the code so that nothing important happens between the read and the write.",
   "skills": [
     "javascript",
     "flaky-diagnosis"

@@ -6,15 +6,15 @@
   "languages": [
     "js"
   ],
-  "instructions": "**The mystery.** `pyramidHealth(counts)` looks at how many tests the team has at each level, `{ unit, integration, e2e }`, and answers:\n\n- `'pyramid'`: healthy: `unit >= integration >= e2e`, and `unit > e2e`;\n- `'inverted'`: top-heavy: `e2e > unit`;\n- `'mixed'`: anything else.\n\nA team with 3 unit tests, 5 integration tests and 0 end-to-end tests got the message `pyramid`, and a manager relaxed. They actually have more integration tests than unit tests, so it is **not** a pyramid.\n\n**Done looks like:** the function returns the right word for healthy, inverted, mixed and empty suites.",
+  "instructions": "**The mystery.** `pyramidHealth(counts)` looks at how many tests the team has at each level, `{ unit, integration, e2e }`, and answers with one word.\n\n- `'pyramid'`: healthy. This means `unit >= integration >= e2e`, and `unit > e2e`.\n- `'inverted'`: top-heavy. This means `e2e > unit`.\n- `'mixed'`: anything else.\n\nA team with 3 unit tests, 5 integration tests and 0 end-to-end tests got the answer `pyramid`, and a manager relaxed. But they have more integration tests than unit tests, so it is **not** a pyramid.\n\n**Done looks like:** the function returns the right word for healthy, inverted, mixed and empty suites.",
   "skills": [
     "testing-test-design",
     "javascript"
   ],
   "hints": [
-    "Try the failing case by hand: `3 >= 5 >= 0`. What does JavaScript evaluate first, and what does the result become?",
-    "`a >= b >= c` is NOT a chain of comparisons in JavaScript. It computes `(a >= b)` first, a boolean, and compares THAT with c.",
-    "Write each comparison separately and join them with `&&`.",
+    "Try the failing case by hand: `3 >= 5 >= 0`. What does JavaScript work out first? What does that result become?",
+    "`a >= b >= c` is NOT a chain of comparisons in JavaScript. It works out `(a >= b)` first, which is true or false, and then compares THAT with c.",
+    "Write each comparison on its own and join them with `&&`.",
     "`unit >= integration && integration >= e2e && unit > e2e`"
   ],
   "learnerFile": {

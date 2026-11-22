@@ -64,7 +64,7 @@
       "answer": [
         2
       ],
-      "explanation": "Real projects (compiled by `tsc`, Playwright or a bundler) can use `enum`, but many teams prefer literal unions or `as const` objects: they are plain JavaScript at runtime, tree-shake well and avoid enum quirks."
+      "explanation": "Real projects (built with `tsc`, Playwright or a bundler) can use `enum`. But many teams prefer literal unions or `as const` objects. They are plain JavaScript when the code runs, and they avoid the odd behaviour of enums."
     },
     {
       "id": "q5",

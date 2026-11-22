@@ -1,4 +1,4 @@
-> **Mission:** By the end you can write a regular expression to check that text has the right shape, pull pieces out of text with groups, and avoid the three bugs that trip up almost everyone.
+> **Mission:** By the end you can write a regular expression to check text, pull pieces out of text with groups, and avoid the three most common bugs.
 
 A log file has 10,000 lines. You need every order number, every timestamp, every error level. Or a form field must accept `ORD-12345` but nothing else. A **regular expression** (regex) is a tiny pattern language for describing the *shape* of text. Playwright uses them constantly too: `getByText(/welcome/i)`, `toHaveURL(/\/cart/)`, `toHaveTitle(/Shop/)`.
 
@@ -82,7 +82,7 @@ re.test("a");  // false  <- starts searching after the previous match
 
    Do not store a `g` regex in a shared variable for `test`; drop the flag or create it inside the function.
 3. **Escape special characters** (`. * + ? ( ) [ ] { } ^ $ | \`) with a backslash when you mean them literally. In a string passed to `new RegExp("...")` you must double the backslash.
-4. **Keep patterns readable**, test them with examples that *should not* match, and do not try to validate everything (a complete email regex is famously monstrous) when a simple shape check is enough.
+4. **Keep patterns readable**, test them with examples that *should not* match, and do not try to validate everything. A complete email regex is huge and hard to read. A simple check of the shape is enough.
 
 A regex mystery: a "valid phone" check accepts nonsense and flips between true and false.
 
@@ -96,7 +96,13 @@ Before a test report is shared, secrets must be hidden. Write a redactor that ha
 
 ## Check yourself
 
-> **Interview connection:** "What do `^` and `$` do, and why do they matter in validation?" (They anchor the match to the start and end; without them the pattern can match a fragment anywhere.) "What is a greedy quantifier?" (One that matches as much as possible; `?` makes it lazy.)
+> **Interview connection:** "What do `^` and `$` do, and why do they matter?"
+
+- Answer: They fix the match to the start and the end of the text. Without them, the pattern can match a small piece anywhere.
+
+"What is a greedy quantifier?"
+
+- Answer: One that matches as much text as possible. Add `?` to make it lazy, so it matches as little as possible.
 
 ## What you just unlocked
 

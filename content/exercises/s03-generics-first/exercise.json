@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "`first` and `last` should work for arrays of **anything** and remember what they were given: `first([1, 2])` is a `number | undefined`, `first([\"a\"])` is a `string | undefined`. A single type variable `T` does that.\n\nWrite:\n- `first<T>(items: T[]): T | undefined`\n- `last<T>(items: T[]): T | undefined`\n- `pair<A, B>(a: A, b: B): [A, B]`\n\nThe lines at the bottom are **type tests**: do not delete them. `// @ts-expect-error` means \"the next line MUST be a type error\"; if you use `any` the error vanishes and the compiler complains `Unused '@ts-expect-error' directive`. So `any` cannot pass here.\n\n**Done looks like:** tests pass, zero type errors.",
+  "instructions": "`first` and `last` should work for arrays of **anything**. They must remember what they were given.\n\n- `first([1, 2])` is a `number | undefined`.\n- `first([\"a\"])` is a `string | undefined`.\n\nOne type variable `T` does this. A type variable is a placeholder for a type.\n\nWrite:\n- `first<T>(items: T[]): T | undefined`.\n- `last<T>(items: T[]): T | undefined`.\n- `pair<A, B>(a: A, b: B): [A, B]`.\n\nThe lines at the bottom are **type tests**. Do not delete them.\n\n`// @ts-expect-error` means \"the next line MUST be a type error\". If you use `any`, the error disappears. Then the compiler says `Unused '@ts-expect-error' directive`. So `any` cannot pass here.\n\n**Done looks like:** tests pass, zero type errors.",
   "skills": [
     "typescript"
   ],

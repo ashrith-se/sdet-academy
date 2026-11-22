@@ -52,9 +52,9 @@
       "answer": [
         1
       ],
-      "explanation": "`nav` says \"these are navigation links\" to browsers and assistive technology. div and section say nothing. (A nav often lives inside a header; the nav is still the right element.)",
+      "explanation": "`nav` says \"these are navigation links\" to browsers and assistive technology. div and section say nothing. A nav often lives inside a header. The nav is still the right element.",
       "optionNotes": {
-        "3": "header is a page or section header and can contain a nav, but it does not itself mean navigation."
+        "3": "A header is the top part of a page or section. It can contain a nav, but it does not mean navigation."
       }
     },
     {

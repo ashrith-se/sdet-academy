@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Write `unsafeFiles(paths)` that returns the paths (in the original order) that must never be committed. A path is unsafe when:\n\n- its file name is `.env`, or starts with `.env.` (like `.env.local`), **except** `.env.example` and `.env.sample`, which are safe templates\n- its file name ends in `.pem`, `.key` or `.p12` (private keys and certificates)\n- it is a JSON file inside a top-level `auth/` folder (saved login state), such as `auth/state.json`\n- it is inside a `node_modules/` folder (anywhere), or inside a top-level `dist/`, `test-results/`, `playwright-report/` or `.runtime/` folder\n- its file name ends in `.log`\n\nEverything else is safe: `src/auth/login.js` and `docs/auth/notes.md` are ordinary source and documentation.\n\nDone looks like: the hidden list of staged files is filtered correctly.",
+  "instructions": "Write `unsafeFiles(paths)`. It returns the paths that must never be committed, in the original order. A path is unsafe when one of these is true:\n\n- Its file name is `.env`, or starts with `.env.` (like `.env.local`). The **exceptions** are `.env.example` and `.env.sample`, which are safe templates.\n- Its file name ends in `.pem`, `.key` or `.p12`. These are private keys and certificates.\n- It is a JSON file inside a top-level `auth/` folder, such as `auth/state.json`. It holds saved login state.\n- It is inside a `node_modules/` folder at any depth. Or it is inside a top-level `dist/`, `test-results/`, `playwright-report/` or `.runtime/` folder.\n- Its file name ends in `.log`.\n\nEverything else is safe. `src/auth/login.js` and `docs/auth/notes.md` are ordinary source code and documentation.\n\nDone looks like: the hidden list of staged files is filtered correctly.",
   "skills": [
     "git",
     "security-test-data"
@@ -14,7 +14,7 @@
   "hints": [
     "Split each path into segments: `path.split('/')`. The file name is the last one, the first segment is the top-level folder.",
     "`.env.example` and `.env.sample` are allowed, but `.env`, `.env.local`, `.env.production` are not.",
-    "Top-level folders: check `segments[0]`. node_modules is unsafe at any depth: `segments.includes('node_modules')`.",
+    "For top-level folders, check `segments[0]`. node_modules is unsafe at any depth, so use `segments.includes('node_modules')`.",
     "`auth/` is only unsafe at the top level and only for `.json` files."
   ],
   "learnerFile": {

@@ -44,7 +44,7 @@
       "optionNotes": {
         "0": "Slow, flaky and imprecise for pure logic.",
         "2": "Does not scale and is not repeatable.",
-        "3": "Hope is not a strategy."
+        "3": "Hoping that other tests cover it is not a plan."
       }
     },
     {

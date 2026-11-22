@@ -6,15 +6,15 @@
   "languages": [
     "js"
   ],
-  "instructions": "You have two days before release and not enough time to test everything. Risk-based testing says: **test first what is most likely to break and would hurt most if it did**.\n\nWrite `rankRisks(features)`. Each feature looks like `{ name, likelihood, impact }` with both numbers from 1 (low) to 5 (high). Return an array of **names**, most risky first, where **risk score = likelihood x impact**.\n\n- If two features have the same score, the one with the higher **impact** comes first (a rare disaster beats a frequent annoyance).\n- If they are still tied, sort alphabetically by name.\n- Do not change the array you were given (return a new one); an empty array gives an empty array.\n\n**Done looks like:** the hidden tests rank several realistic feature lists, including ties, and check that your input is not modified.",
+  "instructions": "You have two days before release and not enough time to test everything. Risk-based testing says: **test first what is most likely to break and would hurt most if it did**.\n\nWrite `rankRisks(features)`. Each feature looks like `{ name, likelihood, impact }`. Both numbers go from 1 (low) to 5 (high). Return an array of **names**, with the most risky first. The **risk score = likelihood x impact**.\n\n- If two features have the same score, the one with the higher **impact** comes first. A rare disaster beats a frequent annoyance.\n- If they are still tied, sort by name from A to Z.\n- Do not change the array you were given. Return a new one. An empty array gives an empty array.\n\n**Done looks like:** the hidden tests rank several realistic feature lists, including ties. They also check that your input is not changed.",
   "skills": [
     "risk-test-strategy",
     "testing-test-design"
   ],
   "hints": [
-    "Compute the score on the fly inside the sort comparator: `b.likelihood * b.impact - a.likelihood * a.impact`.",
-    "When the scores are equal, return `b.impact - a.impact`; when that is equal too, use `a.name.localeCompare(b.name)`.",
-    "`[...features].sort(...)` copies first, so the original stays untouched. Then `.map((f) => f.name)`.",
+    "Work out the score inside the sort function: `b.likelihood * b.impact - a.likelihood * a.impact`.",
+    "When the scores are equal, return `b.impact - a.impact`. When that is equal too, use `a.name.localeCompare(b.name)`.",
+    "`[...features].sort(...)` makes a copy first, so the original stays the same. Then use `.map((f) => f.name)`.",
     "return [...features].sort((a, b) => (b.likelihood * b.impact - a.likelihood * a.impact) || (b.impact - a.impact) || a.name.localeCompare(b.name)).map((f) => f.name);"
   ],
   "learnerFile": {

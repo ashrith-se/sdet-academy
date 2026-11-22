@@ -12,7 +12,7 @@
       "prompt": "You parse an API response of unknown shape. Which type should the raw parsed value have, and why?",
       "options": [
         "`any`, because it is quickest to write.",
-        "`unknown`, because it accepts anything but forces me to validate before use, so a bad shape fails at the boundary.",
+        "`unknown`, because it accepts anything but makes me check the value before I use it. A bad shape then fails at the border.",
         "`object`, because JSON is always an object.",
         "The model interface directly, because the server is documented."
       ],
@@ -89,7 +89,7 @@
       "type": "single",
       "prompt": "When is `as` acceptable in your own code?",
       "options": [
-        "Rarely: on a value you constructed yourself (for example an empty object you immediately fill) when you can say why it is safe; never to force external data into a type.",
+        "Rarely. Use it on a value you built yourself, such as an empty object that you fill straight away, and only when you can say why it is safe. Never use it to force outside data into a type.",
         "Whenever the compiler complains.",
         "Always, as long as you add a comment.",
         "Never; TypeScript has no valid use for it."
@@ -120,7 +120,7 @@
       "prompt": "Your CI runs `tsc --noEmit` and fails although every test passes. What does that tell you?",
       "options": [
         "The tests are wrong.",
-        "Running the tests and type-checking are separate jobs: the code behaves correctly today but has type errors that can hide future bugs, and the build should fail until they are fixed.",
+        "Running the tests and checking types are separate jobs. The code works today, but the type errors can hide future bugs. The build should fail until they are fixed.",
         "TypeScript is broken.",
         "The tests need `strict` to be turned off."
       ],

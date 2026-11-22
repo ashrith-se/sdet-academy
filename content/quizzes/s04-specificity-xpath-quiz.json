@@ -37,7 +37,7 @@
       "answer": [
         0
       ],
-      "explanation": ".menu and :hover are class-level (2); ul, li and a are tags (3). The > scores nothing.",
+      "explanation": "Classes: `.menu` and `:hover` count 2. Tags: `ul`, `li` and `a` count 3. The `>` scores nothing.",
       "optionNotes": {
         "1": "Do not forget that :hover (a pseudo-class) counts at class level."
       }

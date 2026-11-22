@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export two utilities.\n\n1. `once(fn)` returns a wrapper. The first call runs `fn` with the given arguments and returns its result. Every later call does NOT run `fn` again and returns the first result (even when that result was `undefined`).\n2. `makeStepLogger()` returns an object with:\n   - `log(message)` records a step message\n   - `entries()` returns the list of messages so far (a **copy**: changing the returned array must not change the logger)\n   - `clear()` empties the log\n\nTwo loggers must be independent.",
+  "instructions": "Export two utilities.\n\n1. `once(fn)` returns a wrapper. The first call runs `fn` with the given arguments and returns its result. Every later call does NOT run `fn` again and returns the first result (even when that result was `undefined`).\n2. `makeStepLogger()` returns an object with:\n   - `log(message)` records a step message.\n   - `entries()` returns the list of messages so far (a **copy**: changing the returned array must not change the logger).\n   - `clear()` empties the log.\n\nTwo loggers must be independent.",
   "skills": [
     "javascript"
   ],

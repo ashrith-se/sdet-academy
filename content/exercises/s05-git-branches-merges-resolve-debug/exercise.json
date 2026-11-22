@@ -6,15 +6,15 @@
   "languages": [
     "js"
   ],
-  "instructions": "`resolve(text, choice)` is supposed to remove **all** conflict markers from a file by keeping one side (`'ours'`, `'theirs'`) or both (`'both'`: ours first, then theirs). After a teammate used it on a file with two conflicts, the build broke: the second conflict was still there, with its `<<<<<<<` markers inside the code.\n\nFind out why and fix it. Lines outside conflicts must stay exactly as they were.\n\nDone looks like: files with several conflicts are fully resolved, for all three choices.",
+  "instructions": "`resolve(text, choice)` should remove **all** conflict markers from a file. It keeps one side (`'ours'` or `'theirs'`) or both sides (`'both'`: ours first, then theirs). A teammate used it on a file with two conflicts, and the build broke. The second conflict was still there, with its `<<<<<<<` markers inside the code.\n\nFind out why and fix it. Lines outside conflicts must stay exactly as they were.\n\nDone looks like: files with several conflicts are fully resolved, for all three choices.",
   "skills": [
     "git"
   ],
   "hints": [
     "Try it on a text with two conflicts and print the result. Which conflict is resolved?",
     "A regular expression without the `g` flag replaces only the FIRST match.",
-    "Add the global flag, and make sure the pattern cannot swallow the text between two blocks: use a non-greedy `[\\s\\S]*?` inside.",
-    "Use `.replace(/<<<<<<< .*\\n([\\s\\S]*?)=======\\n([\\s\\S]*?)>>>>>>> .*\\n/g, (all, ours, theirs) => ...)`."
+    "Add the global flag. Also make sure the pattern cannot swallow the text between two blocks. Use a non-greedy `[\\s\\S]*?` inside.",
+    "Answer: `.replace(/<<<<<<< .*\\n([\\s\\S]*?)=======\\n([\\s\\S]*?)>>>>>>> .*\\n/g, (all, ours, theirs) => ...)`."
   ],
   "learnerFile": {
     "js": "resolve.js"

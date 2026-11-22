@@ -6,16 +6,16 @@
   "languages": [
     "js"
   ],
-  "instructions": "**The mystery.** Our defect tracker has this lifecycle (each status lists where it may move next):\n\n```\nnew          -> assigned, rejected, duplicate, deferred\nassigned     -> in-progress, deferred\nin-progress  -> fixed\nfixed        -> retest\nretest       -> closed, reopened\nreopened     -> assigned\ndeferred     -> assigned\nclosed, rejected, duplicate -> (nothing: final)\n```\n\n`canMove(from, to)` should say whether a move is allowed. Last week a closed defect was moved to `in-progress` without anyone noticing, and a `fixed` defect jumped straight to `closed` without a retest. The function has bugs. Also an unknown status must give `false`, not crash.\n\n**Done looks like:** `canMove` answers exactly according to the table above.",
+  "instructions": "**The mystery.** Our defect tracker has this life cycle. Each status lists where it may move next:\n\n```\nnew          -> assigned, rejected, duplicate, deferred\nassigned     -> in-progress, deferred\nin-progress  -> fixed\nfixed        -> retest\nretest       -> closed, reopened\nreopened     -> assigned\ndeferred     -> assigned\nclosed, rejected, duplicate -> (nothing: final)\n```\n\n`canMove(from, to)` should say whether a move is allowed. Last week a closed defect was moved to `in-progress` and nobody noticed. A `fixed` defect also jumped straight to `closed` without a retest. The function has bugs. An unknown status must also give `false`, not crash.\n\n**Done looks like:** `canMove` answers exactly as the table above says.",
   "skills": [
     "testing-test-design",
     "javascript"
   ],
   "hints": [
-    "Compare the code's table with the one above, row by row. Which rows differ?",
+    "Compare the table in the code with the one above, row by row. Which rows differ?",
     "Look at `closed`, `fixed` and `retest` in the starter code.",
-    "A status that is not a key of the table should return false (use optional chaining or `Object.hasOwn`).",
-    "fixed must lead only to retest; closed leads nowhere; retest leads to closed and reopened."
+    "A status that is not a key of the table should return false. Use optional chaining or `Object.hasOwn`.",
+    "fixed must lead only to retest. closed leads nowhere. retest leads to closed and reopened."
   ],
   "learnerFile": {
     "js": "lifecycle.js"

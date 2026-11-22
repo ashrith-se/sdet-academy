@@ -7,7 +7,7 @@
     "js",
     "ts"
   ],
-  "instructions": "Mission 1 done: the starter now contains your finished `checkLogin`. Next, the search box. A gremlin makes it ignore what you typed.\n\nWrite `checkSearch(baseUrl)`. Think in **equivalence classes** (one spoonful of each soup): a term that matches something, and a term that matches nothing.\n1. `GET /api/products?q=mug`: status `200`, at least one item, and **every** item name contains `mug` (any capitalisation).\n2. `GET /api/products?q=zzz-no-such-product`: status `200` and `items` is an empty array.\n\nReturn `{ name: 'search', passed, details }`; never throw.\n\n**Done looks like:** passes on the healthy shop and **fails** when the gremlin `shop-search-ignored` is on, when a no-match search still returns products, and when a matching search returns nothing.",
+  "instructions": "Mission 1 is done. The starter now contains your finished `checkLogin`. Next is the search box. A gremlin makes it ignore what you typed.\n\nWrite `checkSearch(baseUrl)`. Think in **equivalence classes** (one spoonful of each soup). There are two groups: a term that matches something, and a term that matches nothing.\n1. `GET /api/products?q=mug`: the status is `200`, there is at least one item, and **every** item name contains `mug` (in any capital or small letters).\n2. `GET /api/products?q=zzz-no-such-product`: the status is `200` and `items` is an empty array.\n\nReturn `{ name: 'search', passed, details }`. Never throw.\n\n**Done looks like:** your robot passes on the healthy shop. It **fails** in three cases: the gremlin `shop-search-ignored` is on, a search with no match still returns products, or a search with a match returns nothing.",
   "skills": [
     "integrated-projects",
     "testing-test-design",
@@ -16,9 +16,9 @@
   ],
   "hints": [
     "The answer is `{ items, total, page, pageSize }`. Look at `data.items`.",
-    "Checking only `items.length > 0` is not enough: a search that returns EVERYTHING also has length above 0. Check that every name includes the term.",
-    "`items.every((p) => p.name.toLowerCase().includes(term))`, and do not forget `encodeURIComponent(term)` in the URL.",
-    "Second request: `?q=zzz-no-such-product`, expect `items.length === 0`. That one catches a search that falls back to \"show everything\"."
+    "Checking only `items.length > 0` is not enough. A search that returns EVERYTHING also has a length above 0. Check that every name includes the term.",
+    "`items.every((p) => p.name.toLowerCase().includes(term))`. Do not forget `encodeURIComponent(term)` in the URL.",
+    "Second request: `?q=zzz-no-such-product`. Expect `items.length === 0`. This one catches a search that falls back to \"show everything\"."
   ],
   "learnerFile": {
     "js": "robot.js",

@@ -72,7 +72,13 @@ Parse `YYYY-MM-DD` text safely: leap years, impossible days and garbage must giv
 
 ## Check yourself
 
-> **Interview connection:** "Why do date tests fail on CI but pass locally?" (Different time zone or clock; use UTC and inject/freeze the current time.) "What does `getMonth()` return for December?" (11.)
+> **Interview connection:** "Why do date tests fail on CI but pass on your own computer?"
+
+- Answer: The time zone or the clock is different. Use UTC, and fix the current time inside the test.
+
+"What does `getMonth()` return for December?"
+
+- Answer: 11. Months start at 0.
 
 ## What you just unlocked
 

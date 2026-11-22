@@ -29,11 +29,11 @@
     {
       "id": "q2",
       "type": "multi",
-      "prompt": "A subscription can be `trial`, `active`, `paused`, `cancelled`. Legal moves: trial -> active, active -> paused, paused -> active, active -> cancelled, paused -> cancelled. Which are good state transition tests? (Select all that apply.)",
+      "prompt": "A subscription can be `trial`, `active`, `paused` or `cancelled`. The legal moves are listed here. A trial can become active. An active one can be paused. A paused one can become active. An active one can be cancelled. A paused one can be cancelled. Which are good state transition tests? (Select all that apply.)",
       "options": [
-        "paused + resume -> active (a legal move)",
-        "cancelled + resume -> rejected, and the subscription stays cancelled",
-        "trial + pause -> rejected (the subscription has not become active yet)",
+        "Paused + resume -> active (a legal move).",
+        "Cancelled + resume -> rejected, and the subscription stays cancelled.",
+        "Trial + pause -> rejected (the subscription has not become active yet).",
         "Test only the five legal moves, since illegal ones cannot happen."
       ],
       "answer": [

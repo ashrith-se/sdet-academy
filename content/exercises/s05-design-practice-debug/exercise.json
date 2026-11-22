@@ -6,16 +6,16 @@
   "languages": [
     "js"
   ],
-  "instructions": "**The mystery.** The team wants to trim their slow end-to-end suite. `findRedundantE2E(tests)` receives tests like `{ id, level, rule, journey }` (`level` is `unit`, `api` or `e2e`; `rule` names the business rule checked; `journey` is true for a critical user journey).\n\nAn end-to-end test is **redundant** when:\n- it is not a critical `journey`, **and**\n- some **other, lower-level** test (`unit` or `api`) already checks the same `rule`.\n\nThe function should return the ids of redundant E2E tests. Instead it flags almost every test, even ones that are the only check of their rule, and even the critical journeys. Fix it.\n\n**Done looks like:** the returned ids are exactly the redundant E2E tests, in the original order; unit and api tests are never returned; and the input is not modified.",
+  "instructions": "**The mystery.** The team wants to make its slow end-to-end suite smaller. `findRedundantE2E(tests)` receives tests like `{ id, level, rule, journey }`.\n\n- `level` is `unit`, `api` or `e2e`.\n- `rule` names the business rule that the test checks.\n- `journey` is true for a critical user journey.\n\nAn end-to-end test is **redundant** when both of these are true:\n- It is not a critical `journey`, **and**.\n- Some **other, lower-level** test (`unit` or `api`) already checks the same `rule`.\n\nThe function should return the ids of the redundant E2E tests. Instead it flags almost every test. It even flags tests that are the only check of their rule, and the critical journeys. Fix it.\n\n**Done looks like:**\n- The returned ids are exactly the redundant E2E tests, in the original order.\n- Unit and api tests are never returned.\n- The input is not changed.",
   "skills": [
     "testing-test-design",
     "javascript"
   ],
   "hints": [
-    "Walk through one test by hand. Which tests does the inner search compare it with? Could it match itself?",
+    "Follow one test by hand. Which tests does the inner search compare it with? Could it match itself?",
     "The inner test must be a DIFFERENT test, at a LOWER level (unit or api), with the same rule.",
-    "Two more conditions: the E2E test itself must not be a journey, and only E2E tests are ever candidates.",
-    "t.level === 'e2e' && !t.journey && tests.some((o) => o.level !== 'e2e' && o.rule === t.rule)"
+    "Two more conditions: the E2E test itself must not be a journey, and only E2E tests can ever be flagged.",
+    "Answer: `t.level === 'e2e' && !t.journey && tests.some((o) => o.level !== 'e2e' && o.rule === t.rule)`"
   ],
   "learnerFile": {
     "js": "redundant.js"

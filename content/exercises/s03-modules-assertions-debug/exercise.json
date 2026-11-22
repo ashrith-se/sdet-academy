@@ -6,7 +6,7 @@
   "languages": [
     "ts"
   ],
-  "instructions": "This file compiles with **zero** errors, and still lies in three places, because each line told the compiler \"trust me\" with an assertion (`as` or `!`). The tests expose the lies:\n\n1. `parseOrder` must **throw** unless the JSON is an object with a numeric `id` and a numeric `total`. Today it blindly returns whatever it parsed.\n2. `firstPositiveTotal` must **throw** `new Error(\"no order with a positive total\")` when there is none; the `!` pretends there always is one.\n3. `asNumber` must turn text such as `\"42\"` into the number `42` (and throw for text that is not numeric). The double cast `as unknown as number` only lies about the type.\n\nRemove every `as` and `!`. **Done looks like:** tests pass, zero type errors, no assertions.",
+  "instructions": "This file compiles with **zero** errors, but it lies in three places. Each of these lines tells the compiler \"trust me\" with an assertion (`as` or `!`). The tests show the lies:\n\n1. `parseOrder` must **throw** unless the JSON is an object with a numeric `id` and a numeric `total`. Today it blindly returns whatever it parsed.\n2. `firstPositiveTotal` must **throw** `new Error(\"no order with a positive total\")` when there is none. Today the `!` pretends there is always one.\n3. `asNumber` must turn text such as `\"42\"` into the number `42` (and throw for text that is not numeric). The double cast `as unknown as number` only lies about the type.\n\nRemove every `as` and `!`. **Done looks like:** tests pass, zero type errors, no assertions.",
   "skills": [
     "typescript"
   ],

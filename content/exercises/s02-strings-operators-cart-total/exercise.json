@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "`cartTotal(prices)` receives prices as **text** (as read from a web page) such as `[\"10.10\", \"20.20\"]` and should return the total as a number rounded to 2 decimals. Run it: the totals are wrong in more than one way. Diagnose and fix.\n\nDone looks like: `cartTotal([\"10.10\", \"20.20\"])` is `30.3`, `cartTotal([\"0.1\", \"0.2\"])` is `0.3`, and `cartTotal([])` is `0`.",
+  "instructions": "`cartTotal(prices)` receives prices as **text**, as you would read them from a web page, such as `[\"10.10\", \"20.20\"]`. It should return the total as a number rounded to 2 decimals. Run it. The totals are wrong in more than one way. Find the causes and fix them.\n\nDone looks like: `cartTotal([\"10.10\", \"20.20\"])` is `30.3`, `cartTotal([\"0.1\", \"0.2\"])` is `0.3`, and `cartTotal([])` is `0`.",
   "skills": [
     "javascript"
   ],

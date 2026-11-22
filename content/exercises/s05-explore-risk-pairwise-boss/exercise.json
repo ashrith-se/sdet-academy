@@ -6,16 +6,16 @@
   "languages": [
     "js"
   ],
-  "instructions": "Hand-building tables will not scale to 8 parameters. Write the tool.\n\n`generatePairwise(parameters)` takes an object like `{ browser: ['chrome','firefox'], os: ['windows','mac','linux'] }` and returns an array of test objects (one value per parameter) such that **every pair of values from two different parameters appears together in at least one test**, using **far fewer** tests than the full product.\n\nA simple strategy is fine: build the list of all pairs still uncovered, then repeatedly pick the combination that covers the most of them (the full product is small enough to enumerate for this exercise).\n\n**Done looks like:** all pairs covered for several parameter sets, every test uses allowed values, the size stays small (the hidden test sets a bound per case), a single parameter yields one test per value, and your input is not modified.",
+  "instructions": "A hand-made table does not work for 8 parameters. Write the tool.\n\n`generatePairwise(parameters)` takes an object like `{ browser: ['chrome','firefox'], os: ['windows','mac','linux'] }`. It returns an array of test objects with one value per parameter. **Every pair of values from two different parameters must appear together in at least one test.** The result must have **far fewer** tests than the full product.\n\nA simple plan is fine:\n1. Make a list of all pairs that are not yet covered.\n2. Repeat: choose the combination that covers the most of them. (The full product is small enough to list in this exercise.).\n\n**Done looks like:**\n- All pairs are covered for several sets of parameters.\n- Every test uses allowed values.\n- The result stays small. The hidden test sets a limit for each case.\n- A single parameter gives one test for each value.\n- Your input is not changed.",
   "skills": [
     "testing-test-design",
     "javascript"
   ],
   "hints": [
-    "Step 1: enumerate every pair 'param1=v1|param2=v2' into a Set called `uncovered`. Step 2: enumerate the full product of combinations.",
-    "Loop: while `uncovered` is not empty, score each combination by how many of its pairs are still in `uncovered`, take the best one, add it to the result and delete its pairs from `uncovered`.",
-    "A combination's pairs are every (i, j) with i < j: `${names[i]}=${combo[names[i]]}|${names[j]}=${combo[names[j]]}`.",
-    "With one parameter there are no pairs: return one test per value ({ browser: 'chrome' }, ...), otherwise the loop would return nothing."
+    "Step 1: write every pair as 'param1=v1|param2=v2' into a Set called `uncovered`. Step 2: list the full product of combinations.",
+    "Loop while `uncovered` is not empty. Score each combination by how many of its pairs are still in `uncovered`. Take the best one, add it to the result and delete its pairs from `uncovered`.",
+    "The pairs of a combination are every (i, j) with i < j: `${names[i]}=${combo[names[i]]}|${names[j]}=${combo[names[j]]}`.",
+    "With one parameter there are no pairs. Return one test for each value ({ browser: 'chrome' }, ...). Otherwise the loop returns nothing."
   ],
   "learnerFile": {
     "js": "generator.js"

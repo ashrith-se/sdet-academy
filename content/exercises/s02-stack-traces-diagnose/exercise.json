@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export `diagnose(error)` that looks at an error and returns one of these labels:\n\n- `\"missing-value\"` for \"Cannot read properties of undefined/null ...\"\n- `\"not-a-function\"` for messages ending in \"is not a function\"\n- `\"not-defined\"` for a `ReferenceError` saying \"... is not defined\"\n- `\"const-assignment\"` for \"Assignment to constant variable\"\n- `\"bad-json\"` for a `SyntaxError` raised by `JSON.parse`\n- `\"other\"` for everything else\n\nHint: check `error.name` and `error.message`.",
+  "instructions": "Export `diagnose(error)` that looks at an error and returns one of these labels:\n\n- `\"missing-value\"` for \"Cannot read properties of undefined/null ...\".\n- `\"not-a-function\"` for messages ending in \"is not a function\".\n- `\"not-defined\"` for a `ReferenceError` saying \"... is not defined\".\n- `\"const-assignment\"` for \"Assignment to constant variable\".\n- `\"bad-json\"` for a `SyntaxError` raised by `JSON.parse`.\n- `\"other\"` for everything else.\n\nHint: check `error.name` and `error.message`.",
   "skills": [
     "javascript",
     "debugging-trace"

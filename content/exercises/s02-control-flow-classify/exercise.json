@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Export `classifyStatus(code)` that returns a label for an HTTP status code:\n\n- 200 to 299: `\"success\"`\n- 300 to 399: `\"redirect\"`\n- 400 to 499: `\"client-error\"`\n- 500 to 599: `\"server-error\"`\n- anything else: `\"unknown\"`",
+  "instructions": "Export `classifyStatus(code)` that returns a label for an HTTP status code:\n\n- 200 to 299: `\"success\"`.\n- 300 to 399: `\"redirect\"`.\n- 400 to 499: `\"client-error\"`.\n- 500 to 599: `\"server-error\"`.\n- anything else: `\"unknown\"`.",
   "skills": [
     "javascript"
   ],
