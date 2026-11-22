@@ -1,0 +1,25 @@
+{
+  "id": "s01-debugging-logs-boss",
+  "title": "Mini boss: diagnose three broken scripts",
+  "kind": "challenge",
+  "lessonId": "s01-debugging-logs",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Three scripts failed. From each error line, name the category of the problem.\n\n**Steps**\n1. The categories are: `syntax`, `reference`, `type` and `file-not-found`.\n2. Match each error line to a category.\n3. Fix the wrong answers under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Look at the first word of each error: SyntaxError, TypeError, or ENOENT.",
+    "`ENOENT` is always about a file or folder that was not found.",
+    "Final answer: A is `syntax`, B is `type`, C is `file-not-found`."
+  ],
+  "learnerFile": {
+    "js": "diagnose.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

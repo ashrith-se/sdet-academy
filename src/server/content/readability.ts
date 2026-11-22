@@ -38,13 +38,19 @@ export function proseOf(markdown: string): string {
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/^[>#\s*-]+/gm, '')
     .replace(/\*\*|__/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0)
+    // a heading, list item or paragraph is its own sentence for a reader, even without end punctuation
+    .map((line) => (/[.!?]["')\]]*$/.test(line) ? line : `${line}.`))
+    .map((line) => line.replace(/\s+/g, ' '))
+    .join('\n');
 }
 
 export function sentencesOf(prose: string): string[] {
   return prose
-    .split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/)
+    .split('\n')
+    .flatMap((line) => line.split(/(?<=[.!?]["')\]]*)\s+(?=[A-Z0-9"'(])/))
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
 }

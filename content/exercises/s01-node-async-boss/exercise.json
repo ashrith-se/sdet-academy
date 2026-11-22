@@ -1,0 +1,24 @@
+{
+  "id": "s01-node-async-boss",
+  "title": "Mini boss: finish the greeting server",
+  "kind": "challenge",
+  "lessonId": "s01-node-async",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** A tiny local server answers every request with a greeting. Make it say hello to the right page.\n\n**Steps**\n1. The server code is already written. It answers `hello from ` followed by the page you asked for.\n2. The text it sends is built from `PREFIX` and the page name. Right now `PREFIX` is wrong.\n3. Change `PREFIX` under `YOUR TURN` to `'hello from '` (with the space at the end) and press **Run**.\n\n**When it works you will see:** a green **Validated** banner. The check starts your server on a free port and calls it for real.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "Only the text between the quotes changes.",
+    "The prefix is the words `hello from` and one space.",
+    "Final answer: `export const PREFIX = 'hello from ';`"
+  ],
+  "learnerFile": {
+    "js": "serve.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

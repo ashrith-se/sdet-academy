@@ -1,0 +1,24 @@
+{
+  "id": "s00-terminal-files-powershell-name",
+  "title": "The long name in PowerShell",
+  "kind": "guided",
+  "lessonId": "s00-terminal-files",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** In PowerShell, `cat notes.txt` is a short name for a longer command. Write the long name.\n\n**Steps**\n1. PowerShell commands have long names like `Verb-Noun`. Many have short nicknames (aliases) so Mac and Linux habits still work.\n2. The long name of `cat` is the one that Gets the Content of a file.\n3. Write it under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "The pattern is `Get-` followed by what you get. You get the content of a file.",
+    "The noun is `Content`.",
+    "Final answer: `export const longName = 'Get-Content';`"
+  ],
+  "learnerFile": {
+    "js": "powershell.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

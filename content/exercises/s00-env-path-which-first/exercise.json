@@ -1,0 +1,25 @@
+{
+  "id": "s00-env-path-which-first",
+  "title": "Which folder wins?",
+  "kind": "guided",
+  "lessonId": "s00-env-path",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** The shell checks the PATH folders from left to right. Name the folder it uses for `node`.\n\n**Steps**\n1. Read the PATH in the comment. Folders are separated by a colon `:`.\n2. Two folders contain a program called `node`. The shell stops at the FIRST one it finds, from left to right.\n3. Write that folder under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files",
+    "terminal-shell"
+  ],
+  "hints": [
+    "Go through the folders one by one from the left. Does `/home/mina/bin` contain node?",
+    "`/home/mina/bin` has no node. The next folder to check is `/usr/bin`.",
+    "Final answer: `export const winner = '/usr/bin';`"
+  ],
+  "learnerFile": {
+    "js": "first.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,23 +1,22 @@
 {
   "id": "s01-node-modules-async-boss",
-  "title": "Boss: wait until the server is ready",
+  "title": "Mini boss: add the missing folder",
   "kind": "challenge",
   "lessonId": "s01-node-modules-async",
   "languages": [
     "js"
   ],
-  "instructions": "Every end-to-end test run starts a server and must **wait until it answers** before testing. A local server is just a program that keeps listening on a port (like the practice app on 4320); right after launch it needs a moment.\n\nExport `async function waitForServer(baseUrl, options)` where `options` is `{ attempts = 10, waitMs = 50, fetchFn = fetch }` (all optional):\n\n- try `GET <baseUrl>/health` using `fetchFn`\n- success means the call did not throw **and** `res.ok` is true: return `true`\n- otherwise wait `waitMs` milliseconds and try again, up to `attempts` tries in total\n- do not wait after the last failed attempt\n- when all attempts fail, throw an `Error` whose message contains `Server not ready after <attempts> attempts`\n\nHidden tests use a fake `fetchFn` (that throws, or answers 503, a few times) and the real practice app.",
+  "instructions": "**Goal:** The report lives in `reports/2024/summary.json`. Add the missing folder to the list so the function finds it.\n\n**Steps**\n1. The function joins the pieces of the list into a path. It is already written.\n2. The list is missing the folder `2024`.\n3. Add `'2024'` in the right place under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "nodejs"
   ],
   "hints": [
-    "A `for` loop from 1 to `attempts` with `try { ... } catch { ... }` inside.",
-    "Inside `try`: `const res = await fetchFn(new URL(\"/health\", baseUrl)); if (res.ok) return true;`",
-    "After a failed attempt, `await` a small promise made with `setTimeout` (but not after the last attempt).",
-    "After the loop: `throw new Error(\"Server not ready after \" + attempts + \" attempts\")`."
+    "The order of the pieces is the order of the folders.",
+    "`2024` sits inside `reports` and above `summary.json`.",
+    "Final answer: `const pieces = ['reports', '2024', 'summary.json'];`"
   ],
   "learnerFile": {
-    "js": "ready.js"
+    "js": "report.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

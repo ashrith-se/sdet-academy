@@ -1,0 +1,24 @@
+{
+  "id": "s00-web-http-method",
+  "title": "Ask, do not send",
+  "kind": "guided",
+  "lessonId": "s00-web-http",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Choose the HTTP method a browser uses to simply OPEN (read) a page.\n\n**Steps**\n1. A request starts with a method: a verb that says what you want to do.\n2. `GET` means \"give me this\". `POST` means \"here is some data, please handle it\".\n3. Under `YOUR TURN`, write the method that reads a page and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "You are only asking for something. You are not sending a form.",
+    "The verb that means \"get me this\" is the method.",
+    "Final answer: `export const methodToOpenAPage = 'GET';`"
+  ],
+  "learnerFile": {
+    "js": "method.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

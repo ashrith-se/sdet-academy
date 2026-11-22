@@ -1,0 +1,24 @@
+{
+  "id": "s00-files-permissions-zip-kind",
+  "title": "Is it a program?",
+  "kind": "guided",
+  "lessonId": "s00-files-permissions-zip",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Say what kind of file `setup.exe` is: `text`, `program` or `archive`.\n\n**Steps**\n1. Remember: a text file can be read by people, a program is started by the computer, and an archive packs other files together.\n2. Under `YOUR TURN`, change the answer for `setup.exe`.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "The ending `.exe` is a Windows program. You double-click it to start it.",
+    "Choose one of the three words: `text`, `program` or `archive`.",
+    "Final answer: `export const kindOfSetup = 'program';`"
+  ],
+  "learnerFile": {
+    "js": "kind.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

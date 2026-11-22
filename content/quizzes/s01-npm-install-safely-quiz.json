@@ -1,0 +1,85 @@
+{
+  "id": "s01-npm-install-safely-quiz",
+  "lessonId": "s01-npm-install-safely",
+  "title": "Check yourself: installing safely",
+  "skills": [
+    "npm"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does npm download packages from?",
+      "options": [
+        "A USB stick only",
+        "Your Downloads folder",
+        "A registry (a package server)",
+        "The browser history"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The registry is an online store of packages. A organization may run its own copy, a mirror, so every download can be checked."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You see `ETIMEDOUT` during an install on the restricted network. What is the likely cause?",
+      "options": [
+        "A network or proxy problem",
+        "A typo in your code",
+        "The wrong operating system",
+        "A broken keyboard"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The connection did not complete. A proxy (a gateway that office traffic must pass) may need to be configured. Ask your IT team for the approved settings."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You get `EACCES: permission denied` on a global install. What is the right reaction?",
+      "options": [
+        "Install locally in the project, or ask IT",
+        "Use sudo or turn off the protections",
+        "Try again 50 times",
+        "Reinstall Windows"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Never bypass the controls on a organization device. A local install needs no special rights."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why should a project keep its dependencies few and reviewed?",
+      "options": [
+        "Every package is code from somebody else. More packages means more risk and more updates.",
+        "Packages are always dangerous",
+        "It makes the project faster to type",
+        "There is no reason"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Each dependency can break, become outdated or even be malicious. Keep the list short and review new additions."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "On a managed computer you want to install a package that is not on the approved list. What do you do?",
+      "options": [
+        "Ask for approval first",
+        "Install it anyway",
+        "Use a personal hotspot",
+        "Rename it"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Packages from the approved organization mirror are fine. Anything else needs approval first."
+    }
+  ]
+}

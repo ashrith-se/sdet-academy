@@ -1,0 +1,25 @@
+{
+  "id": "s00-processes-ports-port",
+  "title": "Knock on the right door",
+  "kind": "guided",
+  "lessonId": "s00-processes-ports",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Set the port number of the academy practice app. It listens on port 4320.\n\n**Steps**\n1. A port is a door number. The practice app lives behind door 4320.\n2. Under `YOUR TURN`, change the number to 4320. Numbers have no quote marks.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files",
+    "terminal-shell"
+  ],
+  "hints": [
+    "Change only the number on the line under `YOUR TURN`.",
+    "The line is `export const port = ____;` and the blank is four digits.",
+    "Final answer: `export const port = 4320;`"
+  ],
+  "learnerFile": {
+    "js": "port.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

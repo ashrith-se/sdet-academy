@@ -1,0 +1,24 @@
+{
+  "id": "s00-os-files-basics-extension",
+  "title": "Read the file ending",
+  "kind": "guided",
+  "lessonId": "s00-os-files-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Write the extension of the file `holiday-photo.jpg`.\n\n**Steps**\n1. The extension is the short ending after the last dot in a file name.\n2. Under `YOUR TURN`, change the word `photo` to the real extension. Write it without the dot.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Look at the file name in the comment. What comes after the dot?",
+    "The line should read `export const extension = '___';` with three letters in the blank.",
+    "Final answer: `export const extension = 'jpg';`"
+  ],
+  "learnerFile": {
+    "js": "extension.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

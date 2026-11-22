@@ -1,20 +1,19 @@
 {
   "id": "s00-terminal-output-verdict-debug",
-  "title": "Debug mission: the test that cried wolf",
+  "title": "Debug mission: the verdict is upside down",
   "kind": "debug",
   "lessonId": "s00-terminal-output",
   "languages": [
     "js"
   ],
-  "instructions": "A tiny test runner decides pass or fail with `didPass(result)`. The result looks like `{ exitCode, stdout, stderr, timedOut }`. The team complains: runs with a harmless deprecation warning are marked **failed**, while a run that exits with code 1 after printing only to stdout is marked **passed**. Also, a run killed for taking too long (`exitCode: null`, `timedOut: true`) is reported as a pass.\n\nFix `didPass` so that it follows the rule you learned: success means the process ended by itself with exit code 0.",
+  "instructions": "**Goal:** A tiny test report says `passed` when a command failed. Fix the one wrong number.\n\n**Steps**\n1. Run it and read which exit code gave the wrong verdict.\n2. The function says `passed` when the exit code is 1. Remember what a successful exit code is.\n3. Fix the number under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "terminal-shell"
   ],
   "hints": [
-    "What does the current code look at? Is that the thing that defines success?",
-    "The exit code is the only official verdict.",
-    "A killed process has `exitCode: null`; `null === 0` is false, but check `timedOut` as well to be explicit.",
-    "return result.exitCode === 0 && !result.timedOut;"
+    "Look at the line that compares `exitCode` with a number.",
+    "Success is 0, not 1.",
+    "Final answer: `return exitCode === 0 ? 'passed' : 'failed';`"
   ],
   "learnerFile": {
     "js": "verdict.js"

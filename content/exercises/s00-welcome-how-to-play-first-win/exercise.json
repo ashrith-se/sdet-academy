@@ -1,0 +1,24 @@
+{
+  "id": "s00-welcome-how-to-play-first-win",
+  "title": "Your first green: change one word",
+  "kind": "guided",
+  "lessonId": "s00-welcome-how-to-play",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Make the message say `Hello, happy world!` by changing ONE word.\n\n**Steps**\n1. Look at the code below. The message says `grumpy`. We want it to say `happy`.\n2. Replace the word `grumpy` with `happy`. Keep the quote marks and everything else as it is.\n3. Press the **Run** button under the editor.\n\n**When it works you will see:** a green **Validated** banner and a list of checks that all say passed.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Look at the line right under the `YOUR TURN` comment. The word to change is inside the quote marks.",
+    "The line should look like this: `export const message = 'Hello, ___ world!';` and the blank is the word `happy`.",
+    "Final answer: `export const message = 'Hello, happy world!';` Check the capital H, the comma and the exclamation mark."
+  ],
+  "learnerFile": {
+    "js": "hello.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

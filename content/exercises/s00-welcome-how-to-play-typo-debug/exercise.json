@@ -1,0 +1,24 @@
+{
+  "id": "s00-welcome-how-to-play-typo-debug",
+  "title": "Debug mission: the sneaky typo",
+  "kind": "debug",
+  "lessonId": "s00-welcome-how-to-play",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Find the one misspelled word and fix it, so the greeting is spelled correctly.\n\n**Steps**\n1. Press **Run** first. Read the red message: it tells you what the computer expected and what it got.\n2. Compare the two texts letter by letter. One letter is missing or swapped.\n3. Fix the spelling and press **Run** again.\n\n**When it works you will see:** a green **Validated** banner. Before that, a red message that helped you find the typo (that is the point of a debug mission).\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "The typo is in the word on the `YOUR TURN` line. It is the name of this place: where you are learning.",
+    "The word is Academy. Count the letters: A-c-a-d-e-m-y. Which one is missing in the broken line?",
+    "Final answer: `export const greeting = 'Welcome to the Academy';`"
+  ],
+  "learnerFile": {
+    "js": "greeting.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

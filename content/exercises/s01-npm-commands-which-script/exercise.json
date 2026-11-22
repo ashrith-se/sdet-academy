@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-commands-which-script",
+  "title": "What does npm run hello do?",
+  "kind": "guided",
+  "lessonId": "s01-npm-commands",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Predict the command that `npm run hello` really starts.\n\n**Steps**\n1. Look at the `scripts` section in the comment. Each script is a name and the command behind it.\n2. `npm run hello` finds the script called `hello` and runs its command.\n3. Write that command under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "Find the line that starts with `\"hello\"`.",
+    "The command is the text after the colon, without the quote marks.",
+    "Final answer: `export const commandStarted = 'node hello.js';`"
+  ],
+  "learnerFile": {
+    "js": "scripts.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s01-debugging-logs-print-total",
+  "title": "Print what you want to see",
+  "kind": "guided",
+  "lessonId": "s01-debugging-logs",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Change the label so the function prints `total: 5` when it adds 2 and 3.\n\n**Steps**\n1. Printing a value with `console.log` is the simplest way to see what the code is doing.\n2. The line already prints a label and the total. The label says `TODO`.\n3. Change `'TODO'` to `'total:'` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Only the text in quotes changes.",
+    "The label is `total:` with a colon, written in quotes.",
+    "Final answer: `console.log('total:', total);`"
+  ],
+  "learnerFile": {
+    "js": "checkout.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

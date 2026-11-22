@@ -1,5 +1,7 @@
-// Symptom: wrong extensions for photo.PNG, archive.tar.gz, .gitignore.
-export function extensionOf(name) {
-  const parts = name.split('.');
-  return parts[1] || '';
+// getExtension('report.pdf') should give 'pdf'.
+// getExtension('archive.tar.gz') should give 'gz'.
+export function getExtension(name) {
+  const parts = name.split('.'); // 'archive.tar.gz' becomes ['archive', 'tar', 'gz']
+  // 👉 YOUR TURN: this picks the second piece. We want the LAST piece.
+  return parts[1];
 }

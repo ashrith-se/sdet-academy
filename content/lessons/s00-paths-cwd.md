@@ -1,97 +1,117 @@
-> **Mission:** By the end you can read any file path, say whether it is absolute or relative, work out where a relative path lands from a given folder, and predict what `cd` does.
+> **Mission:** By the end you can read a file path, say if it is absolute or relative, and find where a relative path lands.
 
 ## Hook: "it works on my machine"
 
-Priya's test script reads `config.json`. It runs perfectly when she launches it from the project folder. Her teammate launches the same script from his home folder and gets `file not found`. Same code, same file, different result. The culprit is almost always the **current working directory**, and today you learn to see it.
+Priya writes a script that reads a file called `config.json`. It works when she starts it from her project folder. Her teammate starts the same script from his home folder and sees `file not found`. Same code. Same file. Different result.
 
-This lesson is practised with scenarios and code puzzles (the academy never gives a web page a real shell). The code you write uses Node's `node:path` module, the same tool real test frameworks use.
+The culprit is the **current working directory**. By the end of this lesson, you will see it too.
 
-## Concept 1: paths, absolute and relative
+## Code you will see
 
-A **path** is the address of a file or folder. Two kinds:
+| What it looks like | What it means |
+|---|---|
+| `'/home/sam'` (quote marks) | Text. Here, a path written as text |
+| `[ 'a', 'b' ]` | A list. Items are separated by commas |
+| `export const x = ...;` | Make a labelled box called `x` |
+| `// note` | A note for humans. The computer ignores it |
 
-- **Absolute path:** starts from the very top of the file system, so it means the same thing wherever you stand. `/home/sam/app/config.json` (macOS/Linux) or `C:\Users\sam\app\config.json` (Windows).
-- **Relative path:** starts from "where I am now". `src/app.js` or `..\data\a.json`.
+## Concept 1: absolute and relative paths
 
-> **Analogy:** An absolute path is a full postal address: "12 Oak Street, Springfield". A relative path is directions: "second door on the left". The directions only work if you know where the person starts.
+A **path** is the address of a file or folder. There are two kinds.
+
+An **absolute path** gives the whole address, starting at the very top of the file system. It means the same thing wherever you stand: `/home/sam/app/config.json` (macOS and Linux) or `C:\Users\sam\app\config.json` (Windows).
+
+A **relative path** gives directions from where you are now: `src/app.js`.
+
+> **Analogy:** An absolute path is a full postal address: "12 Oak Street, Springfield". A relative path is "second door on the left". The directions only work if you know where the person starts.
 
 ```diagram
- /                     <- root (macOS/Linux). Windows: C:\ , D:\ ...
+ /                      <- the top (root). Windows: C:\ or D:\
  `-- home
      `-- sam
-         |-- app          <- you are standing here (cwd)
-         |   |-- src
-         |   `-- config.json
+         |-- app        <- you stand here
+         |    |-- src
+         |    `-- config.json
          `-- data
-             `-- a.json
-
- from app:  config.json     -> /home/sam/app/config.json
- from app:  ../data/a.json  -> /home/sam/data/a.json
- from app:  .               -> /home/sam/app   (this folder)
+              `-- a.json
 ```
 
-Special names: `.` is "this folder", `..` is "the parent folder (one level up)". Separators: `/` on macOS and Linux, `\` on Windows (PowerShell also accepts `/`). Windows paths begin with a **drive letter** (`C:`); Windows paths are usually case-insensitive, Linux paths are case-sensitive (`App.js` and `app.js` are different files there).
+Time for a quick win.
 
-The shell also gives you the shortcut `~` for your **home folder** (`/home/sam`, `/Users/sam`, `C:\Users\sam`). It is expanded by the shell, so a program that receives the text `~/notes.txt` by itself sees a relative path.
+{{exercise:s00-paths-cwd-absolute}}
 
-{{exercise:s00-paths-cwd-describe}}
+**In plain English:** absolute means the full address. Relative means directions from here.
 
-## Concept 2: the current working directory (cwd)
+{{check:s00-paths-cwd-quiz:q1}}
 
-Every running program has a **current working directory**: the folder that relative paths start from. When you open a terminal in a folder, that folder is the cwd of the terminal. When the terminal starts Node, Node inherits it.
+## Concept 2: three special names
 
-Show it: `pwd` in bash/zsh (print working directory); in PowerShell `pwd` also works (an alias of `Get-Location`). Change it with `cd` (change directory):
+Three small names save a lot of typing. Learn these and paths become easy.
 
-| You type | bash / zsh | PowerShell |
+| Name | Meaning | Example, standing in `/home/sam/app` |
 |---|---|---|
-| Go into a folder | `cd projects` | `cd projects` |
-| Go up one level | `cd ..` | `cd ..` |
-| Go home | `cd ~` (or just `cd`) | `cd ~` |
-| Go back to previous folder | `cd -` | `cd -` (PowerShell 7 and newer) |
-| Another drive | not applicable | `cd D:\data` |
+| `.` | This folder | `./config.json` is `/home/sam/app/config.json` |
+| `..` | The parent folder, one step up | `../data/a.json` is `/home/sam/data/a.json` |
+| `~` | Your home folder | `~/notes.txt` is `/home/sam/notes.txt` |
 
-`node app.js` inside `/home/sam/app` has the cwd `/home/sam/app`, so `readFile("config.json")` finds `/home/sam/app/config.json`. Launch from `/home/sam` instead and Node looks for `/home/sam/config.json`. Mystery solved for Priya.
+Walk it step by step. Standing in `app`, the path `../data/a.json` means: "go up one (to `sam`), go into `data`, find `a.json`".
 
-In Node code, `process.cwd()` tells you the cwd, and `path.resolve(cwd, rel)` computes where a relative path lands.
-
-```js
-import path from 'node:path';
-console.log(path.posix.resolve('/home/sam/app', '../data/a.json'));
+```diagram
+  start:  /home/sam/app
+  ..   :  /home/sam            (went up)
+  data :  /home/sam/data       (went down)
+  a.json: /home/sam/data/a.json
 ```
-Output: `/home/sam/data/a.json`
 
-> **Common mistake:** Building paths by gluing strings (`cwd + '/' + rel`). That cannot understand `..`, `.`, a leading `/`, or Windows backslashes. Use `node:path`.
+**Separators.** Windows uses `\` between folders. macOS and Linux use `/`. PowerShell, the Windows shell, accepts both.
+
+**Capital letters.** On Linux, `App.js` and `app.js` are two different files. Windows and macOS normally treat them as the same.
 
 {{exercise:s00-paths-cwd-resolve}}
 
+> **Common mistake:** forgetting that `..` happens FIRST. `../data` does not mean "the data folder inside here". It means "go up, then into data".
+
+**In plain English:** `.` is here, `..` is one up, `~` is home.
+
 {{check:s00-paths-cwd-quiz:q2}}
 
-## Concept 3: paths with spaces, and `cd` in action
+## Concept 3: the current working directory
 
-A space ends an argument in the shell, so `cd My Documents` is read as two arguments. **Quote** it: `cd "My Documents"` (works in both PowerShell and bash). We drill this in the terminal lessons.
+Every running program has a **current working directory**, or **cwd**. It is the folder where relative paths start. When you open a terminal in a folder, that folder is its cwd. When the terminal starts a program, the program gets the same cwd.
 
-Now a simulation bug. A teaching tool shows crazy prompts after `cd ..`. Be the detective.
+> **Analogy:** The cwd is the room you are standing in. "The lamp" means the lamp in THIS room. Move to another room and "the lamp" means a different lamp.
 
-{{exercise:s00-paths-cwd-cd-debug}}
+This is Priya's mystery. Her script asks for `config.json`, a relative path. Started in `/home/priya/app`, it finds `/home/priya/app/config.json`. Started in `/home/priya`, it looks for `/home/priya/config.json` and finds nothing.
 
-> **Common mistake:** Thinking `cd` changes things permanently. It only moves *this terminal's* cwd. A new terminal window starts in its own folder again.
+Two commands to know. You can type them in a terminal on your own computer. This academy does not give you a real terminal, so here we show what they print:
 
-{{check:s00-paths-cwd-quiz:q4}}
+| You type | What it does | You see |
+|---|---|---|
+| `pwd` | Prints the current folder | `/home/priya/app` |
+| `cd ..` | Moves one folder up | (nothing; `pwd` now shows `/home/priya`) |
+
+`pwd` works in macOS, Linux and in PowerShell. In PowerShell the answer looks like `C:\Users\priya\app`.
+
+{{exercise:s00-paths-cwd-cwd-debug}}
+
+> **Common mistake:** thinking `cd` changes things for good. It only moves THIS terminal. A new terminal window starts in its own folder.
+
+**In plain English:** relative paths start from the folder the program was launched in.
+
+{{check:s00-paths-cwd-quiz:q3}}
 
 ## Boss challenge
 
-Simulate a full terminal session: `cd`, `cd ~`, `cd ~/notes`, `cd -`, absolute paths and climbing above the root. No step-by-step help this time; the instructions list the rules and the hidden tests probe the edges.
+You start in `/home/sam/app/src` and must end in `/home/sam/data/reports`. The code that walks the steps is written for you. You only change the list of steps.
 
 {{exercise:s00-paths-cwd-boss}}
 
 ## Check yourself
 
-The quiz mixes prediction and scenarios, including a Windows question and the spaces-in-paths trap.
+The quiz asks about the home folder `~`, Windows drive letters, and the Priya mystery again with new words.
 
-## Interview connection
-
-> **Interview connection:** "Why does a test pass locally but fail in CI with 'file not found'?" A good answer mentions the working directory differing (CI runs from the repo root or another folder), relative paths, case sensitivity on Linux and path separators, and suggests resolving paths from a known anchor (the project root or `import.meta.dirname`) rather than from the cwd.
+> **Interview connection:** "A test passes locally but fails on the build server with file not found. Why?" A good answer names the working directory (the build server may start from another folder), relative paths, capital letters on Linux, and path separators. Good test code builds paths from a known starting point, not from wherever it was launched.
 
 ## What you just unlocked
 
-You can read absolute and relative paths on any OS, predict where a relative path lands, and explain cwd bugs. Next: processes, ports and the environment, the invisible context your programs run in.
+You can read absolute and relative paths, follow `..`, and explain a "works on my machine" mystery. Next: **processes, ports and localhost**, the unseen things that run while you use a computer.

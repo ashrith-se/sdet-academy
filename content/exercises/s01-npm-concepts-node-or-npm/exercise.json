@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-concepts-node-or-npm",
+  "title": "Node or npm?",
+  "kind": "guided",
+  "lessonId": "s01-npm-concepts",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Say which tool RUNS JavaScript files: `node` or `npm`.\n\n**Steps**\n1. `node` is the runtime: it runs JavaScript. `npm` is the package manager: it installs and organises other people's code.\n2. Under `YOUR TURN`, write the tool that runs a JavaScript file.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "Which one did you use in the last stage to run `hello.js`?",
+    "The answer is the word that starts the command `node hello.js`.",
+    "Final answer: `export const runsJavaScript = 'node';`"
+  ],
+  "learnerFile": {
+    "js": "who.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

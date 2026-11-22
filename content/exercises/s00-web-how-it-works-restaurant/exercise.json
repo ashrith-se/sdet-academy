@@ -1,0 +1,24 @@
+{
+  "id": "s00-web-how-it-works-restaurant",
+  "title": "The restaurant of the web",
+  "kind": "guided",
+  "lessonId": "s00-web-how-it-works",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Match the parts of a restaurant to the parts of a web application.\n\n**Steps**\n1. The menu and the table are what you SEE. That is the frontend. The kitchen is where the work happens out of sight.\n2. Under `YOUR TURN`, change what the kitchen is: `frontend` or `backend`.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Which part do you never see as a customer?",
+    "The part that works on the server, out of sight, is called the...",
+    "Final answer: `kitchen: 'backend',`"
+  ],
+  "learnerFile": {
+    "js": "restaurant.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

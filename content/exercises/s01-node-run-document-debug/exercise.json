@@ -1,23 +1,22 @@
 {
   "id": "s01-node-run-document-debug",
-  "title": "Debug mission: \"document is not defined\"",
+  "title": "Debug mission: document is not defined",
   "kind": "debug",
   "lessonId": "s01-node-run",
   "languages": [
     "js"
   ],
-  "instructions": "A helper written for the browser is now used in a Node script too. Running it prints:\n\n```\nReferenceError: document is not defined\n```\n\n`getTitle()` should return `document.title` **when a global `document` exists** and the text `\"no document\"` otherwise (no crash).\n\nFix it so it works in both worlds.",
+  "instructions": "**Goal:** This script worked in the browser console but crashes in Node. Make it run in Node and print `My page`.\n\n**Steps**\n1. Run it and read the error. It names the word that Node does not know.\n2. Node has no web page, so there is no `document`. The browser has one.\n3. Replace the broken part under `YOUR TURN` with the text `'My page'` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "nodejs"
   ],
   "hints": [
-    "Where in Node would a variable named `document` come from? Nowhere: it is not defined.",
-    "Referencing an undeclared variable throws, but `typeof` on it is always safe and returns `\"undefined\"`.",
-    "Check `typeof document !== \"undefined\"` before touching `document`.",
-    "return typeof document !== \"undefined\" ? document.title : \"no document\";"
+    "The error says `document is not defined`. That word only exists in a browser.",
+    "You only need to print the text `My page`. Put it in quote marks inside the brackets.",
+    "Final answer: `console.log('My page');`"
   ],
   "learnerFile": {
-    "js": "title.js"
+    "js": "page.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

@@ -1,5 +1,7 @@
-// Symptom: 450 is reported as server-error and 299 as redirect.
-export function statusClass(code) {
-  const family = Math.round(code / 100);
-  return { 1: 'info', 2: 'success', 3: 'redirect', 4: 'client-error', 5: 'server-error' }[family] ?? 'unknown';
+export function describeStatus(status) {
+  if (status >= 200 && status < 300) return 'ok';
+  if (status >= 400 && status < 500) return 'client-error'; // your request was wrong
+  // 👉 YOUR TURN: 500 and above means the SERVER failed
+  if (status >= 500) return 'client-error';
+  return 'other';
 }

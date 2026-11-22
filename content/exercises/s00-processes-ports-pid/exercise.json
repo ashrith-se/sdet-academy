@@ -1,0 +1,25 @@
+{
+  "id": "s00-processes-ports-pid",
+  "title": "Port number or process number?",
+  "kind": "guided",
+  "lessonId": "s00-processes-ports",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Read a line from a real-looking list and pick out the PID (the process number).\n\n**Steps**\n1. Read the line in the comment. It says which process listens on port 4320.\n2. The port is the number after the colon in `127.0.0.1:4320`. The PID is the LAST number on the line.\n3. Under `YOUR TURN`, write the PID and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files",
+    "terminal-shell"
+  ],
+  "hints": [
+    "The line ends with a number. That is the owner of the port.",
+    "Do not use 4320. That is the port, not the process.",
+    "Final answer: `export const pid = 12345;`"
+  ],
+  "learnerFile": {
+    "js": "pid.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

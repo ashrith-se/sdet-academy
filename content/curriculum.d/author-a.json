@@ -1,9 +1,9 @@
 {
   "lessons": [
     {
-      "id": "s00-os-files-basics",
-      "title": "Your computer, the OS and the files on it",
-      "topic": "s00-computer-os-files",
+      "id": "s00-welcome-how-to-play",
+      "title": "Welcome! How to play and learn here",
+      "topic": "s00-welcome-orientation",
       "stage": 0,
       "legacyLevel": 1,
       "section": "getting-started",
@@ -14,19 +14,45 @@
       "skills": [
         "computer-os-files"
       ],
-      "minutes": 35,
+      "minutes": 10,
       "depth": "hands-on",
       "exerciseIds": [
-        "s00-os-files-basics-kinds",
+        "s00-welcome-how-to-play-first-win",
+        "s00-welcome-how-to-play-star-count",
+        "s00-welcome-how-to-play-typo-debug",
+        "s00-welcome-how-to-play-boss"
+      ],
+      "quizId": "s00-welcome-how-to-play-quiz"
+    },
+    {
+      "id": "s00-os-files-basics",
+      "title": "Your computer, the OS and the files on it",
+      "topic": "s00-computer-os-files",
+      "stage": 0,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-welcome-how-to-play"
+      ],
+      "skills": [
+        "computer-os-files"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-os-files-basics-extension",
+        "s00-os-files-basics-hidden-file",
         "s00-os-files-basics-extension-debug",
-        "s00-os-files-basics-mode",
         "s00-os-files-basics-boss"
       ],
       "quizId": "s00-os-files-basics-quiz"
     },
     {
-      "id": "s00-paths-cwd",
-      "title": "Paths and the current working directory",
+      "id": "s00-files-permissions-zip",
+      "title": "Programs, permissions and ZIP files",
       "topic": "s00-computer-os-files",
       "stage": 0,
       "legacyLevel": 1,
@@ -40,12 +66,38 @@
       "skills": [
         "computer-os-files"
       ],
-      "minutes": 30,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s00-paths-cwd-describe",
+        "s00-files-permissions-zip-kind",
+        "s00-files-permissions-zip-read-mode",
+        "s00-files-permissions-zip-mode-debug",
+        "s00-files-permissions-zip-boss"
+      ],
+      "quizId": "s00-files-permissions-zip-quiz"
+    },
+    {
+      "id": "s00-paths-cwd",
+      "title": "Paths and the current working directory",
+      "topic": "s00-computer-os-files",
+      "stage": 0,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-files-permissions-zip"
+      ],
+      "skills": [
+        "computer-os-files"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-paths-cwd-absolute",
         "s00-paths-cwd-resolve",
-        "s00-paths-cwd-cd-debug",
+        "s00-paths-cwd-cwd-debug",
         "s00-paths-cwd-boss"
       ],
       "quizId": "s00-paths-cwd-quiz"
@@ -67,12 +119,12 @@
         "computer-os-files",
         "terminal-shell"
       ],
-      "minutes": 30,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s00-processes-ports-address",
+        "s00-processes-ports-port",
         "s00-processes-ports-loopback-debug",
-        "s00-processes-ports-owner",
+        "s00-processes-ports-pid",
         "s00-processes-ports-boss"
       ],
       "quizId": "s00-processes-ports-quiz"
@@ -94,11 +146,11 @@
         "computer-os-files",
         "terminal-shell"
       ],
-      "minutes": 30,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s00-env-path-expand",
-        "s00-env-path-split",
+        "s00-env-path-text-to-number",
+        "s00-env-path-which-first",
         "s00-env-path-order-debug",
         "s00-env-path-boss"
       ],
@@ -120,19 +172,19 @@
       "skills": [
         "terminal-shell"
       ],
-      "minutes": 40,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s00-terminal-basics-tokenize",
-        "s00-terminal-basics-anatomy",
-        "s00-terminal-basics-spaces-debug",
+        "s00-terminal-basics-open-here",
+        "s00-terminal-basics-flag",
+        "s00-terminal-basics-dash-debug",
         "s00-terminal-basics-boss"
       ],
       "quizId": "s00-terminal-basics-quiz"
     },
     {
-      "id": "s00-terminal-output",
-      "title": "What commands answer: stdout, stderr and exit codes",
+      "id": "s00-terminal-files",
+      "title": "Terminal moves: folders, files, spaces and danger signs",
       "topic": "s00-terminal-shell",
       "stage": 0,
       "legacyLevel": 1,
@@ -146,19 +198,45 @@
       "skills": [
         "terminal-shell"
       ],
-      "minutes": 35,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s00-terminal-output-streams",
-        "s00-terminal-output-exitcode",
+        "s00-terminal-files-copy-or-move",
+        "s00-terminal-files-powershell-name",
+        "s00-terminal-files-spaces-debug",
+        "s00-terminal-files-boss"
+      ],
+      "quizId": "s00-terminal-files-quiz"
+    },
+    {
+      "id": "s00-terminal-output",
+      "title": "What commands answer: stdout, stderr and exit codes",
+      "topic": "s00-terminal-shell",
+      "stage": 0,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-terminal-files"
+      ],
+      "skills": [
+        "terminal-shell"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-terminal-output-which-stream",
+        "s00-terminal-output-exit-code",
         "s00-terminal-output-verdict-debug",
         "s00-terminal-output-boss"
       ],
       "quizId": "s00-terminal-output-quiz"
     },
     {
-      "id": "s00-web-urls",
-      "title": "The web in one picture: clients, servers and URLs",
+      "id": "s00-web-how-it-works",
+      "title": "How the web works: browsers, servers and the three languages",
       "topic": "s00-web-big-picture",
       "stage": 0,
       "legacyLevel": 4,
@@ -172,11 +250,37 @@
       "skills": [
         "web-http"
       ],
-      "minutes": 35,
+      "minutes": 12,
       "depth": "hands-on",
       "exerciseIds": [
-        "s00-web-urls-dissect",
-        "s00-web-urls-dns",
+        "s00-web-how-it-works-restaurant",
+        "s00-web-how-it-works-who-reacts",
+        "s00-web-how-it-works-roles-debug",
+        "s00-web-how-it-works-boss"
+      ],
+      "quizId": "s00-web-how-it-works-quiz"
+    },
+    {
+      "id": "s00-web-urls",
+      "title": "Addresses on the web: URLs, HTTPS, DNS and localhost",
+      "topic": "s00-web-big-picture",
+      "stage": 0,
+      "legacyLevel": 4,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-web-how-it-works"
+      ],
+      "skills": [
+        "web-http"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-web-urls-find-host",
+        "s00-web-urls-loopback",
         "s00-web-urls-secure-debug",
         "s00-web-urls-boss"
       ],
@@ -198,19 +302,19 @@
       "skills": [
         "web-http"
       ],
-      "minutes": 40,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s00-web-http-response",
+        "s00-web-http-method",
+        "s00-web-http-visit",
         "s00-web-http-status-debug",
-        "s00-web-http-probe",
         "s00-web-http-boss"
       ],
       "quizId": "s00-web-http-quiz"
     },
     {
       "id": "s00-devtools-ide",
-      "title": "DevTools and your editor: seeing inside the page",
+      "title": "DevTools: seeing inside the page",
       "topic": "s00-devtools-ide",
       "stage": 0,
       "legacyLevel": 4,
@@ -225,15 +329,42 @@
         "html-css-dom",
         "web-http"
       ],
-      "minutes": 35,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s00-devtools-ide-ids",
-        "s00-devtools-ide-count-debug",
-        "s00-devtools-ide-network",
+        "s00-devtools-ide-which-tab",
+        "s00-devtools-ide-read-dom",
+        "s00-devtools-ide-evidence-debug",
         "s00-devtools-ide-boss"
       ],
       "quizId": "s00-devtools-ide-quiz"
+    },
+    {
+      "id": "s00-ide-vscode",
+      "title": "Your editor: VS Code basics",
+      "topic": "s00-devtools-ide",
+      "stage": 0,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s00-devtools-ide"
+      ],
+      "skills": [
+        "html-css-dom",
+        "web-http"
+      ],
+      "minutes": 12,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s00-ide-vscode-open-folder",
+        "s00-ide-vscode-palette",
+        "s00-ide-vscode-unsaved-debug",
+        "s00-ide-vscode-boss"
+      ],
+      "quizId": "s00-ide-vscode-quiz"
     },
     {
       "id": "s01-node-run",
@@ -246,16 +377,16 @@
         "js"
       ],
       "prerequisites": [
-        "s00-devtools-ide"
+        "s00-ide-vscode"
       ],
       "skills": [
         "nodejs"
       ],
-      "minutes": 35,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
         "s01-node-run-version",
-        "s01-node-run-where",
+        "s01-node-run-hello",
         "s01-node-run-document-debug",
         "s01-node-run-boss"
       ],
@@ -263,7 +394,7 @@
     },
     {
       "id": "s01-node-modules-async",
-      "title": "Built-in modules, async code and local servers",
+      "title": "Built-in modules: files and paths in Node",
       "topic": "s01-node-runtime",
       "stage": 1,
       "legacyLevel": 1,
@@ -277,16 +408,41 @@
       "skills": [
         "nodejs"
       ],
-      "minutes": 40,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s01-node-modules-async-path",
-        "s01-node-modules-async-lines",
-        "s01-node-modules-async-delay",
-        "s01-node-modules-async-await-debug",
+        "s01-node-modules-async-which-module",
+        "s01-node-modules-async-extension",
+        "s01-node-modules-async-enoent-debug",
         "s01-node-modules-async-boss"
       ],
       "quizId": "s01-node-modules-async-quiz"
+    },
+    {
+      "id": "s01-node-async",
+      "title": "Waiting in Node: async code and local servers",
+      "topic": "s01-node-runtime",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s01-node-modules-async"
+      ],
+      "skills": [
+        "nodejs"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-node-async-order",
+        "s01-node-async-await-debug",
+        "s01-node-async-wait-for-server",
+        "s01-node-async-boss"
+      ],
+      "quizId": "s01-node-async-quiz"
     },
     {
       "id": "s01-json-basics",
@@ -299,25 +455,25 @@
         "js"
       ],
       "prerequisites": [
-        "s01-node-modules-async"
+        "s01-node-async"
       ],
       "skills": [
         "nodejs",
         "javascript"
       ],
-      "minutes": 30,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
         "s01-json-basics-types",
-        "s01-json-basics-fix-debug",
         "s01-json-basics-read",
+        "s01-json-basics-fix-debug",
         "s01-json-basics-boss"
       ],
       "quizId": "s01-json-basics-quiz"
     },
     {
       "id": "s01-npm-concepts",
-      "title": "npm and packages: what package.json and node_modules are",
+      "title": "npm and packages: what package.json is",
       "topic": "s01-npm-packages",
       "stage": 1,
       "legacyLevel": 1,
@@ -331,19 +487,19 @@
       "skills": [
         "npm"
       ],
-      "minutes": 35,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s01-npm-concepts-name",
-        "s01-npm-concepts-deps",
+        "s01-npm-concepts-node-or-npm",
         "s01-npm-concepts-repair-debug",
+        "s01-npm-concepts-dev-or-runtime",
         "s01-npm-concepts-boss"
       ],
       "quizId": "s01-npm-concepts-quiz"
     },
     {
       "id": "s01-npm-commands",
-      "title": "npm commands: install, scripts, npx and version ranges",
+      "title": "npm commands: install, scripts and npx",
       "topic": "s01-npm-packages",
       "stage": 1,
       "legacyLevel": 1,
@@ -357,15 +513,67 @@
       "skills": [
         "npm"
       ],
-      "minutes": 40,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s01-npm-commands-install",
-        "s01-npm-commands-run",
-        "s01-npm-commands-satisfies-debug",
+        "s01-npm-commands-save-dev",
+        "s01-npm-commands-which-script",
+        "s01-npm-commands-start-debug",
         "s01-npm-commands-boss"
       ],
       "quizId": "s01-npm-commands-quiz"
+    },
+    {
+      "id": "s01-npm-versions",
+      "title": "Versions, lock files and node_modules",
+      "topic": "s01-npm-packages",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s01-npm-commands"
+      ],
+      "skills": [
+        "npm"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-npm-versions-minor",
+        "s01-npm-versions-caret",
+        "s01-npm-versions-lock-debug",
+        "s01-npm-versions-boss"
+      ],
+      "quizId": "s01-npm-versions-quiz"
+    },
+    {
+      "id": "s01-npm-install-safely",
+      "title": "Installing safely on a managed computer",
+      "topic": "s01-npm-packages",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s01-npm-versions"
+      ],
+      "skills": [
+        "npm"
+      ],
+      "minutes": 12,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-npm-install-safely-what-happens",
+        "s01-npm-install-safely-cause",
+        "s01-npm-install-safely-permission-debug",
+        "s01-npm-install-safely-boss"
+      ],
+      "quizId": "s01-npm-install-safely-quiz"
     },
     {
       "id": "s01-npm-practice-project",
@@ -378,19 +586,18 @@
         "js"
       ],
       "prerequisites": [
-        "s01-npm-commands"
+        "s01-npm-install-safely"
       ],
       "skills": [
         "npm",
         "nodejs"
       ],
-      "minutes": 40,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s01-npm-practice-project-manifest",
+        "s01-npm-practice-project-init",
         "s01-npm-practice-project-script",
-        "s01-npm-practice-project-predict",
-        "s01-npm-practice-project-policy-debug",
+        "s01-npm-practice-project-type-debug",
         "s01-npm-practice-project-boss"
       ],
       "quizId": "s01-npm-practice-project-quiz"
@@ -412,16 +619,42 @@
         "nodejs",
         "debugging-trace"
       ],
-      "minutes": 40,
+      "minutes": 15,
       "depth": "hands-on",
       "exerciseIds": [
-        "s01-debugging-basics-stack",
+        "s01-debugging-basics-line-number",
+        "s01-debugging-basics-error-type",
         "s01-debugging-basics-trace-debug",
-        "s01-debugging-basics-log-debug",
-        "s01-debugging-basics-error-debug",
         "s01-debugging-basics-boss"
       ],
       "quizId": "s01-debugging-basics-quiz"
+    },
+    {
+      "id": "s01-debugging-logs",
+      "title": "Debugging with console output and the inspector",
+      "topic": "s01-debugging-basics",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s01-debugging-basics"
+      ],
+      "skills": [
+        "nodejs",
+        "debugging-trace"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-debugging-logs-print-total",
+        "s01-debugging-logs-inspector",
+        "s01-debugging-logs-log-debug",
+        "s01-debugging-logs-boss"
+      ],
+      "quizId": "s01-debugging-logs-quiz"
     }
   ]
 }

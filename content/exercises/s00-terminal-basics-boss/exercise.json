@@ -1,23 +1,22 @@
 {
   "id": "s00-terminal-basics-boss",
-  "title": "Boss: one task, two shells",
+  "title": "Mini boss: build the command line",
   "kind": "challenge",
   "lessonId": "s00-terminal-basics",
   "languages": [
     "js"
   ],
-  "instructions": "Build `translate(action, args, shell)` returning the command text for a task in `\"bash\"` (also macOS zsh) or `\"powershell\"`.\n\n| action | args | bash | powershell |\n|---|---|---|---|\n| `pwd` | none | `pwd` | `Get-Location` |\n| `list` | none or [folder] | `ls` [folder] | `Get-ChildItem` [folder] |\n| `show` | [file] | `cat file` | `Get-Content file` |\n| `mkdir` | [folder] | `mkdir folder` | `New-Item -ItemType Directory -Path folder` |\n| `copy` | [from, to] | `cp from to` | `Copy-Item from to` |\n| `move` | [from, to] | `mv from to` | `Move-Item from to` |\n| `remove` | [one file] | `rm file` | `Remove-Item file` |\n\nA helper `quoteArg(arg, shell)` is provided in the starter: use it for every argument.\n\nThrow an `Error` for: an unknown action, a wrong number of arguments, an unknown shell, and **unsafe removal**: refuse `remove` when the target contains a wildcard (`*`, `?`), is empty, is one of `/`, `~`, `.`, `..`, ends with `/` or `\\` (it names a folder), or is a drive root such as `C:` or `C:\\`. This API never produces recursive deletes: that is a deliberate safety choice.",
+  "instructions": "**Goal:** Make the program build the command line `node app.js --verbose`.\n\n**Steps**\n1. The code joins the command and its arguments with spaces. That part is written for you.\n2. The list `args` has only `app.js`. The flag is missing.\n3. Add the flag `--verbose` as a new item at the end of the list and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "terminal-shell"
   ],
   "hints": [
-    "Make a table (object) mapping action to a function per shell, or use a `switch`. Check `args.length` first.",
-    "Quote every argument: `args.map((a) => quoteArg(a, shell))`.",
-    "For remove, check the guards before building the string.",
-    "Drive root regex: /^[A-Za-z]:[\\\\/]?$/"
+    "You are adding one more item to a list. Items are separated by commas.",
+    "The new item is text, so it needs quote marks.",
+    "Final answer: `export const args = ['app.js', '--verbose'];`"
   ],
   "learnerFile": {
-    "js": "translate.js"
+    "js": "build.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

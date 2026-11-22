@@ -1,7 +1,8 @@
-// Boss mission: scan a listing.
-export function scanListing(lines) {
-  const hidden = [];
-  const executables = [];
-  // TODO: loop over lines, extract permissions and name, fill the arrays
-  return { hidden, executables };
-}
+// The folder on your friend's Mac:
+//   README.md   .env   notes.txt   .gitignore   photo.final.png
+export const report = {
+  // 👉 YOUR TURN: change the three values
+  hiddenCount: 0,
+  lastExtension: 'md',
+  powershellOs: 'macOS',
+};

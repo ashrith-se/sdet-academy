@@ -81,6 +81,17 @@ export function parseInline(src: string): Inline[] {
         continue;
       }
     }
+    // _emphasis_ : only at a word edge, so snake_case_names and file_names stay untouched
+    if (ch === '_' && src[i + 1] !== '_' && src[i + 1] !== ' ' && (i === 0 || /[\s([{"'>]/.test(src[i - 1]!))) {
+      let end = src.indexOf('_', i + 1);
+      while (end > i + 1 && end + 1 < src.length && /[A-Za-z0-9]/.test(src[end + 1]!)) end = src.indexOf('_', end + 1);
+      if (end > i + 1 && src[end - 1] !== ' ') {
+        flush();
+        out.push({ t: 'em', c: parseInline(src.slice(i + 1, end)) });
+        i = end + 1;
+        continue;
+      }
+    }
     if (ch === '*' && src[i + 1] !== ' ' && src[i + 1] !== '*') {
       const end = src.indexOf('*', i + 1);
       if (end > i + 1) {

@@ -1,5 +1,6 @@
-// Boss mission: name the most likely mistake in broken JSON.
-export function diagnoseJson(text) {
-  // TODO
-  return { valid: false, reason: 'other' };
-}
+// 👉 YOUR TURN: fix the four mistakes inside the text
+export const text = `{
+  name: 'Sam',
+  "tags": ["qa", "js",],
+  "active": "true"
+}`;

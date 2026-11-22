@@ -1,0 +1,24 @@
+{
+  "id": "s00-welcome-how-to-play-boss",
+  "title": "Mini boss: make your player badge",
+  "kind": "challenge",
+  "lessonId": "s00-welcome-how-to-play",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Fill in your player badge with a name, a number of study days per week, and ready set to true.\n\n**Steps**\n1. Change `name` to your first name (or a nickname) inside the quote marks.\n2. Change `daysPerWeek` to a number from 1 to 7: how many days a week you plan to practise.\n3. Change `ready` from `false` to `true` (no quotes) and press **Run**.\n\n**When it works you will see:** a green **Validated** banner. Your first boss is defeated, and it was a gentle one.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Three lines to change, all under `YOUR TURN`. Text gets quotes, numbers and true/false do not.",
+    "Example shape: `name: 'Sam',` then `daysPerWeek: 3,` then `ready: true,`",
+    "Make sure `ready: true` has no quote marks. If it says 'true' with quotes it is text, not a yes/no value."
+  ],
+  "learnerFile": {
+    "js": "badge.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

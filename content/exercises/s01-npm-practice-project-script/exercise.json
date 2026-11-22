@@ -1,24 +1,23 @@
 {
   "id": "s01-npm-practice-project-script",
-  "title": "Chapter 2: add a script without breaking the file",
+  "title": "Add the greet script",
   "kind": "guided",
   "lessonId": "s01-npm-practice-project",
   "languages": [
     "js"
   ],
-  "instructions": "Editing JSON by hand risks syntax mistakes. Write the helper a tool would use. Export `addScript(jsonText, name, command)` which returns the **new text** of the package.json:\n\n- parse `jsonText` (invalid JSON throws an `Error`)\n- add `scripts[name] = command`; create the `scripts` object if the file has none\n- if a script called `name` already exists, throw an `Error` (never silently overwrite)\n- `name` and `command` must be non-empty strings, otherwise throw\n- return the result as JSON text indented with **2 spaces** and ending with a newline (`JSON.stringify(obj, null, 2) + \"\\n\"`)\n- everything else in the file must stay as it was.",
+  "instructions": "**Goal:** Add a script called `greet` that runs `node greet.js`.\n\n**Steps**\n1. A script is a name and the command behind it.\n2. The name `greet` is already there. The command is empty.\n3. Write `'node greet.js'` as the command and press **Run**.\n\n**When it works you will see:** a green **Validated** banner. Then `npm run greet` would run your script.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "npm",
     "nodejs"
   ],
   "hints": [
-    "`JSON.parse(jsonText)` throws a `SyntaxError` on bad text: that is already an Error.",
-    "Use `Object.hasOwn(scripts, name)` to see whether the script exists.",
-    "Create `scripts` with `pkg.scripts ??= {};` when it is missing.",
-    "return JSON.stringify(pkg, null, 2) + \"\\n\";"
+    "Only the text between the quotes is empty.",
+    "The command is the same one you would type in the terminal to run the file.",
+    "Final answer: `greet: 'node greet.js',`"
   ],
   "learnerFile": {
-    "js": "addscript.js"
+    "js": "scripts.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

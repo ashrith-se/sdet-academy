@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-install-safely-boss",
+  "title": "Mini boss: review the dependencies",
+  "kind": "challenge",
+  "lessonId": "s01-npm-install-safely",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Review three dependencies and decide: `keep`, `remove` or `ask-first`.\n\n**Steps**\n1. Read the note next to each dependency.\n2. Keep what is needed and well known. Remove what you can easily do yourself. Ask first when nobody knows the package.\n3. Fix two of the decisions under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "`@playwright/test` is already right.",
+    "`left-pad` is a tiny helper you can write yourself. The unknown package needs a person to check it.",
+    "Final answer: `left-pad: 'remove'` and `super-fast-utils-9000: 'ask-first'`"
+  ],
+  "learnerFile": {
+    "js": "review.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

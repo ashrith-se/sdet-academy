@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-install-safely-what-happens",
+  "title": "What happens during npm install?",
+  "kind": "guided",
+  "lessonId": "s01-npm-install-safely",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Put the first two steps of an install in order.\n\n**Steps**\n1. npm first reads package.json (and the lock file) to learn what is needed.\n2. Then it downloads the packages from the registry (the package server).\n3. Fix the order under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "npm cannot download before it knows what to download.",
+    "Reading comes first.",
+    "Final answer: reading the files, then downloading, then writing into node_modules."
+  ],
+  "learnerFile": {
+    "js": "steps.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

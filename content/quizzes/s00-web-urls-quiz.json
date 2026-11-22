@@ -1,7 +1,7 @@
 {
   "id": "s00-web-urls-quiz",
   "lessonId": "s00-web-urls",
-  "title": "Check yourself: the web big picture and URLs",
+  "title": "Check yourself: addresses on the web",
   "skills": [
     "web-http"
   ],
@@ -9,103 +9,95 @@
     {
       "id": "q1",
       "type": "single",
-      "prompt": "You open `http://localhost:4320/login.html` in your browser. Which description is right?",
+      "prompt": "In `https://shop.example.test:8443/cart?sort=price#reviews`, what is `/cart`?",
       "options": [
-        "Your browser (client) asks a server running on your own computer, on port 4320, for the page login.html.",
-        "Your browser contacts a server in another country.",
-        "Your browser reads the file straight from disk without any server.",
-        "The page is sent from Google."
+        "The host",
+        "The scheme",
+        "The query",
+        "The path"
       ],
       "answer": [
-        0
+        3
       ],
-      "explanation": "localhost means this computer and 4320 is the port the practice app listens on. The browser is the client; the practice app is the server. Nothing leaves your machine."
+      "explanation": "The path says which resource on the server you want. The query is `?sort=price`, and `#reviews` is the fragment.",
+      "optionNotes": {
+        "2": "The query comes after the question mark."
+      }
     },
     {
       "id": "q2",
       "type": "single",
-      "prompt": "In `https://shop.example.test:8443/cart/items?sort=price&page=2#reviews`, what is `sort=price&page=2`?",
+      "prompt": "Which part of a URL does the browser NOT send to the server?",
       "options": [
+        "The fragment (after #)",
+        "The query",
         "The path",
-        "The query string (key=value pairs)",
-        "The fragment",
-        "The scheme"
-      ],
-      "answer": [
-        1
-      ],
-      "explanation": "After `?` comes the query: pairs separated by `&`. The fragment (`reviews`) follows `#` and is never sent to the server. The path is `/cart/items`, the host `shop.example.test`, the port 8443.",
-      "optionNotes": {
-        "2": "The fragment starts at the # sign."
-      }
-    },
-    {
-      "id": "q3",
-      "type": "single",
-      "prompt": "What problem does HTTPS solve compared with HTTP?",
-      "options": [
-        "It makes pages load faster.",
-        "It encrypts the conversation and proves the server's identity, so others on the network cannot read or change it.",
-        "It hides your IP address completely.",
-        "It lets the server run JavaScript."
-      ],
-      "answer": [
-        1
-      ],
-      "explanation": "HTTPS is HTTP over TLS (encryption). Passwords and tokens must never travel over plain HTTP on a real network. On `localhost` plain HTTP is acceptable for practice because the traffic never leaves the machine.",
-      "optionNotes": {
-        "0": "It is not about speed."
-      }
-    },
-    {
-      "id": "q4",
-      "type": "single",
-      "prompt": "Where does DNS fit in?",
-      "options": [
-        "It runs your JavaScript.",
-        "It turns the host name (shop.example.test) into an IP address before the browser can connect.",
-        "It stores your cookies.",
-        "It chooses the port number."
-      ],
-      "answer": [
-        1
-      ],
-      "explanation": "Name to address lookup happens first; then the browser opens a connection to that address and port. `localhost` is special: it needs no lookup and means 127.0.0.1 (the loopback address)."
-    },
-    {
-      "id": "q5",
-      "type": "single",
-      "prompt": "Which pair correctly matches frontend and backend?",
-      "options": [
-        "Frontend: the code running in the browser (HTML, CSS, JavaScript); backend: the server code and data behind the scenes.",
-        "Frontend: databases; backend: buttons.",
-        "Frontend: the server; backend: the browser.",
-        "They are two names for the same thing."
+        "The host"
       ],
       "answer": [
         0
       ],
-      "explanation": "The frontend is what the user sees and clicks. The backend does the business logic, stores data and answers requests. As an SDET you test both: through the UI with Playwright and directly through the API."
+      "explanation": "The fragment only tells the browser where to scroll, or which view of the page to show. The server never sees it."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does DNS do?",
+      "options": [
+        "It encrypts passwords",
+        "It makes pages faster",
+        "It turns a name like `shop.example.test` into a number address",
+        "It stores files"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "DNS is the phone book of the internet. Names are for people, number addresses are for computers."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why is HTTPS better than HTTP for a login page?",
+      "options": [
+        "It makes the page prettier",
+        "It scrambles the data so nobody on the way can read it",
+        "It is shorter to type",
+        "It needs no server"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "HTTPS is HTTP with encryption. A password sent over plain HTTP could be read by anyone who sees the traffic."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What is the default port for HTTPS?",
+      "options": [
+        "80",
+        "4320",
+        "443",
+        "22"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "HTTPS uses 443 and HTTP uses 80 unless the address says otherwise. That is why you rarely see a port in everyday web addresses."
     },
     {
       "id": "q6",
-      "type": "multi",
-      "prompt": "What are the roles of HTML, CSS and JavaScript on a page?",
+      "type": "single",
+      "prompt": "What is the address `127.0.0.1` also called?",
       "options": [
-        "HTML: the structure and content (headings, buttons, fields).",
-        "CSS: the look (colours, spacing, layout).",
-        "JavaScript: the behaviour (reacting to clicks, loading data, changing the page).",
-        "CSS: stores user passwords."
+        "An error code",
+        "The address of the biggest server",
+        "The public address of Google",
+        "The loopback address, \"this computer\""
       ],
       "answer": [
-        0,
-        1,
-        2
+        3
       ],
-      "explanation": "Structure, style, behaviour. Playwright finds things using the HTML structure and the accessible names; it triggers the JavaScript behaviour by clicking and typing.",
-      "optionNotes": {
-        "3": "CSS is purely presentation."
-      }
+      "explanation": "Traffic to 127.0.0.1 never leaves your computer. `localhost` is its name."
     }
   ]
 }

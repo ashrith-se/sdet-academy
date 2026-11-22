@@ -1,0 +1,25 @@
+{
+  "id": "s00-env-path-text-to-number",
+  "title": "Variables arrive as text",
+  "kind": "guided",
+  "lessonId": "s00-env-path",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Turn the text `\"4320\"` from an environment variable into the real number 4320.\n\n**Steps**\n1. Environment variables always arrive as TEXT, even when they look like numbers.\n2. `Number( ... )` turns text into a number. Put `env.PORT` inside the brackets.\n3. Change the line under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files",
+    "terminal-shell"
+  ],
+  "hints": [
+    "Only the line under `YOUR TURN` changes.",
+    "The shape is `Number( something )`. The something is `env.PORT`.",
+    "Final answer: `export const port = Number(env.PORT);`"
+  ],
+  "learnerFile": {
+    "js": "port.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

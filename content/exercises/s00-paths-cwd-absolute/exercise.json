@@ -1,0 +1,24 @@
+{
+  "id": "s00-paths-cwd-absolute",
+  "title": "Full address or directions?",
+  "kind": "guided",
+  "lessonId": "s00-paths-cwd",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Say whether `/home/sam/app/config.json` is an `absolute` path or a `relative` path.\n\n**Steps**\n1. An absolute path starts at the very top of the file system. On macOS and Linux the top is the single character `/`.\n2. Look at the first character of `/home/sam/app/config.json`.\n3. Under `YOUR TURN`, write `'absolute'` or `'relative'` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Does the path begin with `/`?",
+    "It begins with `/`, so it gives the full address from the top.",
+    "Final answer: `export const answer = 'absolute';`"
+  ],
+  "learnerFile": {
+    "js": "absolute.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

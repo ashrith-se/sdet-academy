@@ -1,0 +1,25 @@
+{
+  "id": "s01-debugging-basics-line-number",
+  "title": "Find the line",
+  "kind": "guided",
+  "lessonId": "s01-debugging-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** The stack trace names the line where the code crashed. Write that line number.\n\n**Steps**\n1. Look at the first `at` line of the trace. It ends with `file:line:column`.\n2. Here the file is `app.js`, followed by the line number, then the column number.\n3. Write the LINE number (no quotes) under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "hints": [
+    "The numbers at the end of the line look like `:7:15`.",
+    "The first of the two numbers is the line.",
+    "Final answer: `export const brokenLine = 7;`"
+  ],
+  "learnerFile": {
+    "js": "line.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

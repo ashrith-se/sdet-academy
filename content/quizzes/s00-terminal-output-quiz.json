@@ -1,7 +1,7 @@
 {
   "id": "s00-terminal-output-quiz",
   "lessonId": "s00-terminal-output",
-  "title": "Check yourself: output and exit codes",
+  "title": "Check yourself: what commands answer",
   "skills": [
     "terminal-shell"
   ],
@@ -9,106 +9,95 @@
     {
       "id": "q1",
       "type": "single",
-      "prompt": "A build prints this and exits with code 0:\n\n```\nWARN  deprecated package left-pad@1.0.0\nBuild complete.\n```\n(the WARN line went to stderr). Did the build succeed?",
+      "prompt": "Which statement is correct?",
       "options": [
-        "No: anything on stderr means failure.",
-        "Yes: exit code 0 means success; stderr is just a channel, often used for warnings and progress.",
-        "Only if you also see \"Build complete\" twice.",
-        "It is impossible to tell."
-      ],
-      "answer": [
-        1
-      ],
-      "explanation": "Pass or fail comes from the exit code. This is exactly how the academy decides if your code passed: by the real exit code of the process, never by guessing from text.",
-      "optionNotes": {
-        "0": "stderr is for diagnostics, not a verdict."
-      }
-    },
-    {
-      "id": "q2",
-      "type": "single",
-      "prompt": "In bash you run a command, then type `echo $?`. It prints `127`. What happened?",
-      "options": [
-        "The command succeeded 127 times.",
-        "The shell could not find the command (not on PATH, or a typo).",
-        "The command timed out.",
-        "The file was hidden."
-      ],
-      "answer": [
-        1
-      ],
-      "explanation": "`$?` is the exit code of the last command. 127 is the shell's \"command not found\". PowerShell uses `$LASTEXITCODE` for programs, and cmd `%ERRORLEVEL%`."
-    },
-    {
-      "id": "q3",
-      "type": "single",
-      "prompt": "You want to save a program's normal output to `out.txt` and its errors to `err.txt` (bash, and also PowerShell for native programs). Which is correct?",
-      "options": [
-        "`program > out.txt 2> err.txt`",
-        "`program < out.txt > err.txt`",
-        "`program 1> err.txt 2> out.txt`",
-        "`program | out.txt`"
+        "stdout carries results and stderr carries errors and warnings",
+        "stdout carries errors and stderr carries results",
+        "Both are the same file",
+        "stderr is only used on Windows"
       ],
       "answer": [
         0
       ],
-      "explanation": "`>` redirects stdout (stream 1), `2>` redirects stderr (stream 2). Careful: `>` **overwrites** an existing file; `>>` appends. Redirecting onto a file you care about is a destructive act.",
+      "explanation": "Programs have two output channels. Both appear in the terminal, but tools can capture or redirect them separately."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A command ends with exit code 0. What does that mean?",
+      "options": [
+        "It failed",
+        "It printed nothing",
+        "It never started",
+        "It finished successfully"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Zero is the universal \"all fine\" signal. Any non-zero number reports a problem."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A program prints a red warning, but its exit code is 0. What is the verdict?",
+      "options": [
+        "Failed, because red means failure",
+        "We cannot know",
+        "Passed, because the exit code is the verdict",
+        "Failed, because warnings are errors"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Colours and words are for people. Tools and test runners decide with the exit code. A warning with exit code 0 still counts as success.",
       "optionNotes": {
-        "2": "The numbers are swapped: 1 is stdout, 2 is stderr."
+        "0": "Colours are decoration. The number decides."
       }
     },
     {
       "id": "q4",
       "type": "single",
-      "prompt": "A long-running server prints logs forever and you want it to stop. What do you press in its terminal?",
+      "prompt": "Which command prints the exit code of the last command on macOS or Linux?",
       "options": [
-        "Ctrl+C",
-        "Ctrl+V",
-        "Esc",
-        "Close the laptop lid"
+        "`cd ..`",
+        "`pwd`",
+        "`ls -a`",
+        "`echo $?`"
       ],
       "answer": [
-        0
+        3
       ],
-      "explanation": "Ctrl+C sends an interrupt, which most programs treat as \"please finish\". The exit code you may then see is 130 in bash. Closing the window also stops it but without clean-up."
+      "explanation": "`echo $?` prints it. In PowerShell the same information is in `$LASTEXITCODE`."
     },
     {
       "id": "q5",
       "type": "single",
-      "prompt": "You see:\n\n```\nPS C:\\work> npm run test\nnpm : The term 'npm' is not recognized as the name of a cmdlet...\n```\n\nBest first step?",
+      "prompt": "A server is running in your terminal and the prompt does not come back. How do you stop it?",
       "options": [
-        "Reinstall Windows.",
-        "Check that Node.js is installed and its folder is on PATH, then open a NEW terminal and run `node --version`.",
-        "Delete node_modules.",
-        "Run PowerShell as administrator."
+        "Press Ctrl+C in that terminal",
+        "Close your eyes",
+        "Unplug the computer",
+        "Type exit code"
       ],
       "answer": [
-        1
+        0
       ],
-      "explanation": "This is the PATH situation from the earlier lesson. `node --version` is the classic first probe: if it fails the same way, PATH or installation is the issue, not your project.",
-      "optionNotes": {
-        "3": "Elevated rights do not change PATH lookup."
-      }
+      "explanation": "Ctrl+C asks the program to stop. A server keeps running on purpose, so the prompt waits until you stop it."
     },
     {
       "id": "q6",
-      "type": "multi",
-      "prompt": "Which are read-only (safe to run to investigate)?",
+      "type": "single",
+      "prompt": "You type `node --versoin` (a typo) and the shell prints an error. What do you expect the exit code to be?",
       "options": [
-        "`pwd` / `Get-Location`",
-        "`echo $?` / `$LASTEXITCODE`",
-        "`rm old.log`",
-        "`node --version`"
+        "Non-zero, such as 1 or 9",
+        "0",
+        "Always exactly 5",
+        "There is none"
       ],
       "answer": [
-        0,
-        1,
-        3
+        0
       ],
-      "explanation": "Investigation commands only report. `rm` changes things. Develop the habit: look first with read-only commands, change second.",
-      "optionNotes": {
-        "2": "Deletes a file."
-      }
+      "explanation": "Errors give a non-zero exit code. The exact number depends on the program. All non-zero numbers mean \"not successful\"."
     }
   ]
 }

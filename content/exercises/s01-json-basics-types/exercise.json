@@ -1,21 +1,20 @@
 {
   "id": "s01-json-basics-types",
-  "title": "What kind of JSON value is this?",
+  "title": "What type is this value?",
   "kind": "guided",
   "lessonId": "s01-json-basics",
   "languages": [
     "js"
   ],
-  "instructions": "JSON has exactly six kinds of value: **object**, **array**, **string**, **number**, **boolean** and **null**. Export `jsonType(text)`: parse the JSON text and return the kind as one of the words `\"object\"`, `\"array\"`, `\"string\"`, `\"number\"`, `\"boolean\"`, `\"null\"`. If the text is not valid JSON, return `\"invalid\"` (never throw).\n\nCareful: in JavaScript `typeof null` is `\"object\"` and `typeof []` is `\"object\"` too.",
+  "instructions": "**Goal:** Say what type of value `12.5` is in the JSON line `\"price\": 12.5`.\n\n**Steps**\n1. JSON has these value types: `string` (text in double quotes), `number`, `boolean` (true or false), `null`, `array` (a list) and `object`.\n2. Look at `12.5`. It has no quote marks.\n3. Write the type under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "nodejs",
     "javascript"
   ],
   "hints": [
-    "`JSON.parse(text)` throws a `SyntaxError` on bad text: wrap it in `try/catch`.",
-    "Check `null` and arrays before using `typeof`: `value === null`, `Array.isArray(value)`.",
-    "For the rest `typeof value` already says \"object\", \"string\", \"number\" or \"boolean\".",
-    "catch { return \"invalid\"; }"
+    "Text is wrapped in double quotes. Is 12.5 wrapped?",
+    "It is a plain number.",
+    "Final answer: `export const typeOfPrice = 'number';`"
   ],
   "learnerFile": {
     "js": "types.js"

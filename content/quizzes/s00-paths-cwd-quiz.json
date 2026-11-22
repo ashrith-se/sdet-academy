@@ -1,7 +1,7 @@
 {
   "id": "s00-paths-cwd-quiz",
   "lessonId": "s00-paths-cwd",
-  "title": "Check yourself: paths and the working directory",
+  "title": "Check yourself: paths and the current working directory",
   "skills": [
     "computer-os-files"
   ],
@@ -9,88 +9,101 @@
     {
       "id": "q1",
       "type": "single",
-      "prompt": "Your terminal prompt shows `/home/sam/app`. You run `cd ../data`. Where are you now?",
+      "prompt": "Which path is absolute?",
       "options": [
-        "/home/sam/app/data",
-        "/home/sam/data",
-        "/home/data",
-        "/data"
+        "`src/app.js`",
+        "`../data/a.json`",
+        "`/home/sam/app/config.json`",
+        "`./notes.txt`"
       ],
       "answer": [
-        1
+        2
       ],
-      "explanation": "`..` leaves `app` and goes to `/home/sam`; then `data` is entered. Result `/home/sam/data`.",
+      "explanation": "An absolute path starts at the very top of the file system (`/` on macOS and Linux, a drive like `C:\\` on Windows). The others start from \"where I am\".",
       "optionNotes": {
-        "0": "That would be `cd data`. `..` first climbs up."
+        "3": "`./` means \"this folder\", so the path is relative to where you are."
       }
     },
     {
       "id": "q2",
       "type": "single",
-      "prompt": "A script contains `readFile(\"config.json\")` and works when you run it from the project folder, but fails with \"file not found\" when launched from your home folder. Why?",
+      "prompt": "You stand in `/home/sam/app`. Where does `../data/a.json` point?",
       "options": [
-        "Home folders block JSON files.",
-        "The relative path is resolved against the current working directory, which is different in the second case.",
-        "Node cannot read JSON from a home folder.",
-        "The file was deleted in between."
-      ],
-      "answer": [
-        1
-      ],
-      "explanation": "A relative path means \"starting from wherever I am standing (the cwd)\". Change the cwd and the same text points somewhere else. This is one of the most common causes of \"works on my machine\"."
-    },
-    {
-      "id": "q3",
-      "type": "single",
-      "prompt": "Which of these is an absolute path on Windows?",
-      "options": [
-        "`..\\data\\a.txt`",
-        "`src\\app.js`",
-        "`C:\\Users\\sam\\a.txt`",
-        "`~\\a.txt`"
+        "`/home/sam/app/data/a.json`",
+        "`/home/data/a.json`",
+        "`/home/sam/data/a.json`",
+        "`/data/a.json`"
       ],
       "answer": [
         2
       ],
-      "explanation": "Only a drive letter (or UNC `\\\\server\\share`) at the start makes it absolute. `~` is a shell shortcut, not a path."
+      "explanation": "`..` goes up one folder (from app to sam). Then `data/a.json` goes down again. Result: `/home/sam/data/a.json`.",
+      "optionNotes": {
+        "0": "That would be `./data/a.json`. The `..` first moves you up."
+      }
     },
     {
-      "id": "q4",
+      "id": "q3",
       "type": "single",
-      "prompt": "In `ls -l` terms, why would you write `./build.sh` instead of just `build.sh`?",
+      "prompt": "What does the current working directory (cwd) decide?",
       "options": [
-        "`./` makes the script faster.",
-        "The shell searches the PATH for plain names; `./` says \"the file in THIS folder\".",
-        "`./` gives the script permission to run.",
-        "It converts the script to an absolute path in the file."
+        "The colour of the terminal",
+        "The folder that relative paths start from",
+        "Which programs are installed",
+        "The speed of the program"
       ],
       "answer": [
         1
       ],
-      "explanation": "Plain `build.sh` makes the shell look in the PATH folders (next lesson). `./build.sh` is a relative path to the file in the current folder.",
-      "optionNotes": {
-        "2": "Permissions come from the x bit, not from `./`."
-      }
+      "explanation": "Every running program has a cwd. When it opens `config.json` (a relative path), the computer looks for it in the cwd."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Priya runs her script from her home folder and gets \"file not found\". Her teammate runs the same script from the project folder and it works. What is the best explanation?",
+      "options": [
+        "The relative path starts from a different cwd each time",
+        "The script is random",
+        "The teammate has a faster computer",
+        "config.json changes by itself"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Same code, different launch folder, different result. Always check where the program was started."
     },
     {
       "id": "q5",
-      "type": "multi",
-      "prompt": "Select all true statements about spaces in paths.",
+      "type": "single",
+      "prompt": "What does `~` usually mean in a terminal path on macOS and Linux?",
       "options": [
-        "A path like `C:\\Program Files\\App` needs quotes in a command.",
-        "Spaces never cause problems in file names.",
-        "Without quotes, a shell splits `my notes.txt` into two arguments.",
-        "Wrapping the path in quotes keeps it as one argument."
+        "The root folder",
+        "The parent folder",
+        "Your home folder",
+        "The Trash"
       ],
       "answer": [
-        0,
-        2,
-        3
+        2
       ],
-      "explanation": "The shell uses spaces to separate arguments. Quote any path that may contain a space: `\"my notes.txt\"`. We practise this in the terminal lessons.",
+      "explanation": "The shell replaces `~` with your home folder, for example `/Users/sam` or `/home/sam`.",
       "optionNotes": {
-        "1": "They cause problems all the time, which is why we quote."
+        "1": "`..` is the parent folder. `~` is home."
       }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A Windows path starts with `C:\\Users\\sam`. What is `C:`?",
+      "options": [
+        "A file",
+        "A password",
+        "A drive letter",
+        "An extension"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Windows names each drive with a letter. An absolute Windows path begins with the drive letter."
     }
   ]
 }

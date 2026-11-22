@@ -12,6 +12,12 @@ export const KIND_BLURB: Record<Kind, string> = {
   challenge: 'Your turn to solve it with less help.',
 };
 
+/** Tab / card text: "<icon> <kind>: <title>", without repeating the kind when the title already starts with it. */
+export function exerciseTabLabel(kind: Kind, title: string): string {
+  const already = /^(quick win|debug mission|boss challenge|mini boss)\b/i.test(title.trim());
+  return already ? `${KIND_ICON[kind]} ${title}` : `${KIND_ICON[kind]} ${KIND_LABEL[kind]}: ${title}`;
+}
+
 export interface QuestStep {
   key: string;
   label: string;

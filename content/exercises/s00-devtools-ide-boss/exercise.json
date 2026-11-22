@@ -1,24 +1,23 @@
 {
   "id": "s00-devtools-ide-boss",
-  "title": "Boss: inspect the real practice app",
+  "title": "Mini boss: write the evidence report",
   "kind": "challenge",
   "lessonId": "s00-devtools-ide",
   "languages": [
     "js"
   ],
-  "instructions": "Use real evidence, like opening DevTools. Export `async function inspectPractice(baseUrl)` returning:\n\n```js\n{\n  login: { title, formId, inputs: [ { id, type }, ... ], buttonText, scriptSrc },\n  mugs: [ ...product names ]\n}\n```\n\n- `login`: fetch `/login.html` and read from its HTML: the `<title>` text, the `id` of the `<form>`, every `<input>` as `{ id, type }` in order, the visible text of the `<button>` and the `src` of the `<script>`\n- `mugs`: call the API `GET /api/products?q=mug` and return the `name` of every item in `items`\n\nNothing is given: look at the HTML structure you learned and write regular expressions (or string searches). Hidden checks compare against the real app.",
+  "instructions": "**Goal:** Read a Network tab entry and fill in a short bug report.\n\n**Steps**\n1. Read the Network evidence in the comment.\n2. Fill in the three values under `YOUR TURN`: the status number, the tab you used, and the address that failed.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "html-css-dom",
     "web-http"
   ],
   "hints": [
-    "Fetch the page with `await (await fetch(new URL(\"/login.html\", baseUrl))).text()`.",
-    "Title: /<title>([^<]*)<\\/title>/ . Form id: /<form[^>]*\\sid=\"([^\"]*)\"/",
-    "Inputs: loop `html.matchAll(/<input\\b[^>]*>/g)` and read `id` and `type` from each tag with small regexes.",
-    "The API answer is `{ items: [...], total, page, pageSize }`; map `items` to `name`."
+    "The status is the number in the Status column. The address is the Name or URL column.",
+    "You looked at the list of requests, so the tab is the one named after the network.",
+    "Final answer: `status: 404,` `tab: 'Network',` `failedPath: '/api/products/99',`"
   ],
   "learnerFile": {
-    "js": "inspect.js"
+    "js": "report.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

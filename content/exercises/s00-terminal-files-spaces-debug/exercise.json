@@ -1,0 +1,24 @@
+{
+  "id": "s00-terminal-files-spaces-debug",
+  "title": "Debug mission: the folder with a space",
+  "kind": "debug",
+  "lessonId": "s00-terminal-files",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** The command `cd My Documents` fails. Fix it so the shell sees ONE folder name.\n\n**Steps**\n1. A space ends a word in the shell, so it reads two arguments: `My` and `Documents`.\n2. Wrap the whole folder name in quote marks to keep it together.\n3. Fix the command text under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "The shell splits on spaces unless the words are quoted.",
+    "Put a double quote before `My` and after `Documents`.",
+    "Final answer: `export const commandLine = 'cd \"My Documents\"';`"
+  ],
+  "learnerFile": {
+    "js": "spaces.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

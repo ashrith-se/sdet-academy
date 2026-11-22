@@ -1,5 +1,11 @@
-// Boss mission: read facts from the real login page and the products API.
-export async function inspectPractice(baseUrl) {
-  // TODO
-  return { login: { title: '', formId: '', inputs: [], buttonText: '', scriptSrc: '' }, mugs: [] };
-}
+// Network tab:
+//   Name                    Status
+//   /shop.html              200
+//   /api/products           200
+//   /api/products/99        404   (red)
+export const report = {
+  // 👉 YOUR TURN: fill in the three values
+  status: 200,
+  tab: 'Elements',
+  failedPath: '/shop.html',
+};

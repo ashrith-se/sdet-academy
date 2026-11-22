@@ -1,0 +1,24 @@
+{
+  "id": "s00-os-files-basics-hidden-file",
+  "title": "Find the hidden file",
+  "kind": "guided",
+  "lessonId": "s00-os-files-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Choose which file in the list is hidden on macOS and Linux.\n\n**Steps**\n1. On macOS and Linux a file is hidden when its name starts with a dot.\n2. Look at the three names in the comment. Find the one that starts with a dot.\n3. Under `YOUR TURN`, write that name in the quotes and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Only look at the very first character of each name.",
+    "Two of the names start with a letter. One starts with `.`",
+    "Final answer: `export const hiddenFile = '.env';`"
+  ],
+  "learnerFile": {
+    "js": "hidden.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

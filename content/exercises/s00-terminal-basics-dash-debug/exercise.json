@@ -1,0 +1,24 @@
+{
+  "id": "s00-terminal-basics-dash-debug",
+  "title": "Debug mission: one dash too few",
+  "kind": "debug",
+  "lessonId": "s00-terminal-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** A teammate typed a command to see the Node version, but the terminal answers with an error. Fix the command.\n\n**Steps**\n1. Read the error in the comment. It names the problem.\n2. Long option names use two dashes: `--version`.\n3. Fix the command text under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner. The correct command prints a version like `v24.22.1`.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "The error says \"bad option: -version\". An option is a flag.",
+    "Long flags need two dashes in front.",
+    "Final answer: `export const commandLine = 'node --version';`"
+  ],
+  "learnerFile": {
+    "js": "version.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

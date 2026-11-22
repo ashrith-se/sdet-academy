@@ -1,0 +1,100 @@
+{
+  "id": "s01-npm-versions-quiz",
+  "lessonId": "s01-npm-versions",
+  "title": "Check yourself: versions, lock files and node_modules",
+  "skills": [
+    "npm"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "In `3.8.2`, what does the last number (2) usually mean?",
+      "options": [
+        "A new major version",
+        "A patch: a bug fix",
+        "A new feature",
+        "The year"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Patch numbers change for small fixes. Minor numbers add features. Major numbers may break things."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which versions does `^2.5.0` allow?",
+      "options": [
+        "3.0.0 and above",
+        "Only 2.5.0",
+        "2.5.1 and 2.9.0, but not 3.0.0",
+        "Only 2.5.x"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The caret allows updates that keep the major number: anything from 2.5.0 up to, but not including, 3.0.0."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What is `package-lock.json` for?",
+      "options": [
+        "It records the exact versions that were installed, so every machine gets the same ones",
+        "It locks your computer",
+        "It stores your password",
+        "It lists your scripts"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The lock file makes installs repeatable. Commit it to Git."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is in the `node_modules` folder?",
+      "options": [
+        "Nothing important",
+        "Your own code",
+        "Your passwords",
+        "The downloaded packages"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "npm fills it from package.json and the lock file. It can be recreated at any time, so it is not shared in Git."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What is the difference between a local and a global install?",
+      "options": [
+        "Local means offline only",
+        "There is no difference",
+        "Global means from another country",
+        "Local goes into this project's node_modules. Global goes into a place shared by the whole computer."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Prefer local installs. They keep versions per project. Global installs can clash between projects and may need extra rights."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A teammate deleted `node_modules`. What is the safe repair?",
+      "options": [
+        "Delete package.json too",
+        "Rewrite all packages by hand",
+        "Run `npm install` again",
+        "Nothing can be done"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`npm install` rebuilds the folder from package.json and the lock file."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-versions-lock-debug",
+  "title": "Debug mission: \"it works on my machine\"",
+  "kind": "debug",
+  "lessonId": "s01-npm-versions",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Two teammates install the same project and get different versions. Choose the files that must be shared so both get the same result.\n\n**Steps**\n1. `package.json` says which versions are allowed (a range). The lock file records the exact versions that were chosen.\n2. `node_modules` is a huge folder that npm builds again on every machine. It is not shared.\n3. Fix the list under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "One file in the list should not be shared at all.",
+    "The file that records exact versions is called `package-lock.json`.",
+    "Final answer: `export const commitThese = ['package.json', 'package-lock.json'];`"
+  ],
+  "learnerFile": {
+    "js": "share.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

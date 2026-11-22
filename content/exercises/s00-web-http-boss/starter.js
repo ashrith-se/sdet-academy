@@ -1,5 +1,9 @@
-// Boss mission: load a page the way a browser does.
-export async function traceLoad(baseUrl, pagePath) {
-  // TODO: fetch the page, find stylesheet/script tags in order, fetch each one
-  return { page: { status: 0, mediaType: '' }, resources: [] };
-}
+export const steps = [
+  // 👉 YOUR TURN: two pairs are swapped. Put the steps in the right order.
+  'You type the address',
+  'The browser sends the request',
+  'DNS finds the address number',
+  'The browser reads the HTML',
+  'The server sends the response',
+  'The page appears',
+];

@@ -1,0 +1,25 @@
+{
+  "id": "s01-debugging-basics-error-type",
+  "title": "Name the error",
+  "kind": "guided",
+  "lessonId": "s01-debugging-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Read the first line of the error and write its type.\n\n**Steps**\n1. The error type is the first word before the colon.\n2. Look at the message in the comment.\n3. Write the type under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Find the word that ends in `Error`, right before the colon.",
+    "It starts with Ref.",
+    "Final answer: `export const errorType = 'ReferenceError';`"
+  ],
+  "learnerFile": {
+    "js": "errortype.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

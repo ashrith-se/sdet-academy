@@ -38,3 +38,18 @@ describe('playful layer', () => {
     expect(nextMission(ls, new Set(['a', 'b', 'c']))).toBeNull();
   });
 });
+
+import { exerciseTabLabel } from '../../src/web/playful.js';
+import { parseInline } from '../../src/web/markdown.js';
+
+describe('display details', () => {
+  it('does not repeat the kind in the tab name', () => {
+    expect(exerciseTabLabel('debug', 'Debug mission: the sneaky typo')).toBe('🐞 Debug mission: the sneaky typo');
+    expect(exerciseTabLabel('challenge', 'Mini boss: make your player badge')).toBe('👑 Mini boss: make your player badge');
+    expect(exerciseTabLabel('guided', 'Your first green: change one word')).toBe('⚡ Quick win: Your first green: change one word');
+  });
+  it('underscore emphasis works at word edges only (snake_case and file_names are left alone)', () => {
+    expect(parseInline('_Stuck? Hints are free._')).toEqual([{ t: 'em', c: [{ t: 'text', v: 'Stuck? Hints are free.' }] }]);
+    expect(parseInline('use process_env_name and my_file_name')).toEqual([{ t: 'text', v: 'use process_env_name and my_file_name' }]);
+  });
+});

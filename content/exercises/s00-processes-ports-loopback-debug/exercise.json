@@ -1,24 +1,23 @@
 {
   "id": "s00-processes-ports-loopback-debug",
-  "title": "Debug mission: the \"safe\" server that was not",
+  "title": "Debug mission: the door that is too open",
   "kind": "debug",
   "lessonId": "s00-processes-ports",
   "languages": [
     "js"
   ],
-  "instructions": "A safety checker decides whether a server is only reachable from your own computer (\"loopback\"): `isLoopback(host)`. Loopback hosts are `localhost`, `::1`, and any IPv4 address `127.x.x.x` (four numbers, each 0-255). `0.0.0.0` means \"every network card\", which is **not** loopback.\n\nThe checker says `192.127.0.1` is safe (it is not: it is a normal network address) and `::1` is unsafe (it is the loopback). Find and fix the bugs.",
+  "instructions": "**Goal:** A test server accepts connections from the whole Wi-Fi network. Make it listen on this computer only.\n\n**Steps**\n1. Run it and read the message.\n2. `0.0.0.0` means \"every network card\". `127.0.0.1` means \"this computer only\".\n3. Change the one line under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "computer-os-files",
     "terminal-shell"
   ],
   "hints": [
-    "Does `includes(\"127\")` mean the address STARTS with 127?",
-    "Use a pattern that anchors at the start: /^127(\\.\\d{1,3}){3}$/.",
-    "`::1` and `localhost` are exact matches; handle them separately.",
-    "Also check each number is at most 255 if you want to be strict (the hidden tests include 127.0.0.999)."
+    "The line under `YOUR TURN` sets the host. Which host is shown?",
+    "You want the loopback address, the one that never leaves your computer.",
+    "Final answer: `export const listenHost = '127.0.0.1';`"
   ],
   "learnerFile": {
-    "js": "loopback.js"
+    "js": "listen.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

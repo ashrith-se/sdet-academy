@@ -1,0 +1,25 @@
+{
+  "id": "s00-devtools-ide-which-tab",
+  "title": "Which tab do I open?",
+  "kind": "guided",
+  "lessonId": "s00-devtools-ide",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Match each job to the DevTools tab that does it. One match is wrong. Fix it.\n\n**Steps**\n1. Elements shows the page structure. Console shows messages. Network shows requests and statuses. Application shows cookies and storage.\n2. Find the job that is matched to the wrong tab.\n3. Fix it under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "hints": [
+    "Which job is about requests and status numbers like 200 and 404?",
+    "That job belongs to the tab that lists network requests.",
+    "Final answer: `seeRequestsAndStatus: 'Network',`"
+  ],
+  "learnerFile": {
+    "js": "tabs.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

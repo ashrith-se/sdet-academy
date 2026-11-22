@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-install-safely-cause",
+  "title": "Read the install error",
+  "kind": "guided",
+  "lessonId": "s01-npm-install-safely",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Decide what kind of problem the error message points to.\n\n**Steps**\n1. Read the message in the comment. Words like `ETIMEDOUT` and `proxy` are about the network.\n2. Choose one cause: `typo`, `network` or `permission`.\n3. Write it under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "`ETIMEDOUT` means \"the connection took too long and gave up\".",
+    "A slow or blocked connection is a problem with the...",
+    "Final answer: `export const cause = 'network';`"
+  ],
+  "learnerFile": {
+    "js": "cause.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,3 +1,3 @@
-export function didPass(result) {
-  return result.exitCode === 0 && !result.timedOut;
+export function verdict(exitCode) {
+  return exitCode === 0 ? 'passed' : 'failed';
 }

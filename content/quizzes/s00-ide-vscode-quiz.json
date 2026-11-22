@@ -1,0 +1,86 @@
+{
+  "id": "s00-ide-vscode-quiz",
+  "lessonId": "s00-ide-vscode",
+  "title": "Check yourself: your editor",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is the Explorer in VS Code?",
+      "options": [
+        "The terminal",
+        "A web browser",
+        "The panel on the left that lists the files and folders of your project",
+        "A kind of extension"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The Explorer shows the open folder as a tree. Click a file to open it."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A tab shows a dot instead of a close button. What does it mean?",
+      "options": [
+        "The file has unsaved changes",
+        "The file is hidden",
+        "The file is a program",
+        "VS Code is broken"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The dot means \"changed since the last save\". Save with Ctrl+S (Cmd+S on a Mac)."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What is a red wavy underline in the editor?",
+      "options": [
+        "Decoration only",
+        "A comment",
+        "A hidden file",
+        "A warning that something looks wrong, such as a typo"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "VS Code underlines suspicious code. Hover the mouse over it to read the message. It often tells you the fix."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "On a managed computer you want a new VS Code extension. What do you do?",
+      "options": [
+        "Check that it is allowed or approved first",
+        "Install it at once",
+        "Install five to be safe",
+        "Disable the antivirus"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Extensions are programs. On a organization device you install only what is approved. Ask first."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What does the integrated terminal give you?",
+      "options": [
+        "Faster typing",
+        "A second monitor",
+        "A terminal inside VS Code, starting in your project folder",
+        "A copy of the internet"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Open it from the menu Terminal, then New Terminal. It starts in the project folder, so relative paths work."
+    }
+  ]
+}

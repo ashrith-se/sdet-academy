@@ -1,5 +1,12 @@
-// Final mission: turn a plan into a package.json text, honestly handling packages that cannot be installed.
-export function planProject(spec, registry) {
-  // TODO
-  return { text: '', blocked: [] };
+export const pkg = {
+  // 👉 YOUR TURN: fill in the four empty values
+  name: '',
+  version: '',
+  type: '',
+  scripts: { start: '' },
+};
+
+// Already written: what greet.js prints for a name.
+export function greeting(name) {
+  return 'Hello, ' + name + '!';
 }

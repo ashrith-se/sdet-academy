@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-versions-boss",
+  "title": "Mini boss: write the version rule",
+  "kind": "challenge",
+  "lessonId": "s01-npm-versions",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Two rules are described in words. Write the version text that matches each one.\n\n**Steps**\n1. `^1.4.0` allows new features and fixes (any 1.x.x from 1.4.0). `~1.4.0` allows only fixes (1.4.x). `1.4.0` alone means exactly that version.\n2. Rule one: \"bug fixes only, stay on 1.4\". Rule two: \"exactly 3.2.1, never anything else\".\n3. Write both under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "The tilde `~` is stricter than the caret `^`. No symbol means an exact version.",
+    "Rule one starts with the tilde. Rule two is just the numbers.",
+    "Final answer: `fixesOnly: '~1.4.0'` and `exact: '3.2.1'`"
+  ],
+  "learnerFile": {
+    "js": "ranges.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

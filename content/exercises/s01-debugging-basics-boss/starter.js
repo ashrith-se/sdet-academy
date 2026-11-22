@@ -1,5 +1,9 @@
-// Boss mission: parse the stack text, classify it, point at the first line of YOUR code.
-export function triageError(stackText) {
-  // TODO
-  return { category: 'other', where: null };
+const user = {
+  id: 1,
+  // 👉 YOUR TURN: the function below reads user.profile.name. Fix the key here.
+  profil: { name: 'Mina' },
+};
+
+export function userName() {
+  return user.profile.name;
 }

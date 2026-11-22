@@ -1,6 +1,10 @@
-// Boss mission: choose a safe action for a port conflict.
-export function stopPlan(lines, port, processes, platform) {
-  // TODO 1: find the PID listening on the port (null means nobody)
-  // TODO 2: look the process up and decide: none, stop or ask
-  return { action: 'none' };
-}
+// Port 4320 is busy. Choose the SAFEST action in each case.
+// Options: 'press-ctrl-c'  'stop-that-pid'  'ask-first'  'kill-all-node'
+//
+// mine:    PID 310 is "node server.js". YOU started it, and its terminal window is open on your screen.
+// unknown: PID 4 is a process you have never heard of, and you do not know who started it.
+export const decisions = {
+  // 👉 YOUR TURN: change both answers
+  mine: 'kill-all-node',
+  unknown: 'kill-all-node',
+};

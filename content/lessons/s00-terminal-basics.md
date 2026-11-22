@@ -1,103 +1,98 @@
-> **Mission:** By the end you can name the parts of a command line, open a terminal in your project folder, read and build the everyday file commands in both PowerShell and bash/zsh, and handle spaces and dangerous commands safely.
+> **Mission:** By the end you can open a terminal in a project folder, name the parts of a command, and run a simple command.
 
-## Hook: the black window that scares everyone
+## Hook: the black window
 
-A terminal looks like a hacker movie: a black window, a blinking cursor, no buttons. In reality it is just a very precise chat with your computer: you type one sentence (a command), it answers with text. Engineers love it because everything you type can be repeated, saved in a script, and run on a server where there is no mouse at all. Playwright, npm, Git and CI all live there.
+Nearly everyone is nervous about the terminal the first time. It is a window with a blinking cursor and no buttons. But it is only a way of asking the computer for things in words instead of clicks. Today you learn the three words you need most.
 
-**How this lesson is practised:** the academy never gives a web page a real shell, because a page that could run any command on your machine would be dangerous. So you learn by reading transcripts, answering "what would happen?" questions, and writing small programs that parse and build commands. They run for real and check your logic, and on your own machine you will use the commands for real.
+**How this lesson is practised:** the academy never gives a web page a real terminal. A page that could run any command would be a safety risk. So you practise with small puzzles. Then, in a box called "Try it on your computer", you can type the same thing in your own terminal. Those boxes are optional, and they are safe.
 
-## Concept 1: terminal, shell, command, argument, flag
+## Code you will see
 
-- **Terminal:** the window that shows text and takes your keystrokes (Windows Terminal, macOS Terminal, the panel inside VS Code).
-- **Shell:** the program inside that reads your line and runs it. **PowerShell** on Windows, **zsh** on modern macOS, **bash** on most Linux. (`cmd` is the old Windows shell.)
-- **Command:** the program or built-in action to run.
-- **Argument:** what the command works on.
-- **Flag (option):** a switch that changes behaviour. Starts with `-` (short) or `--` (long).
+| What it looks like | What it means |
+|---|---|
+| `'node --version'` (quotes) | Text. Here, a command written as text |
+| `[ 'app.js', '--verbose' ]` | A list. Items are separated by commas |
+| `{ command: 'node' }` | Labelled facts inside curly braces |
+| `// note` | A note for humans |
 
-> **Analogy:** The terminal is the phone, the shell is the operator who understands you, the command is what you ask for ("pizza"), arguments are the details ("large, pepperoni"), flags are the preferences ("--extra-cheese").
+## Concept 1: terminal and shell
 
-```diagram
-   git   commit   -m   "fix typo"
-   |      |        |       |
-   |      |        |       `-- argument (the message text)
-   |      |        `---------- flag (short option: -m = message)
-   |      `------------------- argument (the sub-command)
-   `-------------------------- command (program to run)
+The **terminal** is the window where you type. The **shell** is the program inside the window. It reads each line you type, then asks the operating system to do it.
+
+> **Analogy:** The terminal is a phone. The shell is the person who answers. You speak, the person understands and acts.
+
+Common shells:
+
+| System | Default shell |
+|---|---|
+| Windows | PowerShell |
+| macOS | zsh |
+| Linux | bash |
+
+At the start of a line the shell shows a **prompt**, such as `PS C:\project>` in PowerShell or `mina@laptop shop %` on a Mac. The prompt often shows the folder you are in. You type after it and press Enter.
+
+**Open a terminal in your project folder.** In VS Code choose the menu **Terminal**, then **New Terminal**. The terminal starts in your project folder. In Windows Explorer you can type `cmd` or `powershell` in the address bar of a folder and press Enter.
+
+{{exercise:s00-terminal-basics-open-here}}
+
+**In plain English:** the terminal is the window and the shell is the helper inside.
+
+{{check:s00-terminal-basics-quiz:q1}}
+
+## Concept 2: command, argument, flag
+
+A line you type has parts, separated by spaces:
+
+```
+node  app.js  --verbose
+ |      |        |
+ |      |        +-- flag: switches an option on
+ |      +-- argument: what the command works on
+ +-- command: the program to start
 ```
 
-The shell cuts your line into pieces at **spaces**. That single fact explains the next ten problems you will meet. Quotes group words into one piece: `"fix typo"`.
+> **Analogy:** "Make a coffee, with milk, extra hot." The command is "make", the argument is "coffee", and "extra hot" is a flag.
 
-{{exercise:s00-terminal-basics-tokenize}}
+A **flag** (also called an option) starts with a dash. Short flags have one dash and one letter, like `-l`. Long flags have two dashes and a word, like `--version`. The difference matters: `node -version` is wrong and `node --version` is right.
 
-{{exercise:s00-terminal-basics-anatomy}}
+{{exercise:s00-terminal-basics-flag}}
 
-## Concept 2: opening a terminal in the right folder
+> **Common mistake:** writing a long flag with one dash. The computer takes it literally.
 
-Remember the working directory? A terminal starts in *some* folder, and relative paths depend on it. Three easy ways to start in your project:
+**In plain English:** command first, then what it works on, then options that start with dashes.
 
-1. **VS Code:** open the folder (File, Open Folder), then Terminal menu, New Terminal. It starts in that folder.
-2. **Windows Explorer:** open the folder, click the address bar, type `powershell`, press Enter.
-3. **macOS Terminal:** right-click the folder, "New Terminal at Folder" (enable it in Services settings) or type `cd ` and drag the folder into the window.
+{{check:s00-terminal-basics-quiz:q2}}
 
-Check where you are with `pwd` (bash/zsh and PowerShell) and look around with `ls`.
+## Concept 3: run it and read the answer
 
-> **Common mistake:** Running a project command from the wrong folder (your home folder, or one level too high) and getting "no package.json found" or "file not found". First look at the prompt, then run `pwd`.
+Time to run your first real command. It is optional, and it is safe: it only asks Node to say its version.
 
-## Concept 3: the everyday file commands, in both shells
+> **Try it on your computer:** open a terminal and type `node --version`, then press Enter. You should see one line, such as `v24.22.1`. The number can differ. If you see "command not found" or "not recognized", go back to the PATH lesson.
 
-| Task | bash / zsh (macOS, Linux) | PowerShell (Windows) |
-|---|---|---|
-| Where am I? | `pwd` | `Get-Location` (alias `pwd`) |
-| List files | `ls` (`ls -la` shows hidden and details) | `Get-ChildItem` (aliases `ls`, `dir`; add `-Force` for hidden) |
-| Change folder | `cd src` | `cd src` (alias of `Set-Location`) |
-| View a file | `cat README.md` | `Get-Content README.md` (alias `cat`) |
-| Create a folder | `mkdir out` | `New-Item -ItemType Directory -Path out` (also `mkdir out`) |
-| Create an empty file | `touch a.txt` | `New-Item a.txt` |
-| Copy | `cp a.txt b.txt` | `Copy-Item a.txt b.txt` |
-| Rename / move | `mv a.txt b.txt` | `Move-Item a.txt b.txt` |
-| Delete one file | `rm a.txt` | `Remove-Item a.txt` |
-| Get help | `man ls` or `ls --help` | `Get-Help Get-ChildItem` |
+Here is a mystery for you. A teammate typed the command and got an error.
 
-Tips: press **Tab** to auto-complete names (and it adds quotes for you); press the **Up arrow** to recall the previous command; **Ctrl+C** stops a running command; `cls`/`clear` tidies the screen.
+{{exercise:s00-terminal-basics-dash-debug}}
 
-> **Warning, destructive:** `rm`, `Remove-Item` and overwriting with `cp`/`mv` are **permanent**: there is no recycle bin. Read the command twice, check with `ls` what it will touch, and prefer single named files. This academy never asks you to run recursive deletes (`rm -r`, `Remove-Item -Recurse`), wildcards such as `rm *`, or anything with `sudo` / "Run as administrator". If a tutorial tells you to, stop and ask first.
+You type a command and press Enter. The shell finds the program, starts it, and prints what the program says. When the program ends you get the prompt back. If a program keeps running, such as a server, the prompt stays away until you stop it with **Ctrl+C**.
 
-**Paths with spaces.** `rm my notes.txt` hands the shell **two** arguments: `my` and `notes.txt`. Quote it: `rm "my notes.txt"` (single quotes `'my notes.txt'` are the safest, since `$` and other symbols are then taken literally).
+**Same idea, different shells.** Many commands work everywhere: `pwd`, `cd`, `echo hello`. Some differ, and you will compare them in the next lesson.
 
-{{exercise:s00-terminal-basics-spaces-debug}}
+{{check:s00-terminal-basics-quiz:q3}}
 
-{{check:s00-terminal-basics-quiz:q4}}
-
-> **Common mistake:** Copy-pasting commands from the internet without reading them. Ask three questions: what does each part do, what could it overwrite or delete, and do I really need elevated rights?
-
-{{check:s00-terminal-basics-quiz:q5}}
-
-## Concept 4: PowerShell and bash are different languages
-
-They look similar because they share aliases (`ls`, `cd`, `cat`, `pwd`). Underneath:
-
-- PowerShell commands are **cmdlets** named Verb-Noun (`Get-ChildItem`), and they pass **objects**, not plain text.
-- bash commands are small programs that pass **text**, with terse options (`ls -la`).
-- Paths: PowerShell takes `C:\Users\sam` or `C:/Users/sam`; bash uses `/home/sam`.
-- Variables: `$env:NAME` vs `$NAME` (you met this already).
-- **Git Bash** on Windows gives you bash there: this academy's own scripts use Node, so they run the same everywhere.
-
-{{check:s00-terminal-basics-quiz:q6}}
+**In plain English:** you type, press Enter, the program answers, and you get the prompt back.
 
 ## Boss challenge
 
-Write the "command builder" that a documentation tool needs: one task, two shells, correct quoting, and a built-in refusal to produce dangerous deletes.
+Build a full command line from a program, a file and a flag. The joining code is written for you.
 
 {{exercise:s00-terminal-basics-boss}}
 
 ## Check yourself
 
-Quiz time. Vocabulary first, then a realistic problem.
+The quiz also asks which shell each system uses and why we open the terminal in the project folder.
 
-## Interview connection
-
-> **Interview connection:** "What is the difference between PowerShell and bash, and why do test scripts have to care?" A good answer: different syntax and object versus text pipelines, different path and quoting rules, CI usually runs Linux/bash while developers may use Windows, so prefer cross-platform tools (Node scripts, `npm run`) over shell-specific one-liners and always quote paths.
+> **Interview connection:** "Do you use the terminal in your daily work?" A good answer says what you run there: tests, Git commands and package scripts. It also says you know which folder you are in before you run anything.
 
 ## What you just unlocked
 
-You can name command parts, build safe commands for two shells, and spot quoting and deletion dangers. Next: what commands *answer*: standard output, standard error and exit codes.
+You can open a terminal, name the parts of a command, and fix a flag mistake. Next: **moving around and handling files**, plus the commands that can do damage.

@@ -1,0 +1,25 @@
+{
+  "id": "s01-debugging-logs-log-debug",
+  "title": "Debug mission: the total is off by one",
+  "kind": "debug",
+  "lessonId": "s01-debugging-logs",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** `sum([2, 3])` should return 5 but returns 6. Use the printed lines to find out why.\n\n**Steps**\n1. Run it. The check shows what the function printed while it worked.\n2. Read the first number the total had before any price was added.\n3. Fix that one starting value under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "hints": [
+    "The printed lines show the total after each step. The first one is already too big.",
+    "The total starts at a wrong value. A sum should start from nothing.",
+    "Final answer: `let total = 0;`"
+  ],
+  "learnerFile": {
+    "js": "sum.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

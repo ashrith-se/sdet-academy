@@ -1,0 +1,24 @@
+{
+  "id": "s01-node-async-wait-for-server",
+  "title": "Be patient with a slow server",
+  "kind": "guided",
+  "lessonId": "s01-node-async",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** A test server needs half a second to start. Let the waiting code knock more times.\n\n**Steps**\n1. The function `waitForServer` knocks on the server, waits a little, and knocks again. It is already written.\n2. Right now it knocks only once, so the server is not ready yet.\n3. Change the number of tries under `YOUR TURN` to `20` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner. The check starts a slow server and really calls your code.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "Only a number changes.",
+    "You need enough tries so that tries times the pause is more than half a second.",
+    "Final answer: `export const TRIES = 20;`"
+  ],
+  "learnerFile": {
+    "js": "ready.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

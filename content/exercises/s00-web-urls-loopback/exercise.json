@@ -1,0 +1,24 @@
+{
+  "id": "s00-web-urls-loopback",
+  "title": "The address of \"this computer\"",
+  "kind": "guided",
+  "lessonId": "s00-web-urls",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Write the number address that `localhost` stands for.\n\n**Steps**\n1. Every computer has a special address that always means \"myself\". It is called the loopback address.\n2. It has four numbers separated by dots: `127`, `0`, `0` and `1`.\n3. Write it under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Start with 127.",
+    "The four numbers are 127, 0, 0 and 1, joined by dots.",
+    "Final answer: `export const loopbackAddress = '127.0.0.1';`"
+  ],
+  "learnerFile": {
+    "js": "loopback.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

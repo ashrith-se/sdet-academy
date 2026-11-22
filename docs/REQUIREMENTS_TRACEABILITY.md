@@ -107,8 +107,8 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 ## H. Stages 0-23 (EX §4-27). Topic-level detail: `docs/MASTER_CURRICULUM.md`
 | Stage | Topic(s) | Build phase | Status |
 |---|---|---|---|
-| 0 | Computer, OS, terminal, web basics, devtools (5 topics) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 9 lessons |
-| 1 | Node.js, npm, practice project, JSON, debugging basics (5) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 7 lessons |
+| 0 | Computer, OS, terminal, web basics, devtools (5 topics) | 2 | Implemented and verified (reworked beginner-first after user review; awaiting second look): 14 lessons |
+| 1 | Node.js, npm, practice project, JSON, debugging basics (5) | 2 | Implemented and verified (reworked beginner-first after user review; awaiting second look): 11 lessons |
 | 2 | JavaScript (12 topics, async emphasis) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 19 lessons |
 | 3 | TypeScript (9 topics, independent track) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 16 lessons |
 | 4 | HTML/CSS/DOM/browser (7) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 13 lessons (browser-architecture topic is text plus quiz) |
@@ -218,3 +218,11 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | N8 | Streaks and skill milestones that reflect real practice and real mastery states | Implemented and verified (engine unit tests; e2e shows 1-day streak) | engagement engine + dashboard |
 | N9 | Realistic connecting projects | Partial: Shop Inspector done; larger projects Phase 6 | Phase 2 Shop Inspector; larger projects Phase 6 |
 | N10 | No compromise of depth for gamification | Ongoing review rule | every achievement maps to validated evidence; every activity validated by the runner or a scored quiz |
+
+## O. Plain-wording requirement (user, 2026-11-23): all learner text easy and beginner friendly, all topics, all phases
+| ID | Requirement | Status | Evidence |
+|---|---|---|---|
+| O1 | Short plain sentences (about 20 words, hard limit 30), no idioms, terms defined on first use | Implemented and verified for Phases 1-2 content | `tests/content/readability.test.ts`: 529 learner texts, 0 banned phrases, 0 sentences over 30 words (was 33 and 324); wording passes diffed against git HEAD |
+| O2 | The rule binds future phases | Implemented | CLAUDE.md, CONTENT_GUIDE section 10, memory; the test baseline is empty so new content must be clean |
+| O3 | Quality of explanation (not only length) | Not machine-checkable | needs the user's reading; the scorer cannot judge clarity |
+| O4 | Beginner-first exercises in Getting Started (no programs from a blank page) | Implemented and verified | 100 exercises through the real runner (200 checks); judged by user review |

@@ -10,112 +10,84 @@
     {
       "id": "q1",
       "type": "single",
-      "prompt": "Which of these is valid JSON?",
+      "prompt": "Which one is valid JSON?",
       "options": [
-        "`{ name: \"Sam\" }`",
-        "`{ \"name\": 'Sam' }`",
-        "`{ \"name\": \"Sam\" }`",
-        "`{ \"name\": \"Sam\", }`"
+        "`{'name': 'Sam'}`",
+        "`{name: \"Sam\"}`",
+        "`{\"name\": \"Sam\"}`",
+        "`{\"name\": \"Sam\",}`"
       ],
       "answer": [
         2
       ],
-      "explanation": "JSON needs double quotes around keys and strings, and no trailing comma. The first has an unquoted key, the second single quotes, the fourth a trailing comma. All three wrong ones would be accepted as JavaScript code, which is exactly why people mix the two up.",
+      "explanation": "JSON needs double quotes around keys and text, and no comma after the last item.",
       "optionNotes": {
-        "0": "Valid JavaScript, not valid JSON.",
-        "3": "The comma before } is not allowed in JSON."
+        "1": "The key `name` needs double quotes.",
+        "3": "A comma after the last item is not allowed."
       }
     },
     {
       "id": "q2",
       "type": "single",
-      "prompt": "What does `JSON.parse(\"[1, 2, 3]\")` return?",
+      "prompt": "In `{\"items\": [\"a\", \"b\", \"c\"]}`, how do you read `\"c\"` after parsing into `data`?",
       "options": [
-        "The text \"[1, 2, 3]\"",
-        "An array with three numbers",
-        "An object with keys 1, 2, 3",
-        "An error"
+        "`data[items]`",
+        "`data.items[3]`",
+        "`data.items.c`",
+        "`data.items[2]`"
       ],
       "answer": [
-        1
+        3
       ],
-      "explanation": "parse turns JSON **text** into a JavaScript value; stringify does the reverse. Over HTTP only text travels, so both are used constantly."
+      "explanation": "Lists count from 0: item 0 is \"a\", item 1 is \"b\" and item 2 is \"c\".",
+      "optionNotes": {
+        "1": "There is no item 3. The list has three items numbered 0, 1, 2."
+      }
     },
     {
       "id": "q3",
       "type": "single",
-      "prompt": "Given `const data = JSON.parse('{\"user\":{\"roles\":[\"admin\",\"qa\"]}}')`, what is `data.user.roles[1]`?",
+      "prompt": "What is the difference between `true` and `\"true\"` in JSON?",
       "options": [
-        "\"admin\"",
-        "\"qa\"",
-        "undefined",
-        "[\"admin\",\"qa\"]"
+        "No difference",
+        "`true` is a boolean. `\"true\"` is text.",
+        "`\"true\"` is a number",
+        "JSON has no booleans"
       ],
       "answer": [
         1
       ],
-      "explanation": "Counting starts at 0, so index 1 is the second item: \"qa\". Read nested data left to right: object, key, array, index.",
-      "optionNotes": {
-        "0": "That is index 0."
-      }
+      "explanation": "Quote marks make a value text. A boolean is written without quotes."
     },
     {
       "id": "q4",
       "type": "single",
-      "prompt": "What is the result of `JSON.stringify({ a: 1, b: undefined, c: () => 1 })`?",
+      "prompt": "Which tool turns JSON text into data you can use in JavaScript?",
       "options": [
-        "`{\"a\":1,\"b\":undefined,\"c\":\"() => 1\"}`",
-        "`{\"a\":1}`",
-        "`{\"a\":1,\"b\":null}`",
-        "An error"
+        "`JSON.print(text)`",
+        "`JSON.parse(text)`",
+        "`text.toData()`",
+        "`parse.JSON`"
       ],
       "answer": [
         1
       ],
-      "explanation": "JSON can only hold the six value kinds. Properties holding `undefined` or functions are silently dropped (in arrays they become null). Dates become strings. A round trip can lose information.",
-      "optionNotes": {
-        "2": "Only inside arrays does undefined become null."
-      }
+      "explanation": "`JSON.parse` reads the text. `JSON.stringify` goes the other way: data to text."
     },
     {
       "id": "q5",
-      "type": "multi",
-      "prompt": "Which are real JSON data types?",
+      "type": "single",
+      "prompt": "Can a JSON file contain comments such as `// note`?",
       "options": [
-        "string",
-        "number",
-        "undefined",
-        "null",
-        "function"
+        "Yes, anywhere",
+        "Only at the top",
+        "Only on Windows",
+        "No, standard JSON has no comments"
       ],
       "answer": [
-        0,
-        1,
         3
       ],
-      "explanation": "JSON has object, array, string, number, boolean and null. No undefined, no functions, no comments, no dates (dates are strings by convention).",
-      "optionNotes": {
-        "2": "Not part of JSON.",
-        "4": "Not part of JSON."
-      }
-    },
-    {
-      "id": "q6",
-      "type": "single",
-      "prompt": "You get `SyntaxError: Unexpected token } in JSON at position 25` when reading a config file. What is the most likely cause?",
-      "options": [
-        "The file is too big.",
-        "A trailing comma or a missing value just before a closing brace.",
-        "The file name is wrong.",
-        "Node is outdated."
-      ],
-      "answer": [
-        1
-      ],
-      "explanation": "Position tells you where the parser gave up: look just before that character. The usual suspects: trailing comma, comment, single quotes, a missing comma between items.",
-      "optionNotes": {
-        "2": "A wrong file name gives ENOENT instead."
-      }
+      "explanation": "Standard JSON does not allow comments. Some tools accept them in special files, but a normal JSON parser will fail."
     }
   ]
 }

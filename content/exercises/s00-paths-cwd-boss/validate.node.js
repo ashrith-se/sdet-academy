@@ -1,27 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { runCds } from './session.js';
+import * as m from './session.js';
 
-test('walks down and up', () => {
-  const r = runCds('/home/sam', '/home/sam', ['projects', 'academy', '..']);
-  assert.deepEqual(r.history, ['/home/sam/projects', '/home/sam/projects/academy', '/home/sam/projects'], 'Record the folder after every command.');
-  assert.equal(r.cwd, '/home/sam/projects', 'cwd is the last history entry.');
+import path from 'node:path';
+test('the steps are a list of text items', () => {
+  assert.ok(Array.isArray(m.steps) && m.steps.every((s) => typeof s === 'string'), 'steps must be a list of text items such as [\'..\', \'data\'].');
 });
-test('cd with no argument, ~ and ~/x use the home folder', () => {
-  assert.deepEqual(runCds('/home/sam', '/tmp', ['']).history, ['/home/sam'], 'Plain cd goes home.');
-  assert.deepEqual(runCds('/home/sam', '/tmp', ['~']).history, ['/home/sam'], '~ is home.');
-  assert.deepEqual(runCds('/home/sam', '/tmp', ['~/notes']).history, ['/home/sam/notes'], '~/notes is "notes" inside home.');
-});
-test('cd - jumps back and forth', () => {
-  const r = runCds('/home/sam', '/work', ['/etc', '-', '-']);
-  assert.deepEqual(r.history, ['/etc', '/work', '/etc'], 'cd - returns to the previous folder, then back again.');
-});
-test('cd - at the very start goes to the start folder', () => {
-  assert.deepEqual(runCds('/home/sam', '/work', ['-']).history, ['/work'], 'Before any change, the previous folder is the start folder.');
-});
-test('no commands means nothing happens', () => {
-  assert.deepEqual(runCds('/home/sam', '/work', []), { cwd: '/work', history: [] }, 'An empty session leaves you where you started.');
-});
-test('absolute arguments and .. at the top', () => {
-  assert.deepEqual(runCds('/h', '/a/b', ['/', '..', 'x/../y']).history, ['/', '/', '/y'], 'Root stays root when you go up; x/.. cancels.');
+test('walking the steps from /home/sam/app/src ends in /home/sam/data/reports', () => {
+  let here = '/home/sam/app/src';
+  for (const step of m.steps) here = path.posix.resolve(here, step);
+  assert.equal(here, '/home/sam/data/reports', `Your steps end in ${here}. Remember .. goes up one folder. From src you need to go up twice to reach /home/sam before entering data.`);
 });

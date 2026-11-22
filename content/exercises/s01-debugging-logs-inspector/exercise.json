@@ -1,0 +1,25 @@
+{
+  "id": "s01-debugging-logs-inspector",
+  "title": "Pause at the first line",
+  "kind": "guided",
+  "lessonId": "s01-debugging-logs",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Write the command that starts `app.js` with the Node inspector and pauses at the first line.\n\n**Steps**\n1. The inspector is Node's built-in debugger. It lets you pause the program and look inside.\n2. The flag `--inspect-brk` starts the inspector and stops (breaks) before the first line.\n3. Add the flag between `node` and `app.js` under `YOUR TURN`, then press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Flags for node go before the file name.",
+    "The flag has two dashes, the word inspect, a dash, and brk.",
+    "Final answer: `export const command = 'node --inspect-brk app.js';`"
+  ],
+  "learnerFile": {
+    "js": "inspect.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

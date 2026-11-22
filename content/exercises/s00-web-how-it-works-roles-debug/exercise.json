@@ -1,0 +1,24 @@
+{
+  "id": "s00-web-how-it-works-roles-debug",
+  "title": "Debug mission: the swapped jobs",
+  "kind": "debug",
+  "lessonId": "s00-web-how-it-works",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Two jobs are swapped in this description of a page. Put them back.\n\n**Steps**\n1. Run it and read the message.\n2. HTML is the structure, CSS is the looks. Two of the lines have swapped their jobs.\n3. Fix the two lines under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "The words `structure` and `looks` are on the wrong lines.",
+    "Swap them: HTML gets structure, CSS gets looks.",
+    "Final answer: `html: 'structure',` and `css: 'looks',` and leave `javascript: 'behaviour'`."
+  ],
+  "learnerFile": {
+    "js": "roles.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

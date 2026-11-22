@@ -1,103 +1,103 @@
-> **Mission:** By the end you can read what a command answered (stdout, stderr and exit code), decide whether it succeeded, stop a running command, and triage the usual error messages.
+> **Mission:** By the end you can read what a command prints, know if it passed from its exit code, and stop a program that keeps running.
 
-## Hook: green or red?
+## Hook: green on screen, red in the pipeline
 
-Dev runs the checkout tests. A page of text scrolls by, some of it looks angry (`WARN`, `deprecated`), and the last line says `1 passed`. Is the run good? The CI server, which has no human watching, has to decide in a millisecond. It does not read the text. It looks at one number. By the end of this lesson you will know which number, and why.
+A teammate says: "The build printed lots of red text, but everything is fine." The next day: "The build printed nothing, and the pipeline says failed." Both can be true. The text on the screen is only part of the story. The rest is hidden in a small number. Let us find it.
 
-Practice is, as before, scenario-based: real-looking transcripts and small programs. The academy never gives a page a live shell.
+**How this lesson is practised:** with real-looking transcripts. In "Try it on your computer" boxes you can check the real thing yourself.
 
-## Concept 1: stdout and stderr, the two output pipes
+## Code you will see
 
-Every program has two text channels toward the terminal:
+| What it looks like | What it means |
+|---|---|
+| `0` (no quotes) | A number |
+| `'passed'` (quotes) | Text |
+| `exitCode === 0` | "Is the exit code equal to 0?" (a question that is true or false) |
+| `cond ? 'a' : 'b'` | "If the condition is true give `a`, otherwise give `b`" |
 
-- **stdout** (standard output): the normal results.
-- **stderr** (standard error): problems, warnings, progress messages.
+## Concept 1: stdout and stderr
 
-Both usually appear in the same window, so they look alike, but they are separate pipes and can be saved apart.
+Every program has two ways to talk to you.
 
-> **Analogy:** A restaurant kitchen has a serving hatch for dishes (stdout) and a bell for problems (stderr). Customers see dishes; the manager listens for the bell.
+- **stdout** (standard output) carries normal results.
+- **stderr** (standard error) carries errors and warnings.
+
+Both show in the same terminal, so they look alike. But the computer keeps them in separate channels, so a tool can store the results in one file and the problems in another.
+
+> **Analogy:** A restaurant kitchen has a window for finished dishes (stdout) and a bell for problems (stderr). The waiter hears both, but they are different signals.
 
 ```diagram
-                +-----------+
- keyboard ----> |  program  | ---- stdout (1) ---> screen / file / next command
- arguments      |           | ---- stderr (2) ---> screen / file
-                +-----------+
-                     |
-                     `---- exit code (a number) -----> the shell / CI
+  your program
+     |--- stdout ---> results   (the dish)
+     `--- stderr ---> problems  (the bell)
+              both appear in the terminal
 ```
 
-You can split them:
+> **Try it on your computer:** type `node --version`. The version goes to stdout. Then type `node nofile.js`. The error goes to stderr, and you will see a message that starts with `Error: Cannot find module`.
 
-| Goal | bash / zsh | PowerShell (for programs like node) |
-|---|---|---|
-| stdout to a file | `node app.js > out.txt` | `node app.js > out.txt` |
-| stderr to a file | `node app.js 2> err.txt` | `node app.js 2> err.txt` |
-| both into one file | `node app.js > all.txt 2>&1` | `node app.js *> all.txt` |
-| append instead of overwrite | `>>` | `>>` |
+{{exercise:s00-terminal-output-which-stream}}
 
-> **Warning, destructive:** `>` **overwrites** the target file without asking. Redirecting into a file you care about erases it. Use `>>` to append, and never redirect onto source files.
-
-{{exercise:s00-terminal-output-streams}}
-
-## Concept 2: exit codes, the real verdict
-
-When a process ends it hands back a number, the **exit code** (or exit status). **0 means success, anything else means failure.** The meaning of the others is up to the program, with a few well-known conventions:
-
-| Code | Usual meaning |
-|---|---|
-| 0 | success |
-| 1 | general error (e.g. a failing test run, an uncaught exception in Node) |
-| 2 | wrong usage of the command |
-| 126 | found, but not executable (permission, remember `x`) |
-| 127 | command not found (cmd.exe uses 9009) |
-| 130 | stopped with Ctrl+C |
-| 137 | killed forcibly (128 + 9) |
-| 143 | terminated politely (128 + 15) |
-
-Read it: bash/zsh `echo $?`, PowerShell `$LASTEXITCODE`, cmd `echo %ERRORLEVEL%`. Try this on your own machine (harmless): run `node -e "process.exit(3)"` then read the code. You should see `3`.
-
-This is the heart of how the academy works: your code runs as a real process, and **"passed" means the process exited with 0**. CI servers, `npm test`, Playwright and Git hooks all use the same convention. Nobody reads the text to decide.
-
-{{exercise:s00-terminal-output-exitcode}}
-
-Now a mystery. A tiny test runner marks the wrong things as passed and failed.
-
-{{exercise:s00-terminal-output-verdict-debug}}
-
-> **Common mistake:** Treating "no red text" as success, or "some red text" as failure. Red text is just stderr. Look at the exit code.
+**In plain English:** normal answers use stdout, complaints use stderr.
 
 {{check:s00-terminal-output-quiz:q1}}
 
-## Concept 3: run, read, stop, inspect, repair
+## Concept 2: the exit code
 
-A reliable routine whenever something fails:
+When a program ends, it hands the shell **one small number**. This is the **exit code**.
 
-1. **Read the last lines first**, then scroll up to the *first* error. Later errors are often consequences.
-2. **Check the exit code** to know if the shell sees failure.
-3. **Stop** a running command with `Ctrl+C`. If you must stop a process by id, identify it first (see the ports lesson) and never use force or elevated rights on things you do not recognise.
-4. **Inspect the environment:** `pwd` (where am I), `node --version` (is it installed), `echo $PATH` / `$env:PATH` (where will it look), `printenv` / `Get-ChildItem Env:` (what settings exist).
-5. **Match the message:** "command not found" / "is not recognized" means PATH or a typo; "Permission denied" means the `x` bit or the account's rights; "No such file or directory" / "Cannot find path" means wrong working folder or name; `EADDRINUSE` means a busy port; `ECONNREFUSED` / `ENOTFOUND` means network or proxy problems; `SyntaxError` means your code is malformed.
+- `0` means success.
+- Any other number (`1`, `2`, `127`...) means something went wrong.
 
-> **Try this:** On your computer, run `node --version`, then run `node nofile.js`. Read the error. Then run `node --version` again. The first command exits 0, the second prints an error with the cause on the first lines and exits with code 1.
+Test runners, build tools and pipelines look at this number, not at the colour of the text.
 
-{{check:s00-terminal-output-quiz:q5}}
+> **Analogy:** A teacher can write long comments on your test, but the pipeline only reads the grade at the top. Zero is "pass". Anything else is "not pass".
+
+How to see it:
+
+| Shell | Command to print the exit code of the last command |
+|---|---|
+| bash, zsh | `echo $?` |
+| PowerShell | `$LASTEXITCODE` |
+
+> **Try it on your computer (macOS or Linux):** type `node --version`, then `echo $?`. You see `0`. Now type `node nofile.js`, then `echo $?`. You see `1`. In PowerShell, use `$LASTEXITCODE` instead of `echo $?`.
+
+{{exercise:s00-terminal-output-exit-code}}
+
+> **Common mistake:** deciding by the colour or the words. A warning in red with exit code 0 is a pass. A silent program with exit code 1 is a fail.
+
+**In plain English:** exit code 0 passed. Anything else failed.
 
 {{check:s00-terminal-output-quiz:q3}}
 
+Now a bug in a tiny report tool. It says `passed` for the wrong number.
+
+{{exercise:s00-terminal-output-verdict-debug}}
+
+## Concept 3: stopping, and finishing the job
+
+Some programs finish by themselves, like `node --version`. Others keep running on purpose, like a web server. The prompt does not come back, because the program is still working.
+
+To stop it, press **Ctrl+C** in that terminal. The program gets a chance to close properly and the prompt returns. If the program is still running after Ctrl+C, the previous lesson showed you the careful way to find and stop one process.
+
+Two small leftovers, now that you have the vocabulary:
+
+- **Inspect an environment variable.** Use `echo $HOME` (macOS, Linux) or `$env:USERPROFILE` (PowerShell). The output goes to stdout.
+- **"Command not found"** is printed on stderr, and its exit code is 127 on macOS and Linux. It means "no PATH folder has this program". You solved it with the PATH checklist before.
+
+{{check:s00-terminal-output-quiz:q5}}
+
 ## Boss challenge
 
-Write the triage doctor: a function that reads the exit code and the error text and names the problem class, with the right priority between rules and real-world wording from three shells and Node.
+Three transcripts, three verdicts. Remember: only the exit code decides.
 
 {{exercise:s00-terminal-output-boss}}
 
 ## Check yourself
 
-The quiz uses transcripts. Read each carefully; the clue is usually in one line.
+The quiz includes a question about a command with a typo and what exit code you expect.
 
-## Interview connection
-
-> **Interview connection:** "How does a CI pipeline know a test job failed?" A good answer: the process exit code (0 is success), not the log text; the runner (for example Playwright) exits non-zero when any test fails; stderr output alone does not fail the build; and you can force a failing step to surface by making the command exit non-zero.
+> **Interview connection:** "How does a CI pipeline know a test step failed?" A good answer: the test command returns a non-zero exit code, and the pipeline stops or marks the step failed. Output text is for people and logs.
 
 ## What you just unlocked
 
-You can separate stdout from stderr, decode exit codes, avoid the "red text" trap and triage common errors. That finishes the terminal basics. Next: how the web works, because Playwright tests drive a real browser talking to a real server.
+You can read stdout and stderr, use the exit code as the verdict, and stop a running program. Next: **the web**. You will see how a browser and a server talk to each other.

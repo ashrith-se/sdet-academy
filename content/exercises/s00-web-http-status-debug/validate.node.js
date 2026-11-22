@@ -1,23 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { statusClass } from './status.js';
+import * as m from './status.js';
 
-test('the familiar codes', () => {
-  assert.equal(statusClass(200), 'success', '200 OK.');
-  assert.equal(statusClass(301), 'redirect', '301 moved.');
-  assert.equal(statusClass(404), 'client-error', '404 not found: the client asked for something that does not exist.');
-  assert.equal(statusClass(500), 'server-error', '500: the server failed.');
-  assert.equal(statusClass(101), 'info', '1xx informational.');
+test('2xx is ok', () => {
+  assert.equal(m.describeStatus(200), 'ok', '200 means OK.');
+  assert.equal(m.describeStatus(201), 'ok', '201 (created) is also a success.');
 });
-test('the edges of each family', () => {
-  assert.equal(statusClass(299), 'success', '299 is still 2xx. Rounding would push it to 3xx.');
-  assert.equal(statusClass(450), 'client-error', '450 is 4xx. Rounding 4.5 gives 5.');
-  assert.equal(statusClass(399), 'redirect', '399 is the last 3xx.');
-  assert.equal(statusClass(599), 'server-error', '599 is the last 5xx.');
+test('4xx is a client error', () => {
+  assert.equal(m.describeStatus(404), 'client-error', '404 means the request asked for something that does not exist: the client made a mistake.');
+  assert.equal(m.describeStatus(401), 'client-error', '401 means you are not logged in: a client error.');
 });
-test('out-of-range and non-integers are unknown', () => {
-  assert.equal(statusClass(99), 'unknown', 'Below 100 is not a status.');
-  assert.equal(statusClass(600), 'unknown', 'Above 599 is not a status.');
-  assert.equal(statusClass(200.5), 'unknown', 'Not a whole number.');
-  assert.equal(statusClass('200'), 'unknown', 'A string is not a number.');
+test('5xx is a server error', () => {
+  assert.equal(m.describeStatus(500), 'server-error', `500 gave "${m.describeStatus(500)}". A 500 means the server failed, so the group is server-error.`);
+  assert.equal(m.describeStatus(503), 'server-error', '503 (service unavailable) is also the server\'s problem.');
 });

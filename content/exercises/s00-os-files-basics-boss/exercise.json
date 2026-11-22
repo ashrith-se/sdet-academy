@@ -1,23 +1,22 @@
 {
   "id": "s00-os-files-basics-boss",
-  "title": "Boss: read a folder listing like a detective",
+  "title": "Mini boss: the folder report",
   "kind": "challenge",
   "lessonId": "s00-os-files-basics",
   "languages": [
     "js"
   ],
-  "instructions": "You are handed lines from an `ls -la` style listing, for example:\n\n```\ndrwxr-xr-x  3 sam staff   96 Jan  2 10:42 .git\n-rwxr-xr-x  1 sam staff  120 Jan  2 10:42 build.sh\n-rw-r--r--  1 sam staff   40 Jan  2 10:42 my notes.txt\n```\n\nExport `scanListing(lines)` returning `{ hidden: [...], executables: [...] }`, each an alphabetically sorted array of **names**.\n\n- hidden: names starting with a dot (but ignore the special entries `.` and `..`)\n- executables: **regular files** (line starts with `-`) that have at least one `x` in the permission string. Directories also have `x` (so you can open them) but they are not executables.\n- lines that are not file entries (like `total 24`) are ignored. File names can contain spaces.",
+  "instructions": "**Goal:** Fill in a small report about a folder on a friend's Mac.\n\n**Steps**\n1. Read the folder listing in the comment.\n2. Set `hiddenCount` to the number of names that start with a dot.\n3. Set `lastExtension` to the extension of `photo.final.png`, and set `powershellOs` to the operating system that uses PowerShell by default. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "computer-os-files"
   ],
   "hints": [
-    "Each entry has 8 fields before the name: permissions, links, owner, group, size, month, day, time. The name is everything after.",
-    "A regex can capture it: /^(\\S{10})\\s+\\d+\\s+\\S+\\s+\\S+\\s+\\d+\\s+\\S+\\s+\\d+\\s+\\S+\\s+(.+)$/",
-    "perms[0] is the type: `-` file, `d` directory. perms.slice(1) is the 9-character mode.",
-    "Skip when no regex match, or name is \".\" or \"..\". Then push to hidden if it starts with \".\", and to executables if perms[0]===\"-\" and the mode includes \"x\". Finally `.sort()` both."
+    "Count the names that begin with a dot. Do not count dots in the middle of a name.",
+    "Two names begin with a dot. The extension is the part after the LAST dot, written without a dot. PowerShell is the default on Windows.",
+    "Final answer: `hiddenCount: 2,` then `lastExtension: 'png',` then `powershellOs: 'Windows',`"
   ],
   "learnerFile": {
-    "js": "listing.js"
+    "js": "report.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

@@ -1,0 +1,24 @@
+{
+  "id": "s00-paths-cwd-cwd-debug",
+  "title": "Debug mission: works on my machine",
+  "kind": "debug",
+  "lessonId": "s00-paths-cwd",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Priya's script reads `config.json`. Make it start from the right folder so it finds the file.\n\n**Steps**\n1. Run it and read the message. It shows where the script looked.\n2. The file `config.json` really lives in `/home/priya/app`.\n3. Change the launch folder under `YOUR TURN` to the folder that holds `config.json`. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner. A relative path starts from the folder the program was launched in (its current working directory).\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "The script looks for `config.json` next to where it was launched. Where is it launched now?",
+    "Right now it is launched from `/home/priya`, one folder above the file.",
+    "Final answer: `export const launchFolder = '/home/priya/app';`"
+  ],
+  "learnerFile": {
+    "js": "launch.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

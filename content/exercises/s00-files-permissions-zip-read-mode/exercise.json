@@ -1,0 +1,24 @@
+{
+  "id": "s00-files-permissions-zip-read-mode",
+  "title": "Read the permission string",
+  "kind": "guided",
+  "lessonId": "s00-files-permissions-zip",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Decide whether the owner of `build.sh` is allowed to RUN it.\n\n**Steps**\n1. The permission string is `-rw-r--r--`. After the first character come three groups of three letters: owner, group, others.\n2. The letters are r (read), w (write), x (run). A dash means \"not allowed\".\n3. Look at the first group only (`rw-`). Is there an `x`? Set `ownerCanRun` to `true` or `false` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Split the string like this: `-` then `rw-` then `r--` then `r--`. The owner is the first group after the first dash.",
+    "The owner group is `rw-`. It has r and w, and a dash where x would be.",
+    "Final answer: `export const ownerCanRun = false;` (no x means no running)."
+  ],
+  "learnerFile": {
+    "js": "mode.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

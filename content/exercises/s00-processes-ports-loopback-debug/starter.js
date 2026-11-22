@@ -1,4 +1,4 @@
-// Symptom: 192.127.0.1 is reported safe and ::1 is reported unsafe.
-export function isLoopback(host) {
-  return host === 'localhost' || host.includes('127');
-}
+// Our test server must be reachable ONLY from this computer.
+// 👉 YOUR TURN: this host lets everyone on the network in. Fix it.
+export const listenHost = '0.0.0.0';
+export const listenPort = 4320;

@@ -1,0 +1,24 @@
+{
+  "id": "s00-terminal-basics-open-here",
+  "title": "Where does the terminal start?",
+  "kind": "guided",
+  "lessonId": "s00-terminal-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Predict what `pwd` prints when you open a terminal from the project folder.\n\n**Steps**\n1. In VS Code you open a terminal with the menu **Terminal**, then **New Terminal**. It starts in the project folder.\n2. The project folder is `/home/mina/shop`.\n3. Under `YOUR TURN`, write what `pwd` (print working directory) will print, and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "A terminal opened from a project starts in THAT project folder.",
+    "`pwd` prints the full path of the folder where you are.",
+    "Final answer: `export const pwdPrints = '/home/mina/shop';`"
+  ],
+  "learnerFile": {
+    "js": "prompt.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

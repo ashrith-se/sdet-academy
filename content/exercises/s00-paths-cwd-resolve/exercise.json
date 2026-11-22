@@ -1,20 +1,19 @@
 {
   "id": "s00-paths-cwd-resolve",
-  "title": "Where does this relative path land?",
+  "title": "Follow the directions",
   "kind": "guided",
   "lessonId": "s00-paths-cwd",
   "languages": [
     "js"
   ],
-  "instructions": "You are standing in a folder (the **current working directory**, cwd) and someone gives you a relative path. Export `resolveFrom(cwd, rel, style)` that returns the absolute path it points to. `style` is `\"posix\"` (default) or `\"win32\"`.\n\nUse the built-in `node:path` module: it has `path.posix` and `path.win32` versions of `resolve`.\n\nExamples: `resolveFrom(\"/home/sam/app\", \"../data/a.json\")` gives `/home/sam/data/a.json`; `resolveFrom(\"C:\\Users\\sam\", \"docs\\a.txt\", \"win32\")` gives `C:\\Users\\sam\\docs\\a.txt`.",
+  "instructions": "**Goal:** Write the full path you reach when you follow `../data/a.json` from the folder `/home/sam/app`.\n\n**Steps**\n1. You stand in `/home/sam/app`. The directions say `../data/a.json`.\n2. `..` means \"go up one folder\". Going up from `app` puts you in `/home/sam`.\n3. From `/home/sam`, go into `data` and find `a.json`. Write the full path under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "computer-os-files"
   ],
   "hints": [
-    "`path.posix.resolve(cwd, rel)` already does the work.",
-    "Choose the right flavour by `style`: `path[style]`.",
-    "Give `style` a default value in the parameter list: `style = \"posix\"`.",
-    "return path[style].resolve(cwd, rel);"
+    "First step: `..` leaves the folder `app`. Where are you now?",
+    "You are in `/home/sam`. The next part of the directions is `data/a.json`.",
+    "Final answer: `export const landsAt = '/home/sam/data/a.json';`"
   ],
   "learnerFile": {
     "js": "resolve.js"

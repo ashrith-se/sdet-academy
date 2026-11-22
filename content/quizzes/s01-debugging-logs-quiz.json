@@ -1,0 +1,86 @@
+{
+  "id": "s01-debugging-logs-quiz",
+  "lessonId": "s01-debugging-logs",
+  "title": "Check yourself: debugging with logs and the inspector",
+  "skills": [
+    "nodejs",
+    "debugging-trace"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Why add a `console.log` while debugging?",
+      "options": [
+        "To delete the bug",
+        "To make the code faster",
+        "To fix errors automatically",
+        "To see the real value of a variable at that moment"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A printed value replaces guessing with evidence. Remove the extra prints when you are done."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does `node --inspect-brk app.js` do?",
+      "options": [
+        "Runs the tests twice",
+        "Deletes app.js",
+        "Installs packages",
+        "Starts the program paused on its first line, ready for a debugger"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The inspector lets a debugger (for example the one in VS Code or Chrome) step through the code line by line."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A function should return 5 but returns 6. Your first move?",
+      "options": [
+        "Restart the computer",
+        "Rewrite the whole function",
+        "Print the values step by step to find where it goes wrong",
+        "Ignore it"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Narrow it down. Print the values along the way and find the first step that is wrong."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is a breakpoint?",
+      "options": [
+        "A broken keyboard",
+        "A place where the debugger pauses the program",
+        "A kind of error",
+        "The end of a file"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "At a breakpoint you can look at the variables and move forward one line at a time."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "`SyntaxError`, `ReferenceError`, `TypeError`: which one can happen before any line of your code runs?",
+      "options": [
+        "SyntaxError",
+        "ReferenceError",
+        "TypeError",
+        "None of them"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A SyntaxError is found while Node reads the file, so nothing runs. The other two happen while the code runs."
+    }
+  ]
+}

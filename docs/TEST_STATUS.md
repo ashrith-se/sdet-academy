@@ -43,6 +43,15 @@ Defect found by this change and fixed: on the TypeScript path, all language-neut
 | 2026-11-22 | After sidebar change: `npx vitest run --exclude tests/content/exercises.test.ts` | 664 passed, 1 flaky failure (persistence JSON store rename EPERM on Windows), fixed with a retry; `tests/persistence` then 5 of 5 runs green (15 tests each) |
 | 2026-11-22 | After sidebar change: `npx tsc --noEmit`, `npx eslint src tests scripts` | no errors; screenshot of the new menu checked by eye |
 
+| 2026-11-23 | After beginner-friendliness round (Getting Started rework + plain-wording passes): `npx vitest run tests/content/exercises.test.ts -t "s00-|s01-"` (all Getting Started exercises: reference solution validated, starter refused) | **200 passed** (100 exercises), 280 s |
+| 2026-11-23 | Same round: `npx vitest run --exclude tests/content/exercises.test.ts` | 23 files, **729 passed** (before the final markdown/tab-label fix; `tests/web` re-run after it: 74 passed) |
+| 2026-11-23 | Same round: `npx playwright test -c tests/e2e/playwright.config.ts` | **13 passed**, 2.8 min |
+| 2026-11-23 | Same round: `npx tsc --noEmit`, `npx eslint src tests scripts` | no errors |
+| 2026-11-23 | Plain-wording scan `npx tsx scripts/readability.ts` over all 529 learner texts; the same scorer on the original Phase 2 content (commit d0f5dab) found 147 files with problems, 33 banned phrases, 324 sentences over 30 words | now **0 files, 0 banned phrases, 0 long sentences**; baseline file is empty |
+| 2026-11-23 | Wording passes verified against git HEAD (script `.runtime/verify-words.cjs`): only wording fields changed, code blocks/diagrams/markers identical, hint counts kept, quiz answers unchanged | Stages 2, 3, 4, 5 (incl. Git) and locators-login: 0 problems |
+
+Not re-run after the wording passes: the full 649-test behavioural suite for Stages 2-5 (wording-only changes; no code, validate files or answers changed). The Getting Started exercises, which were rewritten, were re-run in full (200 passed).
+
 ## Not yet run (no result exists)
 - A human walk-through of the UI in a browser (the user review). The quiz, inline-challenge, diagram, toast and achievements screens have automated checks only.
 - Cross-browser (only Chromium), responsive/mobile layout, screen-reader pass.

@@ -1,0 +1,24 @@
+{
+  "id": "s00-terminal-files-copy-or-move",
+  "title": "Copy, not move",
+  "kind": "guided",
+  "lessonId": "s00-terminal-files",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Choose the command that makes a COPY of a file and keeps the original.\n\n**Steps**\n1. Read the little table in the comment. `cp` copies. `mv` moves or renames.\n2. You want `notes.txt` to exist twice, in the old place and the new place.\n3. Under `YOUR TURN`, write the right command and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "Which command keeps the original file in place?",
+    "The word `copy` shortened to two letters.",
+    "Final answer: `export const copyCommand = 'cp';`"
+  ],
+  "learnerFile": {
+    "js": "copy.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

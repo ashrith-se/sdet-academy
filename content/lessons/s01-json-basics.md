@@ -1,105 +1,113 @@
-> **Mission:** By the end you can read and write JSON, name its six types, dig a value out of nested data, and fix the classic syntax mistakes (trailing commas, wrong quotes).
+> **Mission:** By the end you can read a JSON file, find a value inside it, and fix the most common JSON mistakes.
 
-## Hook: the config that broke the whole team
+## Hook: the comma that broke the build
 
-A teammate adds one new setting to `config.json`, pushes, and now every test run on every machine dies with `SyntaxError: Unexpected token } in JSON at position 25`. The cause: one comma too many. JSON is picky, and it is everywhere: API answers, `package.json`, Playwright reports, test data. Learn to read and repair it quickly and you save yourself hours.
+Dana adds one more setting to a config file and saves it. The tool refuses to start: an error such as `Expected double-quoted property name in JSON`. Everything looks right. Except for one tiny comma at the end of the last line. JSON is strict, like a spelling checker with no sense of humour. After this lesson you will find that comma in ten seconds.
 
-## Concept 1: what JSON is, and its six types
+## Code you will see
 
-**JSON** (JavaScript Object Notation) is a plain-text format for data, easy for humans to read and for programs to parse. It looks like JavaScript objects but is **stricter**, and it is language-neutral: every language can read it. It is the standard language of web APIs and configuration files.
+| What it looks like | What it means |
+|---|---|
+| `"Mina"` (double quotes) | Text |
+| `30` or `12.5` | A number |
+| `true` / `false` | A yes or no value, no quotes |
+| `["a", "b"]` | A list. Counting starts at 0 |
+| `{ "name": "Mina" }` | An object: labels with values |
+| `data.user.name` | "From `data`, take `user`, then take `name`" |
 
-Everything in JSON is one of **six** kinds of value:
+## Concept 1: what JSON is
 
-| Type | Looks like | Notes |
-|---|---|---|
-| object | `{ "name": "Sam", "age": 30 }` | pairs of `"key": value`; keys are always double-quoted strings |
-| array | `[1, 2, 3]` | an ordered list; index starts at 0 |
-| string | `"hello"` | **double quotes only** |
-| number | `42`, `3.14`, `-7` | no quotes; no `NaN`, no `Infinity` |
-| boolean | `true`, `false` | lowercase |
-| null | `null` | "nothing here, on purpose" |
+**JSON** (JavaScript Object Notation) is a plain text format for data. Servers send it, and config files such as `package.json` use it. It has only six kinds of value:
 
-> **Analogy:** JSON is a **form** with strict rules: every field label must be in double quotes, there are only six kinds of boxes, and no scribbles (comments) in the margins.
-
-```diagram
- {                                   object
-   "user": {                           |-- user (object)
-     "name": "Sam",                    |     |-- name  : string
-     "roles": ["admin", "qa"],         |     `-- roles : array of strings
-     "active": true                    `-- active : boolean
-   },
-   "count": 2                          `-- count : number
- }
+```json
+{
+  "name": "Blue mug",
+  "price": 12.5,
+  "inStock": true,
+  "tags": ["kitchen", "gift"],
+  "dimensions": { "height": 9, "width": 8 },
+  "discount": null
+}
 ```
 
-There is no `undefined`, no function, no date type (dates are written as strings such as `"2025-01-31T10:00:00Z"`), and no comments.
+| Type | Example |
+|---|---|
+| string (text) | `"Blue mug"` |
+| number | `12.5` |
+| boolean | `true` |
+| array (a list) | `["kitchen", "gift"]` |
+| object (labels and values) | `{ "height": 9 }` |
+| null (nothing) | `null` |
 
-Two built-in helpers convert between **text** and **values**:
-
-```js
-const value = JSON.parse('{"a": [1, 2]}');   // text -> value
-console.log(value.a[1]);                       // 2
-console.log(JSON.stringify({ a: [1, 2] }));    // value -> text: {"a":[1,2]}
-console.log(JSON.stringify({ a: 1, b: [1, 2] }, null, 2)); // pretty-printed with 2 spaces
-```
-
-> **Common mistake:** `JSON.stringify` silently drops `undefined` and functions: `JSON.stringify({ a: 1, b: undefined })` is `{"a":1}`. A copy through JSON is not always identical.
+> **Analogy:** JSON is a form with labelled boxes. The label is on the left, the answer on the right, and boxes can hold lists or smaller forms.
 
 {{exercise:s01-json-basics-types}}
 
-{{check:s01-json-basics-quiz:q4}}
+**In plain English:** JSON is labelled data written as text, with six kinds of values.
 
-## Concept 2: the classic mistakes
+{{check:s01-json-basics-quiz:q3}}
 
-Almost every JSON error comes from habits learned in JavaScript code:
+## Concept 2: reading values inside JSON
+
+In JavaScript you turn JSON text into real data with `JSON.parse(text)`. Then you reach inside with dots and square brackets:
+
+```js
+const data = JSON.parse('{"user": {"name": "Mina", "emails": ["a@example.test", "b@example.test"]}}');
+
+data.user.name;        // "Mina"
+data.user.emails[0];   // "a@example.test"   (first item)
+data.user.emails[1];   // "b@example.test"   (second item)
+```
+
+Lists count from **0**. The first item is `[0]`, the second is `[1]`. The reverse tool is `JSON.stringify(data)`, which turns data back into text.
+
+> **Common mistake:** counting from 1. If a list has three items, the last one is `[2]`.
+
+{{exercise:s01-json-basics-read}}
+
+**In plain English:** dots go into objects, square brackets pick items from lists.
+
+{{check:s01-json-basics-quiz:q2}}
+
+## Concept 3: the common mistakes
+
+JSON is strict. These are the usual traps:
 
 | Mistake | Wrong | Right |
 |---|---|---|
-| Trailing comma | `{ "a": 1, }` | `{ "a": 1 }` |
-| Single quotes | `{ 'a': 'x' }` | `{ "a": "x" }` |
-| Unquoted key | `{ a: 1 }` | `{ "a": 1 }` |
-| Comment | `{ "a": 1 } // note` | (none: JSON has no comments) |
-| Wrong values | `{ "a": undefined }` | `{ "a": null }` |
-| Missing comma | `{ "a": 1 "b": 2 }` | `{ "a": 1, "b": 2 }` |
+| Comma after the last item | `{"a": 1,}` | `{"a": 1}` |
+| Single quotes | `{'a': 1}` | `{"a": 1}` |
+| Key without quotes | `{a: 1}` | `{"a": 1}` |
+| Comment | `{"a": 1} // note` | no comments allowed |
+| Boolean as text | `"true"` | `true` |
 
-**Reading the error.** Node 24 tells you where the parser gave up: `Expected double-quoted property name in JSON at position 7 (line 1 column 8)` for `{"a":1,}`. The real mistake is usually **just before** the reported position (here, the comma). In your editor, VS Code underlines JSON mistakes in `.json` files, so you rarely have to guess.
+When JSON is invalid, `JSON.parse` throws an error that names the place, for example `Expected double-quoted property name in JSON at position 27 (line 1 column 28)` (checked with Node 24; other versions word it differently). The position counts characters from the start. It points at or just after the problem.
 
-Try it yourself: this text refuses to parse, and there is more than one problem.
+```diagram
+  {"name": "Mina", "age": 30,}
+                             ^ the trailing comma: the "}" arrives where a new item was expected
+```
+
+Here is Dana's mystery.
 
 {{exercise:s01-json-basics-fix-debug}}
 
 {{check:s01-json-basics-quiz:q1}}
 
-## Concept 3: reading nested values
-
-Real API answers nest objects inside arrays inside objects. Read them step by step, left to right:
-
-```js
-const data = JSON.parse('{"users":[{"name":"Ann","address":{"city":"Oslo"}}]}');
-console.log(data.users[0].address.city);
-```
-Output: `Oslo`
-
-`data.users` is an array, `[0]` the first element, `.address` an object, `.city` a string. Asking for a step that does not exist gives `undefined`, and digging *into* `undefined` throws `TypeError: Cannot read properties of undefined (reading 'city')`, one of the most common errors you will see (more in the debugging lesson). Safe reading uses optional chaining: `data.users[5]?.address?.city` is `undefined` without an error.
-
-{{exercise:s01-json-basics-read}}
-
-{{check:s01-json-basics-quiz:q3}}
+**In plain English:** double quotes, no trailing comma, no comments.
 
 ## Boss challenge
 
-Build the "JSON doctor": given broken text, name the most probable mistake, even when the text contains tricky strings with apostrophes, commas and slashes that are perfectly valid.
+A profile has four mistakes at once. Fix them and the data describes Sam.
 
 {{exercise:s01-json-basics-boss}}
 
 ## Check yourself
 
-The quiz covers validity, types, round trips and error messages.
+The quiz also asks about comments, and the difference between `true` and `"true"`.
 
-## Interview connection
-
-> **Interview connection:** "How would you check an API response in a test, and what could go wrong with JSON?" A good answer: assert status and content type first, parse the body with `response.json()`, assert specific fields rather than the whole text (key order and whitespace should not matter), handle invalid JSON as a clear failure, and remember that numbers, `null` and missing keys are different things.
+> **Interview connection:** "What is wrong with `{'name': 'Sam',}` as JSON?" A good answer: single quotes are not allowed, and neither is the trailing comma. JSON needs double quotes. A strict parser rejects it.
 
 ## What you just unlocked
 
-You can read, write, parse and repair JSON. That is the language of `package.json`, which is exactly where the next lessons go: npm.
+You can read JSON, reach inside it and repair it. That is the skill you need for the next lessons, because **package.json** is a JSON file.

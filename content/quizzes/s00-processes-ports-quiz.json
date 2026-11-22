@@ -10,92 +10,101 @@
     {
       "id": "q1",
       "type": "single",
-      "prompt": "You start `npm run dev` and see:\n\n```\nError: listen EADDRINUSE: address already in use 127.0.0.1:4320\n```\n\nWhat does it most likely mean?",
+      "prompt": "What is a process?",
       "options": [
-        "Your code has a syntax error.",
-        "Another process (maybe an older copy of your own server) already listens on port 4320.",
-        "Port 4320 is blocked by the internet provider.",
-        "Node.js is not installed."
+        "A file on disk",
+        "A program that is running right now",
+        "A type of cable",
+        "A web page"
       ],
       "answer": [
         1
       ],
-      "explanation": "A port can only be owned by one listening process at a time. EADDRINUSE says someone already owns it. Find who (netstat/lsof), check it is yours, then stop it politely or choose another port.",
+      "explanation": "A program is a file. A process is that program running, with its own memory and its own PID number. Start Node twice and you have two processes.",
       "optionNotes": {
-        "0": "A syntax error would be reported before the server tries to open a port."
+        "0": "The file is the program. The process starts when the program runs."
       }
     },
     {
       "id": "q2",
       "type": "single",
-      "prompt": "What is the difference between listening on `127.0.0.1` and on `0.0.0.0`?",
+      "prompt": "In `127.0.0.1:4320`, what is `4320`?",
       "options": [
-        "No difference.",
-        "127.0.0.1 is reachable only from this computer; 0.0.0.0 listens on every network card, so other machines can connect.",
-        "0.0.0.0 is faster.",
-        "127.0.0.1 only works for HTTPS."
+        "The PID",
+        "The port",
+        "The IP address",
+        "The file size"
       ],
       "answer": [
         1
       ],
-      "explanation": "127.0.0.1 is the loopback address (\"localhost\"): traffic never leaves your machine. 0.0.0.0 means all interfaces, which could expose a dev server to your Wi-Fi network. The academy binds every server to 127.0.0.1 on purpose."
+      "explanation": "The number after the colon is the port, the door number of a program on this computer.",
+      "optionNotes": {
+        "0": "The PID is a different number, found in the last column of a `netstat` line."
+      }
     },
     {
       "id": "q3",
       "type": "single",
-      "prompt": "Look at this output:\n\n```\n  TCP    127.0.0.1:5173     0.0.0.0:0     LISTENING     2468\n  TCP    127.0.0.1:4320     0.0.0.0:0     LISTENING     1357\n```\n\nYou need to stop whatever occupies port 4320. Which PID do you inspect first?",
+      "prompt": "What does `localhost` mean?",
       "options": [
-        "2468",
-        "1357",
-        "5173",
-        "4320"
-      ],
-      "answer": [
-        1
-      ],
-      "explanation": "The PID is the last column of the line whose LOCAL address ends in :4320, so 1357. 4320 and 5173 are ports, not process ids. Inspect before stopping: `Get-Process -Id 1357` (PowerShell) or `ps -p 1357` (macOS/Linux).",
-      "optionNotes": {
-        "0": "That owns port 5173.",
-        "3": "That is the port, not the process id."
-      }
-    },
-    {
-      "id": "q4",
-      "type": "single",
-      "prompt": "You must stop a stuck server in a terminal where it is running. What is the polite first choice?",
-      "options": [
-        "Press Ctrl+C in that terminal.",
-        "Restart the computer.",
-        "Delete the project folder.",
-        "`kill -9` on every node process."
+        "This very computer",
+        "A website on the internet",
+        "The next computer on your Wi-Fi",
+        "A folder"
       ],
       "answer": [
         0
       ],
-      "explanation": "Ctrl+C sends an interrupt that lets the program tidy up. If that does not work, stop the single process you identified by PID. `kill -9`/forcing is the last resort, and never apply it to processes you cannot identify.",
-      "optionNotes": {
-        "3": "Broad, forceful kills can take down your editor or other tools and lose unsaved work."
-      }
+      "explanation": "`localhost` is the name for \"this computer\". It points to the loopback address `127.0.0.1`, and the traffic never leaves your machine."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You start a server and see `EADDRINUSE: address already in use 127.0.0.1:4320`. What does it mean?",
+      "options": [
+        "The server crashed on purpose",
+        "Another process is already listening on port 4320",
+        "Your internet is down",
+        "The file is hidden"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Only one process may listen on a port at a time. Find out who owns the port, and stop that process if it is safe to stop."
     },
     {
       "id": "q5",
-      "type": "multi",
-      "prompt": "Select every true statement about processes.",
+      "type": "single",
+      "prompt": "Which action is the safest way to stop a server that you started in a terminal?",
       "options": [
-        "A process is a running instance of a program.",
-        "Each process has an id (PID).",
-        "Two copies of the same program are the same process.",
-        "Task Manager (Windows) and Activity Monitor (macOS) list processes."
+        "Restart the computer",
+        "Stop every process called node",
+        "Press Ctrl+C in that terminal",
+        "Delete the project folder"
       ],
       "answer": [
-        0,
-        1,
-        3
+        2
       ],
-      "explanation": "A program is a file on disk; a process is that program running. Start it twice and you get two processes with two PIDs.",
+      "explanation": "Ctrl+C asks the program to finish properly. The other options are too big or too harmful.",
       "optionNotes": {
-        "2": "Each launch makes a separate process."
+        "1": "This can break other tools that also run on Node, such as your editor helpers."
       }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "You see an unfamiliar process holding the port. What should you do?",
+      "options": [
+        "Stop it right away with a force option",
+        "Check its name, and ask if it is not yours",
+        "Run everything as administrator",
+        "Ignore the problem forever"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Never stop something you do not recognise. Check its name and ask. Do not use administrator rights to stop system processes."
     }
   ]
 }

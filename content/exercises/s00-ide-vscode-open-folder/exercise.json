@@ -1,0 +1,25 @@
+{
+  "id": "s00-ide-vscode-open-folder",
+  "title": "Open the whole project",
+  "kind": "guided",
+  "lessonId": "s00-ide-vscode",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Choose what you should open in VS Code to work on a project: a single `file` or the whole `folder`.\n\n**Steps**\n1. A project has many files: code, settings and tests. VS Code shows them all in the Explorer on the left, but only when you open the folder.\n2. Under `YOUR TURN`, write `'folder'` or `'file'`.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "hints": [
+    "Which choice lets you see all the project files at once?",
+    "The Explorer panel lists the contents of a folder.",
+    "Final answer: `export const openThe = 'folder';`"
+  ],
+  "learnerFile": {
+    "js": "open.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

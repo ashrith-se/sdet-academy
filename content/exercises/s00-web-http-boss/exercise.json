@@ -1,23 +1,22 @@
 {
   "id": "s00-web-http-boss",
-  "title": "Boss: trace a page load",
+  "title": "Mini boss: the life of a page load",
   "kind": "challenge",
   "lessonId": "s00-web-http",
   "languages": [
     "js"
   ],
-  "instructions": "A browser loads a page in two phases: first the **HTML**, then every **stylesheet** and **script** the HTML points to. Export `async function traceLoad(baseUrl, pagePath)` that does the same and reports it:\n\n```js\n{\n  page: { status: 200, mediaType: \"text/html\" },\n  resources: [ { path: \"/style.css\", type: \"css\", status: 200, mediaType: \"text/css\" }, ... ]\n}\n```\n\n- Fetch `pagePath` (like `\"/login.html\"`) from `baseUrl`. `mediaType` is the Content-Type without parameters.\n- If the status is not 200 or it is not HTML, `resources` is `[]`.\n- Otherwise find every `<link ... rel=\"stylesheet\" ... href=\"...\">` (type `\"css\"`) and every `<script ... src=\"...\">` (type `\"js\"`) in **document order**, resolve each address against the page URL, fetch them one after another and report `path` (path plus query), `type`, `status` and `mediaType`.\n- Ignore links that are not stylesheets and scripts without `src`.\n- A resource that is missing still appears, with its 404 status.",
+  "instructions": "**Goal:** Put the six steps of a page load in the right order.\n\n**Steps**\n1. Think of the story: you type an address, a number is found, a request goes out, an answer comes back, the page is built.\n2. Two pairs of steps are swapped in the list below.\n3. Fix the order under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "web-http"
   ],
   "hints": [
-    "Find the tags in order with one regex: `/<(link|script)\\b[^>]*>/gi`, then read attributes from each match.",
-    "Attributes: `/\\bhref=\"([^\"]*)\"/`, `/\\bsrc=\"([^\"]*)\"/`, `/\\brel=\"([^\"]*)\"/`.",
-    "`new URL(href, pageUrl)` resolves; `pathname + search` gives the path.",
-    "Use a normal `for` loop with `await` inside to fetch sequentially."
+    "The browser cannot send a request before DNS has found the server.",
+    "The server cannot send the response before it gets the request. The browser cannot read the HTML before the response arrives.",
+    "Final answer order: type the address, DNS finds the address number, the browser sends the request, the server sends the response, the browser reads the HTML, the page appears."
   ],
   "learnerFile": {
-    "js": "trace.js"
+    "js": "pageload.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

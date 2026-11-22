@@ -1,0 +1,24 @@
+{
+  "id": "s00-terminal-output-exit-code",
+  "title": "The secret number",
+  "kind": "guided",
+  "lessonId": "s00-terminal-output",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Write the exit code that every command uses to say \"everything went fine\".\n\n**Steps**\n1. When a program ends, it hands back one small number: the exit code.\n2. One number means success. Every other number means \"something went wrong\".\n3. Change the number under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "It is the smallest whole number you can think of, even smaller than 1.",
+    "It is zero.",
+    "Final answer: `export const successCode = 0;`"
+  ],
+  "learnerFile": {
+    "js": "exitcode.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

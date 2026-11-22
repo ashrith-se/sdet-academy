@@ -1,0 +1,25 @@
+{
+  "id": "s00-devtools-ide-read-dom",
+  "title": "Read the page tree",
+  "kind": "guided",
+  "lessonId": "s00-devtools-ide",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Read the HTML in the Elements tab and write the text of the button.\n\n**Steps**\n1. Look at the HTML in the comment. It is what you would see in the Elements tab.\n2. Find the `<button>` and the words between `>` and `</button>`.\n3. Write those words under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "hints": [
+    "The text of an element sits between its opening tag and its closing tag.",
+    "The opening tag is `<button id=\"add\">` and the closing tag is `</button>`.",
+    "Final answer: `export const buttonText = 'Add to cart';`"
+  ],
+  "learnerFile": {
+    "js": "readdom.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

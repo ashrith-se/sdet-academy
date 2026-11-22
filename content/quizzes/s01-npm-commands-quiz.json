@@ -1,7 +1,7 @@
 {
   "id": "s01-npm-commands-quiz",
   "lessonId": "s01-npm-commands",
-  "title": "Check yourself: npm commands, scripts and versions",
+  "title": "Check yourself: npm commands",
   "skills": [
     "npm"
   ],
@@ -9,96 +9,95 @@
     {
       "id": "q1",
       "type": "single",
-      "prompt": "A package.json has `\"scripts\": { \"test\": \"playwright test\" }`. You have Playwright installed only inside this project (not globally). Why does `npm test` still find the `playwright` command?",
+      "prompt": "What does `npm install` (with no package name) do?",
       "options": [
-        "npm downloads it again every time.",
-        "npm adds the project's `node_modules/.bin` folder to PATH while a script runs.",
-        "Playwright is built into Node.",
-        "The command is found by magic."
+        "Installs everything listed in package.json",
+        "Installs nothing",
+        "Deletes node_modules",
+        "Starts the server"
       ],
       "answer": [
-        1
+        0
       ],
-      "explanation": "Local tools live in `node_modules/.bin`; npm puts that folder on the PATH for scripts. That is why project scripts are the standard way to run project tools, and why you do not need global installs."
+      "explanation": "With no name, npm reads package.json and installs all dependencies it lists."
     },
     {
       "id": "q2",
       "type": "single",
-      "prompt": "What is the difference between `npm` and `npx`?",
+      "prompt": "Which command adds `vitest` as a dev dependency?",
       "options": [
-        "None.",
-        "npm installs and manages packages and runs scripts; npx runs a package's command (from node_modules/.bin, or downloaded temporarily).",
-        "npx is the older name for Node.",
-        "npx only works on Linux."
+        "`npm install vitest`",
+        "`npm dev vitest`",
+        "`npm run vitest`",
+        "`npm install --save-dev vitest`"
       ],
       "answer": [
-        1
+        3
       ],
-      "explanation": "`npx playwright test` runs the locally installed Playwright. If a package is not installed locally, npx may offer to download it first (it asks), which on a managed machine is a download that needs permission. Prefer scripts and local installs."
+      "explanation": "`--save-dev` (or `-D`) writes the package under devDependencies.",
+      "optionNotes": {
+        "0": "This works, but lists it under dependencies instead."
+      }
     },
     {
       "id": "q3",
       "type": "single",
-      "prompt": "Which command adds Vitest as a development-only dependency?",
+      "prompt": "You have `\"hello\": \"node hello.js\"` in scripts. What does `npm run hello` do?",
       "options": [
-        "`npm install vitest`",
-        "`npm install --save-dev vitest` (or `-D`)",
-        "`npm run vitest`",
-        "`npm init vitest`"
+        "Runs `node hello.js`",
+        "Installs hello",
+        "Prints hello",
+        "Deletes hello.js"
       ],
       "answer": [
-        1
+        0
       ],
-      "explanation": "Without the flag, the package goes into `dependencies`. `-D` / `--save-dev` writes it to `devDependencies`."
+      "explanation": "npm looks up the script name and starts the command behind it."
     },
     {
       "id": "q4",
       "type": "single",
-      "prompt": "package.json lists `\"zod\": \"^3.22.0\"`. Which version may npm install?",
+      "prompt": "Which of these is a shortcut that needs no `run`?",
       "options": [
-        "Only 3.22.0",
-        "Any 3.x version from 3.22.0 upwards, such as 3.24.1, but not 4.0.0",
-        "Any version at all",
-        "Only versions older than 3.22.0"
+        "`npm hello`",
+        "`npm test`",
+        "`npm build-all`",
+        "`npm go`"
       ],
       "answer": [
         1
       ],
-      "explanation": "Semantic versioning: MAJOR changes break things, MINOR adds features, PATCH fixes bugs. The caret allows minor and patch updates only. `~3.22.0` would allow only 3.22.x. The lock file then pins the one version actually chosen."
+      "explanation": "`npm test` and `npm start` are special names. Other scripts need `npm run name`."
     },
     {
       "id": "q5",
       "type": "single",
-      "prompt": "Why is `npm install -g some-tool` (a **global** install) usually a poor choice for a test project?",
+      "prompt": "What is the difference between `npm` and `npx`?",
       "options": [
-        "Global installs are not possible.",
-        "The version lives outside the project, so colleagues and CI can have different versions, and it may need permissions you should not use on a managed device.",
-        "Global installs are always faster.",
-        "They delete package.json."
+        "npm runs, npx installs",
+        "They are the same",
+        "npx is only for Windows",
+        "npm installs and manages packages. npx runs a package's command, fetching it if needed."
       ],
       "answer": [
-        1
+        3
       ],
-      "explanation": "A local dev dependency is recorded in package.json and the lock, so everybody runs the same version. Global tools are invisible to the project and can cause \"works on my machine\" problems."
+      "explanation": "For example `npx playwright test` runs the Playwright command. npm manages what is installed."
     },
     {
       "id": "q6",
       "type": "single",
-      "prompt": "During `npm install` you see:\n\n```\nnpm error code E403\nnpm error 403 Forbidden - GET https://registry.example.test/some-package\n```\n\nWhat is the best reaction on a managed computer?",
+      "prompt": "You want to remove a package. Which command?",
       "options": [
-        "Disable certificate checks and try again.",
-        "Read it: the registry refused your request (permission or policy). Check the package name, confirm you use the approved registry, and ask your team or IT to grant access. Do not bypass the control.",
-        "Use `sudo` or run as administrator.",
-        "Download the package from a random website and copy it into node_modules."
+        "`npm stop left-pad`",
+        "`npm delete left-pad`",
+        "`npm uninstall left-pad`",
+        "`npm cut left-pad`"
       ],
       "answer": [
-        1
+        2
       ],
-      "explanation": "A 403 is a policy decision, not a bug in your code. Workarounds that bypass security controls (turning off TLS checks, elevated installs, copying unreviewed code) are never acceptable. Dependencies should be minimal, reviewed and installed from approved sources.",
-      "optionNotes": {
-        "0": "Never disable certificate verification.",
-        "2": "Elevated rights make mistakes bigger."
-      }
+      "explanation": "`npm uninstall` (also `npm remove`) removes the package and updates package.json."
     }
   ]
 }

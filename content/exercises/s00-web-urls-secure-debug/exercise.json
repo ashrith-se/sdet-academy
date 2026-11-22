@@ -1,23 +1,22 @@
 {
   "id": "s00-web-urls-secure-debug",
-  "title": "Debug mission: the padlock that lied",
+  "title": "Debug mission: the open postcard",
   "kind": "debug",
   "lessonId": "s00-web-urls",
   "languages": [
     "js"
   ],
-  "instructions": "A checker reports whether a page address uses encrypted **HTTPS** (`isSecure(text)`). Reviewers found it says `http://shop.test` is secure, and also says `http://evil.test/?next=https://shop.test` is secure. It should be `true` only when the URL really uses the `https` scheme. For text that is not a valid URL return `false` instead of crashing.\n\nFix it.",
+  "instructions": "**Goal:** The login page address sends passwords in readable form. Make the address secure.\n\n**Steps**\n1. Run it and read the message.\n2. `http` sends data as readable text, like a postcard. `https` scrambles it, like a sealed envelope.\n3. Change the address under `YOUR TURN` so it uses the secure scheme. Keep everything else. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "web-http"
   ],
   "hints": [
-    "Where does the check look for the word \"https\"? Anywhere in the text, or only at the very start?",
-    "The scheme is the part before `://`. Parsing the URL gives it to you reliably.",
-    "`new URL(text).protocol === \"https:\"`, inside a try/catch for invalid input.",
-    "try { return new URL(text).protocol === \"https:\"; } catch { return false; }"
+    "Only the first part of the address needs to change.",
+    "The secure scheme is the same word with one more letter.",
+    "Final answer: `export const loginUrl = 'https://shop.example.test/login';`"
   ],
   "learnerFile": {
-    "js": "secure.js"
+    "js": "login.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

@@ -1,0 +1,25 @@
+{
+  "id": "s01-npm-practice-project-type-debug",
+  "title": "Debug mission: Cannot use import statement",
+  "kind": "debug",
+  "lessonId": "s01-npm-practice-project",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** The script uses `import` but Node says `Cannot use import statement outside a module`. Fix package.json.\n\n**Steps**\n1. Run it and read the evidence in the comment.\n2. The `\"type\"` field in package.json tells Node which module style your `.js` files use.\n3. `npm init -y` writes `\"commonjs\"`, the old style. The `import` style is called `\"module\"`. Fix it and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm",
+    "nodejs"
+  ],
+  "hints": [
+    "Only one value changes.",
+    "The new style that supports `import` is named after what you use: modules.",
+    "Final answer: `type: 'module',`"
+  ],
+  "learnerFile": {
+    "js": "moduletype.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

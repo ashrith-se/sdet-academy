@@ -1,0 +1,88 @@
+{
+  "id": "s00-web-how-it-works-quiz",
+  "lessonId": "s00-web-how-it-works",
+  "title": "Check yourself: how the web works",
+  "skills": [
+    "web-http"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "In the web, what is a client?",
+      "options": [
+        "A computer that is always switched off",
+        "A program that asks for pages, like your browser",
+        "A kind of file",
+        "The person who pays"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The client asks (the browser) and the server answers. Your browser is the client."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Where does the check \"is this password correct?\" run?",
+      "options": [
+        "In the frontend, in your browser",
+        "Nowhere",
+        "In the CSS",
+        "In the backend, on the server"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Secrets and rules stay on the server. If a browser did this check, anyone could read or change the code.",
+      "optionNotes": {
+        "0": "Anything in the browser can be read by the user, so passwords must be checked on the server."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which language decides how a page LOOKS (colours, layout)?",
+      "options": [
+        "HTML",
+        "JSON",
+        "JavaScript",
+        "CSS"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "CSS is for appearance. HTML builds the structure and JavaScript adds behaviour."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is the difference between the internet and the web?",
+      "options": [
+        "They are exactly the same",
+        "The internet is the worldwide network. The web is one service on it, made of pages and applications.",
+        "The web is faster",
+        "The internet is only for email"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The internet is the network of connected computers. The web (pages, shops, apps in a browser) is one thing that runs on it."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A button looks right but does nothing when clicked. Which part is most likely to blame?",
+      "options": [
+        "The HTML structure only",
+        "The monitor",
+        "The operating system",
+        "The JavaScript behaviour"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Reaction to a click is JavaScript behaviour. Looks (CSS) and structure (HTML) may be fine."
+    }
+  ]
+}

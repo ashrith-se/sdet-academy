@@ -1,0 +1,24 @@
+{
+  "id": "s00-files-permissions-zip-mode-debug",
+  "title": "Debug mission: Permission denied",
+  "kind": "debug",
+  "lessonId": "s00-files-permissions-zip",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Change the permission string so the owner of `build.sh` can run it.\n\n**Steps**\n1. Run it first and read the message.\n2. The string has 10 characters. Characters 2 to 4 are the owner: `rw-`.\n3. Change the owner group so it has an `x`, and leave the others as they are. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner. In real life this change is made with the command `chmod u+x build.sh`.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "The owner group is the three letters right after the first dash.",
+    "Replace the dash at the end of the owner group with `x`. Do not change the group and others parts.",
+    "Final answer: `export const fixedMode = '-rwxr--r--';`"
+  ],
+  "learnerFile": {
+    "js": "fixmode.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

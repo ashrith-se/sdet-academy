@@ -1,0 +1,115 @@
+{
+  "id": "s00-welcome-how-to-play-quiz",
+  "lessonId": "s00-welcome-how-to-play",
+  "title": "Check yourself: how the academy works",
+  "skills": [
+    "computer-os-files"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You open the academy. What is the best description of how it is organised?",
+      "options": [
+        "One long page of text that you read from top to bottom",
+        "A single big exam at the end",
+        "Sections in the menu, each with courses, which are split into chapters, which hold short lessons",
+        "A video library"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The menu on the left lists sections (like Getting Started). Inside you find courses, chapters and short lessons you can finish in one sitting.",
+      "optionNotes": {
+        "0": "There is no single long page. Each lesson is a short mission."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which list shows the usual shape of a lesson, in order?",
+      "options": [
+        "Quiz, boss challenge, hook, concepts",
+        "Mission, concepts with quick wins, a debug mission, a boss challenge, then a quiz",
+        "Only a quiz",
+        "Only code exercises"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Every lesson starts with its mission (the goal). It teaches a few concepts, with small practice after each one. Then it gives you a debug mission, a boss challenge and a quiz."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You press Run and the result is not green. What does that mean?",
+      "options": [
+        "You failed and your progress is lost",
+        "Your computer is broken",
+        "The computer found a difference between what you wrote and what was expected; the message tells you what",
+        "You must restart the app"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A red result is information, not punishment. The message says what was expected and what the computer saw. Read it, change one thing, and run again. Failed attempts never take XP away.",
+      "optionNotes": {
+        "0": "Nothing is lost. XP never goes down."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You are stuck on an exercise. Which move is the best FIRST step?",
+      "options": [
+        "Close the app",
+        "Press Show hint: hints are free and get more helpful one by one",
+        "Reveal the solution immediately and copy it",
+        "Delete the lesson"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Hints are free and progressive: the first nudges, the last almost gives the answer. The solution is available too (after 2 tries, or early with a confirmation), but it is recorded, and copying it teaches you much less than a hint does.",
+      "optionNotes": {
+        "2": "You can, but it is recorded and you learn least this way. Try a hint first."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Where do XP, streaks and achievements come from?",
+      "options": [
+        "Opening lessons and scrolling",
+        "Real practice: validated exercises, finished quizzes and completed lessons",
+        "Just logging in",
+        "Clicking the Run button many times"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "They only come from real evidence. Opening a lesson gives nothing, and a failed run gives no XP. That keeps the numbers honest: they show what you can really do.",
+      "optionNotes": {
+        "3": "Run only counts when the result is validated (for XP). Clicking repeatedly changes nothing."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "In the code `export const stars = 5;` which part would you change to give yourself more stars?",
+      "options": [
+        "The word `export`",
+        "The word `stars`",
+        "The number `5`",
+        "The semicolon `;`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The number after the equals sign is the value. `stars` is just the label. Numbers are written without quote marks.",
+      "optionNotes": {
+        "1": "That is the label (the name of the box). The value is the part after `=`."
+      }
+    }
+  ]
+}

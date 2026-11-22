@@ -1,19 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { extensionOf } from './extension.js';
+import * as m from './getext.js';
 
-test('simple names work', () => {
-  assert.equal(extensionOf('notes.txt'), 'txt', 'notes.txt should give "txt".');
+test('a simple name gives its extension', () => {
+  assert.equal(m.getExtension('report.pdf'), 'pdf', 'report.pdf has the extension pdf.');
 });
-test('extension is lowercase', () => {
-  assert.equal(extensionOf('photo.PNG'), 'png', 'Compare extensions in lowercase: PNG and png are the same kind of file.');
-});
-test('only the last dot counts', () => {
-  assert.equal(extensionOf('archive.tar.gz'), 'gz', 'The extension is what follows the LAST dot. split(".")[1] picks the wrong piece.');
-  assert.equal(extensionOf('my.notes.final.md'), 'md', 'Several dots: still the last piece.');
-});
-test('hidden files and files without dots have no extension', () => {
-  assert.equal(extensionOf('.gitignore'), '', '.gitignore is a hidden file whose name begins with a dot. It has no extension.');
-  assert.equal(extensionOf('README'), '', 'No dot means no extension.');
-  assert.equal(extensionOf('trailing.'), '', 'Nothing after the dot means an empty extension.');
+test('a name with several dots uses the LAST dot', () => {
+  assert.equal(m.getExtension('archive.tar.gz'), 'gz', 'archive.tar.gz ends with gz. Your code picked a piece from the middle. The extension is always the last piece.');
+  assert.equal(m.getExtension('photo.final.png'), 'png', 'photo.final.png ends with png, not final.');
 });

@@ -1,23 +1,22 @@
 {
   "id": "s01-npm-concepts-repair-debug",
-  "title": "Debug mission: repair a broken package.json",
+  "title": "Debug mission: the script that npm cannot find",
   "kind": "debug",
   "lessonId": "s01-npm-concepts",
   "languages": [
     "js"
   ],
-  "instructions": "The object `pkg` is meant to be the `package.json` of a **private** Playwright test project that also contains a tiny Express stub used at runtime. A colleague wrote it in a hurry and `npm install` or `npm test` would misbehave. Repair the object (edit the values) so that:\n\n- `name` is a legal package name\n- `version` is a proper `major.minor.patch` number like `1.0.0`\n- the project uses ES modules: `type` is `\"module\"`\n- `npm test` runs exactly `playwright test`\n- the project can never be published by accident (`private` is `true`)\n- `@playwright/test` is a **dev** dependency (and not a runtime one)\n- `express` stays a **runtime** dependency.",
+  "instructions": "**Goal:** `npm run test` says `Missing script: \"test\"`, but the file has a test script. Find out why.\n\n**Steps**\n1. Run it and read which check failed.\n2. npm reads very specific key names. A key that is spelled differently is ignored.\n3. Fix the key name under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "npm"
   ],
   "hints": [
-    "Read each requirement and compare it with the field. Names cannot contain capitals or spaces.",
-    "Look for a typo in the scripts value and another in `type`.",
-    "Move `@playwright/test` from `dependencies` to `devDependencies` (keep its version).",
-    "Add `\"private\": true` as a new property."
+    "Look at the word right after `name` and `version`. It should be the name of the section with commands.",
+    "The correct word has one more letter at the end.",
+    "Final answer: `scripts: { test: 'node --test' },`"
   ],
   "learnerFile": {
-    "js": "package-object.js"
+    "js": "manifest.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

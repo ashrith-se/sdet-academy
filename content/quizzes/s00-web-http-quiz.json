@@ -1,7 +1,7 @@
 {
   "id": "s00-web-http-quiz",
   "lessonId": "s00-web-http",
-  "title": "Check yourself: HTTP and page loads",
+  "title": "Check yourself: requests, responses and status codes",
   "skills": [
     "web-http"
   ],
@@ -9,101 +9,95 @@
     {
       "id": "q1",
       "type": "single",
-      "prompt": "Which line is the first line of an HTTP **request** for the shop page?",
+      "prompt": "A browser asks for `/shop.html`. Which HTTP method does it use?",
       "options": [
-        "`HTTP/1.1 200 OK`",
-        "`GET /shop.html HTTP/1.1`",
-        "`POST /login 404`",
-        "`<html>`"
+        "GET",
+        "POST",
+        "DELETE",
+        "RESET"
       ],
       "answer": [
-        1
+        0
       ],
-      "explanation": "A request starts with the method, the path and the protocol version. A response starts with `HTTP/1.1` and a status code. GET asks for a resource without changing anything.",
-      "optionNotes": {
-        "0": "That is the first line of a response."
-      }
+      "explanation": "GET reads a resource. The browser uses it every time you open a page."
     },
     {
       "id": "q2",
       "type": "single",
-      "prompt": "A test calls an endpoint and receives status `401`. What does that tell you?",
+      "prompt": "What does status `404` mean?",
       "options": [
-        "The server crashed.",
-        "The request needs valid credentials (Unauthorized): you are not (or no longer) logged in.",
-        "The page does not exist.",
-        "The request was redirected."
+        "Success",
+        "You are not allowed",
+        "The server crashed",
+        "The server could not find what you asked for"
       ],
       "answer": [
-        1
+        3
       ],
-      "explanation": "401 means \"I do not know who you are\". 403 Forbidden means \"I know you but you may not\". 404 is not found, 500 is a server bug. Knowing which family a status is in tells you whose fault to suspect first.",
+      "explanation": "404 Not Found: the address is wrong or the page does not exist. It is a client error (4xx).",
       "optionNotes": {
-        "2": "That is 404."
+        "2": "That would be a 5xx status such as 500."
       }
     },
     {
       "id": "q3",
       "type": "single",
-      "prompt": "Which statement about GET and POST is most accurate for a beginner?",
+      "prompt": "What does status `500` mean?",
       "options": [
-        "GET asks for data without changing the server; POST sends data to create or change something.",
-        "GET is for logging in only.",
-        "POST is faster than GET.",
-        "They are identical."
+        "The request was wrong",
+        "Everything is OK",
+        "The server failed to handle a valid request",
+        "The page moved"
       ],
       "answer": [
-        0
+        2
       ],
-      "explanation": "Other methods you will meet: PUT/PATCH (update), DELETE (remove). Safe, repeatable requests are GET; actions with side effects are POST/PUT/DELETE."
+      "explanation": "5xx numbers mean the server has a problem. A tester reports it as a defect in the backend."
     },
     {
       "id": "q4",
       "type": "single",
-      "prompt": "The page `/login.html` loads but the page looks unstyled. In the browser's Network list you see `/style.css` with status `404`. What is the most likely cause?",
+      "prompt": "Which part of an HTTP response holds the number such as 200 or 404?",
       "options": [
-        "The HTML is invalid.",
-        "The stylesheet address in the HTML points to a file the server does not have, or the server is serving from the wrong folder.",
-        "DNS failed.",
-        "JavaScript is disabled in the server."
+        "The status line",
+        "The body",
+        "The URL",
+        "The fragment"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A response has a status (the number), headers (extra information) and a body (the content, such as HTML)."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In which order do these happen? 1) response 2) DNS 3) request 4) page appears",
+      "options": [
+        "3, 2, 1, 4",
+        "2, 3, 1, 4",
+        "1, 2, 3, 4",
+        "4, 3, 2, 1"
       ],
       "answer": [
         1
       ],
-      "explanation": "The HTML (phase 1) arrived fine; a sub-resource (phase 2) is missing. Always read the status of each request, not only the first."
-    },
-    {
-      "id": "q5",
-      "type": "multi",
-      "prompt": "During one page load, which requests may the browser make?",
-      "options": [
-        "One for the HTML document.",
-        "Separate ones for CSS files.",
-        "Separate ones for JavaScript files.",
-        "Separate ones for images and fonts."
-      ],
-      "answer": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "explanation": "A page is many requests: HTML first, then everything it references. A full page can issue dozens. JavaScript can start even more requests (API calls) after the page has loaded."
+      "explanation": "DNS finds the server first. Then the browser sends a request. The server answers with a response. Finally the browser builds the page."
     },
     {
       "id": "q6",
       "type": "single",
-      "prompt": "What does `Content-Type: application/json` in a response header tell the client?",
+      "prompt": "A login form sends the email and password to the server. Which method fits best?",
       "options": [
-        "The body is HTML.",
-        "The body is JSON text that should be parsed as data.",
-        "The server uses JavaScript.",
-        "The request will be retried."
+        "GET, because it is shorter",
+        "DELETE",
+        "POST, because it sends data to be processed",
+        "None, forms cannot be sent"
       ],
       "answer": [
-        1
+        2
       ],
-      "explanation": "Headers describe the message. Content-Type says how to interpret the body. A test that calls an API should check both the status and the content type before trusting the body."
+      "explanation": "POST sends data in the body of the request. A GET puts data in the address, where it can be seen and saved in history."
     }
   ]
 }

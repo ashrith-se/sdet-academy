@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-concepts-dev-or-runtime",
+  "title": "Runtime or dev dependency?",
+  "kind": "guided",
+  "lessonId": "s01-npm-concepts",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Decide where to list a testing tool that is only needed while you build the project.\n\n**Steps**\n1. `dependencies` lists packages your app needs when it RUNS for real users.\n2. `devDependencies` lists tools you only need while DEVELOPING and testing.\n3. A test tool belongs in one of them. Write the right word under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "Do real users need your test tool when they use the app?",
+    "No. So it is a tool for developers.",
+    "Final answer: `export const whereToList = 'devDependencies';`"
+  ],
+  "learnerFile": {
+    "js": "where.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,94 @@
+{
+  "id": "s00-files-permissions-zip-quiz",
+  "lessonId": "s00-files-permissions-zip",
+  "title": "Check yourself: programs, permissions and ZIP files",
+  "skills": [
+    "computer-os-files"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which of these files is plain text that a person can read in an editor?",
+      "options": [
+        "`setup.exe`",
+        "`app.js`",
+        "`photos.zip`",
+        "None of them"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "JavaScript source files (`.js`) are text. A program called Node reads that text and runs it. `.exe` is a program and `.zip` is an archive.",
+      "optionNotes": {
+        "0": "An .exe file is a program the OS starts. Opening it in an editor shows unreadable symbols."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A file shows `-rwxr-xr--`. What can the GROUP (the middle three letters) do?",
+      "options": [
+        "Read and run, but not write",
+        "Read, write and run",
+        "Only read",
+        "Nothing"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The middle group is `r-x`: read yes, write no (dash), run yes. Owner is `rwx`, others are `r--`.",
+      "optionNotes": {
+        "1": "That would be `rwx`. The middle group has a dash in the write place."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Sam types `./build.sh` and sees `Permission denied`. The file has `-rw-r--r--`. What is the most likely reason?",
+      "options": [
+        "The file is empty",
+        "The file is too big",
+        "Nobody has the x (run) permission",
+        "The terminal is broken"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "There is no `x` anywhere in the string, so the OS refuses to run the file. For a script you trust, the fix is `chmod u+x build.sh`."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You receive `project.zip` by email. What should you do first?",
+      "options": [
+        "Try to run files from inside the ZIP",
+        "Delete it",
+        "Rename it to .txt",
+        "Extract it into a new, empty folder"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "You cannot work with the files while they are packed. Extract into a NEW, empty folder so nothing mixes with your other files.",
+      "optionNotes": {
+        "0": "Programs usually cannot use files that are still packed. Extract first."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "On Windows, how does the computer decide that `setup.exe` may be run?",
+      "options": [
+        "It looks for an `x` in the permission string, like Linux",
+        "Only if the file is hidden",
+        "It never runs files",
+        "Mostly by the file type (the extension) and the access rules in Properties"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Windows uses file types and access rules (right-click, Properties, Security). The idea is the same as `rwx`: the OS decides who may read, change or run a file."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s00-terminal-output-which-stream",
+  "title": "Two pipes: normal and error",
+  "kind": "guided",
+  "lessonId": "s00-terminal-output",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Say which stream carries error messages: `stdout` or `stderr`.\n\n**Steps**\n1. A program has two output channels. `stdout` carries normal results. `stderr` carries error and warning messages.\n2. Both show in the terminal, so they look the same. The computer keeps them apart.\n3. Under `YOUR TURN`, write the stream for error messages and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "The name hides a clue: the \"err\" in the name stands for error.",
+    "It is the channel that starts with `std` and ends with `err`.",
+    "Final answer: `export const errorMessagesGoTo = 'stderr';`"
+  ],
+  "learnerFile": {
+    "js": "streams.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

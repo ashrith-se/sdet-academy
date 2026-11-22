@@ -1,9 +1,15 @@
 import path from 'node:path';
 
-export function runCds(home, start, commands) {
-  let cwd = start;
-  let previous = start;
-  const history = [];
-  // TODO: loop over the commands and update cwd, previous and history
-  return { cwd, history };
+export const start = '/home/sam/app/src';
+
+// 👉 YOUR TURN: change this list so the walk ends in /home/sam/data/reports
+export const steps = ['data', 'reports'];
+
+// This part is already written. It follows the steps one by one.
+export function walk() {
+  let here = start;
+  for (const step of steps) {
+    here = path.posix.resolve(here, step);
+  }
+  return here;
 }

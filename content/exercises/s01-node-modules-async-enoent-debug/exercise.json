@@ -1,0 +1,24 @@
+{
+  "id": "s01-node-modules-async-enoent-debug",
+  "title": "Debug mission: no such file",
+  "kind": "debug",
+  "lessonId": "s01-node-modules-async",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** The function should read `notes/todo.txt` but Node says `ENOENT: no such file or directory`. Fix it.\n\n**Steps**\n1. Run it and read the error. `ENOENT` means \"error, no entry\": the path points at nothing.\n2. Compare the file name in the code with the real file name: `todo.txt`.\n3. Fix the one wrong word under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner. The check creates a real folder with a real file and reads it with your function.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "The error is about the file name. Read it letter by letter.",
+    "One ending is misspelled.",
+    "Final answer: `path.join(baseDir, 'notes', 'todo.txt')`"
+  ],
+  "learnerFile": {
+    "js": "notes.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

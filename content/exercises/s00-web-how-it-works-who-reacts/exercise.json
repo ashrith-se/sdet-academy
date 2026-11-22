@@ -1,0 +1,24 @@
+{
+  "id": "s00-web-how-it-works-who-reacts",
+  "title": "Who makes the button react?",
+  "kind": "guided",
+  "lessonId": "s00-web-how-it-works",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** A page is built from HTML, CSS and JavaScript. Say which one makes a button react when you click it.\n\n**Steps**\n1. HTML is the structure (the walls). CSS is the looks (the paint). JavaScript is the behaviour (the electricity).\n2. Something that REACTS to a click is behaviour.\n3. Write the right name under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Reacting is an action, like switching on a light.",
+    "The language that adds behaviour has the word Script in its name.",
+    "Final answer: `export const reactsToClicks = 'JavaScript';`"
+  ],
+  "learnerFile": {
+    "js": "languages.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

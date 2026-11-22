@@ -1,0 +1,24 @@
+{
+  "id": "s01-node-async-await-debug",
+  "title": "Debug mission: the missing await",
+  "kind": "debug",
+  "lessonId": "s01-node-async",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** The function should return the status of the practice app's health page (200) but returns `undefined`. Fix it.\n\n**Steps**\n1. Run it and read the message. The function returns `undefined` instead of 200.\n2. `fetch` takes time, so it gives back a promise (a ticket for the answer). You must `await` the ticket.\n3. Add the word `await` under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner. The check really calls the practice app on your computer.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "Look at the line that starts with `const response =`.",
+    "The word `await` goes right after the equals sign.",
+    "Final answer: `const response = await fetch(new URL('/health', baseUrl));`"
+  ],
+  "learnerFile": {
+    "js": "health.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

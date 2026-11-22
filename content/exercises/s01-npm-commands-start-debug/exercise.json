@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-commands-start-debug",
+  "title": "Debug mission: npm start finds nothing",
+  "kind": "debug",
+  "lessonId": "s01-npm-commands",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** `npm start` says `Missing script: \"start\"`. Fix the scripts so `npm start` runs the server.\n\n**Steps**\n1. Run it and read which check failed.\n2. `npm start` is a shortcut for `npm run start`. It looks for a script named exactly `start`.\n3. Rename the script under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "The command is right, but its name is not.",
+    "Change the name `serve` to the name that `npm start` looks for.",
+    "Final answer: `start: 'node server.js'`"
+  ],
+  "learnerFile": {
+    "js": "startscript.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

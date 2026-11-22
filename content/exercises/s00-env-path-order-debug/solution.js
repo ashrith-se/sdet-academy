@@ -1,9 +1,13 @@
-import path from 'node:path';
+export const versionsInFolders = {
+  '/opt/old-node/bin': 'v14',
+  '/usr/local/bin': 'v24',
+};
 
-export function firstOnPath(name, dirs, files) {
-  for (const dir of dirs) {
-    const full = path.posix.join(dir, name);
-    if (files.includes(full)) return full;
+export const PATH = '/usr/local/bin:/opt/old-node/bin:/usr/bin';
+
+export function whichNode() {
+  for (const folder of PATH.split(':')) {
+    if (versionsInFolders[folder]) return versionsInFolders[folder];
   }
-  return null;
+  return 'not found';
 }

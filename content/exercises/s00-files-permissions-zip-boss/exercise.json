@@ -1,0 +1,24 @@
+{
+  "id": "s00-files-permissions-zip-boss",
+  "title": "Mini boss: the three drawers",
+  "kind": "challenge",
+  "lessonId": "s00-files-permissions-zip",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Two files are in the wrong drawer. Move each one to the right drawer.\n\n**Steps**\n1. Text drawer: files people can read, such as `.md`, `.js` and `.json`. Program drawer: `.exe` and `.msi`. Archive drawer: `.zip`, `.gz` and `.tar`.\n2. Find the two files that sit in the wrong drawer.\n3. Move each one to the correct list and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "One program is hiding in the text drawer, and one archive is hiding in the program drawer.",
+    "`setup.exe` is a program and `photos.zip` is an archive.",
+    "Final answer: text has `notes.md`, `app.js`, `data.json`. Program has `setup.exe`. Archive has `backup.tar.gz`, `photos.zip`."
+  ],
+  "learnerFile": {
+    "js": "drawers.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

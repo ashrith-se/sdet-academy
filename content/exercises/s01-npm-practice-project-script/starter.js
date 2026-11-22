@@ -1,4 +1,4 @@
-// TODO: parse the text, add the script safely, return pretty JSON text.
-export function addScript(jsonText, name, command) {
-  return jsonText;
-}
+export const scripts = {
+  // 👉 YOUR TURN: write the command that runs greet.js
+  greet: '',
+};

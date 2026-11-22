@@ -1,0 +1,24 @@
+{
+  "id": "s00-welcome-how-to-play-star-count",
+  "title": "Collect five stars: change a number",
+  "kind": "guided",
+  "lessonId": "s00-welcome-how-to-play",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Change the number of stars from 1 to 5.\n\n**Steps**\n1. Find the line under `YOUR TURN`. It holds a number.\n2. Change `1` to `5`. Numbers do NOT get quote marks.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner. You just changed a number and the computer checked it for real.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "computer-os-files"
+  ],
+  "hints": [
+    "Only the digit on the line under `YOUR TURN` needs to change.",
+    "The line is `export const stars = ___;` and the blank is a plain number.",
+    "Final answer: `export const stars = 5;` with no quote marks around the 5."
+  ],
+  "learnerFile": {
+    "js": "stars.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

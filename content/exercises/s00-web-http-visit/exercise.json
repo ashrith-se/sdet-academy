@@ -1,0 +1,24 @@
+{
+  "id": "s00-web-http-visit",
+  "title": "Visit a real page",
+  "kind": "guided",
+  "lessonId": "s00-web-http",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Make the visit succeed: the page exists, so the server answers with status 200.\n\n**Steps**\n1. The practice app is running on your computer. The code below really asks it for a page.\n2. The page `/nope.html` does not exist, so the server answers 404.\n3. Under `YOUR TURN`, change the page to `/login.html`, which does exist. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner. The check really calls the practice app and reads the status number it sends back.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Only the text between the quotes changes. Keep the slash at the start.",
+    "The page that exists is the login page.",
+    "Final answer: `export const PAGE = '/login.html';`"
+  ],
+  "learnerFile": {
+    "js": "visit.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

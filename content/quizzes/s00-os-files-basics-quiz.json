@@ -9,91 +9,101 @@
     {
       "id": "q1",
       "type": "single",
-      "prompt": "A learner says: \"Node.js runs my code, so Node.js is my operating system.\" What is the best correction?",
+      "prompt": "A friend says: \"Node.js runs my code, so Node.js is my operating system.\" What is the best answer?",
       "options": [
-        "Right: Node.js manages files and memory, so it is the OS.",
-        "Node.js is a program that runs ON the operating system, which gives it files, memory and the CPU.",
-        "The browser is the operating system, Node.js is only a plugin.",
-        "There is no operating system on a laptop unless you install Linux."
+        "No. Node.js is a program. It runs ON the operating system, and the operating system gives it files, memory and the processor.",
+        "Yes, Node.js manages the files and memory.",
+        "No. The browser is the operating system.",
+        "No. A laptop has no operating system unless you install Linux."
       ],
       "answer": [
-        1
+        0
       ],
-      "explanation": "The OS (Windows, macOS, Linux) shares the hardware between all programs and gives them files, memory and network. Node.js, a browser or VS Code are ordinary programs that ask the OS for those things.",
+      "explanation": "The operating system (OS) shares the hardware between all programs. Node.js, a browser and VS Code are normal programs that ask the OS for what they need.",
       "optionNotes": {
-        "0": "Node.js uses the OS services; it does not provide them."
+        "1": "Node.js uses the OS services. It does not provide them."
       }
     },
     {
       "id": "q2",
       "type": "single",
-      "prompt": "Which file is a hidden file on macOS and Linux?",
+      "prompt": "Which pair is correct?",
       "options": [
-        "`README.md`",
-        "`my.config.json`",
-        "`.env`",
-        "`env.txt`"
-      ],
-      "answer": [
-        2
-      ],
-      "explanation": "By convention, a name starting with a dot is hidden from normal listings (`ls` needs `-a`). Dots inside a name do not matter.",
-      "optionNotes": {
-        "1": "This has dots, but not at the START."
-      }
-    },
-    {
-      "id": "q3",
-      "type": "single",
-      "prompt": "You see this line:\n\n```\n-rw-r--r--  1 sam staff  120 Jan 2 10:42 build.sh\n```\n\nRunning `./build.sh` gives `Permission denied`. Why?",
-      "options": [
-        "The file has no extension.",
-        "Nobody, including the owner, has the execute (x) bit.",
-        "The file is hidden.",
-        "Shell scripts cannot be run on macOS."
+        "Windows paths use / and macOS paths use \\",
+        "Windows paths use \\ and macOS paths use /",
+        "Both use only \\",
+        "Both use only :"
       ],
       "answer": [
         1
       ],
-      "explanation": "The mode `rw-r--r--` has no `x` anywhere, so the OS refuses to launch it. Granting execute on your own script (`chmod u+x build.sh`) fixes it. The error is the OS protecting you, not a bug in the script.",
+      "explanation": "Windows writes `C:\\project\\src`. macOS and Linux write `/Users/sam/project/src`. Tests you write on Windows may run on Linux later, so remember both."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which of these file names is hidden on macOS and Linux?",
+      "options": [
+        "`README.md`",
+        "`.env`",
+        "`my.config.json`",
+        "`env.txt`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A name that starts with a dot is hidden from normal lists. A dot in the middle of a name does not hide anything.",
       "optionNotes": {
-        "0": "Extensions are only labels on macOS/Linux; the x bit decides."
+        "2": "This name has a dot in the middle, but it does not start with one."
       }
     },
     {
       "id": "q4",
-      "type": "multi",
-      "prompt": "Select every statement that is true.",
+      "type": "single",
+      "prompt": "What is the extension of `backup.2024.tar.gz`?",
       "options": [
-        "A `.zip` file must be extracted before you can run the project inside it.",
-        "A `.js` file is a text file you can open in any editor.",
-        "A project folder keeps related files together so tools can find them relative to each other.",
-        "A `.js` file is a compiled program that the OS runs directly."
+        "`backup`",
+        "`2024`",
+        "`gz`",
+        "`tar`"
       ],
       "answer": [
-        0,
-        1,
         2
       ],
-      "explanation": "ZIP is a compressed container: extract it into a folder first. JavaScript files are plain text that Node reads and runs; they are not machine code. Keeping a project in one folder lets tools use relative locations.",
+      "explanation": "The extension is the ending after the LAST dot, so it is `gz`.",
       "optionNotes": {
-        "3": "Node (a program) reads the text and runs it; the OS does not run .js directly."
+        "3": "tar is the piece before gz. The very last piece is the extension."
       }
     },
     {
       "id": "q5",
       "type": "single",
-      "prompt": "Why does the academy teach terminal skills with scenarios instead of giving you a real terminal in the browser page?",
+      "prompt": "You rename `photo.png` to `photo.txt`. What happens to the picture inside?",
       "options": [
-        "Terminals are outdated.",
-        "A shell in a web page could run anything on your computer; scenarios teach the same reading and decision skills safely.",
-        "Because browsers cannot display text.",
-        "Because Windows has no terminal."
+        "It turns into text",
+        "Nothing. The extension is only a label. The contents stay the same.",
+        "The file is deleted",
+        "It becomes a program"
       ],
       "answer": [
         1
       ],
-      "explanation": "A browser page with a real shell would be a security hole. Scenario practice trains the skills that matter first: reading output, spotting the problem, choosing the safe command."
+      "explanation": "The extension is a hint for the computer about which program should open the file. It does not change the data inside."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "On a Linux server, `App.js` and `app.js` are two different files. Why can that cause surprises for someone who works on Windows?",
+      "options": [
+        "Windows does not allow the letter A",
+        "Linux cannot read .js files",
+        "Windows usually ignores capital letters in file names, so a mistake can hide on Windows and appear on Linux",
+        "There is no reason; it never matters"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Windows and macOS normally treat `App.js` and `app.js` as the same name. Linux treats them as different. A wrong capital letter may work on your laptop and fail on the Linux machine that runs your tests."
     }
   ]
 }

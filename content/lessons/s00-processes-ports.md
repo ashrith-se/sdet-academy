@@ -1,96 +1,131 @@
-> **Mission:** By the end you can explain what a process and a port are, understand `localhost` and `127.0.0.1`, find out which process owns a port, and stop it the safe way.
+> **Mission:** By the end you can explain what a process and a port are, read `localhost`, and choose a safe way to stop a program.
 
 ## Hook: the server that will not start
 
-You type `npm run dev` and the screen says `EADDRINUSE: address already in use 127.0.0.1:4320`. Nothing in your code changed. Something else is already sitting on port 4320. To solve this like an engineer you need three ideas: processes, ports and localhost.
+You type `npm run dev` and the screen says `EADDRINUSE: address already in use 127.0.0.1:4320`. You changed nothing. Something else is already using port 4320.
 
-As in the earlier lessons, you practise with real-looking transcripts and little programs that parse them. The academy never gives a web page a live shell, and these skills (reading output, choosing a safe action) are what matter.
+That message looks scary, but it is a very good clue. This lesson gives you three small ideas, and the message becomes easy to read: processes, ports and localhost.
+
+**How this lesson is practised:** the academy never gives a web page a real terminal. You practise with real-looking output and small puzzles. If you want to try the commands, a "Try it on your computer" box tells you exactly what to type.
+
+## Code you will see
+
+| What it looks like | What it means |
+|---|---|
+| `4320` (no quotes) | A number |
+| `'127.0.0.1'` (quotes) | Text |
+| `{ mine: 'x' }` | Labelled answers inside curly braces |
+| `// note` | A note for humans |
 
 ## Concept 1: processes
 
-A **program** is a file on disk (`node.exe`). A **process** is that program *running*: it has its own memory, a number called the **PID** (process id) and a parent that started it. Start Node twice and you have two processes with two different PIDs.
+A **program** is a file on disk, such as `node.exe`. A **process** is that program while it is running. Each process has its own memory and a number called the **PID** (process ID).
 
-> **Analogy:** A recipe (program) is not a dinner. Every time a cook follows it, that cooking session is a process. Two cooks, same recipe, two processes.
+> **Analogy:** A recipe is not a dinner. Every time a cook follows the recipe, that cooking is a process. Two cooks with the same recipe means two processes with two PIDs.
 
 ```diagram
- Terminal (PID 100)
-   `-- npm (PID 205)
-         `-- node server.js (PID 310)   <- owns port 4320
- Editor (PID 150)
- Browser (PID 90)  ... many child processes
+ Terminal      (PID 100)
+   `-- npm     (PID 205)
+        `-- node server.js  (PID 310)   <- this one uses port 4320
+ Editor        (PID 150)
+ Browser       (PID 90)
 ```
 
-See them: Task Manager (Windows), Activity Monitor (macOS), or in a shell: PowerShell `Get-Process`, macOS/Linux `ps` (for example `ps -p 310`). A program you run in a terminal stays attached to it until it ends; closing the terminal normally ends it as well.
+> **Try it on your computer:** Windows: press Ctrl+Shift+Esc to open Task Manager. macOS: open Activity Monitor from Spotlight. Look at the list. Every row is a process.
+
+{{check:s00-processes-ports-quiz:q1}}
+
+**In plain English:** a process is a program that is running now. Its PID is its number.
 
 ## Concept 2: ports and localhost
 
-A computer has one network address but runs many network programs. A **port** (a number from 0 to 65535) tells the network traffic *which program* it is for.
+Your computer has one network address, but many programs want to talk over the network. A **port** is a number that says which program the traffic is for.
 
-> **Analogy:** The computer is an apartment building (one street address). Each port is an apartment number. A server "listens" at its number; clients knock on that number.
+> **Analogy:** The computer is an apartment building. The address is the building. Each port is an apartment number. A server waits at its number, and a client knocks on that number.
 
-Familiar ones: 80 (HTTP), 443 (HTTPS), 22 (SSH). Your academy uses 4310 (API), 4320 (practice app) and 5173 (the web page). Only **one process may listen on a port at a time**, which is why you saw `EADDRINUSE`.
+A few ports you will meet: 80 for web pages (HTTP), 443 for secure web pages (HTTPS). In this academy: 4310 (API), 4320 (practice app) and 5173 (the web page you are using).
 
-**localhost** is the name for "this very computer". It maps to the loopback address `127.0.0.1` (IPv4) or `::1` (IPv6). Traffic to loopback never leaves your machine. A server that listens on `0.0.0.0` instead accepts connections on *every* network card, so a colleague on your Wi-Fi could reach it. Local test servers should listen on `127.0.0.1` only.
+Only **one process may use a port at a time**. That is why `EADDRINUSE` happened: someone else was already at the door.
 
-An address is written `host:port`, for example `127.0.0.1:4320`, or `[::1]:4320` for IPv6 (brackets because IPv6 contains colons).
+**localhost** means "this very computer". Its number address is `127.0.0.1`. Traffic to `127.0.0.1` never leaves your machine.
 
-{{exercise:s00-processes-ports-address}}
+```
+   http://127.0.0.1:4320
+          host      port
+```
 
-{{check:s00-processes-ports-quiz:q2}}
+{{exercise:s00-processes-ports-port}}
 
-Now a real safety bug: a checker that decides whether a host is loopback gets it wrong in both directions.
+A server can also listen on `0.0.0.0`, which means "every network card". Then a colleague on the same Wi-Fi could connect to your test server. For local practice, listen on `127.0.0.1` only. Here is a case where that went wrong.
 
 {{exercise:s00-processes-ports-loopback-debug}}
 
-## Concept 3: who owns this port, and how to stop it safely
+**In plain English:** a port is a program's door number. `localhost` is this computer.
 
-The investigation, step by step. **Windows (PowerShell):**
+{{check:s00-processes-ports-quiz:q2}}
+
+## Concept 3: who owns the port?
+
+To solve `EADDRINUSE` you must find the owner of the port. You read a list and take out the PID.
+
+**Try it on your computer (Windows, PowerShell):**
 
 ```
 netstat -ano | findstr :4320
+```
+
+Expected output, when something listens on 4320. The numbers on your computer will differ:
+
+```
   TCP    127.0.0.1:4320    0.0.0.0:0    LISTENING    12345
-Get-Process -Id 12345
-Stop-Process -Id 12345
 ```
 
-`netstat -ano` lists connections: `-a` all, `-n` numeric (no name lookups), `-o` adds the owning PID. `findstr` filters lines (like `grep`). The last column is the PID. `Get-Process -Id` shows *what* it is, and `Stop-Process -Id` ends it. Modern alternative: `Get-NetTCPConnection -LocalPort 4320`.
+The last number, `12345`, is the PID. The `4320` is the port. Many people mix them up.
 
-**macOS / Linux (bash/zsh):**
+**On macOS or Linux:** `lsof -i :4320` shows the same idea, with the PID in the second column.
 
+If nothing prints, nothing is listening on that port.
+
+{{exercise:s00-processes-ports-pid}}
+
+> **Common mistake:** reading `4320` as the PID. The number after the colon is the port. The PID is the last column.
+
+{{check:s00-processes-ports-quiz:q3}}
+
+## Concept 4: stopping a process safely
+
+The best way to stop a server you started is **Ctrl+C** in the terminal where it runs. The program gets time to close properly.
+
+If the terminal is gone, you can stop one specific process by its PID. On Windows PowerShell: `Stop-Process -Id 12345`. On macOS or Linux: `kill 12345`. First check the name of the process. Use `Get-Process -Id 12345` on Windows or `ps -p 12345` on macOS and Linux.
+
+> **Warning:** Stopping a process can lose unsaved work. Never stop a process you do not recognise. Never stop "every node" in one go. Never use administrator rights to stop system processes. If it is not yours, ask first.
+
+```diagram
+  Port busy?
+     |
+  Is it a server I started?  --yes--> Ctrl+C in its terminal
+     |no
+  Do I know its name and owner? --yes--> stop that one PID
+     |no
+  Ask first.
 ```
-lsof -i :4320
-COMMAND  PID USER ... NAME
-node   12345 sam  ... localhost:4320 (LISTEN)
-ps -p 12345
-kill 12345
-```
 
-`lsof -i :4320` lists processes using that port. `kill 12345` politely asks the process to finish (signal TERM). Only if it ignores you for good reason, `kill -9 12345` forces it, which gives the program no time to clean up.
+{{check:s00-processes-ports-quiz:q5}}
 
-> **Warning (destructive):** Stopping a process can lose unsaved work and break other tools. Before you stop anything, check its *name*. Never stop a process you do not recognise, never use broad commands that kill every `node` or every process, and never use elevated (administrator/`sudo`) rights to stop system processes. If it is not yours, ask.
-
-**The best way to stop** a server you started is simply `Ctrl+C` in the terminal where it runs. It lets the program close down properly.
-
-> **Common mistake:** Reading `4320` as a PID. In `127.0.0.1:4320` the number after the colon is the **port**; the PID is the last column.
-
-{{exercise:s00-processes-ports-owner}}
-
-{{check:s00-processes-ports-quiz:q4}}
+**In plain English:** Ctrl+C first, one PID second, and ask when unsure.
 
 ## Boss challenge
 
-Turn your detective work into a decision: given the netstat lines and a process list, say whether there is nothing to do, a dev tool you may stop (with the right command per OS), or something you must ask about first.
+Two situations, one safe answer for each. No code to write, only two choices.
 
 {{exercise:s00-processes-ports-boss}}
 
 ## Check yourself
 
-Quiz time: transcripts and "what would you do?" questions.
+The quiz includes a question about `EADDRINUSE` and one about an unfamiliar process.
 
-## Interview connection
-
-> **Interview connection:** "Your CI job fails because the port is already in use. How do you diagnose it?" A good answer: identify the process holding the port (`lsof -i`, `netstat`/`ss`), check whether it is a leftover from a previous run, make the test run use a free or configurable port, and make sure the server is stopped in teardown (a `finally` or `afterAll`).
+> **Interview connection:** "A CI job fails because the port is already in use. How do you find out why?" A good answer: find which process holds the port. Check whether it is left over from an earlier run. Make the test use a free port, or a port you can set. Stop the server in a cleanup step.
 
 ## What you just unlocked
 
-You can read process and port output and make a safe stop decision. Next: environment variables and the `PATH`, the reason a command is sometimes "not found".
+You can explain processes and ports, read `127.0.0.1:4320`, find a PID and stop things safely. Next: **environment variables and PATH**, the reason a command is sometimes "not found".

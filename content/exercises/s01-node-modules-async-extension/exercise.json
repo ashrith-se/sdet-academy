@@ -1,0 +1,24 @@
+{
+  "id": "s01-node-modules-async-extension",
+  "title": "Let Node read the file ending",
+  "kind": "guided",
+  "lessonId": "s01-node-modules-async",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Change the file name so that `path.extname` reports `.json`.\n\n**Steps**\n1. `path.extname(file)` gives the ending of a file name, including the dot. It is already written.\n2. Right now the file is `settings.txt`, so it reports `.txt`.\n3. Change the file name under `YOUR TURN` so the ending is `.json`. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "Only the file name text changes.",
+    "Keep `settings`, and change the ending.",
+    "Final answer: `export const file = 'settings.json';`"
+  ],
+  "learnerFile": {
+    "js": "ext.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

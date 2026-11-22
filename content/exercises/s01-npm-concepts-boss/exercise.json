@@ -1,23 +1,22 @@
 {
   "id": "s01-npm-concepts-boss",
-  "title": "Boss: is the lock file in sync?",
+  "title": "Mini boss: complete the package.json",
   "kind": "challenge",
   "lessonId": "s01-npm-concepts",
   "languages": [
     "js"
   ],
-  "instructions": "`package.json` says what you **want** (version ranges); `package-lock.json` records exactly what was **installed** so everyone gets the same thing. `npm ci` (the strict install used in CI) fails when the two disagree.\n\nExport `lockInSync(pkg, lock)` returning `{ inSync, missing, extra, changed }`. Compare the declared dependencies of `pkg` (`dependencies` and `devDependencies`) with what the lock records for the project root: `lock.packages[\"\"].dependencies` and `lock.packages[\"\"].devDependencies` (the structure of lockfile version 3).\n\n- A dependency is identified by name; its **section** (dependencies or devDependencies) and its **range string** both count.\n- `missing`: names declared in `pkg` but absent from the lock root\n- `extra`: names in the lock root but not declared in `pkg`\n- `changed`: names in both whose section or range differs\n- all three arrays sorted alphabetically; `inSync` is true when all three are empty\n- if `lock` is `null`, `undefined` or has no root entry, everything declared is `missing`.",
+  "instructions": "**Goal:** Give the package a name and move the test tool to the right section.\n\n**Steps**\n1. Set `name` to `tiny-greeter`.\n2. The test tool `@playwright/test` is listed under `dependencies`. Move it to `devDependencies`.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "npm"
   ],
   "hints": [
-    "Turn each side into a Map: name to `\"section:range\"`.",
-    "A helper `collect(source)` that reads both sections of an object avoids duplication.",
-    "Walk the names of both maps to fill the three arrays.",
-    "Use `lock?.packages?.[\"\"]` to reach the root safely."
+    "Two changes: a text value, and one line moving from one section to another.",
+    "After the move, `dependencies` is empty: `{}`.",
+    "Final answer: `name: 'tiny-greeter'`, `dependencies: {}`, `devDependencies: { '@playwright/test': '^1.63.0' }`"
   ],
   "learnerFile": {
-    "js": "lockcheck.js"
+    "js": "package.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

@@ -1,0 +1,24 @@
+{
+  "id": "s01-node-async-order",
+  "title": "Predict the order",
+  "kind": "guided",
+  "lessonId": "s01-node-async",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Predict the order in which the letters are printed.\n\n**Steps**\n1. Read the three lines of code in the comment. `setTimeout` means \"do this LATER, when the timer ends\".\n2. Node does not wait. It prints A, then C, and only later the delayed B.\n3. Fix the order under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "The delayed line is not done in its turn. It is put on the side for later.",
+    "The delayed B comes last.",
+    "Final answer: `export const printedOrder = ['A', 'C', 'B'];`"
+  ],
+  "learnerFile": {
+    "js": "order.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,24 +1,23 @@
 {
   "id": "s00-env-path-order-debug",
-  "title": "Debug mission: the wrong Node wins",
+  "title": "Debug mission: the old node keeps winning",
   "kind": "debug",
   "lessonId": "s00-env-path",
   "languages": [
     "js"
   ],
-  "instructions": "Your machine has two copies of a tool: `/opt/node24/bin/node` and an old `/usr/bin/node`. PATH is `/opt/node24/bin:/usr/bin`, so the shell should run the **first** match. But this helper, which mimics the shell lookup, answers with the old one, and a teammate also noticed that after calling it their `dirs` array is in a different order than before.\n\n`firstOnPath(name, dirs, files)` receives the program name, the PATH folders in order and an array of existing file paths. It must return the first existing `dir/name`, or `null`, **without changing `dirs`**.",
+  "instructions": "**Goal:** Reorder the folders in PATH so the NEW node runs instead of the old one.\n\n**Steps**\n1. Run it and read the message. It shows which node version runs now.\n2. Two folders each contain a node. The old one is `/opt/old-node/bin` (version 14). The new one is `/usr/local/bin` (version 24).\n3. Change the PATH string under `YOUR TURN` so the new folder comes before the old folder. Keep every folder in the string. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner. In real life this is why `node --version` shows an old version after an upgrade.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "computer-os-files",
     "terminal-shell"
   ],
   "hints": [
-    "Which direction does the loop walk the folders?",
-    "Array `reverse()` flips the array in place: that explains BOTH symptoms.",
-    "Loop over `dirs` directly, in order, and return on the first hit.",
-    "for (const dir of dirs) { const full = path.posix.join(dir, name); if (files.includes(full)) return full; } return null;"
+    "The shell stops at the first match. Which folder is first in the string now?",
+    "Swap the first two folders. Keep the colons between them.",
+    "Final answer: `export const PATH = '/usr/local/bin:/opt/old-node/bin:/usr/bin';`"
   ],
   "learnerFile": {
-    "js": "firstonpath.js"
+    "js": "order.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

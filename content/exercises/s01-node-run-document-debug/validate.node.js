@@ -1,15 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getTitle } from './title.js';
+import * as m from './page.js';
 
-test('without a document it answers instead of crashing', () => {
-  assert.equal(getTitle(), 'no document', 'In Node there is no document. Guard with typeof, which never throws.');
-});
-test('with a document it reads the title', () => {
-  globalThis.document = { title: 'Sign in' };
+async function runAndCapture(file) {
+  const lines = [];
+  const original = console.log;
+  console.log = (...args) => lines.push(args.join(' '));
   try {
-    assert.equal(getTitle(), 'Sign in', 'When a document exists, return its title.');
+    await import(file + '?run=' + Math.random());
   } finally {
-    delete globalThis.document;
+    console.log = original;
   }
+  return lines;
+}
+
+test('the script runs in Node and prints My page', async () => {
+  const lines = await runAndCapture('./page.js');
+  assert.deepEqual(lines, ['My page'], `The script printed ${JSON.stringify(lines)}. Print the text My page. Node cannot use document.`);
 });

@@ -1,24 +1,23 @@
 {
   "id": "s00-env-path-boss",
-  "title": "Boss: build \"which\" for two operating systems",
+  "title": "Mini boss: teach the shell a new place",
   "kind": "challenge",
   "lessonId": "s00-env-path",
   "languages": [
     "js"
   ],
-  "instructions": "Write `whichCommand(name, pathValue, files, platform)` that mimics how a shell finds a command, and returns the **full path** of the file it would run, or `null` for \"command not found\" / \"not recognised\".\n\n- `pathValue`: the raw PATH string; `files`: array of every file path that exists; `platform`: `\"windows\"` or `\"unix\"`.\n- **unix:** split on `:`, look for exactly `<dir>/<name>` (case-sensitive), first folder wins.\n- **windows:** split on `;`. File names are case-insensitive. If `name` has no extension, try the extensions `.com`, `.exe`, `.bat`, `.cmd` in that order inside each folder (the `PATHEXT` list). If `name` already ends with one of them, try it as written. Folder order beats extension order: all candidates of the first folder come before the second folder. Return the path exactly as it appears in `files`.\n- If `name` itself contains a path separator (`/`, or `\\` on Windows) the shell does **not** search PATH: return `name` if it is in `files`, else `null`.\n- Empty PATH entries are skipped. The current folder is never searched automatically.",
+  "instructions": "**Goal:** The tool `mytool` lives in `/opt/tools/bin`. Add that folder to PATH without losing the others.\n\n**Steps**\n1. On macOS and Linux, PATH folders are joined with a colon `:`.\n2. Add `/opt/tools/bin` to the string under `YOUR TURN`. Keep `/usr/bin` and `/bin`.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner. On Windows the separator would be `;` instead of `:`.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "computer-os-files",
     "terminal-shell"
   ],
   "hints": [
-    "Start by splitting PATH (you did this in the first exercise) and build the list of candidate file names per folder.",
-    "For windows compare lowercase versions: `files.find((f) => f.toLowerCase() === candidate.toLowerCase())`.",
-    "Join with `path.win32.join` or `path.posix.join` depending on the platform.",
-    "Loop: for each dir, for each candidate name, look it up in `files`; return the first hit. After the loops return null."
+    "You are adding one more item to a colon-separated list. Do not delete the old items.",
+    "Put a colon between each folder. No colon at the very start or end.",
+    "Final answer: `export const PATH = '/usr/bin:/bin:/opt/tools/bin';`"
   ],
   "learnerFile": {
-    "js": "which.js"
+    "js": "addfolder.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

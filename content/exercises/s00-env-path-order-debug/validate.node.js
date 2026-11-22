@@ -1,19 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { firstOnPath } from './firstonpath.js';
+import * as m from './order.js';
 
-const FILES = ['/usr/bin/node', '/opt/node24/bin/node', '/usr/bin/git'];
-test('the first folder in PATH wins', () => {
-  assert.equal(firstOnPath('node', ['/opt/node24/bin', '/usr/bin'], FILES), '/opt/node24/bin/node', 'The shell searches folders in PATH order and stops at the first hit. Your loop must not walk backwards.');
+test('the new node (v24) is the one that runs', () => {
+  const folders = m.PATH.split(':');
+  const firstWithNode = folders.find((f) => ['/opt/old-node/bin', '/usr/local/bin'].includes(f));
+  assert.equal(firstWithNode, '/usr/local/bin', `In your PATH the first folder with a node is "${firstWithNode}". Put /usr/local/bin before /opt/old-node/bin.`);
 });
-test('later folders are used when earlier ones lack the command', () => {
-  assert.equal(firstOnPath('git', ['/opt/node24/bin', '/usr/bin'], FILES), '/usr/bin/git', 'git exists only in /usr/bin, so that is the answer.');
-});
-test('missing commands give null: that is "command not found"', () => {
-  assert.equal(firstOnPath('python', ['/opt/node24/bin', '/usr/bin'], FILES), null, 'Nothing found means the shell prints "command not found".');
-});
-test('the dirs array is not modified', () => {
-  const dirs = ['/opt/node24/bin', '/usr/bin'];
-  firstOnPath('node', dirs, FILES);
-  assert.deepEqual(dirs, ['/opt/node24/bin', '/usr/bin'], 'A lookup helper must never change its inputs. reverse() sorts the array IN PLACE.');
+test('both folders and /usr/bin are still in PATH', () => {
+  const folders = m.PATH.split(':');
+  for (const f of ['/opt/old-node/bin', '/usr/local/bin', '/usr/bin']) assert.ok(folders.includes(f), `PATH lost the folder ${f}. Only change the ORDER and keep the colons between the folders.`);
 });

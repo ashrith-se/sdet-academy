@@ -1,23 +1,22 @@
 {
   "id": "s00-web-urls-boss",
-  "title": "Boss: follow every link like a browser",
+  "title": "Mini boss: take the address apart",
   "kind": "challenge",
   "lessonId": "s00-web-urls",
   "languages": [
     "js"
   ],
-  "instructions": "A browser turns the `href` of a link into a full address using the address of the **current page** (the base). Export `resolveLinks(base, hrefs)` returning one object per href, in order:\n\n`{ href, url, sameOrigin, secure }`\n\n- `url`: the full absolute address as a string, or `null` when the href is not a valid web address **or** not an http/https link (`mailto:`, `javascript:` and so on)\n- `sameOrigin`: `true` when scheme, host **and** port equal the base ones (a default port counts as equal to the explicit default: `http://x.test:80` is the same origin as `http://x.test`). `false` when `url` is null\n- `secure`: `true` when the url uses https\n\nExample: from `http://localhost:4320/shop.html` the href `/login.html` is `http://localhost:4320/login.html`; `../a` is `http://localhost:4320/a`; `?q=1` is `http://localhost:4320/shop.html?q=1`; `//cdn.test/x` is `http://cdn.test/x`.",
+  "instructions": "**Goal:** Fill in the six parts of `http://localhost:4320/shop.html?q=mug&page=2#top`.\n\n**Steps**\n1. Use the diagram in the lesson: scheme, host, port, path, query, fragment.\n2. Two values are already right. The others need fixing.\n3. Fix the wrong values (no `?`, `#` or `:` characters inside them) and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "web-http"
   ],
   "hints": [
-    "`new URL(href, base)` does the resolving exactly like a browser.",
-    "Wrap it in try/catch; check `u.protocol` is `http:` or `https:`.",
-    "`u.origin` combines scheme, host and port, with default ports removed.",
-    "Return `{ href, url: null, sameOrigin: false, secure: false }` for the failure cases."
+    "The port is the number after the colon behind the host. The path starts with a slash.",
+    "The query is everything after `?` and before `#`. The fragment is everything after `#`.",
+    "Final answer: `port: 4320,` `path: '/shop.html',` `query: 'q=mug&page=2',` `fragment: 'top',`"
   ],
   "learnerFile": {
-    "js": "links.js"
+    "js": "parts.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

@@ -1,0 +1,25 @@
+{
+  "id": "s00-devtools-ide-evidence-debug",
+  "title": "Debug mission: where is the bug?",
+  "kind": "debug",
+  "lessonId": "s00-devtools-ide",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Use the evidence from DevTools to decide whether the bug is in the backend or the frontend.\n\n**Steps**\n1. Read the evidence in the comment: what the Network tab says and what the page shows.\n2. If the server sent the right data, but the page shows something else, the page code (frontend) is wrong.\n3. Change `bugIsIn` to `frontend` or `backend` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "hints": [
+    "Compare the price in the Network response with the price on the page.",
+    "The response has 12.5, the page shows 0. The data was right when it left the server.",
+    "Final answer: `export const bugIsIn = 'frontend';`"
+  ],
+  "learnerFile": {
+    "js": "evidence.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

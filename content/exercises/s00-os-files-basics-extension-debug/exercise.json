@@ -1,23 +1,22 @@
 {
   "id": "s00-os-files-basics-extension-debug",
-  "title": "Debug mission: the extension that lies",
+  "title": "Debug mission: the wrong ending",
   "kind": "debug",
   "lessonId": "s00-os-files-basics",
   "languages": [
     "js"
   ],
-  "instructions": "Someone wrote `extensionOf(name)`, which should return the extension (text after the **last** dot, lowercase, no dot). A teammate says \"it works for `notes.txt`\" but the file-sorting tool puts some files in the wrong pile: pictures shout in capitals, `.tar.gz` backups look like `tar`, and `.gitignore` claims to have an extension.\n\nThe rule: no dot, a dot only at position 0 (hidden file) or nothing after the dot means the extension is an empty string.\n\nFind the bug(s) and fix them.",
+  "instructions": "**Goal:** Fix `getExtension` so it returns the LAST piece of the file name.\n\n**Steps**\n1. Press **Run** and read which file name gave the wrong answer.\n2. The code cuts the name into pieces at each dot. It then picks one piece.\n3. Change the one line under `YOUR TURN` so it picks the last piece, then press **Run**.\n\n**When it works you will see:** a green **Validated** banner. Before that, a red message that shows what the broken code returned.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
   "skills": [
     "computer-os-files"
   ],
   "hints": [
-    "Run a mental test with `archive.tar.gz`. What does `split(\".\")` give, and which element does the code pick?",
-    "You want the LAST dot: look at `lastIndexOf(\".\")`.",
-    "A dot at index 0 means a hidden file, not an extension. Also lowercase the result.",
-    "const dot = name.lastIndexOf(\".\"); if (dot <= 0) return \"\"; return name.slice(dot + 1).toLowerCase();"
+    "The line `return parts[1];` always picks piece number 1. Pieces are counted from 0, so that is the second piece.",
+    "A name like `archive.tar.gz` has three pieces. You want the last one, whatever the length is.",
+    "Final answer: `return parts[parts.length - 1];` (the last piece is always at position length minus 1)."
   ],
   "learnerFile": {
-    "js": "extension.js"
+    "js": "getext.js"
   },
   "mutants": [],
   "timeoutMs": 30000,

@@ -1,54 +1,69 @@
-> **Mission:** By the end you can explain what npm is, read every important part of a `package.json`, tell runtime dependencies from dev dependencies, and say what `package-lock.json` and `node_modules` are for.
+> **Mission:** By the end you can explain what npm does, read a `package.json`, and say where a dependency belongs.
 
-## Hook: "just install Playwright"
+## Hook: the shopping list for a project
 
-Your lead says: "clone the repo, run npm install, and you are ready." Behind that one sentence are thousands of files written by hundreds of strangers, downloaded from a public library, pinned to exact versions, and stored in a folder you never touch. Understanding what is in that sentence lets you fix a broken setup instead of fearing it.
+Mina joins a new team and gets one small file called `package.json`. With that one file, her computer can fetch twenty tools and set up the whole project. How? The file is a **shopping list**, and npm is the shopper. This lesson shows you how to read the list.
 
-**How this is practised:** the academy does not run real `npm install` from your browser page (no downloading code from the internet on your behalf, and your organization device may not allow it). You will build and repair real `package.json` objects, run checks against them, and read command transcripts. That teaches the exact same understanding. Real installs happen on your own machine, where policy allows.
+**How this lesson is practised:** you read and fix package.json data in small puzzles. You do not install anything here. Real installing comes later, and only in ways that are allowed on your computer.
 
-## Concept 1: npm, packages and dependencies
+## Code you will see
 
-A **package** is a folder of reusable code with a `package.json` that describes it: for example `@playwright/test` or `express`. A **dependency** is a package that your project needs. **npm** has three meanings, and it helps to separate them:
+| What it looks like | What it means |
+|---|---|
+| `{ name: 'x' }` | Labelled facts inside curly braces |
+| `pkg.scripts.test` | From `pkg`, take `scripts`, then take `test` |
+| `'tiny-greeter'` (quotes) | Text |
+| `// note` | A note for humans |
 
-1. the **registry**: a huge online library of packages;
-2. the **command-line tool** `npm`: downloads packages from the registry and runs project scripts;
-3. the organization that runs it.
+## Concept 1: npm is not Node
 
-npm is **not** Node.js. Node runs JavaScript; npm is a separate tool that arrives together with Node. Check both (read-only commands):
+**Node** runs JavaScript. **npm** (Node Package Manager) fetches and organises **packages**. A package is a bundle of code written by someone else. You use it instead of writing everything yourself.
 
-```
-node --version     ->  v24.22.1
-npm --version      ->  11.19.1      (your numbers may differ slightly)
-```
+> **Analogy:** Node is the kitchen. npm is the grocery delivery. The delivery does not cook, and the kitchen does not shop.
 
-> **Analogy:** Node.js is your kitchen. npm is the delivery service that brings ingredients (packages) from a giant warehouse (the registry). `package.json` is your shopping list, `package-lock.json` the receipt with exact product codes, and `node_modules` the pantry where the ingredients are stored.
+npm comes with Node.
 
-```diagram
-   npm registry (online library)
-          |  npm install   (reads the list, downloads)
-          v
- +-----------------------------------------+
- | your project folder                     |
- |  package.json       <- the shopping list|
- |  package-lock.json  <- the exact receipt|
- |  node_modules/      <- the pantry       |
- |  tests/ src/ ...    <- your own code    |
- +-----------------------------------------+
-```
+> **Try it on your computer:** type `npm --version`. You should see a version number such as `11.19.1`. Yours may differ.
 
-Package names follow rules: lowercase, no spaces, no leading dot or underscore, URL-safe characters, and an optional scope `@scope/name` (for example `@playwright/test`).
+{{exercise:s01-npm-concepts-node-or-npm}}
 
-{{exercise:s01-npm-concepts-name}}
+**In plain English:** Node runs code. npm fetches packages.
 
 {{check:s01-npm-concepts-quiz:q1}}
 
-## Concept 2: anatomy of package.json
+## Concept 2: package.json, the shopping list
 
-`package.json` is JSON (you just learned that) with a standard set of fields. `npm init -y` creates one with defaults. This is real output from npm 11:
+Every npm project has a file called **package.json**. It is JSON (you just learned that). Here is a small one:
 
 ```json
 {
-  "name": "demo-pkg",
+  "name": "tiny-greeter",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}
+```
+
+| Field | What it holds |
+|---|---|
+| `name` | The name of the package |
+| `version` | Its version number |
+| `scripts` | Shortcuts for commands, run with `npm run` |
+| `dependencies` | Packages needed when the app runs |
+| `devDependencies` | Tools needed only while developing and testing |
+
+> **Analogy:** `dependencies` are the ingredients in the meal. `devDependencies` are the kitchen tools, like the whisk. Guests eat the meal and never see the whisk.
+
+You create one with `npm init -y`. The `-y` flag means "yes to every question". npm 11 writes something like this (checked on this machine):
+
+```json
+{
+  "name": "tiny-greeter",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -62,51 +77,47 @@ Package names follow rules: lowercase, no spaces, no leading dot or underscore, 
 }
 ```
 
-| Field | Purpose |
-|---|---|
-| `name`, `version` | identity of the package (`major.minor.patch`) |
-| `private` | `true` makes `npm publish` refuse: use it for projects that are not libraries |
-| `type` | `"module"` = ES modules (`import`), `"commonjs"` = `require` |
-| `main` | entry file when others import your package (libraries) |
-| `scripts` | named commands you run with `npm run <name>` |
-| `dependencies` | packages needed when the project **runs** |
-| `devDependencies` | packages needed only to **develop and test** (Playwright, TypeScript, linters) |
-| `engines` | which Node versions are supported |
-
-Notice the generated `test` script: it just prints an error and exits with code 1. A fresh project is intentionally "failing" until you write a real test.
-
-{{exercise:s01-npm-concepts-deps}}
-
-Now a project that went wrong. Repair it:
+The name comes from the folder name.
 
 {{exercise:s01-npm-concepts-repair-debug}}
 
-> **Common mistake:** Putting everything in `dependencies`. For an SDET project almost everything is a dev dependency: nothing from the test project ships to customers. The distinction matters when installing for production (`npm install --omit=dev`) and keeps images small.
+**In plain English:** package.json lists the name, the commands and the packages a project needs.
+
+{{check:s01-npm-concepts-quiz:q5}}
+
+## Concept 3: runtime versus dev dependencies
+
+A project often needs two kinds of packages.
+
+- **Runtime** (`dependencies`): needed when the program does its real job. A web server library is one.
+- **Dev** (`devDependencies`): needed only while building or testing. A test tool such as Playwright is one.
+
+Why separate them? The real product stays smaller and safer. Only what is needed gets shipped.
+
+```diagram
+  package.json
+     |-- dependencies      -> needed by users
+     `-- devDependencies   -> needed by us (tests, tools)
+```
+
+{{exercise:s01-npm-concepts-dev-or-runtime}}
 
 {{check:s01-npm-concepts-quiz:q3}}
 
-## Concept 3: package-lock.json and node_modules
+> **Common mistake:** putting everything in `dependencies`. It still works, but the product carries tools nobody needs.
 
-- **`package.json`** declares *ranges*: "any 1.x version at or above 1.2.0" (`^1.2.0`).
-- **`package-lock.json`** records the **exact version of every package** that npm actually installed, including packages your dependencies need (**transitive** dependencies). That gives **reproducibility**: your machine, your colleague's machine and the CI server install identical code. Commit it to Git.
-- **`node_modules/`** is where the installed packages live. It is generated, huge, and never committed (`.gitignore`). If it is damaged, delete it and run `npm install` again.
+## Boss challenge
 
-`npm install` reads `package.json`, **may update** the lock, and fills `node_modules`. `npm ci` ("clean install", used in CI) deletes `node_modules` and installs **exactly** what the lock says; it errors out when lock and `package.json` disagree.
-
-> **Common mistake:** Editing `package.json` by hand to add a dependency but not running `npm install`. The lock then lags behind and `npm ci` fails in CI with a message about the lock file being out of sync. Write the checker that notices:
+Finish a package.json: name it and move the test tool to the right section.
 
 {{exercise:s01-npm-concepts-boss}}
 
-{{check:s01-npm-concepts-quiz:q2}}
-
 ## Check yourself
 
-Quiz time: roles of the three files and folders, and `npm init -y`.
+The quiz asks what a dependency is, and which command creates a package.json.
 
-## Interview connection
-
-> **Interview connection:** "What is the difference between `dependencies` and `devDependencies`, and between `npm install` and `npm ci`?" A good answer: runtime versus development-only packages; `npm ci` is strict, fast and reproducible (requires a lock, wipes node_modules, fails on mismatch) and is the right command in CI, while `npm install` can modify the lock and is what you use when changing dependencies.
+> **Interview connection:** "What is the difference between dependencies and devDependencies?" A good answer: dependencies are needed at runtime. devDependencies are only for development and testing, such as test frameworks.
 
 ## What you just unlocked
 
-You can read a `package.json`, classify dependencies, validate names and reason about the lock file and `node_modules`. Next: the npm commands themselves, scripts, versions and what to do when an install is not possible.
+You can read a package.json and sort dependencies. Next: **npm commands**. How do you install a package, and how do you run a script?

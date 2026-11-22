@@ -1,0 +1,24 @@
+{
+  "id": "s00-web-urls-find-host",
+  "title": "Find the host",
+  "kind": "guided",
+  "lessonId": "s00-web-urls",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** In the address below, set `host` to the name of the computer.\n\n**Steps**\n1. The address is `https://shop.example.test/cart`.\n2. The host comes right after `https://` and before the next `/`.\n3. Under `YOUR TURN`, write the host and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "Ignore `https://`. That part is the scheme.",
+    "The host is the first piece of text between `//` and the next `/`.",
+    "Final answer: `export const host = 'shop.example.test';`"
+  ],
+  "learnerFile": {
+    "js": "host.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

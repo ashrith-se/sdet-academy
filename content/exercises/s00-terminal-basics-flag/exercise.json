@@ -1,0 +1,24 @@
+{
+  "id": "s00-terminal-basics-flag",
+  "title": "Name the parts of a command",
+  "kind": "guided",
+  "lessonId": "s00-terminal-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** In the command `node app.js --verbose`, set `flag` to the part that is the flag.\n\n**Steps**\n1. A command line has parts separated by spaces: the command, then arguments, then flags.\n2. A flag usually starts with a dash. It switches an option on.\n3. Under `YOUR TURN`, change `flag` to the flag from the command and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "Look at the three parts: `node`, `app.js`, `--verbose`. Which one starts with dashes?",
+    "The flag is the part that starts with `--`.",
+    "Final answer: `flag: '--verbose',`"
+  ],
+  "learnerFile": {
+    "js": "anatomy.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

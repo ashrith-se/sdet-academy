@@ -1,0 +1,106 @@
+{
+  "id": "s00-terminal-files-quiz",
+  "lessonId": "s00-terminal-files",
+  "title": "Check yourself: moving around and handling files",
+  "skills": [
+    "terminal-shell"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You type `cp report.txt backup.txt`. What happens?",
+      "options": [
+        "report.txt is deleted",
+        "report.txt is renamed to backup.txt",
+        "backup.txt is a new copy, and report.txt stays",
+        "Nothing"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`cp` copies. Both files exist afterwards. `mv report.txt backup.txt` would rename the file.",
+      "optionNotes": {
+        "1": "That is what `mv` does."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which command shows what is inside a text file on macOS and Linux?",
+      "options": [
+        "`ls notes.txt`",
+        "`mkdir notes.txt`",
+        "`cat notes.txt`",
+        "`cd notes.txt`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`cat` prints the content of a file. `ls` lists names, `mkdir` makes a folder and `cd` enters a folder."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does `ls -a` add compared with `ls`?",
+      "options": [
+        "It sorts by size",
+        "It deletes files",
+        "It shows hidden files too",
+        "It shows only folders"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The flag `-a` means \"all\": hidden dot-files appear as well."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why does `cd My Documents` fail but `cd \"My Documents\"` works?",
+      "options": [
+        "Quotes make the folder faster",
+        "The word cd needs quotes",
+        "Capital letters are not allowed",
+        "A space splits words, and quotes keep the name as one piece"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The shell splits arguments at spaces. Quote marks tell it \"this is one piece\"."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A message online says: \"just run `sudo rm -rf *` to clean up\". What should you do?",
+      "options": [
+        "Run it quickly",
+        "Run it twice",
+        "Do not run it until you understand it and know which folder you are in",
+        "Run it as a different user"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`rm -rf` deletes without asking and cannot be undone. `sudo` adds administrator power. Never run a destructive command you cannot explain, and always check the folder first."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which PowerShell command creates an empty file called `notes.txt`?",
+      "options": [
+        "`touch notes.txt`",
+        "`ls notes.txt`",
+        "`make notes.txt`",
+        "`New-Item notes.txt`"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "PowerShell has no `touch`. `New-Item notes.txt` creates the file. On macOS and Linux you use `touch notes.txt`.",
+      "optionNotes": {
+        "0": "That works on macOS and Linux, not in PowerShell."
+      }
+    }
+  ]
+}

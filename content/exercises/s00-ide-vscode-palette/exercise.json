@@ -1,0 +1,25 @@
+{
+  "id": "s00-ide-vscode-palette",
+  "title": "The search box for every command",
+  "kind": "guided",
+  "lessonId": "s00-ide-vscode",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Write the keys that open the VS Code Command Palette on Windows.\n\n**Steps**\n1. The Command Palette is a search box. You type what you want to do, and VS Code finds the command.\n2. On Windows and Linux the shortcut is Ctrl, Shift and P pressed together.\n3. Write it as `Ctrl+Shift+P` under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner. On a Mac the same shortcut is Cmd+Shift+P.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "html-css-dom",
+    "web-http"
+  ],
+  "hints": [
+    "Three keys joined with plus signs.",
+    "The letter is P, for Palette.",
+    "Final answer: `export const openPalette = 'Ctrl+Shift+P';`"
+  ],
+  "learnerFile": {
+    "js": "palette.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

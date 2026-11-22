@@ -1,0 +1,24 @@
+{
+  "id": "s01-node-run-hello",
+  "title": "Your first Node script",
+  "kind": "guided",
+  "lessonId": "s01-node-run",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Make the script print `Hello from Node` instead of `Hello from the browser`.\n\n**Steps**\n1. `console.log(...)` prints whatever is inside the brackets. The text goes in quote marks.\n2. Change the text under `YOUR TURN` so it says `Hello from Node`.\n3. Press **Run**. The check runs your script for real and reads what it printed.\n\n**When it works you will see:** a green **Validated** banner. In your own terminal, `node hello.js` would print exactly that text.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "Change only the words inside the quote marks.",
+    "Keep `console.log(` at the start and `);` at the end.",
+    "Final answer: `console.log('Hello from Node');`"
+  ],
+  "learnerFile": {
+    "js": "hello.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

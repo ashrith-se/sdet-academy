@@ -1,0 +1,24 @@
+{
+  "id": "s01-node-modules-async-which-module",
+  "title": "Which drawer has the tool?",
+  "kind": "guided",
+  "lessonId": "s01-node-modules-async",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Choose the built-in module that helps you work with file PATHS.\n\n**Steps**\n1. Built-in modules are tools that come with Node. Each has a name starting with `node:`.\n2. `node:fs` reads and writes files. `node:path` builds and splits paths. `node:os` knows facts about the computer.\n3. Under `YOUR TURN`, write the module for paths and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "nodejs"
+  ],
+  "hints": [
+    "The word you want is the thing you are working with: a path.",
+    "The module name is `node:` followed by that word.",
+    "Final answer: `export const moduleForPaths = 'node:path';`"
+  ],
+  "learnerFile": {
+    "js": "modules.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

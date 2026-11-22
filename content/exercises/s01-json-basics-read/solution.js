@@ -1,9 +1,3 @@
-export function getPath(data, path) {
-  const steps = path.match(/[^.[\]]+/g) ?? [];
-  let current = data;
-  for (const step of steps) {
-    if (current === null || typeof current !== 'object' || !Object.hasOwn(current, step)) return undefined;
-    current = current[step];
-  }
-  return current;
-}
+const data = JSON.parse('{"user": {"name": "Mina", "emails": ["a@example.test", "b@example.test"]}}');
+
+export const secondEmail = data.user.emails[1];

@@ -1,108 +1,114 @@
-> **Mission:** By the end you can read a raw HTTP request and response, use status codes to decide whose fault a problem is, and trace exactly which requests a page load makes, against a real server running on your own computer.
+> **Mission:** By the end you can describe a request and a response, read a status code, and put the steps of a page load in order.
 
-## Hook: the page that loaded half-way
+## Hook: the waiter's notes
 
-A teammate says "the login page is broken: it appears, but it is plain black-on-white and the button does nothing." Nothing crashed. The HTML arrived, but the stylesheet and the script did not. If you can read the conversation between browser and server, this takes thirty seconds to diagnose. If you cannot, it takes an afternoon.
+In the web restaurant, the waiter carries notes between you and the kitchen. Your note says "one margherita, please". The kitchen's note says "ready" or "sorry, we are out of dough". The notes follow strict rules, so every restaurant understands them. These rules are **HTTP**.
 
-This lesson is different from the earlier terminal lessons: your code makes **real HTTP requests** to the practice app that the academy runs on your computer (`127.0.0.1` only, never the internet).
+## Code you will see
 
-## Concept 1: the request and the response
+| What it looks like | What it means |
+|---|---|
+| `'GET'` (quotes) | Text |
+| `[ 'a', 'b' ]` | A list. The order of the items matters |
+| `status >= 500` | "Is the status 500 or more?" (true or false) |
+| `// note` | A note for humans |
 
-HTTP is a strict text conversation. The client sends a **request**, the server sends one **response**.
+## Concept 1: the request
 
-```diagram
- REQUEST                                   RESPONSE
- GET /login.html HTTP/1.1                  HTTP/1.1 200 OK
- Host: localhost:4320                      Content-Type: text/html; charset=utf-8
- Accept: text/html                         Cache-Control: no-store
-                                           <blank line>
- <blank line, no body for GET>             <!doctype html><html>...
- ---------------------------------------   ---------------------------------------
- method  path        version               version  status  reason
- headers (name: value)                     headers
- optional body                             body
+A **request** is the note the browser sends. It has these parts:
+
+```
+GET /login.html HTTP/1.1          <- method, path, protocol version
+Host: 127.0.0.1:4320              <- header: which server
+Accept: text/html                 <- header: what I can read
+                                  <- (body: empty for GET)
 ```
 
-- **Method** says what you want to do: `GET` read, `POST` send data to create something, `PUT`/`PATCH` update, `DELETE` remove.
-- **Headers** are labelled facts about the message: `Content-Type` (what the body is), `Authorization` (who you are), `Cookie`.
-- The **status code** is a number summarising the outcome.
+- The **method** is the verb: `GET` reads something, `POST` sends data, `DELETE` removes something.
+- The **path** says which page you want.
+- **Headers** are extra information, written as `Name: value`.
+- The **body** carries data, for example a filled-in login form. A plain GET has no body.
 
-| Family | Meaning | Examples |
+> **Analogy:** An order slip. The method is "I want" or "I give". The path is the dish. Headers are notes like "no onions". The body is anything extra you hand over.
+
+{{exercise:s00-web-http-method}}
+
+**In plain English:** a request says what you want, from where, and may carry data.
+
+{{check:s00-web-http-quiz:q1}}
+
+## Concept 2: the response and status codes
+
+The server answers with a **response**:
+
+```
+HTTP/1.1 200 OK                   <- status line: the number and a short word
+Content-Type: text/html           <- header: what kind of content follows
+                                  <-
+<html> ...the page... </html>     <- body: the content
+```
+
+The **status code** is a three-digit number. Its first digit tells the story:
+
+| Range | Meaning | Example |
 |---|---|---|
-| 1xx | informational | 101 |
-| 2xx | success | 200 OK, 201 Created, 204 No Content |
-| 3xx | redirect | 301 Moved Permanently, 302 Found, 304 Not Modified |
-| 4xx | client error (**your request** is wrong) | 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found |
-| 5xx | server error (**the server** failed) | 500 Internal Server Error, 503 Service Unavailable |
+| 2xx | Success | `200 OK` |
+| 3xx | Look somewhere else | `302 Found` (redirect) |
+| 4xx | Your request was wrong (client error) | `404 Not Found`, `401 Unauthorized` |
+| 5xx | The server failed (server error) | `500 Internal Server Error` |
 
-> **Analogy:** Ordering by post. The request is your order form (what, from where, who you are). The response is the parcel with a delivery note: "delivered" (200), "moved, try this address" (301), "wrong address on your form" (404), "warehouse fire" (500).
+> **Analogy:** 2xx is "here is your dish". 4xx is "you ordered something that is not on the menu". 5xx is "the kitchen is on fire".
 
-{{exercise:s00-web-http-response}}
+The **Content-Type** header says what the body is: `text/html` for pages, `application/json` for data.
+
+> **Common mistake:** thinking an error page means the server is broken. A 404 means YOU asked for something that does not exist. Only 5xx numbers mean the server failed.
 
 {{check:s00-web-http-quiz:q2}}
 
-Now a status-code detective story:
+Now try a real one. The practice app runs on your computer. The code asks it for a page, and the answer is a status number.
+
+{{exercise:s00-web-http-visit}}
+
+Here is a mystery about a helper that blames the wrong side.
 
 {{exercise:s00-web-http-status-debug}}
 
-> **Common mistake:** Reading 4xx and 5xx as the same. 4xx says "fix the request", 5xx says "the server is in trouble". In bug reports this decides who looks at it first.
+**In plain English:** the response has a status number, headers and a body. 4xx is your fault, 5xx is the server's.
 
-## Concept 2: talking to a real server with fetch
-
-JavaScript has a built-in function for HTTP, `fetch`. It is **asynchronous**: it returns a **Promise** (a "ticket" for an answer that arrives later), so you write `await` in front of it inside an `async` function.
-
-```js
-const res = await fetch('http://127.0.0.1:4320/health');
-console.log(res.status);              // 200
-console.log(await res.json());        // { ok: true, app: 'practice-app' }
-```
-
-- `res.status` is the number, `res.ok` is true for 2xx.
-- `res.headers.get('content-type')` reads a header.
-- `await res.json()` parses a JSON body; `await res.text()` returns the raw text.
-- `fetch` only **throws** when the network fails (server not running, DNS error). A 404 is a normal response: check `res.status`.
-
-> **Common mistake:** Forgetting `await`, so you print `Promise { <pending> }` instead of the data. We study async properly soon; for now: every `fetch(...)`, `res.json()` and `res.text()` needs `await`.
-
-{{exercise:s00-web-http-probe}}
+{{check:s00-web-http-quiz:q3}}
 
 ## Concept 3: the life of a page load
 
-What really happens when you open `/login.html`:
+Now you can follow the whole story:
 
 ```diagram
- 1. GET /login.html ............... 200  HTML arrives
-                  |
-                  | browser reads the HTML top to bottom
-                  v
- 2. GET /style.css ................ 200  looks (CSS)
- 3. GET /login.js ................. 200  behaviour (JavaScript)
-                  |
-                  v
- 4. browser builds the DOM, applies CSS, runs the JavaScript;
-    the script may then call the API:  POST /api/login ...
+  1. You type the address
+  2. DNS finds the address number
+  3. The browser sends the request   (GET /shop.html)
+  4. The server sends the response   (200 + HTML)
+  5. The browser reads the HTML, then asks for CSS and
+     JavaScript files with more requests
+  6. The page appears
 ```
 
-So one visible page is **several** requests. This is why a test must wait for the page to be ready, and why a failing sub-request (a 404 stylesheet, a 500 API call) can break a page whose HTML looked fine. Your future Playwright tests will read exactly these facts from the browser.
+If something fails, the step tells you where to look. "Server not found" is a DNS problem (step 2). A 404 is a request problem (step 3). A 500 is a server problem (step 4). A page that looks broken may be a CSS or JavaScript problem (step 5).
 
-You met the roles earlier: **HTML** is structure, **CSS** is style, **JavaScript** is behaviour. Frontend code (in the browser) calls **backend** endpoints (on the server) for data, usually as JSON.
+> **Try it on your computer:** if you have the practice app running, open `http://127.0.0.1:4320/login.html` in your browser. You should see a login page. Now open `http://127.0.0.1:4320/nope.html`. You will see a "not found" answer. Same server, different status.
 
-{{check:s00-web-http-quiz:q4}}
+{{check:s00-web-http-quiz:q5}}
 
 ## Boss challenge
 
-Write your own mini "network tab": load a page, discover its stylesheets and scripts in document order, fetch each one and report all statuses. It must cope with pages that do not exist.
+Put the six steps of a page load in order. Two pairs are swapped.
 
 {{exercise:s00-web-http-boss}}
 
 ## Check yourself
 
-The quiz uses request lines, status codes and a "half-loaded page" scenario.
+The quiz has a question on which method fits a login form, and one on the status line.
 
-## Interview connection
-
-> **Interview connection:** "What is the difference between 401, 403 and 404, and why does it matter for testing?" A good answer: 401 means not authenticated (no or bad credentials), 403 means authenticated but not allowed, 404 means no such resource. In tests you assert the exact status for both happy paths and unauthorised or missing cases, because each reveals a different kind of bug.
+> **Interview connection:** "What is the difference between a 401 and a 403, or a 404 and a 500?" A good answer: 4xx means the client sent something wrong or not allowed, and 5xx means the server failed. A 404 is "not found", a 500 is "I broke".
 
 ## What you just unlocked
 
-You can read raw HTTP, classify status codes, call a real server with `fetch`, and explain a page load request by request. Next: seeing all of this yourself in the browser's DevTools, and getting comfortable in your code editor.
+You can read requests and responses, sort status codes and trace a page load. Next: **DevTools**, the browser's built-in x-ray, where you can watch all of this happen.

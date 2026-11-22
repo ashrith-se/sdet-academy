@@ -1,93 +1,115 @@
-> **Mission:** By the end you can read and set environment variables in each major shell, explain how PATH makes commands findable, and diagnose "command not found" and "not recognised".
+> **Mission:** By the end you can read an environment variable, explain what PATH is, and fix a "command not found" message.
 
-## Hook: "node is not recognised"
+## Hook: "node is not recognized"
 
-Mina installs Node.js, opens a terminal, types `node --version`, and PowerShell answers: `The term 'node' is not recognized...`. She is sure the install failed. It did not. Her terminal simply does not know **where to look**. Once you understand the PATH, this class of problem takes a minute, not an afternoon.
+Mina installs Node.js. She opens a terminal, types `node --version`, and PowerShell answers: `The term 'node' is not recognized...`. She thinks the install failed. It did not.
 
-Practice here is scenario-based (the academy never hands a page a real shell), with code puzzles that run for real.
+Her terminal does not know **where to look**. After this lesson that problem takes you one minute, not one afternoon.
+
+**How this lesson is practised:** the academy never gives a web page a real terminal. You practise with small puzzles that run for real. When you want to try a command yourself, a "Try it on your computer" box tells you what to type and what you should see.
+
+## Code you will see
+
+| What it looks like | What it means |
+|---|---|
+| `'/usr/bin:/bin'` (quotes) | Text. Here, a list of folders joined with colons |
+| `Number('4320')` | Turns the text `'4320'` into the number `4320` |
+| `env.PORT` | The value stored under the label `PORT` inside `env` |
+| `// note` | A note for humans |
 
 ## Concept 1: environment variables
 
-An **environment variable** is a named piece of text that the operating system hands to every program it starts. Think of them as the settings on the program's "desk" when it begins work: your user name, your home folder, a temporary folder, a token, a port number.
+An **environment variable** is a named piece of text. The operating system gives all of them to every program it starts.
 
-> **Analogy:** When a new employee starts, they get a welcome pack: name badge, desk number, wifi password. Environment variables are the welcome pack every process receives from its parent.
+> **Analogy:** A new employee gets a welcome pack: name badge, desk number, wifi password. Environment variables are the welcome pack that every program receives.
 
-| Task | bash / zsh | PowerShell | cmd |
-|---|---|---|---|
-| Read one | `echo $HOME` | `$env:USERPROFILE` | `echo %USERPROFILE%` |
-| List all | `printenv` (or `env`) | `Get-ChildItem Env:` | `set` |
-| Set for this window | `export MODE=test` | `$env:MODE = "test"` | `set MODE=test` |
+Programs use them to find settings, such as your home folder, a port number or a web address, without writing those values inside the code.
 
-In Node.js: `process.env.MODE` is the string `"test"`, or `undefined` if unset. Even digits arrive as text: `process.env.PORT` is `"4320"`, so use `Number(process.env.PORT)`.
+| Task | macOS / Linux (bash, zsh) | Windows PowerShell |
+|---|---|---|
+| Read one | `echo $HOME` | `$env:USERPROFILE` |
+| List all | `printenv` | `Get-ChildItem Env:` |
+| Set one for this window | `export MODE=test` | `$env:MODE = "test"` |
 
-Rules worth remembering:
-- A variable you set this way belongs to *that* terminal and the programs it starts. Another window does not see it. Permanent variables are set in your OS settings (Windows: user environment variables in System Properties; no admin rights are needed for *user* variables) or a shell profile file.
-- Environment variables are how tools get **configuration and secrets** without hard-coding them: base URLs, tokens, `CI=true`. Never commit real secrets (a `.env` file with passwords) to Git.
+> **Try it on your computer:** open a terminal and type the "Read one" command for your system. You will see your own home folder, such as `/Users/mina` or `C:\Users\mina`.
 
-{{exercise:s00-env-path-expand}}
+In Node, `process.env.MODE` is the text `'test'`. If the variable does not exist, it is `undefined`. A variable you set this way lives only in that terminal window and in the programs it starts.
+
+**Important:** values always arrive as text. Even `PORT=4320` arrives as the text `'4320'`.
+
+{{exercise:s00-env-path-text-to-number}}
+
+> **Common mistake:** committing a `.env` file full of passwords to a shared repository. Keep real secrets out of Git.
+
+**In plain English:** an environment variable is a labelled piece of text that settings come from.
 
 {{check:s00-env-path-quiz:q2}}
 
 ## Concept 2: PATH, the list of places to look
 
-When you type `node`, the shell does not search your whole disk. It looks at one special variable named `PATH`: a list of folders. It walks the list **left to right**, checks each folder for a program with that name, and runs the **first** match.
+When you type `node`, the shell does not search your whole disk. It reads one special variable called `PATH`. PATH is a list of folders. The shell checks them **from left to right** and runs the **first** match.
 
 ```diagram
  you type:  node --version
      |
-     v
- PATH = C:\Program Files\nodejs ; C:\Windows\System32 ; C:\Tools
-        |-- 1st: has node.exe?  YES -> run it, stop looking
-        |-- 2nd: (not checked)
-        `-- 3rd: (not checked)
-
- no folder has it?  -> "not recognized" (PowerShell)
-                       "command not found" (bash/zsh)
+ PATH = /home/mina/bin : /usr/bin : /opt/bin
+          |                 |
+          no node here      node is here -> run it, STOP
 ```
 
-Separator: **`;` on Windows**, **`:` on macOS/Linux** (a colon would clash with `C:`). Windows also tries the extensions listed in `PATHEXT` (`.COM;.EXE;.BAT;.CMD...`), so `node` finds `node.exe`. The current folder is **not** searched automatically; run a script there with a path: `./deploy.sh` (bash) or `.\deploy.ps1` (PowerShell).
+The separator between folders is a colon `:` on macOS and Linux, and a semicolon `;` on Windows (colons already appear in drive letters like `C:`).
 
-See your PATH: `echo $PATH` (bash/zsh), `$env:PATH -split ';'` (PowerShell, one folder per line). Find which file would run: `which node` (bash/zsh), `where.exe node` or `Get-Command node` (PowerShell).
+> **Analogy:** You lose your keys. You check the kitchen first, then the bedroom, then the car. The first place where you find keys ends the search.
 
-{{exercise:s00-env-path-split}}
+If no folder has the program, you see an error:
 
-Now a mystery where two copies of a tool exist and the wrong one runs.
+| Shell | Message |
+|---|---|
+| bash | `bash: node: command not found` |
+| zsh | `zsh: command not found: node` |
+| PowerShell | `The term 'node' is not recognized as the name of a cmdlet, function, script file, or operable program.` |
+
+They all mean the same thing: "I looked in every PATH folder and found nothing".
+
+{{exercise:s00-env-path-which-first}}
+
+{{check:s00-env-path-quiz:q3}}
+
+Now a mystery. A new Node is installed, but the old one keeps running.
 
 {{exercise:s00-env-path-order-debug}}
 
-## Concept 3: diagnosing "command not found"
+**In plain English:** PATH is a list of folders. The shell uses the first match.
 
-A checklist you can follow in order:
+> **Try it on your computer:** type `node --version`. If Node is installed you will see a version such as `v24.22.1` (yours may differ). If you see an error from the table above, PATH does not contain the Node folder yet.
+
+## Concept 3: fixing "command not found"
+
+Work down this list. It solves nearly every case.
 
 1. **Typo?** `ndoe` is not `node`.
-2. **Is it installed?** Does the program exist somewhere (look in the install folder)?
-3. **Is its folder in PATH?** If not, add it (installer option, or user environment variables).
-4. **Did you open a NEW terminal after changing PATH?** Running terminals keep the PATH they started with. This one trips everybody.
-5. **Is the wrong copy first?** `which`/`Get-Command` shows which one runs.
-6. **Is it a script in the current folder?** Use `./name`.
+2. **Installed?** Does the program exist on disk?
+3. **Is its folder in PATH?** If not, add the folder.
+4. **Did you open a NEW terminal after changing PATH?** An open terminal keeps the PATH it started with. This step catches almost everyone.
+5. **Is another copy first?** `which node` (macOS, Linux) or `Get-Command node` (PowerShell) shows which one runs.
+6. **Is it a script in this folder?** The current folder is not searched. Write `./deploy.sh`.
 
-> **Common mistake:** Editing PATH and testing in the same terminal window. Close it and open a new one.
-
-> **Warning:** Editing PATH replaces the whole value if you paste carelessly. Add one folder at a time through the OS settings dialog, and never remove entries you do not understand.
+> **Warning:** Edit PATH carefully. Add one folder at a time and never remove entries you do not understand.
 
 {{check:s00-env-path-quiz:q1}}
 
-{{check:s00-env-path-quiz:q5}}
-
 ## Boss challenge
 
-Build the heart of `which`: given a PATH string, the list of files that exist and the platform, return the file the shell would run. Windows extension rules, case-insensitivity and explicit paths all appear in the hidden checks.
+A tool lives in `/opt/tools/bin` and the shell cannot find it. Add that folder to PATH. You edit one line of text.
 
 {{exercise:s00-env-path-boss}}
 
 ## Check yourself
 
-The quiz has a realistic error transcript, a Node-side question and a secrets habit question.
+The quiz covers the Windows separator and the `.env` secret habit, as well as the checks you just practised.
 
-## Interview connection
-
-> **Interview connection:** "How do you pass configuration (like a base URL or credentials) to your test suite without hard-coding it?" A good answer: environment variables read through `process.env` with sensible defaults, a `.env` file kept out of version control, different values per environment in CI, and validating that required variables exist at start-up with a clear error.
+> **Interview connection:** "How do you give a test suite its settings, such as the web address or a password, without writing them in the code?" A good answer: read the settings from environment variables with `process.env`. Keep a `.env` file out of Git. Use different values for each environment in CI. Show a clear error if a needed variable is missing.
 
 ## What you just unlocked
 
-You can read, set and expand environment variables across shells, explain PATH lookup order and PATHEXT, and diagnose a missing command systematically. Next: the terminal itself.
+You can read environment variables, explain PATH, and run through the "command not found" checklist. Next: **the terminal itself**, where commands live.

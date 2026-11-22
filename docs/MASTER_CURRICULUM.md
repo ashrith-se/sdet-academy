@@ -4,7 +4,7 @@ _Generated from `content/inventory/*.json` by `npm run curriculum:doc`. Do not e
 
 This is the curriculum baseline. Every topic required by the Master Brief (MB), the Expansion (EX) and the Execution Prompt (EP) is listed here with its build phase. A topic is only "done" when a lesson attached to it exists at the stated depth; the **Built** column reflects the real lessons in `content/curriculum.json`.
 
-**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 48. Topics not yet built: 75.
+**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 49. Topics not yet built: 74.
 
 ## Phase map
 
@@ -108,14 +108,14 @@ Section: `getting-started` · Build phase: 2 · Source: EX §4
 
 ### s00-welcome-orientation: Welcome: how to play and learn here
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: not built
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s00-welcome-how-to-play (hands-on)
 - Skills: computer-os-files · Sources: EP §4, EX §31, MB §3.1
 - Subtopics: How the academy is organised: sections, courses, chapters and lessons; The shape of a lesson: mission, concepts, quick wins, debug missions, boss challenges and the quiz; The editor, the Run button, reading results and using hints; XP, streaks and achievements: what they mean and why they come only from real practice; Getting unstuck: hints, revealing a solution, trying again (mistakes are information)
 - Practice and assessment: A tiny first quick win: change one word, press Run, see green (no programming knowledge needed); Checkpoint questions about how the academy works
 
 ### s00-computer-os-files: Computer, operating system, files and paths
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s00-os-files-basics (hands-on), s00-paths-cwd (hands-on)
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s00-os-files-basics (hands-on), s00-files-permissions-zip (hands-on), s00-paths-cwd (hands-on)
 - Skills: computer-os-files · Sources: EX §4, EP §4
 - Subtopics: What an operating system does; Windows, macOS and Linux differences; Files, folders, extensions, hidden files, file permissions; Absolute and relative paths; current working directory; Text files versus executable files; ZIP archives and project folders
 - Practice and assessment: Path-resolution exercises (given a cwd, resolve relative paths); Interpret a folder tree and identify hidden/executable files
@@ -129,21 +129,21 @@ Section: `getting-started` · Build phase: 2 · Source: EX §4
 
 ### s00-terminal-shell: Terminal and shell
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s00-terminal-basics (hands-on), s00-terminal-output (hands-on)
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s00-terminal-basics (hands-on), s00-terminal-files (hands-on), s00-terminal-output (hands-on)
 - Skills: terminal-shell · Sources: EX §4, MB L1, EP §4
 - Subtopics: Terminal, shell, command, argument, flag; Open a terminal in a project directory; Navigate; list, create, view, copy, rename, remove files and folders; PowerShell versus Linux/macOS command differences; stdout, stderr and exit codes; Run commands, interpret output, stop a process; Paths containing spaces; Inspect environment variables; Troubleshoot 'command not found' / 'not recognised'; Destructive commands: explain before use, no casual recursive delete or privilege escalation
 - Practice and assessment: Scenario and output-interpretation exercises (a browser UI cannot safely give a shell; documented limitation); Command-builder exercise validated structurally
 
 ### s00-web-big-picture: How the web works: client, server, URL, HTTP
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s00-web-urls (hands-on), s00-web-http (hands-on)
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s00-web-how-it-works (hands-on), s00-web-urls (hands-on), s00-web-http (hands-on)
 - Skills: web-http · Sources: EX §4
 - Subtopics: Internet, web application, browser, client, server; Frontend versus backend; URL: scheme, host, port, path, query, fragment; HTTP versus HTTPS; DNS conceptually; Localhost and loopback; Roles of HTML, CSS and JavaScript
 - Practice and assessment: Dissect URLs into parts (validated); Trace a page load request/response scenario
 
 ### s00-devtools-ide: Browser developer tools and the editor/IDE
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 4 · Built: s00-devtools-ide (hands-on)
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 4 · Built: s00-devtools-ide (hands-on), s00-ide-vscode (hands-on)
 - Skills: html-css-dom, web-http · Sources: EX §4, MB L1, MB L4
 - Subtopics: DevTools: Elements, Console, Network, Storage/Application; What the DOM is and how it changes; IDE basics and VS Code workflow
 - Practice and assessment: Inspect the local practice app and answer questions from real DOM/Network evidence
@@ -155,14 +155,14 @@ Section: `getting-started` · Build phase: 2 · Source: EX §5
 
 ### s01-node-runtime: Node.js: what it is and how to run code
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s01-node-run (hands-on), s01-node-modules-async (hands-on)
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s01-node-run (hands-on), s01-node-modules-async (hands-on), s01-node-async (hands-on)
 - Skills: nodejs · Sources: EX §5, MB L1
 - Subtopics: What Node.js is; why Playwright uses it; JavaScript language versus Node.js runtime; browser JS versus Node; What a runtime is; node --version; run a .js file; console.log, errors, stack traces, process exit; Built-in modules, file and path concepts; Async operations in Node; What a local server is; how Node runs tools and test commands
 - Practice and assessment: Run learner JS in the real runner and inspect exit code and output; Predict-the-output tasks
 
 ### s01-npm-packages: npm and package management
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s01-npm-concepts (hands-on), s01-npm-commands (hands-on)
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s01-npm-concepts (hands-on), s01-npm-commands (hands-on), s01-npm-versions (hands-on), s01-npm-install-safely (hands-on)
 - Skills: npm · Sources: EX §5, MB L1
 - Subtopics: npm versus Node.js; Package and dependency; runtime versus dev dependency; package.json purpose and key fields; package-lock.json and reproducibility; node_modules: contents and why generated; npm init / npm init -y; npm install, install named package, --save-dev, uninstall; npm run and package scripts; npx and how it differs from npm; Semantic versioning and version ranges; Local versus global installs; What happens during install; Install failures, network/proxy/permission restrictions, approved installation; Why dependencies should be minimal and reviewed
 - Practice and assessment: Read and repair a package.json (validated structurally); Predict what npm run <script> executes
@@ -183,7 +183,7 @@ Section: `getting-started` · Build phase: 2 · Source: EX §5
 
 ### s01-debugging-basics: Debugging basics: reading errors
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 2 · Built: s01-debugging-basics (hands-on)
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 2 · Built: s01-debugging-basics (hands-on), s01-debugging-logs (hands-on)
 - Skills: nodejs, debugging-trace · Sources: MB L1, EX §6
 - Subtopics: Read an error message and stack trace; console output debugging; Node inspector concept; Common error categories
 - Practice and assessment: Diagnose three broken scripts from their stack traces

@@ -1,0 +1,100 @@
+{
+  "id": "s01-node-async-quiz",
+  "lessonId": "s01-node-async",
+  "title": "Check yourself: waiting and servers",
+  "skills": [
+    "nodejs"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nconsole.log('C');\n```",
+      "options": [
+        "A B C",
+        "C B A",
+        "B A C",
+        "A C B"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The delayed line is set aside. Node finishes the current work (A, C) and only then does B."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is a promise?",
+      "options": [
+        "A kind of file",
+        "A ticket for a result that is not ready yet",
+        "A password",
+        "A browser"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A promise stands for a future result. It is waiting, then done with a value, or failed with an error."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why do we write `await` before `fetch(...)`?",
+      "options": [
+        "It is only decoration",
+        "To make it louder",
+        "To skip the network",
+        "To wait for the answer before using it"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Without await you hold the ticket (a promise) and not the answer. Reading `.status` from a ticket gives `undefined`."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is a server?",
+      "options": [
+        "The same as a browser",
+        "A very big laptop",
+        "A file with a .server ending",
+        "A program that keeps running, listens on a port and answers requests"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A server waits for requests and sends answers. While it listens, its process stays alive until you stop it."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Your tests start a server and then run immediately, and the first request fails with `ECONNREFUSED`. What is the best fix?",
+      "options": [
+        "Run the tests twice",
+        "Delete the tests",
+        "Use a bigger monitor",
+        "Wait until the server answers before running the tests"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The server was not ready yet. Good test setups wait for a ready signal before the first request."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A local test server should listen on which address?",
+      "options": [
+        "`127.0.0.1`, so only your own computer can reach it",
+        "`0.0.0.0` to let everybody in",
+        "Any address, it makes no difference",
+        "`8.8.8.8`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Loopback keeps the server private. This is the same safety rule you met in the ports lesson."
+    }
+  ]
+}

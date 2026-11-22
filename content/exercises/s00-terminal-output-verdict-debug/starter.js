@@ -1,4 +1,5 @@
-// Symptom: warnings fail the run; an exit code of 1 with quiet stderr passes.
-export function didPass(result) {
-  return result.stderr === '';
+// Turns an exit code into a verdict for a report.
+export function verdict(exitCode) {
+  // 👉 YOUR TURN: which exit code means passed?
+  return exitCode === 1 ? 'passed' : 'failed';
 }

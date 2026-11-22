@@ -1,0 +1,24 @@
+{
+  "id": "s00-web-how-it-works-boss",
+  "title": "Mini boss: front of house, back of house",
+  "kind": "challenge",
+  "lessonId": "s00-web-how-it-works",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Two items stand on the wrong side. Move each to the side where it really lives.\n\n**Steps**\n1. Frontend: what runs in the browser and what you see. Backend: what runs on the server and stays hidden.\n2. Find the two items on the wrong list.\n3. Move them and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "web-http"
+  ],
+  "hints": [
+    "A database lives on the server. Form fields are drawn in your browser.",
+    "`database` must move to the backend list. `form fields on the screen` must move to the frontend list.",
+    "Final answer: frontend has buttons and text, page colours, form fields on the screen. Backend has password check, saved orders, database."
+  ],
+  "learnerFile": {
+    "js": "sides.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

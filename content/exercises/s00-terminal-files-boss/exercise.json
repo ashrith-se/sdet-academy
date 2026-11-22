@@ -1,0 +1,24 @@
+{
+  "id": "s00-terminal-files-boss",
+  "title": "Mini boss: which commands need a second look?",
+  "kind": "challenge",
+  "lessonId": "s00-terminal-files",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** List the commands that can DELETE things and must be explained before anyone runs them.\n\n**Steps**\n1. Read the six commands in the comment. `ls`, `pwd` and `cat` only look. They change nothing.\n2. Commands with `rm` remove things. With `-r` they remove whole folders. With `sudo` they use special power.\n3. Under `YOUR TURN`, replace the list with the dangerous commands and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "terminal-shell"
+  ],
+  "hints": [
+    "Three of the six only look at things. The other three delete.",
+    "The three that delete all start with `rm` or with `sudo rm`.",
+    "Final answer: `['rm -rf /', 'rm -r project', 'sudo rm -rf *']`"
+  ],
+  "learnerFile": {
+    "js": "danger.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

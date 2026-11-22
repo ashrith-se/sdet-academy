@@ -1,0 +1,3 @@
+// In VS Code: File menu -> Open Folder...
+// 👉 YOUR TURN: to work on a whole project, open the 'file' or the 'folder'?
+export const openThe = 'file';

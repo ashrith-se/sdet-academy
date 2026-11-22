@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-versions-minor",
+  "title": "Read a version number",
+  "kind": "guided",
+  "lessonId": "s01-npm-versions",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** In the version `2.4.1`, find the minor number.\n\n**Steps**\n1. A version has three numbers: major.minor.patch.\n2. Major changes when things break. Minor changes when features are added. Patch changes when bugs are fixed.\n3. Write the minor number of `2.4.1` (no quotes) under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "The minor number is in the middle.",
+    "Between the two dots of 2.4.1.",
+    "Final answer: `export const minor = 4;`"
+  ],
+  "learnerFile": {
+    "js": "semver.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

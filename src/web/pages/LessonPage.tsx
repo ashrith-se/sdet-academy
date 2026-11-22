@@ -11,7 +11,7 @@ import { LessonMarkersProvider, type LessonMarkerContext } from '../components/L
 import { canCompleteLesson, lessonLanguage, lessonStatus } from '../progress.js';
 import { LanguageTabs } from '../components/LanguagePaths.js';
 import { QuestStrip } from '../components/Quest.js';
-import { KIND_ICON, KIND_LABEL } from '../playful.js';
+import { exerciseTabLabel } from '../playful.js';
 import { navIdForLesson, sectionLabel } from '../sections.js';
 
 export function LessonPage() {
@@ -164,7 +164,7 @@ export function LessonPage() {
                       tab === i ? 'border-accent text-accent' : 'border-transparent text-muted hover:text-fg'
                     }`}
                   >
-                    {KIND_ICON[e.def.kind]} {KIND_LABEL[e.def.kind]}: {e.def.title}
+                    {exerciseTabLabel(e.def.kind, e.def.title)}
                   </button>
                 ))}
               </div>

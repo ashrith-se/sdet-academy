@@ -1,0 +1,25 @@
+{
+  "id": "s01-npm-practice-project-init",
+  "title": "What does npm init -y create?",
+  "kind": "guided",
+  "lessonId": "s01-npm-practice-project",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Name the file that `npm init -y` creates.\n\n**Steps**\n1. You run `npm init -y` inside an empty folder called `tiny-greeter`.\n2. It writes one file that describes the project.\n3. Write the exact file name under `YOUR TURN` and press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm",
+    "nodejs"
+  ],
+  "hints": [
+    "It is the file you studied in this stage. It lists name, version and scripts.",
+    "The name has the word package in it, and it is a JSON file.",
+    "Final answer: `export const createdFile = 'package.json';`"
+  ],
+  "learnerFile": {
+    "js": "init.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "s01-npm-commands-save-dev",
+  "title": "Add a tool for developers",
+  "kind": "guided",
+  "lessonId": "s01-npm-commands",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** Write the command that adds `vitest` (a test tool) as a dev dependency.\n\n**Steps**\n1. `npm install vitest` adds a package as a normal dependency.\n2. To make it a dev dependency, add the flag `--save-dev` (the short form is `-D`).\n3. Fix the command under `YOUR TURN` and press **Run**. (The academy does not run it. It only checks your command.)\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "The flag goes between `install` and the package name, or after the name.",
+    "The long flag starts with two dashes and the word save, a dash, and dev.",
+    "Final answer: `export const command = 'npm install --save-dev vitest';`"
+  ],
+  "learnerFile": {
+    "js": "install.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}
