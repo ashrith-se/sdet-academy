@@ -1,0 +1,25 @@
+{
+  "id": "s02-regex-boss",
+  "title": "Boss: redact secrets",
+  "kind": "challenge",
+  "lessonId": "s02-regex",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `redact(text)` which returns the text with secrets hidden:\n\n- every email address becomes `[email]` (letters, digits, dots, underscores, plus and dashes before the `@`; a domain with at least one dot)\n- `Bearer <token>` (the word Bearer in any letter case, one space, then a token of letters, digits, dots, dashes and underscores) becomes `Bearer [redacted]` (keeping the original spelling of the word `Bearer`)\n- a card-like number, exactly 16 digits written either contiguously or in four groups of four separated by single spaces or dashes, becomes `**** **** **** 1234` where 1234 are its last four digits\n- everything else is untouched: ordinary numbers (`123456`, `2024`), prices, order ids, normal text\n\nNon-string input returns an empty string. The same input twice gives the same result.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Do one `replace` per kind of secret, in sequence, each with the `g` flag (these are fine for `replace`).",
+    "Email: `/[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+/g`.",
+    "Bearer: `/\\b(bearer) [\\w.-]+/gi` with a function replacement or `\"$1 [redacted]\"`.",
+    "Card: `/\\b(\\d{4})[ -]?(\\d{4})[ -]?(\\d{4})[ -]?(\\d{4})\\b/g` then keep `$4`; check that you do not touch 15-digit or 17-digit numbers: the `\\b` boundaries help for contiguous digits."
+  ],
+  "learnerFile": {
+    "js": "redact.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

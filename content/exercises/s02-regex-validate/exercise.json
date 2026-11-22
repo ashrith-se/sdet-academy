@@ -1,0 +1,25 @@
+{
+  "id": "s02-regex-validate",
+  "title": "Does it have the right shape?",
+  "kind": "guided",
+  "lessonId": "s02-regex",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions, each using a regular expression with `.test`:\n\n- `isOrderId(text)`: exactly `ORD-` followed by exactly 5 digits (`\"ORD-12345\"` yes; `\"ORD-123\"`, `\"xORD-12345\"`, `\"ORD-12345 \"` no).\n- `isHexColor(text)`: a `#` followed by exactly 3 or exactly 6 hexadecimal characters (`0-9`, `a-f`, upper or lower case): `\"#fff\"`, `\"#A1b2C3\"` yes; `\"#ffff\"`, `\"fff\"`, `\"#ggg\"` no.\n\nBoth must return `false` for non-string input (use `typeof` first, or `String(text)` carefully).",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Anchor both ends: `/^ORD-\\d{5}$/`.",
+    "Hex digits: `[0-9a-f]`; add the `i` flag for upper case.",
+    "3 or 6: `/^#([0-9a-f]{3}|[0-9a-f]{6})$/i`.",
+    "For non-strings: `typeof text === \"string\" && re.test(text)`."
+  ],
+  "learnerFile": {
+    "js": "validators.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

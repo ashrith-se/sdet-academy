@@ -1,0 +1,25 @@
+{
+  "id": "s02-dates-date-parts",
+  "title": "Take a date apart",
+  "kind": "guided",
+  "lessonId": "s02-dates",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `describeDate(isoText)` which takes an ISO text such as `\"2024-05-17T10:30:00Z\"` and returns an object `{ year, month, day, weekday }` using **UTC** values:\n\n- `month` is the human month number 1 to 12 (May is `5`)\n- `day` is the day of the month\n- `weekday` is the English name: `\"Sunday\"` ... `\"Saturday\"`",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`const d = new Date(isoText);` then use the `getUTC...` methods.",
+    "`getUTCMonth()` counts from 0, so add 1.",
+    "`getUTCDay()` gives 0 to 6; keep an array of names to look it up: `[\"Sunday\", \"Monday\", ...][d.getUTCDay()]`.",
+    "Return `{ year: d.getUTCFullYear(), month: ..., day: d.getUTCDate(), weekday }`."
+  ],
+  "learnerFile": {
+    "js": "date-parts.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

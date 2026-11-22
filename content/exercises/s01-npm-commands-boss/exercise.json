@@ -1,0 +1,25 @@
+{
+  "id": "s01-npm-commands-boss",
+  "title": "Boss: review the dependencies like a lead engineer",
+  "kind": "challenge",
+  "lessonId": "s01-npm-commands",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Dependencies should be **minimal and reviewed**: every package is code you did not write that runs on your machine. Export `reviewDeps(pkg, sources)` returning `{ unused, missing, misplaced }`.\n\n`sources` is an array of `{ file, imports, test }`: the import specifiers found in each file, and whether the file is a **test** file.\n\nFirst normalise every specifier to a package name: ignore relative paths (start with `.` or `/`), built-ins (start with `node:` or are one of `fs path os http https assert util crypto url events stream zlib net buffer readline child_process`); `lodash/fp` becomes `lodash`; `@scope/pkg/sub` becomes `@scope/pkg`.\n\n- `unused`: declared in `dependencies` or `devDependencies` but imported nowhere (sorted)\n- `missing`: imported somewhere but not declared (sorted)\n- `misplaced`: array of `{ name, shouldBe }` sorted by name. A declared package that is imported by at least one **non-test** file belongs in `\"dependencies\"` (`shouldBe: \"runtime\"`); one imported **only by test files** belongs in `devDependencies` (`shouldBe: \"dev\"`). List it only when its current section is wrong.\n\n(Real projects also have tools used from the command line, like `typescript`, that never appear in an import: a human decides about those. Your function only reports what the imports show.)",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "Write `toPackageName(spec)` first: return `null` for relative and built-in specifiers.",
+    "Build two Sets: names imported by app files and names imported by test files.",
+    "Declared sections: `Object.keys(pkg.dependencies ?? {})` and `Object.keys(pkg.devDependencies ?? {})`.",
+    "misplaced: for each declared name that is used, decide the right section (app use means runtime) and compare with where it actually is."
+  ],
+  "learnerFile": {
+    "js": "review.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

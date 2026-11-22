@@ -1,0 +1,24 @@
+{
+  "id": "s03-js-to-ts-boss",
+  "title": "Boss: a typed test-helper toolkit",
+  "kind": "challenge",
+  "lessonId": "s03-js-to-ts",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Convert this wish-list of JavaScript helpers into strict, fully generic TypeScript in `toolkit.ts` (no `any`, and no `as` anywhere). **Export**:\n\n- `retry<T>(fn: () => Promise<T>, attempts: number): Promise<T>`: calls `fn` up to `attempts` times until it resolves; if every attempt rejects, reject with the **last** error; `attempts < 1` rejects with `Error(\"attempts must be >= 1\")`.\n- `memoize<A extends unknown[], R>(fn: (...args: A) => R): (...args: A) => R`: caches by `JSON.stringify(args)` so `fn` runs once per distinct arguments (cache results that are `undefined` too).\n- `uniqueBy<T, K>(items: T[], key: (item: T) => K): T[]`: the first item for each distinct key, original order.\n- `tryParseJson(text: string): { ok: true; value: unknown } | { ok: false; error: string }`.\n\nThe type tests at the bottom must still compile. **Done:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`retry`: a `for` loop with `try { return await fn(); } catch (e) { last = e; }`; keep `let last: unknown`.",
+    "`memoize`: store `{ value }` objects in a `Map<string, { value: R }>` so you can tell \"cached undefined\" from \"not cached\" without a cast.",
+    "`uniqueBy`: a `Set<K>` of keys already seen."
+  ],
+  "learnerFile": {
+    "ts": "toolkit.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

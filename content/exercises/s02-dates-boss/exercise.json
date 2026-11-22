@@ -1,0 +1,25 @@
+{
+  "id": "s02-dates-boss",
+  "title": "Boss: strict date parsing",
+  "kind": "challenge",
+  "lessonId": "s02-dates",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions.\n\n`parseStrictDate(text)` accepts only the exact format `YYYY-MM-DD` (four-digit year, two-digit month and day) and returns a `Date` at **UTC midnight** of that day. It returns `null` for anything else: wrong format, month 13, day 0, `2024-02-30` (JavaScript would silently roll it over to March), `2023-02-29` (not a leap year), non-string input.\n\n`formatDate(date)` returns `YYYY-MM-DD` (UTC) for a valid `Date`, and `null` for an invalid date or a non-Date.\n\nCheck: `formatDate(parseStrictDate(x))` gives back `x` for every valid `x`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "First check the shape with a regular expression such as `/^(\\d{4})-(\\d{2})-(\\d{2})$/` (or `split(\"-\")` and length checks).",
+    "Build the date with `new Date(Date.UTC(year, month - 1, day))`.",
+    "Verify by reading it back: if `getUTCFullYear/Month/Date` do not equal what you asked for, JavaScript rolled it over, so return `null`.",
+    "For `formatDate`: check `date instanceof Date && !Number.isNaN(date.getTime())`, then pad the parts."
+  ],
+  "learnerFile": {
+    "js": "strict-date.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

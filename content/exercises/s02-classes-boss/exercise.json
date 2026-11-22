@@ -1,0 +1,25 @@
+{
+  "id": "s02-classes-boss",
+  "title": "Boss: a page object",
+  "kind": "challenge",
+  "lessonId": "s02-classes",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export a class `LoginPage` that wraps a `page` helper. The helper (fake in the tests) has async methods `fill(selector, value)`, `click(selector)` and `text(selector)` (returns the text of an element, or `\"\"`).\n\nThe selectors are `#email`, `#password`, `#submit`, `#error` and `#welcome`. Keep them **private** to the class (for example in a private static or private field).\n\n- `constructor(page)` stores the helper.\n- `async login(email, password)`: validates first. If `email` is not a non-empty string containing `@`, or `password` is not a non-empty string, throw `new Error(\"Invalid credentials input\")` **without touching the page**. Otherwise fill the email, fill the password, then click submit (in that order, one after the other). Returns `this`, so calls can be chained after `await`.\n- `async errorMessage()` returns the trimmed text of `#error`, or `null` when it is empty.\n- `async isLoggedIn()` is `true` when the `#welcome` text is not empty.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Declare `static #SELECTORS = { email: \"#email\", ... }` or an instance `#selectors`, and use it in the methods. Neither is visible from outside.",
+    "Validate with `typeof email === \"string\" && email.includes(\"@\")`.",
+    "Use `await` for each page call so they run in order.",
+    "`const text = (await this.page.text(\"#error\")).trim(); return text === \"\" ? null : text;`"
+  ],
+  "learnerFile": {
+    "js": "login-page.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

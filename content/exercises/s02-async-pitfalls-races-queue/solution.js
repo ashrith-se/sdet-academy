@@ -1,0 +1,10 @@
+export function createQueue() {
+  let tail = Promise.resolve();
+  return {
+    add(task) {
+      const result = tail.then(() => task());
+      tail = result.catch(() => {});
+      return result;
+    },
+  };
+}

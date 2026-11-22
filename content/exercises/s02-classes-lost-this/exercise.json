@@ -1,0 +1,25 @@
+{
+  "id": "s02-classes-lost-this",
+  "title": "Debug: where did `this` go?",
+  "kind": "debug",
+  "lessonId": "s02-classes",
+  "languages": [
+    "js"
+  ],
+  "instructions": "A `Clicker` counts clicks. `makeButton(clicker)` returns an object whose `onClick` handler should increase the clicker's count each time it is called, **even when called on its own** (as event systems do: `const { onClick } = button; onClick();`). Run it: it crashes with a TypeError. Why? Fix `makeButton` (without changing `Clicker.click`).\n\nDone looks like: after two plain calls to `onClick()`, `clicker.count` is `2`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Read the error: \"Cannot read properties of undefined (reading 'count')\". What is `this` inside `click` when it is called as a plain function?",
+    "`onClick: clicker.click` copies the METHOD only; the connection to `clicker` is lost.",
+    "Wrap the call in an arrow function so it is called ON clicker.",
+    "`onClick: () => clicker.click()` (or `clicker.click.bind(clicker)`)."
+  ],
+  "learnerFile": {
+    "js": "clicker.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

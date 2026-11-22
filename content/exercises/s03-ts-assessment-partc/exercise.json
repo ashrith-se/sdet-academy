@@ -1,0 +1,24 @@
+{
+  "id": "s03-ts-assessment-partc",
+  "title": "Part C: a generic, access-controlled Registry class",
+  "kind": "challenge",
+  "lessonId": "s03-ts-assessment",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "**Part C of 4: generics + classes + utility types.** Write a generic in-memory store for test data. In `registry.ts` **export** `class Registry<T extends { id: string }>` with:\n\n- a **private** map of items (declare the field and assign it in the constructor; no parameter properties)\n- `add(item: T): void`: throws `Error(\"duplicate id: <id>\")` for an id already stored\n- `get(id: string): T | undefined`\n- `update(id: string, patch: Partial<Omit<T, \"id\">>): T`: merges the patch into the stored item (the id can never be patched), stores and returns the **new** merged object; throws `Error(\"unknown id: <id>\")` when missing\n- `all(): readonly T[]`: items in insertion order (a new array each call)\n- `pluck<K extends keyof T>(key: K): T[K][]`: that property of every item\n\nKeep the type tests at the bottom (they check your access modifiers and utility types). No `any`, no `as`. **Done:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`T extends { id: string }` is the constraint: every item has a string id.",
+    "The patch type is exactly `Partial<Omit<T, \"id\">>`.",
+    "`update`: `const next = { ...current, ...patch }; this.items.set(id, next); return next;`"
+  ],
+  "learnerFile": {
+    "ts": "registry.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

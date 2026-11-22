@@ -1,0 +1,102 @@
+{
+  "id": "s02-dates-quiz",
+  "lessonId": "s02-dates",
+  "title": "Check yourself: dates",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `new Date(\"2024-12-25\").getUTCMonth()` return?",
+      "options": [
+        "12",
+        "11",
+        "25",
+        "1"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Months are zero-based: January is 0, December is 11."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Why can a date test pass locally but fail on a CI server?",
+      "options": [
+        "CI servers cannot create dates",
+        "Local-time methods and parsing depend on the machine's time zone, and the clock may differ",
+        "Dates are random",
+        "JavaScript changes the epoch on servers"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Use UTC methods or ISO strings with a `Z`, and pass \"now\" in as a parameter instead of reading the clock."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "```js\nconst a = new Date(\"2024-05-17T00:00:00Z\");\nconst b = new Date(\"2024-05-17T00:00:00Z\");\nconsole.log(a === b, a.getTime() === b.getTime());\n```",
+      "options": [
+        "true true",
+        "true false",
+        "false true",
+        "false false"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`===` on objects compares identity, so two Date objects are never `===`. Compare their numeric times."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does `new Date(\"2024-02-30\")` do in Node?",
+      "options": [
+        "Throws a RangeError",
+        "Returns Invalid Date",
+        "Rolls over to a valid date (1 March 2024)",
+        "Returns 30 February"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The parser accepts days up to 31 and rolls over. To validate a date, read the parts back and compare them to the input."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "`const d = new Date(\"2024-05-17T00:00:00Z\"); d.setUTCDate(20);` What happens to `d`?",
+      "options": [
+        "Nothing, it returns a new Date",
+        "`d` itself is changed to 20 May",
+        "It throws",
+        "A copy is changed"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Setters mutate the Date they are called on. Copy first when you need the original."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which are safe habits for date logic in tests?",
+      "options": [
+        "Use UTC getters and ISO strings with `Z`",
+        "Pass the current time in as a parameter",
+        "Use `new Date()` and assert on its exact value",
+        "Copy a Date before calling setters"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Anything that depends on the real clock or the local zone makes tests flaky."
+    }
+  ]
+}

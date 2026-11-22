@@ -1,0 +1,25 @@
+{
+  "id": "s02-js-assessment-registry",
+  "title": "Part 4: a tiny test registry",
+  "kind": "challenge",
+  "lessonId": "s02-js-assessment",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export a class `DuplicateTestError` (extends `Error`, `name` is `\"DuplicateTestError\"`) and a class `TestRegistry`.\n\n`TestRegistry` has:\n\n- `register(name, fn)`: stores a test (`fn` may be sync or async). Registering an existing name throws `DuplicateTestError` (message `Test already registered: <name>`). A non-string or empty name, or a non-function `fn`, throws a `TypeError`. Returns `this` (chainable).\n- `names()`: the registered names sorted alphabetically (a new array each time).\n- `use(plugin)`: adds a plugin: an object with optional `before(name)` and `after(name, outcome)` methods. Returns `this`.\n- `async run(name)`: runs one test. An unknown name rejects with `Error(\"Unknown test: <name>\")`. Otherwise: call every plugin's `before(name)` in the order added, then the test, and **always** (pass or fail) call every plugin's `after(name, outcome)` in the order added, where `outcome` is `{ ok: true, value }` or `{ ok: false, error }`. `run` resolves with the test's value, or rejects with the test's own error. If a plugin hook itself throws, that must not hide or replace the test's outcome (ignore hook errors, but keep running the other hooks). Plugins may be async: await each hook.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Keep the tests in a private `#tests = new Map()` and the plugins in `#plugins = []`.",
+    "A helper `async #callHooks(method, ...args)` loops over plugins, `try { await plugin[method]?.(...args); } catch {}`.",
+    "In `run`: check the name, `await this.#callHooks(\"before\", name)`, then `try { value = await fn(); outcome = { ok: true, value }; return value; } catch (error) { outcome = { ok: false, error }; throw error; } finally { await this.#callHooks(\"after\", name, outcome); }`.",
+    "Do not mix up the order: `after` must receive the final outcome, so build `outcome` before the `finally` block runs."
+  ],
+  "learnerFile": {
+    "js": "registry.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

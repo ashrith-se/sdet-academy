@@ -1,0 +1,26 @@
+{
+  "id": "s03-typed-async-models",
+  "title": "API models: from unknown JSON to a typed ProductPage",
+  "kind": "guided",
+  "lessonId": "s03-typed-async",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "`response.json()` returns `any`: the compiler stops checking everything after it. A trustworthy test client treats the body as `unknown`, proves its shape with a type guard, and fails with a clear message otherwise.\n\nThe practice app answers `GET /api/products?q=...` with `{ items: Product[], total, page, pageSize }`. Finish `models.ts`:\n\n1. `isProduct(x)`: a real guard: numbers `id`, `price`, `stock`; strings `name`, `category`.\n2. `isProductPage(x)`: an object with an `items` array of products and numbers `total`, `page`, `pageSize`.\n3. `fetchProductPage(baseUrl, q)`: `GET` the URL (encode `q`), throw `Error(\"HTTP <status>\")` when the response is not ok, parse the body as `unknown`, throw `Error(\"unexpected response shape\")` when it fails the guard, otherwise return the typed page.\n\nNo `any`. **Done looks like:** tests pass (they call the real practice app), zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`const data: unknown = await res.json();`",
+    "Check `res.ok` before parsing: `if (!res.ok) throw new Error(\"HTTP \" + res.status);`",
+    "In `isProductPage`: `Array.isArray(x.items) && x.items.every(isProduct)`."
+  ],
+  "learnerFile": {
+    "ts": "models.ts"
+  },
+  "mutants": [
+    "shop-search-ignored"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

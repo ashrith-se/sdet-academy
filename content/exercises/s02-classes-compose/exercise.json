@@ -1,0 +1,25 @@
+{
+  "id": "s02-classes-compose",
+  "title": "Build with bricks (composition)",
+  "kind": "guided",
+  "lessonId": "s02-classes",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Write a class `Checkout` that **has** its helpers instead of inheriting them.\n\n- `constructor(pricing, logger)` stores both.\n- `total(items)` returns the sum of `pricing.priceOf(item)` for every item (0 for no items), then calls `logger.log(\"total: <sum>\")` exactly once, and returns the sum.\n- `count` is a getter returning how many times `total` has been called.\n\nThe hidden tests give it fake helpers, so do not assume real ones.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Store the helpers: `this.pricing = pricing; this.logger = logger;`.",
+    "Sum with `items.reduce((sum, item) => sum + this.pricing.priceOf(item), 0)`.",
+    "Keep a private call counter like `#calls = 0` and increment it in `total`.",
+    "`get count() { return this.#calls; }`"
+  ],
+  "learnerFile": {
+    "js": "checkout.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

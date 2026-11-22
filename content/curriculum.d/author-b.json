@@ -343,6 +343,168 @@
         "s02-async-await-boss"
       ],
       "quizId": "s02-async-await-quiz"
+    },
+    {
+      "id": "s02-async-pitfalls-await",
+      "title": "Async pitfalls 1: missing await, promises that look like values, unhandled rejections",
+      "topic": "s02-async-pitfalls",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-async-await"
+      ],
+      "skills": [
+        "javascript",
+        "flaky-diagnosis"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-async-pitfalls-await-filter-async",
+        "s02-async-pitfalls-await-five-bugs",
+        "s02-async-pitfalls-await-fire-and-forget",
+        "s02-async-pitfalls-await-boss"
+      ],
+      "quizId": "s02-async-pitfalls-await-quiz"
+    },
+    {
+      "id": "s02-async-pitfalls-races",
+      "title": "Async pitfalls 2: race conditions and flaky utilities",
+      "topic": "s02-async-pitfalls",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-async-pitfalls-await"
+      ],
+      "skills": [
+        "javascript",
+        "flaky-diagnosis"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-async-pitfalls-races-latest-wins",
+        "s02-async-pitfalls-races-queue",
+        "s02-async-pitfalls-races-lost-update",
+        "s02-async-pitfalls-races-boss"
+      ],
+      "quizId": "s02-async-pitfalls-races-quiz"
+    },
+    {
+      "id": "s02-classes",
+      "title": "Classes, inheritance and composition",
+      "topic": "s02-classes-oop",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-async-pitfalls-races"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-classes-basic-class",
+        "s02-classes-inherit",
+        "s02-classes-lost-this",
+        "s02-classes-compose",
+        "s02-classes-boss"
+      ],
+      "quizId": "s02-classes-quiz"
+    },
+    {
+      "id": "s02-dates",
+      "title": "Dates without tears",
+      "topic": "s02-dates-regex",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-classes"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-dates-date-parts",
+        "s02-dates-date-math",
+        "s02-dates-date-bugs",
+        "s02-dates-boss"
+      ],
+      "quizId": "s02-dates-quiz"
+    },
+    {
+      "id": "s02-regex",
+      "title": "Regular expressions: patterns for validating and extracting text",
+      "topic": "s02-dates-regex",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-dates"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-regex-validate",
+        "s02-regex-extract",
+        "s02-regex-regex-bugs",
+        "s02-regex-boss"
+      ],
+      "quizId": "s02-regex-quiz"
+    },
+    {
+      "id": "s02-js-assessment",
+      "title": "JavaScript fundamentals assessment",
+      "topic": "s02-js-assessment",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s02-regex",
+        "s02-classes",
+        "s02-async-pitfalls-races",
+        "s02-modules-json"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "minutes": 75,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s02-js-assessment-report",
+        "s02-js-assessment-runner",
+        "s02-js-assessment-log",
+        "s02-js-assessment-registry"
+      ],
+      "quizId": "s02-js-assessment-quiz"
     }
   ]
 }

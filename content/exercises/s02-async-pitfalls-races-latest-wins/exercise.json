@@ -1,0 +1,26 @@
+{
+  "id": "s02-async-pitfalls-races-latest-wins",
+  "title": "Latest wins",
+  "kind": "guided",
+  "lessonId": "s02-async-pitfalls-races",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `createSearch(fetcher)`. `fetcher(query)` is an async function that returns results (its speed varies).\n\n`createSearch` returns an async function `search(query)` that resolves with the results of `fetcher(query)` **only if no newer `search` call was made in the meantime**. A stale call resolves with `null` instead. Errors from `fetcher` should still reject.",
+  "skills": [
+    "javascript",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "Keep a counter in the closure: `let latest = 0;`.",
+    "At the start of each search take a ticket: `const mine = ++latest;`.",
+    "After `await fetcher(query)`, compare: `mine === latest`.",
+    "Return the results if equal, otherwise `null`."
+  ],
+  "learnerFile": {
+    "js": "latest-wins.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

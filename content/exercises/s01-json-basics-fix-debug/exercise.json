@@ -1,0 +1,26 @@
+{
+  "id": "s01-json-basics-fix-debug",
+  "title": "Debug mission: JSON that will not parse",
+  "kind": "debug",
+  "lessonId": "s01-json-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The text in `config` is supposed to be the JSON description of a tiny test project, but `JSON.parse(config)` throws a `SyntaxError`. There is more than one mistake in it.\n\nFix the **text** inside the template string (not the surrounding code) so that it parses to this object:\n\n```js\n{ name: \"shop-tests\", version: \"1.0.0\", tags: [\"smoke\", \"login\"], settings: { retries: 2, headless: true } }\n```\n\nRead the error you get after each fix: it points at the next problem.",
+  "skills": [
+    "nodejs",
+    "javascript"
+  ],
+  "hints": [
+    "Start from the top: which character does the error complain about first? Property names must be in double quotes.",
+    "JSON has no comments. Delete `// first release`.",
+    "JSON strings use double quotes only (not single quotes).",
+    "Trailing commas are not allowed: after \"login\" and after true."
+  ],
+  "learnerFile": {
+    "js": "config.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

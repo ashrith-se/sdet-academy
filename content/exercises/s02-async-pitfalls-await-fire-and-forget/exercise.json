@@ -1,0 +1,26 @@
+{
+  "id": "s02-async-pitfalls-await-fire-and-forget",
+  "title": "Fire and forget, safely",
+  "kind": "guided",
+  "lessonId": "s02-async-pitfalls-await",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `fireAndForget(task, onError)`.\n\nIt starts `task()` (a function that returns a promise, or might even throw immediately) but does **not** wait for it and returns `undefined` straight away. If the task fails (rejects or throws synchronously), `onError(error)` must be called with that error. No rejection may be left unhandled.",
+  "skills": [
+    "javascript",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "`task()` returns a promise: attach `.catch(onError)` to it.",
+    "`task` might throw synchronously. A `try/catch` around the call handles that case.",
+    "`Promise.resolve().then(task).catch(onError)` covers both cases in one line (the task then starts one microtask later).",
+    "The function must return nothing (`undefined`), so do not `return` the promise."
+  ],
+  "learnerFile": {
+    "js": "fire-and-forget.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

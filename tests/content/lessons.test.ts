@@ -37,7 +37,7 @@ describe('lesson template conformance', () => {
       it('has a quiz, and its depth is honest', () => {
         expect(meta.quizId, 'every lesson needs a "Check yourself" quiz').toBeTruthy();
         if (meta.depth === 'hands-on') expect(meta.exerciseIds.length, 'hands-on needs a real exercise').toBeGreaterThan(0);
-        else expect(meta.depth === 'content' && meta.exerciseIds.length === 0 || meta.depth !== 'hands-on').toBe(true);
+        else expect(meta.exerciseIds.length, 'a content/outline lesson must not claim exercises it does not have').toBe(0);
       });
 
       it('hands-on lessons include a debug mission and a boss challenge', () => {

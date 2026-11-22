@@ -1,0 +1,28 @@
+{
+  "id": "s03-typed-async-boss",
+  "title": "Boss: a typed API client for the practice shop",
+  "kind": "challenge",
+  "lessonId": "s03-typed-async",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Write a small typed client class in `client.ts` for the practice shop API. **Export**:\n\n- `interface Product { id: number; name: string; price: number }`, `interface CartItem { productId: number; name: string; price: number; qty: number }`, `interface Cart { items: CartItem[]; count: number; total: number }`\n- `class ApiClient` with:\n  - `constructor(baseUrl: string)`\n  - `login(email: string, password: string): Promise<void>`: `POST /api/login`; on a non-ok answer throw `Error(\"login failed: <status>\")`; stores the token privately\n  - `listProducts(query?: string): Promise<Product[]>`: `GET /api/products?q=...` and returns the `items`\n  - `addToCart(productId: number, qty: number): Promise<Cart>`: `POST /api/cart` with the Bearer token\n  - `getCart(): Promise<Cart>`: `GET /api/cart`\n  - any call that needs a token before `login` throws `Error(\"not logged in\")`\n\nValidate every JSON body (`unknown` + guards); an unexpected shape throws `Error(\"unexpected response shape\")`; a non-ok response throws `Error(\"HTTP <status>\")`. No `any`, no `as`. Declare fields explicitly (no constructor parameter properties). **Done:** tests pass against the real practice app, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Keep `private token: string | undefined;` and a private helper that builds headers or throws \"not logged in\".",
+    "Write `isProduct`, `isCart` guards (not exported) and reuse them.",
+    "One private `request(path, init)` helper that checks `res.ok` and returns `unknown` saves a lot of repetition."
+  ],
+  "learnerFile": {
+    "ts": "client.ts"
+  },
+  "mutants": [
+    "login-accepts-any-password",
+    "shop-search-ignored",
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "s01-npm-practice-project-script",
+  "title": "Chapter 2: add a script without breaking the file",
+  "kind": "guided",
+  "lessonId": "s01-npm-practice-project",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Editing JSON by hand risks syntax mistakes. Write the helper a tool would use. Export `addScript(jsonText, name, command)` which returns the **new text** of the package.json:\n\n- parse `jsonText` (invalid JSON throws an `Error`)\n- add `scripts[name] = command`; create the `scripts` object if the file has none\n- if a script called `name` already exists, throw an `Error` (never silently overwrite)\n- `name` and `command` must be non-empty strings, otherwise throw\n- return the result as JSON text indented with **2 spaces** and ending with a newline (`JSON.stringify(obj, null, 2) + \"\\n\"`)\n- everything else in the file must stay as it was.",
+  "skills": [
+    "npm",
+    "nodejs"
+  ],
+  "hints": [
+    "`JSON.parse(jsonText)` throws a `SyntaxError` on bad text: that is already an Error.",
+    "Use `Object.hasOwn(scripts, name)` to see whether the script exists.",
+    "Create `scripts` with `pkg.scripts ??= {};` when it is missing.",
+    "return JSON.stringify(pkg, null, 2) + \"\\n\";"
+  ],
+  "learnerFile": {
+    "js": "addscript.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

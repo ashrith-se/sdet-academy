@@ -338,6 +338,83 @@
         "s03-compiler-errors-boss"
       ],
       "quizId": "s03-compiler-errors-quiz"
+    },
+    {
+      "id": "s03-typed-async",
+      "title": "Typed async: Promises, await and API calls",
+      "topic": "s03-typed-async-test-data",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-compiler-errors"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-typed-async-promises",
+        "s03-typed-async-models",
+        "s03-typed-async-debug",
+        "s03-typed-async-boss"
+      ],
+      "quizId": "s03-typed-async-quiz"
+    },
+    {
+      "id": "s03-js-to-ts",
+      "title": "From JavaScript to strict TypeScript, and explaining your type choices",
+      "topic": "s03-typed-async-test-data",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-typed-async"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-js-to-ts-convert",
+        "s03-js-to-ts-debug",
+        "s03-js-to-ts-boss"
+      ],
+      "quizId": "s03-js-to-ts-quiz"
+    },
+    {
+      "id": "s03-ts-assessment",
+      "title": "TypeScript fundamentals assessment",
+      "topic": "s03-ts-assessment",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": [
+        "ts"
+      ],
+      "prerequisites": [
+        "s03-js-to-ts"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "minutes": 60,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s03-ts-assessment-parta",
+        "s03-ts-assessment-partb",
+        "s03-ts-assessment-partc",
+        "s03-ts-assessment-partd"
+      ],
+      "quizId": "s03-ts-assessment-quiz"
     }
   ]
 }

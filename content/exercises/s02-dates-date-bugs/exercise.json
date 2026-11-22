@@ -1,0 +1,25 @@
+{
+  "id": "s02-dates-date-bugs",
+  "title": "Debug: next week and the wrong month",
+  "kind": "debug",
+  "lessonId": "s02-dates",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Two helpers misbehave.\n\n- `nextWeek(date)` should return a new date 7 days later and leave `date` untouched. After calling it, the original has changed too!\n- `monthLabel(date)` should return `\"2024-05\"` style text (year, dash, two-digit month 01-12, UTC). For May it prints `\"2024-04\"`.\n\nFix both. Done looks like: the original date is unchanged after `nextWeek`, and `monthLabel` gives the right month.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`setUTCDate` changes the Date it is called on. Which Date is that here?",
+    "Copy first: `const copy = new Date(date);` then change the copy.",
+    "Month numbers from `getUTCMonth()` start at 0.",
+    "Add 1 and pad: `String(date.getUTCMonth() + 1).padStart(2, \"0\")`."
+  ],
+  "learnerFile": {
+    "js": "date-bugs.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

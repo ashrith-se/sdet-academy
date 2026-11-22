@@ -1,0 +1,163 @@
+{
+  "id": "s03-ts-assessment-quiz",
+  "lessonId": "s03-ts-assessment",
+  "title": "Check yourself: explain your type choices",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You parse an API response of unknown shape. Which type should the raw parsed value have, and why?",
+      "options": [
+        "`any`, because it is quickest to write.",
+        "`unknown`, because it accepts anything but forces me to validate before use, so a bad shape fails at the boundary.",
+        "`object`, because JSON is always an object.",
+        "The model interface directly, because the server is documented."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`unknown` plus a type guard is the standard answer: it keeps the safety net on exactly where the data is least trustworthy.",
+      "optionNotes": {
+        "3": "A documented API can still change or error. The interface describes what you expect; a guard proves it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "In `class Registry<T extends { id: string }>`, what does `extends { id: string }` achieve?",
+      "options": [
+        "It makes `Registry` inherit from an object.",
+        "It constrains `T` so the class can rely on every item having a string `id`, while keeping the exact item type.",
+        "It makes `id` optional.",
+        "It converts `T` to `string`."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A constraint says \"any T, as long as it at least has these members\". Without it the class could not read `item.id`; with `{ id: string }` as the plain type, the specific item type would be lost."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why is the patch parameter typed `Partial<Omit<T, \"id\">>` rather than `Partial<T>`?",
+      "options": [
+        "So callers can update any field except `id`; the compiler rejects attempts to change the key.",
+        "Because `Partial<T>` does not compile with generics.",
+        "To make the patch required.",
+        "Because `Omit` makes the function faster."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`Omit<T, \"id\">` removes the key, `Partial` makes the remaining fields optional. The type encodes the business rule \"ids never change\", so a violation becomes a compile error."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why model test outcomes as a discriminated union on `status` instead of one interface with optional `error?`?",
+      "options": [
+        "Unions run faster.",
+        "Interfaces cannot have optional fields.",
+        "A union makes impossible states unrepresentable (a passed test cannot carry an error) and lets the compiler narrow by `status`.",
+        "It reduces the file size."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Optional fields allow combinations that make no sense (`status: \"passed\"` with an `error`). A tagged union lists exactly the valid shapes, and checking the tag narrows the rest."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You see `Property 'assignee' is possibly 'undefined'`. Which response best shows good judgement?",
+      "options": [
+        "Add `!` after `assignee`.",
+        "Cast the ticket `as any`.",
+        "Decide what should happen when there is no assignee (default text, skip or error) and handle that case explicitly.",
+        "Make `assignee` required in the interface, even though some tickets have none."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The error is pointing at a real case the data allows. `!` and `as any` hide it, and changing the interface to match the compiler would make the type lie about the data."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "When is `as` acceptable in your own code?",
+      "options": [
+        "Rarely: on a value you constructed yourself (for example an empty object you immediately fill) when you can say why it is safe; never to force external data into a type.",
+        "Whenever the compiler complains.",
+        "Always, as long as you add a comment.",
+        "Never; TypeScript has no valid use for it."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Assertions are a promise you make to the compiler. Keep them tiny, local and explainable, and prefer guards, `satisfies`, `as const` and generics."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which statement about `enum` is true in this academy's environment?",
+      "options": [
+        "Enums are fully supported and recommended.",
+        "Enums are deprecated in TypeScript 5.",
+        "Node's built-in type stripping cannot run `enum`, so literal unions or `as const` objects are used; real projects compiled with `tsc` can use enums.",
+        "Enums can only hold numbers."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Erasable-only syntax is what Node's stripper supports. The alternatives give the same typo protection and compile to plain JavaScript."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Your CI runs `tsc --noEmit` and fails although every test passes. What does that tell you?",
+      "options": [
+        "The tests are wrong.",
+        "Running the tests and type-checking are separate jobs: the code behaves correctly today but has type errors that can hide future bugs, and the build should fail until they are fixed.",
+        "TypeScript is broken.",
+        "The tests need `strict` to be turned off."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "This is exactly the \"validated\" rule in this academy: correct behaviour plus a clean compile."
+    },
+    {
+      "id": "q9",
+      "type": "single",
+      "prompt": "Pick the best explanation for using `Record<Status, number>` for a counter table.",
+      "options": [
+        "It is shorter than an interface.",
+        "It allows any string key.",
+        "It forces an entry for every `Status`, so adding a new status makes every incomplete table fail to compile.",
+        "It makes the values readonly."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`Record` over a literal union is a complete lookup table: the compiler keeps your code and your options in sync."
+    },
+    {
+      "id": "q10",
+      "type": "single",
+      "prompt": "Why does `await Promise.race([test.run(), timeout])` need the timer to be cleared afterwards?",
+      "options": [
+        "Timers cannot be garbage collected.",
+        "Otherwise a pending timer can keep the process alive and fire later for a test that already finished.",
+        "The race only works when the timer is cleared.",
+        "TypeScript requires it."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Cleaning up resources in `finally` is part of writing async code that does not leak, and it is a common review comment on test infrastructure."
+    }
+  ]
+}

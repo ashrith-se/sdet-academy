@@ -1,0 +1,140 @@
+{
+  "id": "s02-js-assessment-quiz",
+  "lessonId": "s02-js-assessment",
+  "title": "Check yourself: JavaScript fundamentals assessment",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Explain your approach: in Part 2 you keep `concurrency` tests running without waiting for whole batches. Which explanation is the strongest?",
+      "options": [
+        "\"I split the tests into groups of N and run each group with Promise.all, so no more than N run at once.\"",
+        "\"I start N workers; each repeatedly takes the next unstarted test until none are left. A slot is refilled as soon as a test finishes, and the shared counter is safe because JavaScript runs one piece of code at a time.\"",
+        "\"I use setTimeout so tests are spaced out and cannot overlap.\"",
+        "\"I run everything in parallel with Promise.all and hope the server copes.\""
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Batching leaves slots idle while the slowest test of a batch finishes. A worker pool keeps the limit and uses it fully. Single-threaded execution means the `next++` step cannot be interrupted between workers.",
+      "optionNotes": {
+        "0": "This respects the limit but wastes time: a slow test holds up its whole batch."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Explain your approach: why does `TestRegistry.run` call the `after` hooks inside a `finally` block?",
+      "options": [
+        "To make the code shorter",
+        "So cleanup and reporting happen whether the test passed or failed, while the original outcome still propagates",
+        "Because `catch` cannot be used with async functions",
+        "To hide the test's error from callers"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`finally` runs on every path, which is exactly what reporting hooks need. It does not change the returned value or the thrown error."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Explain your approach: in Part 3 you validate the date by converting to a Date and comparing text. Why?",
+      "options": [
+        "Because regular expressions cannot match digits",
+        "Because `new Date` quietly rolls impossible dates (like 30 February) over to a different valid date, so a shape check alone is not enough",
+        "Because dates in JavaScript are always strings",
+        "Because it is faster than a regex"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The regex proves the SHAPE (digits in the right places); reading the date back proves the date EXISTS."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does this log?\n\n```js\nconst results = [\"a\", \"b\"].map(async (x) => x.toUpperCase());\nconsole.log(results);\n```",
+      "options": [
+        "[\"A\", \"B\"]",
+        "[Promise { 'A' }, Promise { 'B' }]",
+        "undefined",
+        "It throws"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "An async callback returns a promise for each item, so `map` gives an array of promises. Wrap with `await Promise.all(...)` to get the values."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which line best fixes this flaky helper?\n\n```js\nasync function saveAll(items) { items.forEach(async (i) => { await save(i); }); }\n```",
+      "options": [
+        "Add `await` before `items.forEach`",
+        "Replace the loop with `for (const i of items) { await save(i); }`",
+        "Wrap it in setTimeout",
+        "Add `.catch(() => {})` after the forEach call"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`forEach` ignores the promises returned by its callback, so awaiting `forEach` itself changes nothing. A `for...of` with `await` waits for each save.",
+      "optionNotes": {
+        "0": "`forEach` returns `undefined`, so there is nothing to wait for."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "In `const x = a?.b?.c ?? 0;` the fallback `0` is used when...",
+      "options": [
+        "`a.b.c` is `0` or an empty string",
+        "`a`, `a.b` or `a.b.c` is null or undefined",
+        "`a.b.c` is any falsy value",
+        "never"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`?.` short-circuits to undefined at the first missing link and `??` supplies the fallback only for null/undefined. A real 0 or empty string is kept as it is, which is the difference from `||`."
+    },
+    {
+      "id": "q7",
+      "type": "multi",
+      "prompt": "Which statements describe good code for the assessment parts?",
+      "options": [
+        "Validate input early and fail with a clear error type and message",
+        "Do not modify arguments passed in by the caller",
+        "Use `||` for defaults so that `0` and \"\" are replaced",
+        "Await every promise whose outcome matters"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "`||` replaces legitimate falsy values (0, \"\"); use `??`. The other three habits keep code predictable and testable."
+    },
+    {
+      "id": "q8",
+      "type": "multi",
+      "prompt": "Which would make a test fail on a different machine or at a different time?",
+      "options": [
+        "Reading the local time zone with `getHours()` and asserting an exact value",
+        "Using `sleep(500)` to wait for a response",
+        "Passing the current time into the function as a parameter",
+        "Depending on which of two async calls happens to finish first"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Local zone, fixed sleeps and unspecified ordering are the classic sources of flaky tests. Injecting \"now\" makes tests deterministic."
+    }
+  ]
+}

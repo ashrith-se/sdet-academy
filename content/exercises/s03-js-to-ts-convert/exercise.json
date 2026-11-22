@@ -1,0 +1,24 @@
+{
+  "id": "s03-js-to-ts-convert",
+  "title": "Convert a JavaScript utility file to strict TypeScript",
+  "kind": "guided",
+  "lessonId": "s03-js-to-ts",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "This tiny utility library was written in plain JavaScript (the same style as a Stage 2 utility library) and pasted into a `.ts` file. It runs, but strict mode flags every untyped parameter. Add types, **keeping the function bodies almost unchanged**:\n\n- `chunk<T>(items: T[], size: number): T[][]`\n- `unique<T>(items: T[]): T[]`\n- `groupBy<T>(items: T[], keyFn: (item: T) => string): Record<string, T[]>`: the starter's `const out = {}` cannot be indexed by strings; give it a type.\n- `pick<T extends object, K extends keyof T>(obj: T, keys: K[]): Pick<T, K>`: the one place in this lesson where `as Pick<T, K>` on a freshly built empty object is acceptable (you fill it yourself).\n\nThe type tests at the bottom must compile, including the `@ts-expect-error` lines (so `any` cannot pass). **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Generic functions: put `<T>` after the name; arrays become `T[]`.",
+    "`const out: Record<string, T[]> = {};` and then handle `out[key]` being possibly missing before pushing.",
+    "`const out = {} as Pick<T, K>;`"
+  ],
+  "learnerFile": {
+    "ts": "utils.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

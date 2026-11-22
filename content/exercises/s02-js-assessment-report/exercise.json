@@ -1,0 +1,25 @@
+{
+  "id": "s02-js-assessment-report",
+  "title": "Part 1: summarise messy results",
+  "kind": "challenge",
+  "lessonId": "s02-js-assessment",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `buildReport(records)`. `records` is an array of objects such as `{ name: \"login\", status: \" PASS \", durationMs: 120, tags: [\"smoke\"], owner: { name: \"Ada\" } }`. Many fields can be missing.\n\nReturn `{ totals, slowest, byTag, owners, passRate }`:\n\n- `totals`: `{ pass, fail, skip, unknown }` counts. The status is trimmed and lowercased first. Anything other than pass/fail/skip counts as `unknown`.\n- `slowest`: the `name` of the record with the largest numeric `durationMs` (the first one wins ties). Records without a valid number are ignored. `null` if none.\n- `byTag`: an object counting how many records carry each tag (a record counts a tag once even if it is repeated in its own `tags`).\n- `owners`: sorted array of unique `owner.name` values (missing owners are ignored).\n- `passRate`: whole-number percentage of **known** results (pass + fail) that passed, rounded; `null` when there are no pass/fail results.\n\n`null` or non-object entries are skipped. A `records` value that is not an array behaves like an empty array. Never modify the input.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Normalise each record once: `const status = String(r?.status ?? \"\").trim().toLowerCase();`",
+    "For the slowest, `Number.isFinite(r.durationMs)` filters out missing and bad values; use `>` so the first wins ties.",
+    "For tags use `new Set(r.tags ?? [])` per record so repeats count once. Guard that `tags` is an array.",
+    "`passRate = pass + fail === 0 ? null : Math.round((pass / (pass + fail)) * 100)`."
+  ],
+  "learnerFile": {
+    "js": "report.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

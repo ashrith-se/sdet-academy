@@ -1,0 +1,24 @@
+{
+  "id": "s03-js-to-ts-debug",
+  "title": "Debug: strict mode finds the bugs hiding in the JavaScript",
+  "kind": "debug",
+  "lessonId": "s03-js-to-ts",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "Converting to strict TypeScript often reveals real bugs. This report code compiled \"fine\" as JavaScript, but now the compiler objects (`'r.score' is possibly 'undefined'`). Behind each error is a behavioural bug. Fix all of them:\n\n- `averageScore(rows)`: rows without a score are ignored. If **no** row has a score the result is `0` (not `NaN`).\n- `topName(rows)`: the name of the row with the highest score (ignore rows without a score); `\"\"` if there is none. It must **not reorder** the caller's array (`sort` mutates!).\n\nDo not change `Row`. No `!` and no `as`. **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Filter first: `rows.filter(...)`, but a filter alone does not tell TypeScript the score exists. Build a new array of numbers with a loop instead.",
+    "For `topName`, keep `best` and `bestScore` variables and loop once.",
+    "Copy before sorting if you use sort: `[...rows].sort(...)`. A loop is simpler here."
+  ],
+  "learnerFile": {
+    "ts": "scores.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

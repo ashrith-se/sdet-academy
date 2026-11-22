@@ -1,0 +1,24 @@
+{
+  "id": "s03-ts-assessment-partb",
+  "title": "Part B: the API boundary (unknown, guards, unions)",
+  "kind": "challenge",
+  "lessonId": "s03-ts-assessment",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "**Part B of 4: validate data from outside.** A test receives order data as `unknown`. In `orders.ts` **export**:\n\n- `type Status = \"new\" | \"paid\" | \"shipped\"`\n- `interface OrderLine { sku: string; qty: number }` and `interface Order { id: string; status: Status; lines: OrderLine[] }`\n- `isOrder(x: unknown): x is Order`: `id` a string, `status` one of the three statuses, `lines` an array (it may be empty) of lines whose `sku` is a string and `qty` a **positive whole number**\n- `type ParseResult = { ok: true; orders: Order[] } | { ok: false; error: string }`\n- `parseOrders(raw: unknown): ParseResult`: not an array gives `{ ok: false, error: \"expected an array\" }`; the first invalid element at index `i` gives `{ ok: false, error: \"order i is invalid\" }`; otherwise `{ ok: true, orders }`\n- `totalUnits(orders: Order[], status?: Status): number`: the sum of all `qty`; when `status` is given, count only orders with that status\n\nNo `any`, `as` or `!`. **Done:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Write `isOrder` in pieces: a helper `isLine`, then the order fields.",
+    "`Array.isArray(x.lines) && x.lines.every(isLine)`.",
+    "`totalUnits`: filter by status when it is defined, then add up with a loop or reduce."
+  ],
+  "learnerFile": {
+    "ts": "orders.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s02-classes-basic-class",
+  "title": "Your first class",
+  "kind": "guided",
+  "lessonId": "s02-classes",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export a class `TestResult`:\n\n- `constructor(name, status = \"pending\")` stores `name` and `status`.\n- `fail(reason)` sets the status to `\"fail\"`, remembers the reason in a **private** field, and returns `this` (for chaining).\n- `pass()` sets the status to `\"pass\"` and returns `this`.\n- getter `summary` returns `\"<name>: <status>\"`, plus `\" (<reason>)\"` when a failure reason exists.\n- static method `TestResult.pending(name)` returns a new pending result.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Inside methods, `this.name` and `this.status` are the instance's data.",
+    "A private field is declared in the class body: `#reason = \"\";` and used as `this.#reason`.",
+    "A getter is written `get summary() { ... }` and read without parentheses.",
+    "`static pending(name) { return new TestResult(name); }`"
+  ],
+  "learnerFile": {
+    "js": "test-result.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

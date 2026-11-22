@@ -1,0 +1,26 @@
+{
+  "id": "s01-json-basics-read",
+  "title": "Dig a value out of nested JSON",
+  "kind": "guided",
+  "lessonId": "s01-json-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "API answers are nested JSON. Export `getPath(data, path)` that reads a value using a path like `\"users[1].address.city\"`.\n\n- Names are separated by dots; `[n]` is an array index. `\"items[0].name\"` means `data.items[0].name`.\n- An empty path `\"\"` returns `data` itself.\n- If any step is missing (or you try to dig into a number, string or `null`), return `undefined`. Never throw.\n- Only the data's **own** properties count: `getPath({}, \"constructor\")` must be `undefined`.",
+  "skills": [
+    "nodejs",
+    "javascript"
+  ],
+  "hints": [
+    "Break the path into steps with `path.match(/[^.[\\]]+/g)` (gives `[\"users\",\"1\",\"address\",\"city\"]`).",
+    "Walk the steps with a loop, keeping `current`.",
+    "Before each step make sure `current` is a non-null object and has that own key: `Object.hasOwn(current, key)`.",
+    "return undefined as soon as a step fails; return `current` after the loop."
+  ],
+  "learnerFile": {
+    "js": "getpath.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

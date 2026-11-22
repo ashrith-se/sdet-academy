@@ -1,0 +1,25 @@
+{
+  "id": "s02-regex-regex-bugs",
+  "title": "Debug: the phone check that says yes to everything",
+  "kind": "debug",
+  "lessonId": "s02-regex",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`isPhone(text)` should accept exactly phone numbers shaped like `555.123.4567` (three digits, a dot, three digits, a dot, four digits) and nothing else. Two bugs:\n\n- it accepts junk such as `\"555x123y4567\"` or `\"call 555.123.4567 now\"`\n- when called repeatedly with the same valid number, the answers alternate between `true` and `false`\n\nFind both and fix them.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "In a regex, what does an unescaped `.` mean?",
+    "There is no `^` and `$`, so a match anywhere counts.",
+    "The `g` flag makes a regex remember `lastIndex` between `test` calls. Does a validation need `g`?",
+    "`/^\\d{3}\\.\\d{3}\\.\\d{4}$/` without any flags."
+  ],
+  "learnerFile": {
+    "js": "phone.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

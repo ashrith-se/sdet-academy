@@ -1,0 +1,24 @@
+{
+  "id": "s03-ts-assessment-partd",
+  "title": "Part D: a typed async test runner",
+  "kind": "challenge",
+  "lessonId": "s03-ts-assessment",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "**Part D of 4: typed async code.** Write a miniature test runner in `runner.ts`. **Export**:\n\n- `interface NamedTest { name: string; run: () => Promise<void> }`\n- `type TestOutcome` a discriminated union on `status`: `{ name; status: \"passed\" }`, `{ name; status: \"failed\"; error: string }`, `{ name; status: \"timeout\" }`\n- `interface Report { results: TestOutcome[]; passed: number; failed: number; timedOut: number }`\n- `runAll(tests: NamedTest[], timeoutMs: number): Promise<Report>`: runs the tests **one after another** in order. A test passes when `run()` resolves, fails when it rejects or throws (`error` is the Error's message, or `String(value)` for other throws), and is a timeout when it takes longer than `timeoutMs` (the runner moves on without waiting for it). Counts in the report must match the results.\n\nNo `any`, `as` or `!`. **Done:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Write `runOne(test, timeoutMs): Promise<TestOutcome>` first and loop over it with `await`.",
+    "Race the test against a timer: `Promise.race([...])`; clear the timer afterwards.",
+    "A synchronous `throw` inside `run()` must also become a failure: call `run()` inside `try`."
+  ],
+  "learnerFile": {
+    "ts": "runner.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

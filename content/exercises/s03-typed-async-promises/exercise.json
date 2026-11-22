@@ -1,0 +1,24 @@
+{
+  "id": "s03-typed-async-promises",
+  "title": "Claim tickets: Promise<T>, await and Promise.all",
+  "kind": "guided",
+  "lessonId": "s03-typed-async",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "A `Promise<number>` is a claim ticket for a number that arrives later. Two compiler errors and two missing helpers:\n\n1. `priceLabel` forgets `await`, so `p` is a `Promise<number>`, not a number (`Property 'toFixed' does not exist on type 'Promise<number>'`). Fix it.\n2. `firstPrice` returns `Promise.all(...)`, a `Promise<number[]>`, but promises a `Promise<number>`. Await the prices and return the first one (`0` for an empty list).\n3. Write `sleep(ms): Promise<void>`: resolves after `ms` milliseconds (use `setTimeout`).\n4. Write `withTimeout<T>(p: Promise<T>, ms): Promise<T>`: resolves or rejects like `p`, but rejects with `new Error(\"timeout\")` if `p` takes longer than `ms`.\n\n**Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`const p = await getPrice(id);`",
+    "`const prices = await Promise.all(ids.map(getPrice)); return prices.length > 0 ? prices[0] : 0;`",
+    "`new Promise<void>((resolve) => setTimeout(resolve, ms))`. For `withTimeout`, start a timer that calls `reject`, and clear it when `p` settles."
+  ],
+  "learnerFile": {
+    "ts": "promises.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

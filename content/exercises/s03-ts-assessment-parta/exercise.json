@@ -1,0 +1,24 @@
+{
+  "id": "s03-ts-assessment-parta",
+  "title": "Part A: triage a file full of compiler errors",
+  "kind": "debug",
+  "lessonId": "s03-ts-assessment",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "**Part A of 4: compiler triage.** This ticket module has **six** compiler errors of different kinds. Fix them with the right kind of fix (no `any`, no `as`, no `!`). The finished module must satisfy:\n\n- `tickets` holds three tickets: `1` \"Login fails\" (high, assignee \"ada\"), `2` \"Typo on cart\" (**low**), `3` \"Slow search\" (medium). Ids are numbers.\n- `assigneeOf(t)` returns the assignee in upper case, or `\"UNASSIGNED\"` when there is none.\n- `bySeverity(list, s)` returns the tickets with severity `s`.\n- `titles(list)` returns all titles joined with `\", \"`.\n- `escalate(t, to)` returns a copy of the ticket with the new severity (`to` must be a real `Severity`).\n\n**Done looks like:** tests pass and zero type errors. Do not change `Ticket` or `Severity`.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "Read the errors in order: two are in the data, four in the functions.",
+    "A literal outside the union is a data problem: pick the allowed word that matches the story.",
+    "`titles` returns `string`, but `map` gives `string[]`: join them."
+  ],
+  "learnerFile": {
+    "ts": "triage.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

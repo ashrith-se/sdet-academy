@@ -1,0 +1,25 @@
+{
+  "id": "s02-regex-extract",
+  "title": "Pull the pieces out",
+  "kind": "guided",
+  "lessonId": "s02-regex",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions:\n\n- `extractIds(text)` returns an array of the **numbers** that follow a `#` in the text, in order: `\"Orders #12, #345 and #6\"` gives `[12, 345, 6]`; no matches gives `[]`.\n- `parseLogLine(line)` parses `\"2024-05-17 10:32:01 ERROR Login failed\"` into `{ date, time, level, message }` (all strings), or returns `null` when the line does not have that shape. The level is one or more capital letters; the message is the rest of the line.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "`text.matchAll(/#(\\d+)/g)` gives every match with its group; map `Number(m[1])`.",
+    "Or `(text.match(/#(\\d+)/g) ?? [])` gives `[\"#12\", ...]` which you then clean up.",
+    "For the log line, a pattern with named groups: `/^(?<date>\\d{4}-\\d{2}-\\d{2}) (?<time>\\d{2}:\\d{2}:\\d{2}) (?<level>[A-Z]+) (?<message>.*)$/`.",
+    "`const m = re.exec(line); return m ? { ...m.groups } : null;`"
+  ],
+  "learnerFile": {
+    "js": "extract.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -287,6 +287,113 @@
         "s01-node-modules-async-boss"
       ],
       "quizId": "s01-node-modules-async-quiz"
+    },
+    {
+      "id": "s01-json-basics",
+      "title": "JSON: the data format of the web and of every config file",
+      "topic": "s01-json-basics",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s01-node-modules-async"
+      ],
+      "skills": [
+        "nodejs",
+        "javascript"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-json-basics-types",
+        "s01-json-basics-fix-debug",
+        "s01-json-basics-read",
+        "s01-json-basics-boss"
+      ],
+      "quizId": "s01-json-basics-quiz"
+    },
+    {
+      "id": "s01-npm-concepts",
+      "title": "npm and packages: what package.json and node_modules are",
+      "topic": "s01-npm-packages",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s01-json-basics"
+      ],
+      "skills": [
+        "npm"
+      ],
+      "minutes": 35,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-npm-concepts-name",
+        "s01-npm-concepts-deps",
+        "s01-npm-concepts-repair-debug",
+        "s01-npm-concepts-boss"
+      ],
+      "quizId": "s01-npm-concepts-quiz"
+    },
+    {
+      "id": "s01-npm-commands",
+      "title": "npm commands: install, scripts, npx and version ranges",
+      "topic": "s01-npm-packages",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s01-npm-concepts"
+      ],
+      "skills": [
+        "npm"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-npm-commands-install",
+        "s01-npm-commands-run",
+        "s01-npm-commands-satisfies-debug",
+        "s01-npm-commands-boss"
+      ],
+      "quizId": "s01-npm-commands-quiz"
+    },
+    {
+      "id": "s01-npm-practice-project",
+      "title": "Mission: build the Tiny Greeter package",
+      "topic": "s01-npm-practice-project",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s01-npm-commands"
+      ],
+      "skills": [
+        "npm",
+        "nodejs"
+      ],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s01-npm-practice-project-manifest",
+        "s01-npm-practice-project-script",
+        "s01-npm-practice-project-predict",
+        "s01-npm-practice-project-policy-debug",
+        "s01-npm-practice-project-boss"
+      ],
+      "quizId": "s01-npm-practice-project-quiz"
     }
   ]
 }

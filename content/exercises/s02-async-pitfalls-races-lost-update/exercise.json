@@ -1,0 +1,26 @@
+{
+  "id": "s02-async-pitfalls-races-lost-update",
+  "title": "Debug: the missing money",
+  "kind": "debug",
+  "lessonId": "s02-async-pitfalls-races",
+  "languages": [
+    "js"
+  ],
+  "instructions": "`createAccount()` returns an account with `deposit(amount)` and `getBalance()`. Saving to the \"disk\" takes a moment. Two deposits started at the same time should add up, but one of them gets lost:\n\n```js\nawait Promise.all([account.deposit(10), account.deposit(5)]);\naccount.getBalance(); // expected 15, actual 5 or 10\n```\n\nFind the race and fix `deposit` (you may add a queue, or restructure so that nothing important happens between the read and the write).",
+  "skills": [
+    "javascript",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "Look at the three steps inside `deposit`: read, wait, write. What does the second deposit read while the first is waiting?",
+    "The write uses a number that was read BEFORE the `await`, so it can be stale.",
+    "Option 1: do the `await save()` first, then read-and-update the balance in one synchronous step.",
+    "Option 2: make deposits take turns with a promise queue."
+  ],
+  "learnerFile": {
+    "js": "account.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

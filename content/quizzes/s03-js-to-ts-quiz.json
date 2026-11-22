@@ -1,0 +1,88 @@
+{
+  "id": "s03-js-to-ts-quiz",
+  "lessonId": "s03-js-to-ts",
+  "title": "Check yourself: converting JavaScript and explaining type choices",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You convert `function getUser(id) { return users.find(u => u.id === id); }`. Which return type is most honest?",
+      "options": [
+        "`User`",
+        "`User | undefined`",
+        "`any`",
+        "`User | null`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The honest type documents that the lookup can fail and forces callers to handle it. `User` would be a lie and `any` hides the question.",
+      "optionNotes": {
+        "3": "`find` returns `undefined`, never `null`, when nothing matches."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You convert `function first(list) { return list[0]; }` for use with arrays of anything. What is the best signature?",
+      "options": [
+        "`function first(list: any[]): any`",
+        "`function first(list: unknown[]): unknown`",
+        "`function first<T>(list: T[]): T | undefined`",
+        "`function first(list: object): object`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A generic keeps the element type (`first([\"a\"])` is `string | undefined`). `unknown` forces callers to re-narrow, and `any` throws the information away."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why did the converted `topName` need a different approach from `rows.sort(...)[0].name`?",
+      "options": [
+        "TypeScript forbids `sort`.",
+        "`sort` mutates the caller's array, and `[0]` / `.score` may be undefined: the types exposed real bugs that the JavaScript hid.",
+        "Strict mode only allows loops.",
+        "`name` is a reserved word."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Conversion is not only decoration: errors often point at crashes (empty list) and hidden side effects (mutation). Fix the behaviour, not just the annotation."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "In a code review someone asks \"why `unknown` and not `any` for the parsed config?\" What is the best answer?",
+      "options": [
+        "`unknown` is shorter.",
+        "With `unknown` the compiler forces me to validate before use, so a malformed config fails at the boundary instead of deep inside the test; `any` would let it flow through unchecked.",
+        "`any` is deprecated.",
+        "`unknown` is faster at runtime."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A good \"explain your type choice\" answer names the alternative, what it would risk, and what the chosen type guarantees."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which is a sensible order for converting a JavaScript file to strict TypeScript?",
+      "options": [
+        "Rename to `.ts`, enable strict, describe your data shapes, type function boundaries, replace `any` with generics or `unknown`, then fix the behaviours the compiler reveals.",
+        "Add `as any` to every error, then tidy up later.",
+        "Rewrite everything from scratch without running it.",
+        "Turn off strict until the next release."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Work from the data outwards: shapes first, then function boundaries, then the details. Every `as any` you add is a bug you chose not to see."
+    }
+  ]
+}

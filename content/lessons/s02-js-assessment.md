@@ -1,0 +1,44 @@
+> **Mission:** Prove, with real code that runs against hidden tests, that you can combine the JavaScript fundamentals: data handling, async control, text and dates, and classes with error handling.
+
+This is the graduation checkpoint for Stage 2. There is no hand-holding: four functions, each mixing several skills from the stage, validated by hidden tests that include edge cases (empty input, `null`, ties, failures). Then a short quiz asks you to **explain your approach** by choosing the best explanation, because an SDET must be able to say *why* the code is built that way, not only write it.
+
+How to work:
+
+- Read the requirements twice. Note every edge case they mention (the tests will too).
+- Start from the simplest version that handles the main case, run, then add the edge cases one at a time. The failing messages tell you what to fix next.
+- Use anything from the stage. Hints are available, but each hint costs you the satisfaction of figuring it out: try first.
+- Mistakes are information. A red test tells you exactly what the program must do.
+
+## Part 1: data handling (arrays, objects, optional chaining)
+
+Test results arrive from several tools in a messy shape. Summarise them.
+
+{{exercise:s02-js-assessment-report}}
+
+## Part 2: async control (promises, closures, errors)
+
+Run a suite of async tests with a concurrency limit and retries, without ever overloading the "server".
+
+{{exercise:s02-js-assessment-runner}}
+
+## Part 3: text and time (regex, dates, parsing)
+
+Read a log and extract what a human needs first.
+
+{{exercise:s02-js-assessment-log}}
+
+## Part 4: design (classes, composition, errors)
+
+Build the core of a tiny test framework: a registry with plugins and a custom error.
+
+{{exercise:s02-js-assessment-registry}}
+
+## Explain your approach and check yourself
+
+The quiz below mixes concept questions with "explain your approach" questions. Pick the explanation that a strong engineer would give in a code review or an interview. Finishing all four parts and the quiz is what records the **JavaScript fundamentals assessment** evidence.
+
+> **Interview connection:** Be ready to walk through any of these functions aloud: "what are the edge cases, what could fail, how would you test it, what would you change if the data were 100 times bigger?" A calm structured explanation (inputs, outputs, edge cases, trade-offs) matters as much as the code.
+
+## What you just unlocked
+
+JavaScript fundamentals are done. If you finished this assessment you can write, debug and explain real JavaScript, which is the foundation for TypeScript (next) and for Playwright.

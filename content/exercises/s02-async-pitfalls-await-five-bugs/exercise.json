@@ -1,0 +1,26 @@
+{
+  "id": "s02-async-pitfalls-await-five-bugs",
+  "title": "Debug: five broken async snippets",
+  "kind": "debug",
+  "lessonId": "s02-async-pitfalls-await",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Five helpers, five different async bugs. Fix each one. The tests use small fake async helpers (they take a few milliseconds), so a missing `await` shows up immediately.\n\n1. `doubled(getNumber)`: should return `2 * (await getNumber())`. Symptom: returns `NaN`.\n2. `totalOf(ids, getPrice)`: should return the sum of all prices. Symptom: returns `0`.\n3. `allNames(ids, getName)`: should return an array of NAMES. Symptom: returns an array of promises.\n4. `isAdmin(getRole)`: should return `true` only if `await getRole()` is `\"admin\"`. Symptom: always `true`.\n5. `saveAll(items, save)`: should return only after **every** `save(item)` has finished, in order, one at a time. Symptom: returns early; later saves overlap.",
+  "skills": [
+    "javascript",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "Bug 1 and 4: the value is a promise because of a missing `await`.",
+    "Bug 2: `forEach(async ...)` does not wait. Use `for...of` with `await`.",
+    "Bug 3: `map(async)` gives an array of promises: wrap it in `await Promise.all(...)`.",
+    "Bug 5: use `for (const item of items) { await save(item); }`."
+  ],
+  "learnerFile": {
+    "js": "five-bugs.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

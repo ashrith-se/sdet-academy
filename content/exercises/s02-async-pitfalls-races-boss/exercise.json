@@ -1,0 +1,26 @@
+{
+  "id": "s02-async-pitfalls-races-boss",
+  "title": "Boss: fix the flaky cache",
+  "kind": "challenge",
+  "lessonId": "s02-async-pitfalls-races",
+  "languages": [
+    "js"
+  ],
+  "instructions": "This cache has been blamed for flaky tests. Rewrite it so that it behaves as follows (the exported names and signatures must stay):\n\n`createCache(loader)` returns `{ get(key), clear(key), size() }`.\n\n- `get(key)` returns a promise for `loader(key)`. The loader runs **once per key** no matter how many callers ask, even if they ask at the same moment (concurrent callers share the same in-flight promise).\n- If the loader **fails**, every waiting caller gets the rejection, but the failure is **not cached**: the next `get(key)` calls the loader again.\n- `clear(key)` forgets one key (the next `get` loads again).\n- `size()` returns how many keys are currently cached or loading.\n- Different keys never interfere. `get` must always return a promise (even if `loader` throws synchronously).",
+  "skills": [
+    "javascript",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "The flaw in the starter: the value is stored only after the await, so concurrent callers all see \"not cached\" and start duplicate loads. Cache the PROMISE immediately.",
+    "`const promise = Promise.resolve().then(() => loader(key));` also catches synchronous throws (starts the loader one microtask later).",
+    "On failure delete the entry, but only if it still holds that same promise: `promise.catch(() => { if (map.get(key) === promise) map.delete(key); });`.",
+    "Return the promise stored in the map to every caller."
+  ],
+  "learnerFile": {
+    "js": "cache.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

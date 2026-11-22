@@ -1,0 +1,26 @@
+{
+  "id": "s02-async-pitfalls-await-boss",
+  "title": "Boss: waitFor",
+  "kind": "challenge",
+  "lessonId": "s02-async-pitfalls-await",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `waitFor(condition, options)`, which polls until a condition is satisfied.\n\n- `condition` is a function that may be sync or async and returns a truthy value when satisfied.\n- Call it right away, then every `options.intervalMs` milliseconds (default `10`) until it returns something truthy. Resolve with **that truthy value**.\n- If it never succeeds within `options.timeoutMs` (default `1000`), reject with `new Error(\"Timed out after <timeoutMs>ms\")`. If the last attempt threw, set it as `cause`.\n- A condition that throws (or rejects) is treated as \"not yet\" and polled again.\n- Never run two checks at the same time: wait for a check to finish before scheduling the next.",
+  "skills": [
+    "javascript",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "A loop is easiest: `while (Date.now() < deadline) { try { const value = await condition(); if (value) return value; } catch (e) { last = e; } await sleep(interval); }`",
+    "`await condition()` is the crucial part: without it an async condition is a promise, which is always truthy.",
+    "Compute `const deadline = Date.now() + timeoutMs;` before the loop.",
+    "Make one last check after the loop is not needed; just throw the timeout error with `cause: last`."
+  ],
+  "learnerFile": {
+    "js": "wait-for.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

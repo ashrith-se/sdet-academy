@@ -1,0 +1,26 @@
+{
+  "id": "s01-npm-practice-project-boss",
+  "title": "Boss: generate a package.json from a plan",
+  "kind": "challenge",
+  "lessonId": "s01-npm-practice-project",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The final chapter. Export `planProject(spec, registry)` returning `{ text, blocked }`.\n\n`spec` is `{ name, description, module, scripts, dependencies, devDependencies }` (all but `name` optional: `scripts` is an object, the dependency fields are arrays of package names). `registry` is the **approved** registry mirror: an object mapping each installable package name to its latest version.\n\n- `text`: the package.json text with keys in **this order**: `name`, `version` (`\"0.1.0\"`), `description` (only when given), `private` (`true`), `type` (`\"module\"` when `spec.module` is true, otherwise `\"commonjs\"`), `scripts`, `dependencies`, `devDependencies`. Leave out `scripts`, `dependencies` and `devDependencies` when they would be empty.\n- Dependencies are written as `\"^<registry version>\"`, with the names sorted alphabetically.\n- A requested package that is **not in the registry** cannot be installed: leave it out of the file and list its name in `blocked` (sorted, no duplicates). The project must still work, so never invent a version.\n- Indent with 2 spaces and end the text with a newline.\n- Throw an `Error` when `name` is not a legal package name (lowercase letters, digits and `-._~`, optionally scoped, not starting with `.` or `_`).",
+  "skills": [
+    "npm",
+    "nodejs"
+  ],
+  "hints": [
+    "Build a plain object by adding keys in the required order; `JSON.stringify` keeps insertion order.",
+    "Helper: `toRanges(names)` that returns `{ [name]: \"^\" + version }` for names present in the registry, sorted.",
+    "Collect `blocked` from both dependency lists; use a Set to avoid duplicates, then sort.",
+    "Only add `dependencies` or `devDependencies` when the resulting object has keys."
+  ],
+  "learnerFile": {
+    "js": "project.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

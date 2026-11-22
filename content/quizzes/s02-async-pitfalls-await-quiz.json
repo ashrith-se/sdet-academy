@@ -1,0 +1,105 @@
+{
+  "id": "s02-async-pitfalls-await-quiz",
+  "lessonId": "s02-async-pitfalls-await",
+  "title": "Check yourself: missing await and unhandled rejections",
+  "skills": [
+    "javascript",
+    "flaky-diagnosis"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is logged?\n\n```js\nasync function getCount() { return 3; }\nasync function main() {\n  const count = getCount();\n  console.log(count + 1);\n}\nmain();\n```",
+      "options": [
+        "4",
+        "\"[object Promise]1\"",
+        "NaN",
+        "It throws"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`count` is a promise (no await). Adding a number to an object converts it to text: `\"[object Promise]1\"`. With `await getCount()` it would print 4.",
+      "optionNotes": {
+        "0": "That would be true with `await`. Without it, `count` is the promise itself."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nlet sum = 0;\n[1, 2, 3].forEach(async (n) => { sum += await Promise.resolve(n); });\nconsole.log(sum);\n```",
+      "options": [
+        "0",
+        "6",
+        "undefined",
+        "NaN"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`forEach` calls each async callback and moves on without waiting. The `console.log` runs while all three callbacks are paused at their `await`. Use `for...of` with `await`."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "`const good = await Promise.all(ids.map(async (id) => await isOk(id)));` returns...",
+      "options": [
+        "A single promise",
+        "An array of booleans, in the same order as ids",
+        "An array of promises",
+        "undefined"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`map(async ...)` gives an array of promises, and `await Promise.all(...)` turns it into an array of plain values in input order."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why is `if (page.isReady())` dangerous when `isReady` is async?",
+      "options": [
+        "Async functions cannot be used in conditions",
+        "The condition receives a Promise, which is always truthy, so the branch always runs",
+        "It throws a SyntaxError",
+        "The condition is always false"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Promise objects are truthy no matter what they will resolve to. Always `if (await page.isReady())`."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What happens by default in current Node when a promise rejects and nothing handles it?",
+      "options": [
+        "Nothing, it is ignored",
+        "A warning is printed",
+        "The process reports the error and exits with a failure",
+        "The promise retries"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Since Node 15 unhandled rejections crash the process (and test runners flag them), so floating promises turn into hard-to-trace failures."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which of these leave a floating (unhandled) promise if `save()` rejects?",
+      "options": [
+        "`save();`",
+        "`items.forEach(async (i) => { await save(i); });`",
+        "`await save();` inside a try/catch",
+        "`save().catch(handle);`"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "An un-awaited, un-caught promise is floating. `forEach(async ...)` also floats every callback's promise. Awaiting inside try/catch, or attaching a catch, handles the failure."
+    }
+  ]
+}

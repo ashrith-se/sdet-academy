@@ -1,0 +1,25 @@
+{
+  "id": "s01-npm-concepts-repair-debug",
+  "title": "Debug mission: repair a broken package.json",
+  "kind": "debug",
+  "lessonId": "s01-npm-concepts",
+  "languages": [
+    "js"
+  ],
+  "instructions": "The object `pkg` is meant to be the `package.json` of a **private** Playwright test project that also contains a tiny Express stub used at runtime. A colleague wrote it in a hurry and `npm install` or `npm test` would misbehave. Repair the object (edit the values) so that:\n\n- `name` is a legal package name\n- `version` is a proper `major.minor.patch` number like `1.0.0`\n- the project uses ES modules: `type` is `\"module\"`\n- `npm test` runs exactly `playwright test`\n- the project can never be published by accident (`private` is `true`)\n- `@playwright/test` is a **dev** dependency (and not a runtime one)\n- `express` stays a **runtime** dependency.",
+  "skills": [
+    "npm"
+  ],
+  "hints": [
+    "Read each requirement and compare it with the field. Names cannot contain capitals or spaces.",
+    "Look for a typo in the scripts value and another in `type`.",
+    "Move `@playwright/test` from `dependencies` to `devDependencies` (keep its version).",
+    "Add `\"private\": true` as a new property."
+  ],
+  "learnerFile": {
+    "js": "package-object.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

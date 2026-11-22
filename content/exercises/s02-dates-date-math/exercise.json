@@ -1,0 +1,25 @@
+{
+  "id": "s02-dates-date-math",
+  "title": "Add days, count days",
+  "kind": "guided",
+  "lessonId": "s02-dates",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export two functions (work in UTC, never change the inputs):\n\n- `addDays(date, n)` returns a NEW `Date` that is `n` days after `date` (`n` may be negative). The original `date` must not change.\n- `daysBetween(a, b)` returns the whole number of days from `a` to `b` (`b` later means positive, earlier means negative), rounded down towards zero for partial days.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "A day is `24 * 60 * 60 * 1000` milliseconds.",
+    "`new Date(date.getTime() + n * DAY)` builds a new date and leaves `date` alone.",
+    "Subtracting dates gives milliseconds: `b - a`.",
+    "`Math.trunc((b - a) / DAY)` rounds towards zero."
+  ],
+  "learnerFile": {
+    "js": "date-math.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

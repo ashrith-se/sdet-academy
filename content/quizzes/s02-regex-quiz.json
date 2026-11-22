@@ -1,0 +1,102 @@
+{
+  "id": "s02-regex-quiz",
+  "lessonId": "s02-regex",
+  "title": "Check yourself: regular expressions",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which pattern accepts ONLY a 4-digit year such as \"2024\"?",
+      "options": [
+        "/\\d{4}/",
+        "/^\\d{4}$/",
+        "/^\\d+$/",
+        "/\\d+/"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Anchors force the whole text to be four digits. Without them `/\\d{4}/` also matches \"abc2024xyz\"."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does `/^3.14$/.test(\"3x14\")` return?",
+      "options": [
+        "false",
+        "true",
+        "It throws",
+        "undefined"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "An unescaped `.` matches any single character. Write `\\.` for a literal dot."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What is `\"ERROR: disk full\".match(/^(\\w+): (.*)$/)[2]`?",
+      "options": [
+        "\"ERROR\"",
+        "\"ERROR: disk full\"",
+        "\"disk full\"",
+        "null"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Group 1 is \"ERROR\" and group 2 is the rest. Index 0 of a match is the whole matched text."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "```js\nconst re = /a/g;\nconsole.log(re.test(\"a\"), re.test(\"a\"));\n```",
+      "options": [
+        "true true",
+        "true false",
+        "false false",
+        "false true"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A regex with the `g` flag remembers `lastIndex`, so the second search starts after the first match and fails. Drop `g` for yes/no checks."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What does `\"<b>x</b>\".match(/<.*>/)[0]` return?",
+      "options": [
+        "\"<b>\"",
+        "\"<b>x</b>\"",
+        "\"x\"",
+        "null"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`.*` is greedy: it grabs as much as it can, so the match stretches to the LAST `>`. Use `.*?` or `[^>]*` for the shortest match."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which statements are true?",
+      "options": [
+        "`\\d` matches one digit",
+        "`?` after a quantifier (like `.*?`) makes it lazy",
+        "`[abc]` matches the text \"abc\"",
+        "The `i` flag ignores upper/lower case"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "`[abc]` matches ONE character that is a, b or c. `abc` without brackets matches the text \"abc\"."
+    }
+  ]
+}

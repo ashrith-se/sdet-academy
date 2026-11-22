@@ -5,6 +5,9 @@ _Last updated: 2026-11-22, end of Phase 1 (recovered and verified)._
 ## Current phase
 **Phase 2 — Learning foundations (Stages 0-5 + Shop Inspector mini-project): IN PROGRESS** (started 2026-11-22). User approved the baseline and decisions (BDD/Cucumber excluded; mini-project in Phase 2; learning experience is the top requirement: playful, instant feedback, achievements/streaks, no loss of depth).
 
+### REVIEW MILESTONE (user instruction, 2026-11-22)
+**Do NOT start Phase 3 or add features after the agents finish.** Treat Phase 2 as a formal review milestone: integrate, run the checks, start the app locally, report the exact URL and known limitations, keep the implementation STABLE while the user inspects the UI in a browser, and wait for explicit approval of the next stage.
+
 ### Phase 2 status
 - **Done by lead (commit 6436404):** fast Node run mode (7 real-run tests), quiz engine + API, skill registry reconciled (50 skills, JS/TS expanded), lessons carry `topic`, curriculum fragments, `docs/CONTENT_GUIDE.md`, `scripts/content-tool.ts` (sandbox/install per author), inventory/traceability/BUILD_PLAN updated.
 - **Running now (6 background agents, unverified until reports are reviewed):** `ui-engagement` (quiz UI, inline markers, feedback layer, engagement engine/route/UI), authors `author-a` (Stages 0-1), `author-b` (Stage 2 JS), `author-c` (Stage 3 TS), `author-d` (Stage 4 web + Git), `author-e` (Stage 5 testing + Shop Inspector). Work areas: `content/_wip/<author>/` (gitignored); finished lessons are installed into `content/` with `npx tsx scripts/content-tool.ts install <author>`.

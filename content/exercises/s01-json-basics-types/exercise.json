@@ -1,0 +1,26 @@
+{
+  "id": "s01-json-basics-types",
+  "title": "What kind of JSON value is this?",
+  "kind": "guided",
+  "lessonId": "s01-json-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "JSON has exactly six kinds of value: **object**, **array**, **string**, **number**, **boolean** and **null**. Export `jsonType(text)`: parse the JSON text and return the kind as one of the words `\"object\"`, `\"array\"`, `\"string\"`, `\"number\"`, `\"boolean\"`, `\"null\"`. If the text is not valid JSON, return `\"invalid\"` (never throw).\n\nCareful: in JavaScript `typeof null` is `\"object\"` and `typeof []` is `\"object\"` too.",
+  "skills": [
+    "nodejs",
+    "javascript"
+  ],
+  "hints": [
+    "`JSON.parse(text)` throws a `SyntaxError` on bad text: wrap it in `try/catch`.",
+    "Check `null` and arrays before using `typeof`: `value === null`, `Array.isArray(value)`.",
+    "For the rest `typeof value` already says \"object\", \"string\", \"number\" or \"boolean\".",
+    "catch { return \"invalid\"; }"
+  ],
+  "learnerFile": {
+    "js": "types.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

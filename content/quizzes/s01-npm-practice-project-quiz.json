@@ -1,0 +1,94 @@
+{
+  "id": "s01-npm-practice-project-quiz",
+  "lessonId": "s01-npm-practice-project",
+  "title": "Check yourself: the practice project",
+  "skills": [
+    "npm",
+    "nodejs"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Your tiny-greeter folder contains `package.json` and `greet.js`. You open a terminal in the PARENT folder and run `npm run greet`. What most likely happens?",
+      "options": [
+        "It works the same.",
+        "npm looks for a package.json in the current folder (and does not find your project), so it reports an error: you must first `cd tiny-greeter`.",
+        "npm creates a new project.",
+        "It runs greet.js anyway."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "npm works relative to the working directory. Always check you are in the folder with package.json (`pwd`, `ls`/`Get-ChildItem`). This is the most common \"it does nothing\" mistake in this project."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\n// greet.js\nconsole.log(\"Hello, \" + (process.argv[2] ?? \"world\") + \"!\");\n```\n\nwhen you run `node greet.js Sam`?",
+      "options": [
+        "Hello, world!",
+        "Hello, Sam!",
+        "Hello, undefined!",
+        "Nothing"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`process.argv[2]` is the first argument after the script name: \"Sam\". With no argument it would be undefined and `??` would use \"world\". Through npm you pass arguments after `--`: `npm run greet -- Sam`.",
+      "optionNotes": {
+        "0": "That is what you get without an argument."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You want to run your greeter through npm and pass the name. Which is right?",
+      "options": [
+        "`npm run greet Sam`",
+        "`npm run greet -- Sam`",
+        "`npm greet --Sam`",
+        "`npm run Sam greet`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Everything after the double dash is handed to the script command: `node greet.js Sam`."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "The task needs a nice helper package that the approved registry does not offer. What is the **best** next step?",
+      "options": [
+        "Download it from an unknown website and drop it in node_modules.",
+        "Check whether Node already has a built-in way (for example `node:test`, `node:assert`, `fetch`, `node:path`), or ask for the package to be approved, and write down the decision.",
+        "Turn off the proxy and certificate checks until it installs.",
+        "Give up on the project."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Honest engineering on a managed device: prefer built-ins, ask for approval, and document. Never bypass controls. This project is built to need zero dependencies for exactly that reason."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are good habits seen in this mission?",
+      "options": [
+        "Predict the output before running a command.",
+        "Read the generated package.json instead of trusting it blindly.",
+        "Keep the project dependency-free when you cannot or need not install anything.",
+        "Edit package.json by hand with many commas until it works."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Predict, read, keep it small. Hand-edits are fine if you validate the JSON (the editor underlines errors), but guessing blindly is not a method.",
+      "optionNotes": {
+        "3": "Hope is not a debugging strategy; use the JSON error position."
+      }
+    }
+  ]
+}

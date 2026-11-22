@@ -1,0 +1,26 @@
+{
+  "id": "s01-npm-practice-project-manifest",
+  "title": "Chapter 1: write the package.json of tiny-greeter",
+  "kind": "guided",
+  "lessonId": "s01-npm-practice-project",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Your mission: a tiny package called **tiny-greeter**. Export a string `packageJsonText` containing the **text of its package.json** (this is exactly what you would save in the file). It must be valid JSON describing:\n\n- `name`: `\"tiny-greeter\"`, `version`: `\"0.1.0\"`\n- a non-empty `description`\n- `private`: `true` (it is a practice project: never to be published)\n- `type`: `\"module\"`\n- one script, `greet`, that runs `node greet.js`\n- **no** `dependencies` and no `devDependencies`: this package uses only what Node already includes, so it works even where installing packages is not allowed.",
+  "skills": [
+    "npm",
+    "nodejs"
+  ],
+  "hints": [
+    "It is JSON text: keys in double quotes, no trailing commas, no comments.",
+    "The structure: an object with name, version, description, private, type and a scripts object.",
+    "Inside the template string, double quotes are fine as they are.",
+    "{ \"name\": \"tiny-greeter\", \"version\": \"0.1.0\", \"description\": \"Says hello\", \"private\": true, \"type\": \"module\", \"scripts\": { \"greet\": \"node greet.js\" } }"
+  ],
+  "learnerFile": {
+    "js": "manifest.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

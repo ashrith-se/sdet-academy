@@ -1,0 +1,88 @@
+{
+  "id": "s03-typed-async-quiz",
+  "lessonId": "s03-typed-async",
+  "title": "Check yourself: typed async",
+  "skills": [
+    "typescript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is the type of `x`?\n\n```ts\nasync function getAge(): Promise<number> { return 42; }\nconst x = getAge();\n```",
+      "options": [
+        "`number`",
+        "`Promise<number>`",
+        "`undefined`",
+        "`Awaited<number>`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "An async function always returns a Promise, even if the body returns a plain value. Forgetting `await` is the classic cause of \"Property does not exist on type Promise<...>\".",
+      "optionNotes": {
+        "0": "You get the number only after `await getAge()`."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is the type of `all`?\n\n```ts\nconst all = await Promise.all([getAge(), getName()]); // Promise<number>, Promise<string>\n```",
+      "options": [
+        "`(number | string)[]`",
+        "`[number, string]`",
+        "`Promise<[number, string]>`",
+        "`any[]`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`Promise.all` keeps the position of each promise, so the result is a tuple: first the number, then the string. The `await` unwraps the outer promise."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why is `response.json()` risky to use directly in typed test code?",
+      "options": [
+        "It is slow.",
+        "It returns `any` (the body could be anything), which switches off checking for everything derived from it.",
+        "It only works in browsers.",
+        "It returns a string."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Receive it as `unknown` and validate with a type guard. An unexpected API change then fails loudly at the boundary."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A test calls `ids.forEach(async (id) => { await addToCart(id); })` and then immediately checks the cart. What goes wrong?",
+      "options": [
+        "Nothing: `forEach` waits for async callbacks.",
+        "`forEach` ignores the promises the callbacks return, so the check can run before the adds finish. Use `await Promise.all(ids.map(...))` or a `for...of` loop.",
+        "TypeScript refuses to compile it.",
+        "The callbacks run in a random order but always finish."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`forEach` does not await. This bug compiles fine and makes tests flaky: precisely the kind of problem an SDET must recognise."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Where should the Bearer token live in a typed API client?",
+      "options": [
+        "In a global variable.",
+        "In every method's parameters.",
+        "In a private field set by `login`, with a clear error such as \"not logged in\" if it is missing.",
+        "In the product model."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Encapsulation keeps the token out of test code and makes the failure mode explicit. Note that `private` is a compile-time rule; the value is still in memory."
+    }
+  ]
+}

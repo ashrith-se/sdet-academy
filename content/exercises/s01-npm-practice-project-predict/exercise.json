@@ -1,0 +1,26 @@
+{
+  "id": "s01-npm-practice-project-predict",
+  "title": "Chapter 3: predict what npm run prints",
+  "kind": "guided",
+  "lessonId": "s01-npm-practice-project",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Before running anything, a good engineer predicts the output. Export `predictNpmRun(jsonText, scriptName)` that returns `{ stdout, stderr }`, each an **array of lines**, describing what `npm run <scriptName>` prints **before** the script's own output.\n\nWhen the script exists, npm prints (to stdout) an empty line, then `> name@version script`, then `> command`, then an empty line:\n\n```\n\n> tiny-greeter@0.1.0 greet\n> node greet.js\n\n```\n\nWhen it does **not** exist, nothing goes to stdout, and stderr gets these lines:\n\n```\nnpm error Missing script: \"nope\"\nnpm error\nnpm error To see a list of scripts, run:\nnpm error   npm run\n```\n\nThe package text is JSON; throw an `Error` if it is invalid.",
+  "skills": [
+    "npm",
+    "nodejs"
+  ],
+  "hints": [
+    "Parse first: `const pkg = JSON.parse(jsonText);`",
+    "Use `Object.hasOwn(pkg.scripts ?? {}, scriptName)` to check for the script.",
+    "Existing: stdout = [\"\", \"> \" + pkg.name + \"@\" + pkg.version + \" \" + scriptName, \"> \" + command, \"\"] and stderr = [].",
+    "Missing: stdout = [] and stderr = the four \"npm error\" lines with the name quoted in the first one."
+  ],
+  "learnerFile": {
+    "js": "predict.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "s01-json-basics-boss",
+  "title": "Boss: diagnose broken JSON",
+  "kind": "challenge",
+  "lessonId": "s01-json-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Error messages from `JSON.parse` are cryptic. Export `diagnoseJson(text)` that returns `{ valid: true }` for valid JSON, otherwise `{ valid: false, reason }` where `reason` is the **first** matching of these, checked in this order (ignore anything inside double-quoted strings when you look for patterns):\n\n1. `\"empty\"`: the text is empty or only whitespace\n2. `\"comment\"`: contains `//` or `/*`\n3. `\"single-quotes\"`: contains a single quote `'`\n4. `\"unquoted-key\"`: an object key without quotes (a name followed by a colon right after `{` or `,`)\n5. `\"invalid-value\"`: the words `undefined`, `NaN` or `Infinity`\n6. `\"trailing-comma\"`: a comma right before `}` or `]` (spaces and newlines allowed in between)\n7. `\"other\"`: anything else\n\nThe trick: a string like `\"it's, fine // ok\"` contains an apostrophe, a comma and slashes but is perfectly valid. Remove the string contents before you look for patterns.",
+  "skills": [
+    "nodejs",
+    "javascript"
+  ],
+  "hints": [
+    "Valid first: `try { JSON.parse(text); return { valid: true }; } catch {}`.",
+    "Create `stripped = text.replace(/\"(?:[^\"\\\\]|\\\\.)*\"/g, '\"\"')` to blank out every string.",
+    "Then test the patterns on `stripped` in the required order.",
+    "Unquoted key: /[{,]\\s*[A-Za-z_$][\\w$]*\\s*:/ ; trailing comma: /,\\s*[}\\]]/"
+  ],
+  "learnerFile": {
+    "js": "diagnose.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

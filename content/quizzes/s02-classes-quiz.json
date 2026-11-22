@@ -1,0 +1,102 @@
+{
+  "id": "s02-classes-quiz",
+  "lessonId": "s02-classes",
+  "title": "Check yourself: classes and design",
+  "skills": [
+    "javascript"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `this` refer to inside a method called as `result.fail(\"x\")`?",
+      "options": [
+        "The class TestResult",
+        "The instance `result`",
+        "The global object",
+        "The `fail` function"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "For a normal method call `obj.method()`, `this` is `obj`, the object before the dot."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "```js\nconst onClick = clicker.click;\nonClick();\n```\nWhy might this fail with \"Cannot read properties of undefined\"?",
+      "options": [
+        "click is a private method",
+        "Detaching the method loses the object it was called on, so `this` is undefined",
+        "click needs to be async",
+        "Methods cannot be assigned to variables"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`this` depends on how a function is called. A bare call has no object before the dot. Use an arrow wrapper or `bind`."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "In a child class, why must the constructor call `super(...)` before using `this`?",
+      "options": [
+        "It is just a style rule",
+        "The parent constructor is what creates and initialises the instance",
+        "To make the class abstract",
+        "To make fields private"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "In a derived class, `this` does not exist until the parent constructor has run. Using it earlier throws a ReferenceError."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which relationship suggests inheritance?",
+      "options": [
+        "A Checkout \"uses\" a logger",
+        "A LoginPage \"is a\" Page",
+        "A cart \"has\" items",
+        "A test \"needs\" a browser"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Inheritance models an \"is a\" relationship. \"Uses\" and \"has\" suggest composition."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What is the main testing advantage of composition with injected helpers?",
+      "options": [
+        "Classes run faster",
+        "You can pass fakes for the helpers, so tests need no network or real files",
+        "It avoids using `new`",
+        "It makes private fields public"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "If a class receives its dependencies, a test can supply simple fakes and check exactly how they were used."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which statements about `#` fields and `static` are true?",
+      "options": [
+        "`#name` can only be accessed inside the class body",
+        "`static` methods are called on the class, not on instances",
+        "A getter must be called with parentheses",
+        "`Object.keys(instance)` does not list private fields"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Getters are read like properties (`obj.summary`). Private fields are invisible from outside, including to `Object.keys`."
+    }
+  ]
+}

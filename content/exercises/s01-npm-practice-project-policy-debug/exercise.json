@@ -1,0 +1,26 @@
+{
+  "id": "s01-npm-practice-project-policy-debug",
+  "title": "Chapter 4 (debug): the advice bot that breaks the rules",
+  "kind": "debug",
+  "lessonId": "s01-npm-practice-project",
+  "languages": [
+    "js"
+  ],
+  "instructions": "You cannot install the package you wanted. A helper `installAdvice(errorText)` reads an npm error and returns an **action code**. It was written by someone in a hurry, and its advice would get you in trouble on a organization device (it tells people to disable security checks, use admin rights or fetch code from random places).\n\nFix the mapping so it returns exactly these codes:\n\n| error text contains | action |\n|---|---|\n| `E404` | `check-name-and-version` |\n| `ETIMEDOUT`, `ENOTFOUND`, `ECONNREFUSED`, `ECONNRESET` or `EAI_AGAIN` | `check-network-and-approved-proxy` |\n| `E403` or `407` | `request-access` |\n| `SELF_SIGNED_CERT_IN_CHAIN`, `UNABLE_TO_VERIFY_LEAF_SIGNATURE` or `CERT_` | `ask-it-for-certificate-setup` |\n| `EACCES` or `EPERM` | `install-locally-without-elevation` |\n| anything else | `read-full-error-and-ask-team` |\n\nCheck the rows in the order of the table.",
+  "skills": [
+    "npm",
+    "nodejs"
+  ],
+  "hints": [
+    "Look at each returned action in the starter: which ones bypass a security control?",
+    "The right answer is never \"turn the check off\" and never \"become administrator\".",
+    "Replace each dangerous action with the code from the table. Keep the order of checks.",
+    "The last line must return \"read-full-error-and-ask-team\"."
+  ],
+  "learnerFile": {
+    "js": "advice.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

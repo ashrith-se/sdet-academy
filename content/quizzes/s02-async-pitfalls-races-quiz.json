@@ -1,0 +1,102 @@
+{
+  "id": "s02-async-pitfalls-races-quiz",
+  "lessonId": "s02-async-pitfalls-races",
+  "title": "Check yourself: race conditions",
+  "skills": [
+    "javascript",
+    "flaky-diagnosis"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Request A (slow) is sent before request B (fast). The UI shows whichever response arrives last. What is the problem?",
+      "options": [
+        "B was sent too early",
+        "A can arrive after B and overwrite fresher data with stale data",
+        "Responses always arrive in the order of sending",
+        "Nothing, the UI is right"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Responses can arrive in any order. Track which request is the newest and ignore older responses."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "```js\nasync function add(n) { const old = total; await save(); total = old + n; }\nawait Promise.all([add(1), add(2)]);\n```\nWhich final `total` values are possible?",
+      "options": [
+        "Only 3",
+        "1, 2 or 3 (a lost update is possible)",
+        "Only 1 or 2",
+        "Only 0"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Both calls read `total` before either writes. The later write overwrites the earlier one, so one addition can be lost."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why is `await sleep(3000)` a poor fix for a flaky test?",
+      "options": [
+        "It is not valid JavaScript",
+        "It hides the race under a guess: slower, and still fails on a slower machine",
+        "Sleep always makes tests pass",
+        "It only works in Chrome"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Wait for the condition you care about (the response, the element, the state) instead of for a number of seconds."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why cache the PROMISE instead of the value?",
+      "options": [
+        "Promises are smaller",
+        "So callers that ask while the load is still in progress share it instead of starting duplicate loads",
+        "Values cannot be stored in a Map",
+        "It makes the loader faster"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Between \"check the cache\" and \"store the value\" there is a gap while we await. Storing the promise right away closes it."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "If a cached promise rejects, what should the cache do?",
+      "options": [
+        "Keep it forever so the failure is consistent",
+        "Remove it so the next call tries again",
+        "Retry in a tight infinite loop",
+        "Resolve with undefined"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A cache that remembers failures turns a one-off glitch into a permanent failure (a \"poisoned\" cache)."
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Which are good cures for a lost-update race?",
+      "options": [
+        "Do the read and the write with no `await` between them",
+        "Run the operations one at a time through a queue",
+        "Add a longer sleep before the write",
+        "Make every function async"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Remove the gap (no await between read and write) or serialise the operations. Sleeping or sprinkling `async` does not remove the race."
+    }
+  ]
+}

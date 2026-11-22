@@ -1,0 +1,26 @@
+{
+  "id": "s03-typed-async-debug",
+  "title": "Debug: the cart that filled up too late",
+  "kind": "debug",
+  "lessonId": "s03-typed-async",
+  "languages": [
+    "ts"
+  ],
+  "instructions": "One compiler error and two bugs that only show up at runtime. The goal: log in, add several products to the cart, and report the cart count.\n\n- The compiler complains about `data.token` in `login`: `Property 'token' does not exist on type 'Promise<any>'`. A promise needs awaiting.\n- `addAll` returns before the requests finish (`forEach` does not wait for `async` callbacks), so the count is too small. Make it wait for every request.\n- `cartCount` gets a 401: the server expects `Authorization: Bearer <token>`.\n\nKeep every function typed (`unknown`, not `any`, for parsed JSON). **Done looks like:** tests pass, zero type errors.",
+  "skills": [
+    "typescript"
+  ],
+  "hints": [
+    "`const data: unknown = await res.json();` and then check `typeof data === \"object\" && data !== null && \"token\" in data`.",
+    "Use `await Promise.all(ids.map(...))` or a `for ... of` loop with `await` inside.",
+    "The header value is the word Bearer, a space, then the token: `\"Bearer \" + token`."
+  ],
+  "learnerFile": {
+    "ts": "session.ts"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "s02-js-assessment-runner",
+  "title": "Part 2: a limited, retrying suite runner",
+  "kind": "challenge",
+  "lessonId": "s02-js-assessment",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `async function runSuite(tests, options)`.\n\n`tests` is an array of `{ name, run }` where `run` is an async (or sync) function. `options` is `{ concurrency = 2, retries = 0 }`.\n\nBehaviour:\n\n- Run the tests with **at most `concurrency` running at the same time**, and keep the slots busy: as soon as one finishes, the next one starts (never wait for a whole batch).\n- A test that throws or rejects is retried up to `retries` extra times (so up to `retries + 1` attempts). A test passes as soon as one attempt succeeds.\n- Resolve with an array of results **in the same order as `tests`**: `{ name, status: \"pass\", attempts }` or `{ name, status: \"fail\", attempts, error }` where `error` is the last error's message (`String(value)` for non-Errors).\n- The returned promise never rejects because of a test. Tests that throw synchronously count as failures.\n- `concurrency` must be an integer >= 1 and `retries` an integer >= 0, otherwise reject with a `RangeError` before running anything.\n- An empty `tests` array resolves to `[]`.",
+  "skills": [
+    "javascript"
+  ],
+  "hints": [
+    "Think of \"workers\": start `min(concurrency, tests.length)` async workers; each takes the next unstarted test index until none remain. A shared `next` counter is safe because JavaScript runs one piece of code at a time.",
+    "Write a helper `async function runOne(test, retries)` that loops attempts with try/catch.",
+    "Store results at `results[index]` to keep the original order.",
+    "`await Promise.all(workers)` at the end."
+  ],
+  "learnerFile": {
+    "js": "runner.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

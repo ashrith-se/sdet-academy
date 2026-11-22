@@ -1,0 +1,26 @@
+{
+  "id": "s02-async-pitfalls-await-filter-async",
+  "title": "Filter with an async question",
+  "kind": "guided",
+  "lessonId": "s02-async-pitfalls-await",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `filterAsync(items, predicate)`. The `predicate` is an **async** function returning `true` or `false` for an item. Return a promise for the array of items for which the predicate said `true`, in the original order.\n\nWarning: plain `items.filter(predicate)` keeps everything (a promise is always truthy). Done looks like: `await filterAsync([1,2,3,4], async (n) => n % 2 === 0)` is `[2, 4]`.",
+  "skills": [
+    "javascript",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "First get all the answers: `await Promise.all(items.map(predicate))` gives an array of booleans.",
+    "Then use the answers to choose items: `items.filter((_, index) => answers[index])`.",
+    "Remember `async` on the function and `await` in front of `Promise.all`.",
+    "`const answers = await Promise.all(items.map((item) => predicate(item)));`"
+  ],
+  "learnerFile": {
+    "js": "filter-async.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "s02-async-pitfalls-races-queue",
+  "title": "Take turns: a promise queue",
+  "kind": "guided",
+  "lessonId": "s02-async-pitfalls-races",
+  "languages": [
+    "js"
+  ],
+  "instructions": "Export `createQueue()` which returns an object `{ add(task) }`.\n\n`add(task)` takes an async function and returns a promise for its result. Tasks run **one at a time, in the order they were added**: a task only starts after the previous one has finished. If a task fails, its own promise rejects, but the queue **keeps going** with the next tasks.",
+  "skills": [
+    "javascript",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "Keep one promise as the \"tail\" of the queue: `let tail = Promise.resolve();`.",
+    "A new task starts after the tail: `const result = tail.then(() => task());`.",
+    "The new tail must not reject, or the next task would be skipped: `tail = result.catch(() => {});`.",
+    "Return `result` (the real outcome) to the caller."
+  ],
+  "learnerFile": {
+    "js": "queue.js"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}
