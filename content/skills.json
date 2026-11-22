@@ -1,0 +1,13 @@
+[
+  {"id":"terminal-shell","name":"Terminal and shell","category":"Getting Started","language":"shared"},
+  {"id":"nodejs","name":"Node.js","category":"Getting Started","language":"shared"},
+  {"id":"npm","name":"npm / package management","category":"Getting Started","language":"shared"},
+  {"id":"javascript","name":"JavaScript","category":"Programming","language":"js"},
+  {"id":"typescript","name":"TypeScript","category":"Programming","language":"ts"},
+  {"id":"pw-setup","name":"Playwright setup & fundamentals","category":"Playwright","language":"shared"},
+  {"id":"pw-locators-js","name":"Locators (JavaScript)","category":"Playwright","language":"js"},
+  {"id":"pw-locators-ts","name":"Locators (TypeScript)","category":"Playwright","language":"ts"},
+  {"id":"pw-assertions-js","name":"Actions, assertions & synchronisation (JavaScript)","category":"Playwright","language":"js"},
+  {"id":"pw-assertions-ts","name":"Actions, assertions & synchronisation (TypeScript)","category":"Playwright","language":"ts"},
+  {"id":"debugging","name":"Debugging & trace analysis","category":"Reliability","language":"shared"}
+]

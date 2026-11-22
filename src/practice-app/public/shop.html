@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shop</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main>
+<h1>Shop</h1>
+<p><a href="/">Back to practice pages</a> | <button type="button" class="btn" id="demo-login">Sign in as demo user</button> <span id="auth-state" role="status" aria-live="polite">Signed out</span></p>
+<form id="search-form" class="toolbar" role="search">
+<div><label for="search">Search products</label><br><input id="search" type="search" data-testid="search-input"></div>
+<div><label for="category">Category</label><br>
+<select id="category" data-testid="category-filter">
+<option value="">All</option><option value="books">Books</option><option value="gadgets">Gadgets</option><option value="toys">Toys</option><option value="garden">Garden</option>
+</select></div>
+<button type="submit" class="btn btn-primary">Search</button>
+</form>
+<p id="count" data-testid="result-count" aria-live="polite"></p>
+<table aria-label="Products table"><thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table>
+<ul class="cards" id="cards" aria-label="Product cards"></ul>
+<nav aria-label="Pagination"><button type="button" class="btn" id="prev">Previous</button> <span id="page-info" data-testid="page-info"></span> <button type="button" class="btn" id="next">Next</button></nav>
+<section aria-labelledby="cart-heading">
+<h2 id="cart-heading">Cart</h2>
+<p>Items in cart: <span data-testid="cart-count" id="cart-count">0</span> | Total: $<span data-testid="cart-total" id="cart-total">0.00</span></p>
+<ul id="cart-items" aria-label="Cart items"></ul>
+<button type="button" class="btn btn-primary" id="checkout">Place order</button>
+<p id="order-msg" role="status"></p>
+</section>
+<script src="/shop.js"></script>
+</main>
+</body>
+</html>

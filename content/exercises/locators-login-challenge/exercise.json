@@ -1,0 +1,17 @@
+{
+  "id": "locators-login-challenge",
+  "title": "Challenge: test success and failure",
+  "kind": "challenge",
+  "lessonId": "locators-login",
+  "languages": ["js", "ts"],
+  "instructions": "Write the tests yourself. Requirements:\n1. A test that logs in with valid credentials and checks the welcome message.\n2. A test that tries a **wrong password** (`user@example.test` / `wrong`) and checks that the error `Invalid email or password` appears and the welcome message does **not**.\n\nUse robust locators (label / role). Your tests must catch broken versions of the app, not just pass on the working one.",
+  "skills": ["pw-locators-js", "pw-locators-ts"],
+  "hints": [
+    "Write two separate `test(...)` blocks.",
+    "The failure message has role `alert`.",
+    "For 'does not appear' use `await expect(page.getByRole('status')).toHaveCount(0)`."
+  ],
+  "learnerFile": { "js": "login-challenge.spec.js", "ts": "login-challenge.spec.ts" },
+  "mutants": ["login-no-success-message", "login-accepts-any-password", "login-wrong-error-text"],
+  "timeoutMs": 120000
+}

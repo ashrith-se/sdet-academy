@@ -1,0 +1,23 @@
+# Test Status
+
+Rule: only record results that were actually executed. Update after every run that matters.
+
+## Verified so far (executed)
+| Date | What | Result |
+|---|---|---|
+| 2026-11-22 | `node:sqlite` in-memory create/insert/select | OK |
+| 2026-11-22 | Phase 0 spike: real Playwright 1.63.0 test run through its CLI (1 passing test, 1 deliberately failing test) | 1 passed, 1 failed, exit code 1, JSON report parsed; about 20 s cold |
+| 2026-11-22 | `npx tsc --noEmit` on commit `3003520` (only `src/shared/schemas.ts`) | exit 0 |
+
+| 2026-11-22 | `npx vitest run tests/practice-app` (run by lead) | 1 file, 10 tests passed |
+| 2026-11-22 | `npx playwright test -c tests/practice-app/playwright.config.ts` (run by lead) | 5 passed (chromium), 20.5 s |
+
+## Not yet run (no result exists)
+- Unit/integration tests of runtime, persistence/mastery, UI. These were written by background agents that had not reported.
+- `npx tsc --noEmit` on the current tree (it includes `src/server/index.ts`, which depends on the agents' modules).
+- Content-integrity test (solution passes, starter fails, mutants caught) — not written yet.
+- Academy end-to-end test (UI to real run to saved progress) — not written yet.
+- Lint, `vite build`, loopback-binding check, orphan-process check.
+
+## Commands
+`npm run typecheck` · `npm test` · `npm run lint` · `npm run build` · `npx playwright test -c tests/practice-app/playwright.config.ts` (practice app specs; created by the practice-app agent)

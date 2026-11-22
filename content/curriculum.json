@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "id": "locators-login",
+      "title": "Locators: automate a login page",
+      "stage": 7,
+      "legacyLevel": 6,
+      "section": "playwright-academy",
+      "languages": ["js", "ts"],
+      "prerequisites": [],
+      "skills": ["pw-locators-js", "pw-locators-ts"],
+      "minutes": 40,
+      "depth": "hands-on",
+      "exerciseIds": ["locators-login-guided", "locators-login-debug", "locators-login-challenge"]
+    }
+  ]
+}

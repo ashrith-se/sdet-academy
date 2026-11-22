@@ -1,0 +1,18 @@
+{
+  "id": "locators-login-guided",
+  "title": "Guided: log in with getByLabel and getByRole",
+  "kind": "guided",
+  "lessonId": "locators-login",
+  "languages": ["js", "ts"],
+  "instructions": "Open the login page and sign in with `user@example.test` / `Password123!`. Fill the **Email** and **Password** fields using `getByLabel`, click **Login** using `getByRole`, then assert the welcome message shown in the `status` region.",
+  "skills": ["pw-locators-js", "pw-locators-ts"],
+  "hints": [
+    "Each TODO is one line. Remember `await` on every Playwright call.",
+    "`page.getByLabel('Email').fill('...')` types into the field labelled Email.",
+    "The button: `page.getByRole('button', { name: 'Login' }).click()`",
+    "The message: `await expect(page.getByRole('status')).toHaveText('Welcome, user@example.test')`"
+  ],
+  "learnerFile": { "js": "login.spec.js", "ts": "login.spec.ts" },
+  "mutants": ["login-no-success-message"],
+  "timeoutMs": 90000
+}

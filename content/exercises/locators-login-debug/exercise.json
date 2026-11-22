@@ -1,0 +1,17 @@
+{
+  "id": "locators-login-debug",
+  "title": "Debug: fix the fragile selector",
+  "kind": "debug",
+  "lessonId": "locators-login",
+  "languages": ["js", "ts"],
+  "instructions": "This test was written against an older version of the page and now fails. Run it, read the error, and work out **why** it fails. Then replace the fragile CSS selector with a locator based on role and name, so it survives page layout changes.",
+  "skills": ["pw-locators-js", "pw-locators-ts", "debugging"],
+  "hints": [
+    "Look at the error: which locator timed out? What was Playwright waiting for?",
+    "The selector depends on the button's position in the HTML. Positions change when the layout changes.",
+    "Use `page.getByRole('button', { name: 'Login' })` instead."
+  ],
+  "learnerFile": { "js": "login-debug.spec.js", "ts": "login-debug.spec.ts" },
+  "mutants": ["login-no-success-message"],
+  "timeoutMs": 90000
+}
