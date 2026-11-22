@@ -134,3 +134,16 @@ Why this exists: the first Getting Started version asked absolute beginners to W
 - Replace heavy algorithm exercises with approachable versions or with scenario quiz questions (predict the output, what-happens-next, pick the right command). The topic must still be taught and checked.
 
 **Keep what is already depended on:** do not rename or delete existing lesson ids (other lessons list them as prerequisites). You may rewrite their content, replace their exercises (list removed exercise/quiz ids in `content/_wip/<author>/remove.json` as `{ "exercises": [...], "quizzes": [...] }`), and add new lessons.
+
+## 10. Plain-wording standard (ALL topics, ALL phases; checked by tests/content/readability.test.ts)
+The user is a complete beginner and could not follow a sentence like "tell a text file from a program from an archive". Every learner-facing word must be easy to follow:
+1. **Short sentences.** About 20 words. Hard limit 30. One idea per sentence. Split anything that needs a second read.
+2. **Plain verbs.** Use: explain, name, find, run, fix, choose, compare, write, read. Avoid: spot, tell X from Y, pick up on, boil down, wrap your head around, leverage, utilise.
+3. **No idioms or slang:** "under the hood", "rule of thumb", "gotcha", "out of the box", "ballpark", "silver bullet", "low-hanging fruit", "in a nutshell", "at the end of the day", "piece of cake".
+4. **Define each new term in plain words the first time it appears** (one short phrase), then use the same word every time. Do not swap synonyms for variety.
+5. **Example first, then the definition.** Show what happens, then name it.
+6. **Show the result.** Always show the output or what the learner will see.
+7. **Mission lines:** "By the end you can ..." and then at most three short, concrete things.
+8. **Write for a 12-year-old whose second language is English.** If you would have to re-read a sentence, rewrite it.
+9. **Do not change facts, code, compiler messages or expected outputs** while simplifying wording. Quoted error messages stay exact.
+The readability test counts banned phrases and sentences longer than 30 words per file against a baseline file; counts may never go up, and they come down as lessons are polished.
