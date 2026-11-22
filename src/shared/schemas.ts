@@ -1,0 +1,138 @@
+import { z } from 'zod';
+
+export const PORTS = { web: 5173, api: 4310, practice: 4320 } as const;
+export const HOST = '127.0.0.1' as const;
+
+export const Language = z.enum(['js', 'ts']);
+export type Language = z.infer<typeof Language>;
+export const SkillLanguage = z.enum(['shared', 'js', 'ts']);
+export type SkillLanguage = z.infer<typeof SkillLanguage>;
+
+export const Depth = z.enum(['hands-on', 'content', 'outline']);
+export const ExerciseKind = z.enum(['guided', 'debug', 'challenge']);
+export const MasteryState = z.enum(['not-started', 'learning', 'practising', 'competent', 'advanced', 'mastered']);
+export type MasteryState = z.infer<typeof MasteryState>;
+
+/* ---------- Curriculum content (content/curriculum.json, content/lessons/<id>.md) ---------- */
+export const LessonMeta = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  stage: z.number().int().min(0).max(23), // Expansion stage
+  legacyLevel: z.number().int().min(1).max(24).optional(), // original brief level mapping
+  section: z.string(), // nav section id, e.g. "playwright-academy"
+  languages: z.array(Language).min(1), // which tracks the lesson supports
+  prerequisites: z.array(z.string()),
+  skills: z.array(z.string()), // skill ids from content/skills.json
+  minutes: z.number().int().positive(),
+  depth: Depth,
+  exerciseIds: z.array(z.string()),
+  quizId: z.string().optional(),
+});
+export type LessonMeta = z.infer<typeof LessonMeta>;
+export const Curriculum = z.object({ version: z.number().int(), lessons: z.array(LessonMeta) });
+export type Curriculum = z.infer<typeof Curriculum>;
+
+export const Skill = z.object({
+  id: z.string(),
+  name: z.string(),
+  category: z.string(),
+  language: SkillLanguage, // 'shared' skills are tracked once; js/ts tracked separately
+});
+export type Skill = z.infer<typeof Skill>;
+
+/* ---------- Exercises (content/exercises/<id>/exercise.json) ---------- */
+export const ExerciseDef = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  kind: ExerciseKind,
+  lessonId: z.string(),
+  languages: z.array(Language).min(1),
+  instructions: z.string(), // markdown
+  skills: z.array(z.string()),
+  hints: z.array(z.string()), // progressive
+  learnerFile: z.object({ js: z.string().optional(), ts: z.string().optional() }), // fixed file name in workspace, e.g. "login.spec.js"
+  mutants: z.array(z.string()).default([]), // practice-app defect ids that the learner's test must FAIL against
+  timeoutMs: z.number().int().default(60000),
+});
+export type ExerciseDef = z.infer<typeof ExerciseDef>;
+// Files on disk per exercise: exercise.json, starter.js|ts, solution.js|ts (never sent to client until reveal),
+// validate.spec.js|ts (hidden, optional).
+
+/* ---------- Execution API ---------- */
+export const RunRequest = z.object({
+  exerciseId: z.string(),
+  language: Language,
+  code: z.string().max(50_000),
+});
+export type RunRequest = z.infer<typeof RunRequest>;
+
+export const TestOutcome = z.object({
+  title: z.string(),
+  status: z.enum(['passed', 'failed', 'timedOut', 'skipped', 'interrupted']),
+  durationMs: z.number(),
+  error: z.string().optional(),
+});
+export const RunResult = z.object({
+  runId: z.string(),
+  status: z.enum(['passed', 'failed', 'error', 'timeout']), // derived from process exit code; 'error' = runner/compile failure
+  exitCode: z.number().nullable(),
+  durationMs: z.number(),
+  tests: z.array(TestOutcome),
+  stdout: z.string(),
+  stderr: z.string(),
+  truncated: z.boolean(),
+  typeErrors: z.array(z.string()).default([]), // ts track only
+  mutantsCaught: z.array(z.object({ mutant: z.string(), caught: z.boolean() })).default([]),
+  validated: z.boolean(), // true only if passed AND all mutants caught AND hidden validation passed
+  screenshotBase64: z.string().optional(),
+});
+export type RunResult = z.infer<typeof RunResult>;
+
+/* ---------- Progress / mastery API ---------- */
+export const AttemptRecord = z.object({
+  exerciseId: z.string(),
+  language: Language,
+  at: z.string(), // ISO
+  status: RunResult.shape.status,
+  validated: z.boolean(),
+  hintsUsed: z.number().int().min(0),
+  durationMs: z.number(),
+});
+export type AttemptRecord = z.infer<typeof AttemptRecord>;
+
+export const EvidenceEvent = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('lesson-viewed'), lessonId: z.string(), language: SkillLanguage }),
+  z.object({ type: z.literal('attempt'), attempt: AttemptRecord }),
+  z.object({ type: z.literal('quiz'), quizId: z.string(), scorePct: z.number().min(0).max(100), skills: z.array(z.string()) }),
+  z.object({ type: z.literal('lesson-complete'), lessonId: z.string(), language: SkillLanguage }),
+]);
+export type EvidenceEvent = z.infer<typeof EvidenceEvent>;
+
+export const SkillStatus = z.object({
+  skillId: z.string(),
+  language: SkillLanguage,
+  state: MasteryState,
+  reason: z.string(), // human-readable explanation of why this state
+  lastPracticedAt: z.string().nullable(),
+  revisionFlag: z.boolean(),
+});
+export type SkillStatus = z.infer<typeof SkillStatus>;
+
+/* ---------- API route table (server owns; all JSON; base http://127.0.0.1:4310) ----------
+GET  /api/health                      -> { ok: true, executionAvailable: boolean, reason?: string }
+GET  /api/curriculum                  -> Curriculum
+GET  /api/lessons/:id                 -> { meta: LessonMeta, markdown: string }
+GET  /api/exercises/:id?lang=js|ts    -> { def: ExerciseDef (no solution), starter: string }
+POST /api/exercises/:id/solution      -> { solution: string }   (records a 'solution revealed' attempt flag)
+POST /api/run                         -> RunResult    (409 if a run is in progress, 400 invalid, 503 execution disabled)
+GET  /api/skills                      -> Skill[]
+GET  /api/progress                    -> { attempts: AttemptRecord[], completedLessons: {lessonId,language}[], viewedLessons: string[] }
+POST /api/progress/event              -> 204, body EvidenceEvent
+GET  /api/mastery                     -> SkillStatus[]
+POST /api/mastery/revision            -> 204, body { skillId, language, flag: boolean }
+GET  /api/backup                      -> full JSON export
+POST /api/backup                      -> import (validated), never silently overwrites without { confirm: true }
+POST /api/progress/reset              -> body { confirm: true }
+Practice app (http://127.0.0.1:4320): static pages + /api/* ; POST /__reset ; defect "mutants" toggled by
+cookie `mutant=<id>` (or header x-mutant) — id list lives in src/practice-app/mutants.ts.
+*/
