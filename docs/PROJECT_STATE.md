@@ -15,7 +15,7 @@ _Last updated: 2026-11-22, during Phase 1 (parallel agents running)._
 ## Written by lead but NOT yet committed or typechecked
 - `content/`: `skills.json` (11 skills), `curriculum.json` (1 lesson), `lessons/locators-login.md`, 3 exercises (`locators-login-guided|debug|challenge`) with JS and TS starter/solution files.
 - `src/server/content/loader.ts`: loads and cross-validates content.
-- `src/server/index.ts`: Express API wiring runner, store, progress router, practice app. **Known issue:** it calls `store.recordEvent?.({type:'solution-revealed'...})`, which is not in the contract. Fix during integration (either add a store method or drop it).
+- `src/server/index.ts`: Express API wiring runner, store, progress router, practice app. The `store.recordEvent` call it makes now exists (added by the persistence agent).
 - These five continuity files.
 
 ## In progress (background agents, unverified)
@@ -23,7 +23,7 @@ _Last updated: 2026-11-22, during Phase 1 (parallel agents running)._
 |---|---|---|
 | Runtime | `src/server/execution/**`, `tests/execution/**` | `createRunner` (real Playwright runs, mutants, timeouts, cleanup) |
 | Practice app | `src/practice-app/**`, `tests/practice-app/**` | **DONE and verified by lead** (10 vitest + 5 Playwright pass): login + shop pages, API, 5 mutants (`login-no-success-message`, `login-accepts-any-password`, `login-wrong-error-text`, `shop-search-ignored`, `cart-count-wrong`), `startPracticeApp`, `/api/flags`, `/api/mutants` |
-| Persistence | `src/server/persistence/**`, `mastery/**`, `routes/progress.ts` | sqlite store, mastery engine, progress/backup routes |
+| Persistence | `src/server/persistence/**`, `mastery/**`, `routes/progress.ts` | **DONE and verified by lead** (39 tests pass): sqlite store (v1-v3 migrations, JSON fallback), mastery engine, progress/backup routes, `store.recordEvent` for solution reveals |
 | UI | `src/web/**`, `index.html`, `vite.config.ts` | shell, dashboard, lesson player, editor, results, mastery page |
 
 Added `vitest.config.ts` (excludes `**/e2e/**` Playwright specs; practice-app agent request).

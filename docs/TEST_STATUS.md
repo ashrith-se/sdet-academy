@@ -11,9 +11,11 @@ Rule: only record results that were actually executed. Update after every run th
 
 | 2026-11-22 | `npx vitest run tests/practice-app` (run by lead) | 1 file, 10 tests passed |
 | 2026-11-22 | `npx playwright test -c tests/practice-app/playwright.config.ts` (run by lead) | 5 passed (chromium), 20.5 s |
+| 2026-11-22 | `npx vitest run tests/persistence tests/mastery` (run by lead) | 3 files, 39 tests passed |
+| 2026-11-22 | `npx tsc --noEmit` whole tree (run by lead, agents still writing) | no errors |
 
 ## Not yet run (no result exists)
-- Unit/integration tests of runtime, persistence/mastery, UI. These were written by background agents that had not reported.
+- Unit/integration tests of runtime, UI. These were written by background agents that had not reported.
 - `npx tsc --noEmit` on the current tree (it includes `src/server/index.ts`, which depends on the agents' modules).
 - Content-integrity test (solution passes, starter fails, mutants caught) — not written yet.
 - Academy end-to-end test (UI to real run to saved progress) — not written yet.
