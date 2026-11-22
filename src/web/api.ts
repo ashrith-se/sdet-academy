@@ -105,8 +105,8 @@ export const api = {
   lesson: (id: string) => request<{ meta: LessonMeta; markdown: string }>(`/lessons/${encodeURIComponent(id)}`),
   exercise: (id: string, lang: Language) =>
     request<{ def: ExerciseDef; starter: string }>(`/exercises/${encodeURIComponent(id)}`, { query: { lang } }),
-  solution: (id: string) =>
-    request<{ solution: string }>(`/exercises/${encodeURIComponent(id)}/solution`, { method: 'POST' }),
+  solution: (id: string, language: Language) =>
+    request<{ solution: string }>(`/exercises/${encodeURIComponent(id)}/solution`, { method: 'POST', json: { language } }),
   run: (req: RunRequest) => request<RunResult>('/run', { method: 'POST', json: req }),
   skills: () => request<Skill[]>('/skills'),
   progress: () => request<ProgressData & { attempts: AttemptRecord[] }>('/progress'),

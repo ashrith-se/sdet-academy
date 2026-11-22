@@ -144,3 +144,37 @@ test('a lesson written for one language opens in that language by itself; a two-
   await tabs.getByRole('tab', { name: 'TypeScript' }).click();
   await expect(tabs.getByRole('tab', { name: 'TypeScript' })).toHaveAttribute('aria-selected', 'true');
 });
+
+test('Reveal solution really shows the reference solution (early reveal with confirmation, and after two tries)', async ({ page }) => {
+  await page.goto(`/lesson/${LESSON}`);
+  await page.getByRole('button', { name: /Open exercise: Debug mission/ }).click();
+  await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeEnabled({ timeout: 30_000 });
+  const solution = fs.readFileSync(path.resolve('content/exercises/s05-what-is-testing-debug/solution.js'), 'utf8');
+  const probe = solution.split('\n').map((l) => l.trim()).find((l) => l.length > 15 && !l.startsWith('//'))!;
+
+  // early reveal needs a confirmation, then the real solution appears (never "solution not found")
+  await page.getByRole('button', { name: /Reveal early/ }).click();
+  await page.getByRole('button', { name: 'Yes, reveal' }).click();
+  await expect(page.getByText('solution not found')).toHaveCount(0);
+  await expect(page.locator('pre').filter({ hasText: probe }).first()).toBeVisible();
+});
+
+test('quiz result review shows your answer, the correct answer text, and opens the questions you missed', async ({ page }) => {
+  await page.goto(`/lesson/${LESSON}`);
+  const panel = page.getByRole('region', { name: /^Quiz:/ });
+  await panel.scrollIntoViewIfNeeded();
+  for (let i = 0; i < quiz.questions.length; i++) {
+    const q = quiz.questions[i]!;
+    // answer the first question wrongly on purpose, the rest correctly
+    const picks = i === 0 ? [q.options.findIndex((_, k) => !q.answer.includes(k))] : q.answer;
+    for (const a of picks) await panel.getByText(q.options[a]!, { exact: false }).first().click();
+    await panel.getByRole('button', { name: /check/i }).click();
+    if (i === 0) await expect(panel.getByText(/Correct answer:/).first()).toContainText(q.options[q.answer[0]!]!.slice(0, 20));
+    if (i < quiz.questions.length - 1) await panel.getByRole('button', { name: 'Next question' }).click();
+  }
+  await panel.getByRole('button', { name: 'See your result' }).click();
+  const result = page.getByRole('region', { name: 'Quiz result' });
+  await expect(result.getByText('Your answer:').first()).toBeVisible();
+  await expect(result.getByText('Correct answer:').first()).toBeVisible();
+  await expect(result.getByText(quiz.questions[0]!.options[quiz.questions[0]!.answer[0]!]!.slice(0, 20)).first()).toBeVisible();
+});

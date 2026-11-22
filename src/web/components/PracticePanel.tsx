@@ -91,7 +91,7 @@ export function PracticePanel({ def, starter, language, health, attempts, onAtte
   async function reveal() {
     setSolutionErr(null);
     try {
-      const s = await api.solution(def.id);
+      const s = await api.solution(def.id, language);
       setSolution(s.solution);
       setConfirmReveal(false);
       onAttempt();

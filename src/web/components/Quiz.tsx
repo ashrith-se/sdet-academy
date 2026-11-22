@@ -98,7 +98,7 @@ export function QuestionCard({
           <p className="coach-headline">{fb.headline}</p>
           {!fb.correct && (
             <p className="text-sm">
-              Correct answer: <b>{fb.correctAnswer.map((i) => LETTERS[i]).join(', ')}</b>
+              Correct answer: <b>{fb.correctAnswer.map((i) => `${LETTERS[i]}. ${question.options[i] ?? ''}`).join('  |  ')}</b>
               {fb.missed.length > 0 && fb.extra.length === 0 && question.type === 'multi' ? ' (you were missing part of it)' : ''}
             </p>
           )}
@@ -173,12 +173,21 @@ export function QuizPanel({ quizId }: { quizId: string }) {
             const r = final.results.find((x) => x.questionId === qq.id);
             return (
               <li key={qq.id}>
-                <details>
+                <details open={!r?.correct}>
                   <summary className="cursor-pointer text-sm">
                     Question {n + 1}: {r?.correct ? <Badge tone="good">correct</Badge> : <Badge tone="warn">review</Badge>}
                   </summary>
-                  <div className="text-sm mt-1 pl-4">
+                  <div className="text-sm mt-1 pl-4 space-y-1">
                     <Markdown source={qq.prompt} />
+                    <p>
+                      <b>Your answer:</b>{' '}
+                      {(answers[qq.id] ?? []).length ? (answers[qq.id] ?? []).map((i) => `${LETTERS[i]}. ${qq.options[i] ?? ''}`).join('  |  ') : 'not answered'}
+                    </p>
+                    {r && (
+                      <p>
+                        <b>Correct answer:</b> {r.correctAnswer.map((i) => `${LETTERS[i]}. ${qq.options[i] ?? ''}`).join('  |  ')}
+                      </p>
+                    )}
                     {r && <Markdown source={r.explanation} />}
                   </div>
                 </details>
