@@ -3,7 +3,13 @@
 _Last updated: 2026-11-22, end of Phase 1 (recovered and verified)._
 
 ## Current phase
-**Phase 1 — core vertical slice: COMPLETE and verified** (results in `docs/TEST_STATUS.md`). Waiting for go-ahead to start **Phase 2**.
+**Phase 2 — Learning foundations (Stages 0-5 + Shop Inspector mini-project): IN PROGRESS** (started 2026-11-22). User approved the baseline and decisions (BDD/Cucumber excluded; mini-project in Phase 2; learning experience is the top requirement: playful, instant feedback, achievements/streaks, no loss of depth).
+
+### Phase 2 status
+- **Done by lead (commit 6436404):** fast Node run mode (7 real-run tests), quiz engine + API, skill registry reconciled (50 skills, JS/TS expanded), lessons carry `topic`, curriculum fragments, `docs/CONTENT_GUIDE.md`, `scripts/content-tool.ts` (sandbox/install per author), inventory/traceability/BUILD_PLAN updated.
+- **Running now (6 background agents, unverified until reports are reviewed):** `ui-engagement` (quiz UI, inline markers, feedback layer, engagement engine/route/UI), authors `author-a` (Stages 0-1), `author-b` (Stage 2 JS), `author-c` (Stage 3 TS), `author-d` (Stage 4 web + Git), `author-e` (Stage 5 testing + Shop Inspector). Work areas: `content/_wip/<author>/` (gitignored); finished lessons are installed into `content/` with `npx tsx scripts/content-tool.ts install <author>`.
+- **Recovery if the session dies:** `git status`; check `content/_wip/*` for unfinished work and `content/curriculum.d/*.json` for installed lessons; run `npx tsc --noEmit`, `npx vitest run tests/content/exercises.test.ts` (slow; real runs) and `npx tsx scripts/gen-curriculum-doc.ts`. Do not trust agent output: inspect and run.
+- **Lead TODO after agents report:** review every installed lesson; wire cross-author prerequisites; run full tsc/lint/vitest/e2e; regenerate `docs/MASTER_CURRICULUM.md`; update TEST_STATUS and traceability with real results; add e2e coverage for quiz/markers/achievements; verify each of the 5 mutants is still caught; commit; then REPORT to the user and wait for the Phase 3 go-ahead.
 
 ## Done
 - Phase 0: scaffold, pinned Playwright 1.63.0 / TypeScript 5.9.3, shared zod contracts, docs.
