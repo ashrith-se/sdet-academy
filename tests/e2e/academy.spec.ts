@@ -55,8 +55,12 @@ test('learner journey: open lesson, run real code, see real results, progress su
   await page.reload();
   await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Skill Mastery' }).click();
   // Debug + hint-free challenge both validated => 'advanced' for JavaScript locators (not merged with TS)
-  const row = page.getByRole('row', { name: /Locators \(JavaScript\)/ });
+  const row = page.getByRole('row', { name: /^Locators Playwright/ });
   await expect(row).toContainText(/advanced/i, { timeout: 30_000 });
+  // ...while the TypeScript column of the same skill has no evidence: JS and TS never merge
+  await page.getByLabel('Show both languages').check();
+  await expect(row.getByLabel('Revision flag for locators (ts): off')).toBeVisible();
+  await expect(row).toContainText(/not-started/i);
 });
 
 test('API: invalid exercise id is rejected and server never executes it', async ({ request }) => {

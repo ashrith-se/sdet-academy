@@ -26,13 +26,18 @@ Rule: only record results that were actually executed. Update after every run th
 | 2026-11-22 | Negative check: removed `s13-database-sql` and all Stage 19 topics in memory | `checkInventory` reported 8 problems (guard works) |
 | 2026-11-22 | Full `npx vitest run` and e2e were NOT re-run after the baseline commit (only added files; no runtime code changed) | not run |
 
+| 2026-11-22 | Phase 2: `npx vitest run tests/content/exercises.test.ts` (every exercise: reference solution validated, starter NOT validated, all planted bugs caught; real runner, node and Playwright modes) | **649 passed / 649**, 1470 s (317 exercises) |
+| 2026-11-22 | Phase 2: `npx vitest run --exclude tests/content/exercises.test.ts` (inventory, structure of 80 lessons, quizzes, prerequisite graph, engagement engine, persistence, mastery, web, runner incl. node mode) | 19 files, **661 passed** |
+| 2026-11-22 | Phase 2: `npx playwright test -c tests/e2e/playwright.config.ts` (3 Phase 1 tests + checkpoint, node-mode run to validated, quiz flow with achievement toast, on real lessons) | **6 passed**, 2.3 min |
+| 2026-11-22 | Phase 2: `npx tsc --noEmit`, `npx eslint src tests scripts` | no errors |
+| 2026-11-22 | App started with `npm start`: /api/health ok, 81 lessons served, web page HTTP 200, both servers LISTENING on 127.0.0.1 only (4310, 4320) | OK |
+
+Defects found and fixed during Phase 2 integration (found by these checks): mastery rows labelled "(TypeScript)" on JavaScript evidence and doubled milestone labels (caused by a skill-name suffix), `npm start` did not serve the web app, one assessment lesson had no debug mission (the rule now exempts assessments and projects).
+
 ## Not yet run (no result exists)
-(Earlier entries below this line are superseded by the Phase 1 results above, except: `npm start` production path and a manual browser smoke test have not been run.)
-- Unit/integration tests of runtime; the UI has never been opened in a browser against the live API. These were written by background agents that had not reported.
-- `npx tsc --noEmit` on the current tree (it includes `src/server/index.ts`, which depends on the agents' modules).
-- Content-integrity test (solution passes, starter fails, mutants caught) — not written yet.
-- Academy end-to-end test (UI to real run to saved progress) — not written yet.
-- Lint, `vite build`, loopback-binding check, orphan-process check.
+- A human walk-through of the UI in a browser (the user review). The quiz, inline-challenge, diagram, toast and achievements screens have automated checks only.
+- Cross-browser (only Chromium), responsive/mobile layout, screen-reader pass.
+- Phase 3+ content does not exist yet.
 
 ## Commands
 `npm run typecheck` · `npm test` · `npm run lint` · `npm run build` · `npx playwright test -c tests/practice-app/playwright.config.ts` (practice app specs; created by the practice-app agent)

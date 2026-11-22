@@ -29,8 +29,8 @@ export function skillsFromInventory(skills: InventorySkill[]): Skill[] {
   for (const s of skills) {
     if (s.aliasOf) continue;
     if (s.tracking === 'per-language') {
-      out.push({ id: s.id, name: `${s.name} (JavaScript)`, category: s.category, language: 'js' });
-      out.push({ id: s.id, name: `${s.name} (TypeScript)`, category: s.category, language: 'ts' });
+      out.push({ id: s.id, name: s.name, category: s.category, language: 'js' });
+      out.push({ id: s.id, name: s.name, category: s.category, language: 'ts' });
     } else out.push({ id: s.id, name: s.name, category: s.category, language: s.tracking });
   }
   return out;

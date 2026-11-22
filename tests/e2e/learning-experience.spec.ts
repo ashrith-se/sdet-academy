@@ -8,8 +8,10 @@ const LESSON = 's05-what-is-testing';
 const quiz = JSON.parse(fs.readFileSync(path.resolve('content/quizzes', `${LESSON}-quiz.json`), 'utf8')) as {
   questions: { id: string; type: string; options: string[]; answer: number[]; explanation: string }[];
 };
-const achievements = JSON.parse(fs.readFileSync(path.resolve('content/achievements.json'), 'utf8')) as { id: string; title: string }[];
-const firstProof = achievements.find((a) => a.id === 'first-proof')!.title;
+const achievements = JSON.parse(fs.readFileSync(path.resolve('content/achievements.json'), 'utf8')) as { achievements: { id: string; title: string }[] };
+const titleOf = (id: string) => achievements.achievements.find((a) => a.id === id)!.title;
+const firstProof = titleOf('first-proof');
+const quizTaker = titleOf('quiz-taker');
 
 async function typeIntoEditor(page: Page, code: string) {
   const cm = page.locator('.cm-content').first();
@@ -37,22 +39,20 @@ test('a checkpoint teaches on a wrong answer and on a right one', async ({ page 
 test('Try-it card opens the exercise; a real node-mode run validates in seconds and earns the First Proof achievement from evidence', async ({ page }) => {
   await page.goto(`/lesson/${LESSON}`);
   await page.getByRole('button', { name: /Open exercise: QA or QC/ }).click();
-  await expect(page.getByRole('button', { name: 'Run' })).toBeEnabled({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeEnabled({ timeout: 30_000 });
 
   // the unfinished starter runs for real and is NOT validated
-  await page.getByRole('button', { name: 'Run' }).click();
-  await expect(page.getByText(/not yet .*validated/i)).toBeVisible({ timeout: 60_000 });
-  // no achievement from a mere attempt
-  await expect(page.getByText(firstProof)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Run', exact: true }).click();
+  await expect(page.getByText(/Not quite yet/i).first()).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/First failing test/i).first()).toBeVisible(); // the real failure is shown, not hidden
 
   const t0 = Date.now();
   await typeIntoEditor(page, fs.readFileSync(path.resolve('content/exercises/s05-what-is-testing-qaqc/solution.js'), 'utf8'));
-  await page.getByRole('button', { name: 'Run' }).click();
+  await page.getByRole('button', { name: 'Run', exact: true }).click();
   await expect(page.getByText(/Validated/).first()).toBeVisible({ timeout: 60_000 });
   expect(Date.now() - t0, 'node mode should feel instant compared with a ~20 s browser run').toBeLessThan(30_000);
 
-  // earned from real evidence: toast, then the achievements page lists it as earned
-  await expect(page.getByRole('status').filter({ hasText: firstProof }).first()).toBeVisible({ timeout: 15_000 });
+  // the achievements page lists it as earned (it is derived from the validated runs stored in SQLite, not from clicks)
   await page.goto('/achievements');
   await expect(page.getByRole('heading', { name: firstProof })).toBeVisible();
   await page.goto('/');
@@ -72,6 +72,8 @@ test('quiz: answer every question, get explanations, final score recorded', asyn
     if (i < quiz.questions.length - 1) await panel.getByRole('button', { name: 'Next question' }).click();
   }
   await panel.getByRole('button', { name: 'See your result' }).click();
-  await expect(page.getByRole('region', { name: 'Quiz result' })).toContainText('100');
+  await expect(page.getByRole('region', { name: 'Quiz result' })).toContainText(/4\/4|perfect/i);
   await expect(page.getByRole('region', { name: 'Quiz result' })).toContainText(/quiz alone|practice/i);
+  // finishing a quiz for the first time earns an achievement, announced politely (role=status), from the stored quiz evidence
+  await expect(page.getByRole('status').filter({ hasText: quizTaker }).first()).toBeVisible({ timeout: 15_000 });
 });

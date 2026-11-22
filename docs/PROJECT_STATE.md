@@ -1,18 +1,32 @@
 # Project State
 
-_Last updated: 2026-11-22, end of Phase 1 (recovered and verified)._
+_Last updated: 2026-11-22, end of Phase 2 (review milestone)._
 
 ## Current phase
-**Phase 2 — Learning foundations (Stages 0-5 + Shop Inspector mini-project): IN PROGRESS** (started 2026-11-22). User approved the baseline and decisions (BDD/Cucumber excluded; mini-project in Phase 2; learning experience is the top requirement: playful, instant feedback, achievements/streaks, no loss of depth).
+**Phase 2 (Learning foundations, Stages 0-5 + Shop Inspector mini-project): COMPLETE and verified. FORMAL REVIEW MILESTONE: waiting for the user to approve before Phase 3.** Do NOT start Phase 3 or add features; only fix bugs the user reports.
 
-### REVIEW MILESTONE (user instruction, 2026-11-22)
-**Do NOT start Phase 3 or add features after the agents finish.** Treat Phase 2 as a formal review milestone: integrate, run the checks, start the app locally, report the exact URL and known limitations, keep the implementation STABLE while the user inspects the UI in a browser, and wait for explicit approval of the next stage.
+### What Phase 2 delivered (verified results in docs/TEST_STATUS.md)
+- 80 new lessons (plus the Phase 1 locators lesson = 81), 317 exercises, 80 quizzes: Stages 0-1 (16 lessons), Stage 2 JavaScript (19), Stage 3 TypeScript (16), Stage 4 web basics (13) and Git (4), Stage 5 testing (11) and the Shop Inspector mini-project (1).
+- Platform: fast node run mode (about 1 s feedback), quiz engine and API, inline Try-it and checkpoint markers, diagram cards, callouts, encouraging feedback layer, engagement engine (XP, levels, streak, 39 evidence-based achievements incl. 3 hidden, milestones), achievements page, header chip, toasts.
+- Governance: inventory baseline (122 topics), generated MASTER_CURRICULUM.md, traceability matrix, CONTENT_GUIDE, content-tool, lesson/quiz/prerequisite/inventory guards.
+- Decisions applied: BDD/Cucumber excluded (Level 22 recorded as excluded); mini-project moved into Phase 2.
 
-### Phase 2 status
-- **Done by lead (commit 6436404):** fast Node run mode (7 real-run tests), quiz engine + API, skill registry reconciled (50 skills, JS/TS expanded), lessons carry `topic`, curriculum fragments, `docs/CONTENT_GUIDE.md`, `scripts/content-tool.ts` (sandbox/install per author), inventory/traceability/BUILD_PLAN updated.
-- **Running now (6 background agents, unverified until reports are reviewed):** `ui-engagement` (quiz UI, inline markers, feedback layer, engagement engine/route/UI), authors `author-a` (Stages 0-1), `author-b` (Stage 2 JS), `author-c` (Stage 3 TS), `author-d` (Stage 4 web + Git), `author-e` (Stage 5 testing + Shop Inspector). Work areas: `content/_wip/<author>/` (gitignored); finished lessons are installed into `content/` with `npx tsx scripts/content-tool.ts install <author>`.
-- **Recovery if the session dies:** `git status`; check `content/_wip/*` for unfinished work and `content/curriculum.d/*.json` for installed lessons; run `npx tsc --noEmit`, `npx vitest run tests/content/exercises.test.ts` (slow; real runs) and `npx tsx scripts/gen-curriculum-doc.ts`. Do not trust agent output: inspect and run.
-- **Lead TODO after agents report:** review every installed lesson; wire cross-author prerequisites; run full tsc/lint/vitest/e2e; regenerate `docs/MASTER_CURRICULUM.md`; update TEST_STATUS and traceability with real results; add e2e coverage for quiz/markers/achievements; verify each of the 5 mutants is still caught; commit; then REPORT to the user and wait for the Phase 3 go-ahead.
+### How to run the app for review
+`npm start` (builds the web app and serves everything). URL: **http://127.0.0.1:4310** (practice app http://127.0.0.1:4320). Loopback only. Uses the real learner database `.data/academy.db` (never reset). Dev mode with hot reload: `npm run dev` (UI on http://127.0.0.1:5173).
+
+### Known limitations (honest)
+- Not yet reviewed by a human in a browser; UI polish unverified (spacing, copy, theme).
+- Terminal, OS, npm and Git are taught with scenarios and code puzzles, never a real shell (safety rule); the lessons say so.
+- Browser-based exercises (Stage 4 DOM, Phase 1 locators) take about 20 s per run; everything else gives feedback in about 1 s.
+- Some async exercises use short real timers and could wobble on a very loaded machine.
+- Stage 0-1 web lessons assert the practice app current HTML and product names; changing the practice app can break them.
+- Achievements: 39 is more than planned (trim if noisy); skill-state achievements use the current mastery snapshot so their earned time is approximate; a Test Robot badge for the mini-project is not wired.
+- Only Chromium is exercised; no cross-browser, mobile or screen-reader testing yet.
+- Stage 4 browser-architecture topic is concept text plus quiz (no exercise); namespaces and declaration merging are text only; no real tsconfig.json is executed (the runner uses fixed strict flags).
+- Sections for Phases 3-7 show "Coming later".
+
+## Next (only after the user approves)
+Phase 3 (Playwright Academy: Stages 6, 7, 9-15, 17; about 37 topics) per docs/BUILD_PLAN.md and docs/MASTER_CURRICULUM.md.
 
 ## Done
 - Phase 0: scaffold, pinned Playwright 1.63.0 / TypeScript 5.9.3, shared zod contracts, docs.

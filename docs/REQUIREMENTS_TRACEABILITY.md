@@ -18,7 +18,7 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | A6-A7 | Run real Playwright vs the local app; see real result and error output | Implemented and verified | runner tests + e2e; result from exit code |
 | A8-A9 | Guided exercise and independent challenge | Implemented and verified (1 lesson only) | content-integrity test runs solution/starter/mutants |
 | A10-A11 | Progress saved; survives refresh | Implemented and verified | e2e reload test; restart persistence covered by persistence tests |
-| A12 | Complete at least one end-to-end mini-project | Not implemented (in progress) | **Decision 2026-11-22: Phase 2** topic `s05-mini-project-shop-inspector` (small, playful: write a test robot, hunt planted bugs). The larger Playwright e-commerce project stays in Phase 6 |
+| A12 | Complete at least one end-to-end mini-project | Implemented and verified (Shop Inspector: 4 missions, reference solutions validated, 3 planted bugs caught; awaiting user browser review) | **Decision 2026-11-22: Phase 2** topic `s05-mini-project-shop-inspector` (small, playful: write a test robot, hunt planted bugs). The larger Playwright e-commerce project stays in Phase 6 |
 
 ## B. Product principles and MVP features (MB §1.2, §2.1, §3, §5)
 | ID | Requirement | Status | Notes |
@@ -107,12 +107,12 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 ## H. Stages 0-23 (EX §4-27). Topic-level detail: `docs/MASTER_CURRICULUM.md`
 | Stage | Topic(s) | Build phase | Status |
 |---|---|---|---|
-| 0 | Computer, OS, terminal, web basics, devtools (5 topics) | 2 | Not implemented |
-| 1 | Node.js, npm, practice project, JSON, debugging basics (5) | 2 | Not implemented |
-| 2 | JavaScript (12 topics, async emphasis) | 2 | Not implemented |
-| 3 | TypeScript (9 topics, independent track) | 2 | Not implemented |
-| 4 | HTML/CSS/DOM/browser (7) | 2 | Not implemented |
-| 5 | Testing, test design, defects, Git (8) + Shop Inspector mini-project | 2 | In progress (Phase 2) |
+| 0 | Computer, OS, terminal, web basics, devtools (5 topics) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 9 lessons |
+| 1 | Node.js, npm, practice project, JSON, debugging basics (5) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 7 lessons |
+| 2 | JavaScript (12 topics, async emphasis) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 19 lessons |
+| 3 | TypeScript (9 topics, independent track) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 16 lessons |
+| 4 | HTML/CSS/DOM/browser (7) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 13 lessons (browser-architecture topic is text plus quiz) |
+| 5 | Testing, test design, defects, Git (8) + Shop Inspector mini-project | 2 | Implemented and verified (Phase 2; awaiting user browser review): 16 lessons (quality-awareness is content depth) |
 | 6 | Playwright fundamentals/setup (4) | 3 | Not implemented |
 | 7 | Locators, actions, assertions, sync (7) | 3 | Partial: `locators-login` lesson built (hands-on) |
 | 8 | Interactive Elements Lab (12) | 4 | Not implemented |
@@ -208,13 +208,13 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 ## N. Learning-experience requirements (user decision 2026-11-22; most important product requirement)
 | ID | Requirement | Status | Notes |
 |---|---|---|---|
-| N1 | Interactive lessons: simple explanations, visual examples, analogies, real-world scenarios | In progress (Phase 2 content) | lesson template in `docs/CONTENT_GUIDE.md`; `diagram` blocks and callouts need UI support |
-| N2 | Small challenge after every concept, with instant feedback and explanation | In progress | inline `{{exercise}}` and `{{check}}` markers (UI), node-mode runner gives ~1 s feedback (verified) |
+| N1 | Interactive lessons: simple explanations, visual examples, analogies, real-world scenarios | Implemented and verified (structure guards); quality judged by the user review | lesson template in `docs/CONTENT_GUIDE.md`; `diagram` blocks and callouts need UI support |
+| N2 | Small challenge after every concept, with instant feedback and explanation | Implemented and verified (e2e: checkpoint, node-mode run in about 1 s) | inline `{{exercise}}` and `{{check}}` markers (UI), node-mode runner gives ~1 s feedback (verified) |
 | N3 | Progressive difficulty: quick win, guided, debug mission, boss challenge | In progress | encoded in lesson template and exercise kinds |
 | N4 | Debugging missions and practical puzzles | In progress | one debug mission per hands-on lesson |
 | N5 | Hands-on coding with visible execution results | Implemented and verified (runner + results panel) | per-test titles and teaching assertion messages shown |
-| N6 | Encouraging feedback; mistakes are information; real output never hidden | In progress | UI agent task: feedback layer over real RunResult |
-| N7 | Achievements from real evidence only | In progress | engagement engine (pure function over stored events) |
-| N8 | Streaks and skill milestones that reflect real practice and real mastery states | In progress | engagement engine + dashboard |
-| N9 | Realistic connecting projects | In progress | Phase 2 Shop Inspector; larger projects Phase 6 |
+| N6 | Encouraging feedback; mistakes are information; real output never hidden | Implemented and verified (e2e shows "Not quite yet" with first failing test and real results) | UI agent task: feedback layer over real RunResult |
+| N7 | Achievements from real evidence only | Implemented and verified (engine unit tests; e2e toast on quiz completion) | engagement engine (pure function over stored events) |
+| N8 | Streaks and skill milestones that reflect real practice and real mastery states | Implemented and verified (engine unit tests; e2e shows 1-day streak) | engagement engine + dashboard |
+| N9 | Realistic connecting projects | Partial: Shop Inspector done; larger projects Phase 6 | Phase 2 Shop Inspector; larger projects Phase 6 |
 | N10 | No compromise of depth for gamification | Ongoing review rule | every achievement maps to validated evidence; every activity validated by the runner or a scored quiz |

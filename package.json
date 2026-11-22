@@ -17,7 +17,7 @@
     "dev:web": "vite",
     "dev": "concurrently -k -n api,practice,web \"npm:dev:api\" \"npm:dev:practice\" \"npm:dev:web\"",
     "build": "vite build",
-    "start": "npm run build && tsx src/server/index.ts"
+    "start": "npm run build && tsx src/server/index.ts --serve-web"
   },
   "dependencies": {
     "@codemirror/lang-javascript": "^6.2.5",
