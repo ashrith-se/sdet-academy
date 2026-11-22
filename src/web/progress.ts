@@ -8,8 +8,14 @@ export interface ProgressData {
 
 export type LessonStatus = 'complete' | 'in-progress' | 'not-started';
 
+/** The language a lesson runs in on the learner's path, or null if it is not offered there. Shared (language-neutral) lessons are offered on both paths and use the language of their exercises. */
+export function lessonLanguage(l: LessonMeta, path: Language): Language | null {
+  if (l.languages.includes(path)) return path;
+  return l.shared ? (l.languages[0] ?? null) : null;
+}
+
 export function lessonsForLanguage(lessons: LessonMeta[], lang: Language): LessonMeta[] {
-  return lessons.filter((l) => l.languages.includes(lang));
+  return lessons.filter((l) => lessonLanguage(l, lang) !== null);
 }
 
 export function completedSet(p: ProgressData, lang: Language): Set<string> {

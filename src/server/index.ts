@@ -8,6 +8,8 @@ import { createRunner, ExecError } from './execution/index.js';
 import { openStore } from './persistence/index.js';
 import { progressRouter } from './routes/progress.js';
 import { quizRouter } from './routes/quizzes.js';
+import { loadInventory } from './content/inventory.js';
+import { buildOutline } from './content/outline.js';
 import { engagementRouter, loadAchievements } from './routes/engagement.js';
 import { startPracticeApp } from '../practice-app/index.js';
 
@@ -45,6 +47,8 @@ export async function startServer(opts: StartOptions = {}) {
     res.json({ ok: true, executionAvailable: a.ok, reason: a.reason, practiceUrl: practice.url });
   });
   app.get('/api/curriculum', (_req, res) => res.json(content.curriculum));
+  const outline = buildOutline(loadInventory(contentDir), content.curriculum.lessons);
+  app.get('/api/outline', (_req, res) => res.json(outline));
   app.get('/api/skills', (_req, res) => res.json(content.skills));
   app.get('/api/lessons/:id', (req, res) => {
     const l = ID.test(req.params.id) ? content.lesson(req.params.id) : undefined;

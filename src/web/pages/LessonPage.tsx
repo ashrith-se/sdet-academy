@@ -8,20 +8,21 @@ import { Markdown } from '../components/Markdown.js';
 import { PracticePanel } from '../components/PracticePanel.js';
 import { QuizPanel } from '../components/Quiz.js';
 import { LessonMarkersProvider, type LessonMarkerContext } from '../components/LessonMarkers.js';
-import { canCompleteLesson, lessonStatus } from '../progress.js';
+import { canCompleteLesson, lessonLanguage, lessonStatus } from '../progress.js';
 import { sectionLabel } from '../sections.js';
 
 export function LessonPage() {
   const { id = '' } = useParams();
   const { language, health, progress, refreshEngagement } = useApp();
   const lesson = useAsync(() => api.lesson(id), [id]);
-  const supported = lesson.data ? lesson.data.meta.languages.includes(language) : true;
+  const effLang: Language | null = lesson.data ? lessonLanguage(lesson.data.meta, language) : language;
+  const supported = effLang !== null;
   const exercises = useAsync(
     async () => {
       if (!lesson.data || !supported) return [];
-      return Promise.all(lesson.data.meta.exerciseIds.map((eid) => api.exercise(eid, language)));
+      return Promise.all(lesson.data.meta.exerciseIds.map((eid) => api.exercise(eid, effLang ?? language)));
     },
-    [lesson.data?.meta.id, language, supported],
+    [lesson.data?.meta.id, language, supported, effLang],
   );
   const [tab, setTab] = useState(0);
   const [completeErr, setCompleteErr] = useState<string | null>(null);
@@ -36,7 +37,7 @@ export function LessonPage() {
     if (viewedFor.current === key) return;
     viewedFor.current = key;
     api
-      .event({ type: 'lesson-viewed', lessonId: lesson.data.meta.id, language })
+      .event({ type: 'lesson-viewed', lessonId: lesson.data.meta.id, language: lesson.data.meta.shared ? 'shared' : language })
       .then(() => progress.reload())
       .catch(() => undefined);
   }, [lesson.data, language]);
@@ -47,12 +48,12 @@ export function LessonPage() {
   const P = progress.data;
   const status = P ? lessonStatus(meta, P, language) : 'not-started';
   const exs = exercises.data ?? [];
-  const canComplete = P ? canCompleteLesson(meta, P.attempts, language as Language) : false;
+  const canComplete = P ? canCompleteLesson(meta, P.attempts, (effLang ?? language) as Language) : false;
 
   async function complete() {
     setCompleteErr(null);
     try {
-      await api.event({ type: 'lesson-complete', lessonId: meta.id, language });
+      await api.event({ type: 'lesson-complete', lessonId: meta.id, language: meta.shared ? 'shared' : language });
       progress.reload();
       void refreshEngagement();
     } catch (e) {
@@ -74,7 +75,7 @@ export function LessonPage() {
     exercises: exercises.loading && !exercises.data ? null : exs.map((e) => ({ id: e.def.id, title: e.def.title, kind: e.def.kind })),
     available: supported,
     attempts: P?.attempts ?? [],
-    language,
+    language: effLang ?? language,
     goTo,
   };
 
@@ -147,7 +148,7 @@ export function LessonPage() {
                     <PracticePanel
                       def={e.def}
                       starter={e.starter}
-                      language={language}
+                      language={effLang ?? language}
                       health={health.data}
                       attempts={P?.attempts ?? []}
                       onAttempt={() => {

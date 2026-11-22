@@ -34,6 +34,11 @@ Rule: only record results that were actually executed. Update after every run th
 
 Defects found and fixed during Phase 2 integration (found by these checks): mastery rows labelled "(TypeScript)" on JavaScript evidence and doubled milestone labels (caused by a skill-name suffix), `npm start` did not serve the web app, one assessment lesson had no debug mission (the rule now exempts assessments and projects).
 
+| 2026-11-22 | After user feedback (chapter-wise courses): `npx vitest run --exclude tests/content/exercises.test.ts` | 20 files, **665 passed** (adds outline tests) |
+| 2026-11-22 | After user feedback: e2e subset (checkpoint, Try-it run, quiz, JS/TS separate chaptered courses, shared lessons on the TS path, planned chapters) | **5 passed**; tsc and eslint clean; screenshot of the TS course checked by eye |
+
+Defect found by this change and fixed: on the TypeScript path, all language-neutral lessons (Getting Started, Web, Testing, Git, about 56 lessons) were hidden or showed "not available". They are now offered on both paths (run their JavaScript exercises; completion counts for both).
+
 ## Not yet run (no result exists)
 - A human walk-through of the UI in a browser (the user review). The quiz, inline-challenge, diagram, toast and achievements screens have automated checks only.
 - Cross-browser (only Chromium), responsive/mobile layout, screen-reader pass.

@@ -1,60 +1,83 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import type { LessonMeta } from '../../shared/schemas.js';
+import type { OutlineChapter, OutlineStage } from '../../shared/outline.js';
+import { api } from '../api.js';
 import { SECTIONS } from '../sections.js';
-import { useApp } from '../state.js';
+import { useApp, useAsync } from '../state.js';
 import { DepthBadge, Empty, ErrorBox, Loading, PageHeader, StatusBadge } from '../components/ui.js';
-import { lessonStatus, type LessonStatus } from '../progress.js';
+import { lessonLanguage, lessonStatus, type LessonStatus, type ProgressData } from '../progress.js';
+
+const TRACK_LABEL: Record<OutlineStage['tracks'], string> = {
+  js: 'JavaScript course',
+  ts: 'TypeScript course',
+  both: 'JavaScript and TypeScript (separate exercises)',
+  shared: 'Language-neutral: same for JavaScript and TypeScript learners',
+};
 
 export function SectionPage() {
   const { id = '' } = useParams();
   const { language, lessons, progress } = useApp();
+  const outline = useAsync(api.outline, []);
   const [q, setQ] = useState('');
   const [depth, setDepth] = useState('all');
   const [status, setStatus] = useState<'all' | LessonStatus>('all');
   const [allLangs, setAllLangs] = useState(false);
 
   const section = SECTIONS.find((s) => s.id === id);
-  const inSection = useMemo(() => (lessons.data ?? []).filter((l) => l.section === id), [lessons.data, id]);
+  const byId = useMemo(() => new Map((lessons.data ?? []).map((l) => [l.id, l])), [lessons.data]);
+  const stages = useMemo(() => (outline.data?.stages ?? []).filter((s) => s.section === id), [outline.data, id]);
 
   if (!section) return <Empty title="Unknown section" />;
-  const err = lessons.error ?? progress.error;
-  if (err) return <><PageHeader title={section.label} /><ErrorBox error={err} onRetry={() => { lessons.reload(); progress.reload(); }} /></>;
-  if (!lessons.data || !progress.data) return <Loading />;
+  const err = lessons.error ?? progress.error ?? outline.error;
+  if (err) {
+    return (
+      <>
+        <PageHeader title={section.label} />
+        <ErrorBox error={err} onRetry={() => { lessons.reload(); progress.reload(); outline.reload(); }} />
+      </>
+    );
+  }
+  if (!lessons.data || !progress.data || !outline.data) return <Loading />;
   const P = progress.data;
+  const builtInSection = stages.reduce((n, s) => n + s.chapters.reduce((m, c) => m + c.lessonIds.length, 0), 0);
 
-  if (inSection.length === 0) {
+  if (stages.length === 0 || builtInSection === 0) {
     return (
       <>
         <PageHeader title={section.label} subtitle={section.hint} />
         <Empty title="Coming later">
           This section has no lessons yet. Nothing is shown here until real content exists.
+          {stages.length > 0 && ' The chapters planned for it are listed below.'}
         </Empty>
+        {stages.map((st) => (
+          <PlannedStage key={st.stage} stage={st} />
+        ))}
       </>
     );
   }
 
-  const byLang = allLangs ? inSection : inSection.filter((l) => l.languages.includes(language));
-  const titleOf = (lid: string) => lessons.data!.find((l) => l.id === lid)?.title ?? lid;
   const needle = q.trim().toLowerCase();
-  const rows = byLang.filter(
-    (l) =>
-      (!needle || l.title.toLowerCase().includes(needle) || l.id.includes(needle) || l.skills.some((s) => s.toLowerCase().includes(needle))) &&
-      (depth === 'all' || l.depth === depth) &&
-      (status === 'all' || lessonStatus(l, P, language) === status),
+  const filtersActive = needle !== '' || depth !== 'all' || status !== 'all';
+  const lessonVisible = (l: LessonMeta) =>
+    (allLangs || lessonLanguage(l, language) !== null) &&
+    (!needle || l.title.toLowerCase().includes(needle) || l.id.includes(needle) || l.skills.some((s) => s.toLowerCase().includes(needle))) &&
+    (depth === 'all' || l.depth === depth) &&
+    (status === 'all' || lessonStatus(l, P, language) === status);
+  const stageVisible = (st: OutlineStage) => allLangs || st.tracks === 'shared' || st.tracks === 'both' || st.tracks === language;
+
+  const shownStages = stages.filter(stageVisible);
+  const total = shownStages.reduce((n, s) => n + s.chapters.reduce((m, c) => m + c.lessonIds.filter((i) => byId.has(i)).length, 0), 0);
+  const shown = shownStages.reduce(
+    (n, s) => n + s.chapters.reduce((m, c) => m + c.lessonIds.map((i) => byId.get(i)).filter((l): l is LessonMeta => !!l && lessonVisible(l)).length, 0),
+    0,
   );
 
   return (
     <>
       <PageHeader title={section.label} subtitle={section.hint} />
       <div className="flex flex-wrap items-center gap-3 mb-4" role="search">
-        <input
-          className="input w-64"
-          type="search"
-          placeholder="Search lessons or skills"
-          aria-label="Search lessons"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-        />
+        <input className="input w-64" type="search" placeholder="Search lessons or skills" aria-label="Search lessons" value={q} onChange={(e) => setQ(e.target.value)} />
         <label className="text-sm flex items-center gap-1">
           Depth
           <select className="input" value={depth} onChange={(e) => setDepth(e.target.value)}>
@@ -77,30 +100,128 @@ export function SectionPage() {
           <input type="checkbox" checked={allLangs} onChange={(e) => setAllLangs(e.target.checked)} />
           Show both languages
         </label>
-        <span className="text-sm text-muted ml-auto" aria-live="polite">{rows.length} of {inSection.length} lessons</span>
+        <span className="text-sm text-muted ml-auto" aria-live="polite">{shown} of {total} lessons</span>
       </div>
-      {rows.length === 0 ? (
+
+      {shown === 0 ? (
         <Empty title="No lessons match">Try clearing filters{allLangs ? '' : ' or enabling both languages'}.</Empty>
       ) : (
-        <ul className="space-y-3">
+        shownStages.map((st) => (
+          <CourseStage key={st.stage} stage={st} byId={byId} P={P} language={language} visible={lessonVisible} filtersActive={filtersActive} />
+        ))
+      )}
+    </>
+  );
+}
+
+function PlannedBadge({ phase }: { phase: number }) {
+  return <span className="text-xs rounded-full border border-line px-2 py-0.5 text-muted">Planned: Phase {phase}, not built yet</span>;
+}
+
+function PlannedStage({ stage }: { stage: OutlineStage }) {
+  return (
+    <section className="mb-6" aria-label={`Planned course: ${stage.title}`}>
+      <h2 className="text-lg font-bold mb-2">{stage.title}</h2>
+      <ol className="space-y-2">
+        {stage.chapters.map((c) => (
+          <li key={c.id} className="card opacity-70 flex items-center justify-between gap-3">
+            <span><span className="text-muted">Chapter {c.number}.</span> {c.title}</span>
+            <PlannedBadge phase={c.phase} />
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function CourseStage(props: {
+  stage: OutlineStage;
+  byId: Map<string, LessonMeta>;
+  P: ProgressData;
+  language: 'js' | 'ts';
+  visible: (l: LessonMeta) => boolean;
+  filtersActive: boolean;
+}) {
+  const { stage, byId, P, language, visible, filtersActive } = props;
+  const built = stage.chapters.flatMap((c) => c.lessonIds).map((i) => byId.get(i)).filter((l): l is LessonMeta => !!l);
+  const done = built.filter((l) => lessonStatus(l, P, language) === 'complete').length;
+  if (built.length === 0 && filtersActive) return null;
+  return (
+    <section className="mb-8" aria-label={`Course: ${stage.title}`}>
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+        <h2 className="text-xl font-bold">{stage.title}</h2>
+        <span className="text-xs rounded-full bg-surface2 px-2 py-0.5">{TRACK_LABEL[stage.tracks]}</span>
+        <span className="text-sm text-muted ml-auto">{done} of {built.length} lessons complete</span>
+      </div>
+      <ol className="space-y-3 mt-3">
+        {stage.chapters.map((c) => (
+          <Chapter key={c.id} chapter={c} byId={byId} P={P} language={language} visible={visible} filtersActive={filtersActive} />
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Chapter(props: {
+  chapter: OutlineChapter;
+  byId: Map<string, LessonMeta>;
+  P: ProgressData;
+  language: 'js' | 'ts';
+  visible: (l: LessonMeta) => boolean;
+  filtersActive: boolean;
+}) {
+  const { chapter: c, byId, P, language, visible, filtersActive } = props;
+  const all = c.lessonIds.map((i) => byId.get(i)).filter((l): l is LessonMeta => !!l);
+  if (all.length === 0) {
+    if (filtersActive) return null;
+    return (
+      <li className="card opacity-70 flex items-center justify-between gap-3">
+        <span><span className="text-muted">Chapter {c.number}.</span> {c.title}</span>
+        <PlannedBadge phase={c.phase} />
+      </li>
+    );
+  }
+  const rows = all.filter(visible);
+  if (rows.length === 0) return null;
+  const doneIds = new Set(P.completedLessons.map((x) => x.lessonId));
+  const done = all.filter((l) => lessonStatus(l, P, language) === 'complete').length;
+  const pct = Math.round((done / all.length) * 100);
+  return (
+    <li>
+      <details open className="card">
+        <summary className="cursor-pointer flex flex-wrap items-center gap-3">
+          <span className="font-bold text-lg">
+            <span className="text-muted font-semibold">Chapter {c.number}.</span> {c.title}
+          </span>
+          <span className="ml-auto text-sm text-muted" aria-label={`${done} of ${all.length} lessons complete in this chapter`}>
+            {done}/{all.length} complete
+          </span>
+          <span className="w-24 h-2 rounded-full bg-surface2 overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Chapter progress">
+            <span className="block h-full bg-accent" style={{ width: `${pct}%` }} />
+          </span>
+        </summary>
+        <ol className="mt-3 space-y-3">
           {rows.map((l) => {
+            const n = all.indexOf(l) + 1;
             const st = lessonStatus(l, P, language);
-            const done = new Set(P.completedLessons.map((c) => c.lessonId));
             return (
-              <li key={l.id} className="card flex items-start justify-between gap-4">
+              <li key={l.id} className="flex items-start justify-between gap-4 border-t border-line pt-3 first:border-t-0 first:pt-0">
                 <div className="min-w-0">
-                  <Link className="font-semibold text-lg hover:underline" to={`/lesson/${l.id}`}>{l.title}</Link>
+                  <Link className="font-semibold hover:underline" to={`/lesson/${l.id}`}>
+                    <span className="text-muted font-normal">{c.number}.{n}</span> {l.title}
+                  </Link>
                   <p className="text-sm text-muted mt-0.5">
-                    {l.minutes} min - {l.languages.map((x) => x.toUpperCase()).join(' / ')} - {l.exerciseIds.length} exercise{l.exerciseIds.length === 1 ? '' : 's'}
+                    {l.minutes} min - {l.exerciseIds.length} exercise{l.exerciseIds.length === 1 ? '' : 's'}
+                    {l.shared ? ' - same on both paths' : ` - ${l.languages.map((x) => x.toUpperCase()).join(' / ')}`}
                   </p>
                   {l.prerequisites.length > 0 && (
                     <p className="text-sm mt-1">
-                      <span className="text-muted">Prerequisites: </span>
+                      <span className="text-muted">Do first: </span>
                       {l.prerequisites.map((p, i) => (
                         <span key={p}>
                           {i > 0 && ', '}
-                          <Link className={`hover:underline ${done.has(p) ? 'text-good' : 'text-warn'}`} to={`/lesson/${p}`}>
-                            {titleOf(p)}{done.has(p) ? ' (done)' : ''}
+                          <Link className={`hover:underline ${doneIds.has(p) ? 'text-good' : 'text-warn'}`} to={`/lesson/${p}`}>
+                            {byId.get(p)?.title ?? p}{doneIds.has(p) ? ' (done)' : ''}
                           </Link>
                         </span>
                       ))}
@@ -115,8 +236,8 @@ export function SectionPage() {
               </li>
             );
           })}
-        </ul>
-      )}
-    </>
+        </ol>
+      </details>
+    </li>
   );
 }

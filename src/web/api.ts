@@ -13,6 +13,7 @@ import type {
   QuizPublic,
 } from '../shared/schemas.js';
 import type { EngagementSummary } from '../shared/engagement.js';
+import type { Outline } from '../shared/outline.js';
 import type { ProgressData } from './progress.js';
 
 export type ApiErrorKind = 'network' | 'http';
@@ -100,6 +101,7 @@ export interface Health {
 export const api = {
   health: () => request<Health>('/health'),
   curriculum: () => request<Curriculum>('/curriculum'),
+  outline: () => request<Outline>('/outline'),
   lesson: (id: string) => request<{ meta: LessonMeta; markdown: string }>(`/lessons/${encodeURIComponent(id)}`),
   exercise: (id: string, lang: Language) =>
     request<{ def: ExerciseDef; starter: string }>(`/exercises/${encodeURIComponent(id)}`, { query: { lang } }),

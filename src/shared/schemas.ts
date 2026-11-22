@@ -19,6 +19,7 @@ export const LessonMeta = z.object({
   title: z.string(),
   stage: z.number().int().min(0).max(23), // Expansion stage
   legacyLevel: z.number().int().min(1).max(24).optional(), // original brief level mapping
+  shared: z.boolean().optional(), // set by the loader when the chapter is language-neutral: offered on both paths (its exercises run in the languages they declare)
   topic: z.string().optional(), // inventory topic id (content/inventory); enforced by tests/content/inventory.test.ts
   section: z.string(), // nav section id, e.g. "playwright-academy"
   languages: z.array(Language).min(1), // which tracks the lesson supports

@@ -11,6 +11,9 @@ _Last updated: 2026-11-22, end of Phase 2 (review milestone)._
 - Governance: inventory baseline (122 topics), generated MASTER_CURRICULUM.md, traceability matrix, CONTENT_GUIDE, content-tool, lesson/quiz/prerequisite/inventory guards.
 - Decisions applied: BDD/Cucumber excluded (Level 22 recorded as excluded); mini-project moved into Phase 2.
 
+### Course layout (changed after user feedback, 2026-11-22)
+Each section is now a set of courses (one per stage) made of numbered chapters (inventory topics) with numbered lessons (1.1, 1.2 ...) and per-chapter progress. JavaScript (Stage 2) and TypeScript (Stage 3) are separate courses that follow the JS/TS path switch; "Show both languages" lists both. Language-neutral courses (Getting Started, Web, Testing, Git) appear on both paths. Chapters not built yet are listed as "Planned: Phase N, not built yet". Served by `GET /api/outline`.
+
 ### How to run the app for review
 `npm start` (builds the web app and serves everything). URL: **http://127.0.0.1:4310** (practice app http://127.0.0.1:4320). Loopback only. Uses the real learner database `.data/academy.db` (never reset). Dev mode with hot reload: `npm run dev` (UI on http://127.0.0.1:5173).
 

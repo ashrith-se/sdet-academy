@@ -77,3 +77,40 @@ test('quiz: answer every question, get explanations, final score recorded', asyn
   // finishing a quiz for the first time earns an achievement, announced politely (role=status), from the stored quiz evidence
   await expect(page.getByRole('status').filter({ hasText: quizTaker }).first()).toBeVisible({ timeout: 15_000 });
 });
+
+// ---- course layout: chapters, separate JS and TS courses, shared lessons on both paths ----
+const frag = (n: string) => JSON.parse(fs.readFileSync(path.resolve('content/curriculum.d', n), 'utf8')) as { lessons: { id: string; title: string }[] };
+const firstSharedTitle = frag('author-a.json').lessons[0]!.title;
+
+test('Programming Foundations is two separate chaptered courses: JavaScript path vs TypeScript path', async ({ page }) => {
+  await page.goto('/section/programming-foundations');
+  const nav = page.getByRole('radiogroup', { name: 'Learning path language' });
+  await nav.getByRole('radio', { name: 'JavaScript' }).click();
+  await expect(page.getByRole('region', { name: /Course: JavaScript foundations/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: /Course: TypeScript foundations/ })).toHaveCount(0);
+  await expect(page.getByText(/^Chapter 1\./).first()).toBeVisible();
+
+  await nav.getByRole('radio', { name: 'TypeScript' }).click();
+  await expect(page.getByRole('region', { name: /Course: TypeScript foundations/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: /Course: JavaScript foundations/ })).toHaveCount(0);
+  await expect(page.getByText(/^Chapter 1\./).first()).toBeVisible();
+
+  // "Show both languages" lists the two courses together
+  await page.getByLabel('Show both languages').check();
+  await expect(page.getByRole('region', { name: /Course: JavaScript foundations/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: /Course: TypeScript foundations/ })).toBeVisible();
+});
+
+test('language-neutral courses (Getting Started) work on the TypeScript path too, and later chapters are shown as planned, not faked', async ({ page }) => {
+  await page.goto('/section/getting-started');
+  await page.getByRole('radiogroup', { name: 'Learning path language' }).getByRole('radio', { name: 'TypeScript' }).click();
+  await expect(page.getByRole('link', { name: new RegExp(firstSharedTitle.slice(0, 20)) }).first()).toBeVisible();
+  await page.getByRole('link', { name: new RegExp(firstSharedTitle.slice(0, 20)) }).first().click();
+  await expect(page.getByText(/not available on the TS path/i)).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Open exercise/ }).first()).toBeVisible();
+
+  // a section whose content is not built yet lists its planned chapters honestly
+  await page.goto('/section/api-testing');
+  await expect(page.getByText('Coming later')).toBeVisible();
+  await expect(page.getByText(/Planned: Phase 4, not built yet/).first()).toBeVisible();
+});

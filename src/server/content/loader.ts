@@ -52,7 +52,10 @@ export function loadContent(contentDir: string): ContentStore {
     if (seenLessons.has(l.id)) throw new Error(`duplicate lesson id ${l.id}`);
     seenLessons.add(l.id);
   }
-  const skills = skillsFromInventory(loadInventory(contentDir).skills);
+  const inventory = loadInventory(contentDir);
+  const sharedTopics = new Set(inventory.topics.filter((t) => t.tracks === 'shared').map((t) => t.id));
+  for (const l of curriculum.lessons) if (l.topic && sharedTopics.has(l.topic)) l.shared = true;
+  const skills = skillsFromInventory(inventory.skills);
   const skillIds = new Set(skills.map((s) => s.id));
   const lessonIds = new Set(curriculum.lessons.map((l) => l.id));
 
