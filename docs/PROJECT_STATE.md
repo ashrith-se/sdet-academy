@@ -24,7 +24,7 @@ _Last updated: 2026-11-22, during Phase 1 (parallel agents running)._
 | Runtime | `src/server/execution/**`, `tests/execution/**` | `createRunner` (real Playwright runs, mutants, timeouts, cleanup) |
 | Practice app | `src/practice-app/**`, `tests/practice-app/**` | **DONE and verified by lead** (10 vitest + 5 Playwright pass): login + shop pages, API, 5 mutants (`login-no-success-message`, `login-accepts-any-password`, `login-wrong-error-text`, `shop-search-ignored`, `cart-count-wrong`), `startPracticeApp`, `/api/flags`, `/api/mutants` |
 | Persistence | `src/server/persistence/**`, `mastery/**`, `routes/progress.ts` | **DONE and verified by lead** (39 tests pass): sqlite store (v1-v3 migrations, JSON fallback), mastery engine, progress/backup routes, `store.recordEvent` for solution reveals |
-| UI | `src/web/**`, `index.html`, `vite.config.ts` | shell, dashboard, lesson player, editor, results, mastery page |
+| UI | `src/web/**`, `index.html`, `vite.config.ts` | **DONE; build/typecheck/30 unit tests verified by lead; NOT yet exercised in a browser against the live API**: shell + 17-section nav, dashboard, lesson player, CodeMirror practice panel, results panel, mastery, settings |
 
 Added `vitest.config.ts` (excludes `**/e2e/**` Playwright specs; practice-app agent request).
 
