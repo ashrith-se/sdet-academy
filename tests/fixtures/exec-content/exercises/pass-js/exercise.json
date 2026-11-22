@@ -1,0 +1,1 @@
+{"id":"pass-js","title":"Passing JS","kind":"guided","lessonId":"x","languages":["js","ts"],"instructions":"x","skills":[],"hints":[],"learnerFile":{"js":"hello.spec.js","ts":"hello.spec.ts"},"mutants":["no-hello"],"timeoutMs":60000}

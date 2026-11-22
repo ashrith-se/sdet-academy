@@ -15,7 +15,14 @@ Rule: only record results that were actually executed. Update after every run th
 | 2026-11-22 | `npx vitest run tests/web` + `npx vite build` (run by lead) | 3 files, 30 tests passed; build OK (815 kB bundle, chunk-size warning, not code-split) |
 | 2026-11-22 | `npx tsc --noEmit` whole tree (run by lead, agents still writing) | no errors |
 
+| 2026-11-22 | Recovery session: `npx tsc --noEmit` | exit 0, no errors |
+| 2026-11-22 | `npm run lint` | no errors |
+| 2026-11-22 | `npx vitest run` (whole suite, includes runner and content-integrity through real Playwright) | 9 files, 105 tests passed, 215.8 s |
+| 2026-11-22 | `npx playwright test -c tests/e2e/playwright.config.ts` | 3 passed, 2.1 min (learner journey, invalid id rejected, reset needs confirmation) |
+| 2026-11-22 | netstat after runs: no LISTEN sockets, only 127.0.0.1 TIME_WAIT; `.runtime/ws` empty; no leftover node processes | OK |
+
 ## Not yet run (no result exists)
+(Earlier entries below this line are superseded by the Phase 1 results above, except: `npm start` production path and a manual browser smoke test have not been run.)
 - Unit/integration tests of runtime; the UI has never been opened in a browser against the live API. These were written by background agents that had not reported.
 - `npx tsc --noEmit` on the current tree (it includes `src/server/index.ts`, which depends on the agents' modules).
 - Content-integrity test (solution passes, starter fails, mutants caught) — not written yet.

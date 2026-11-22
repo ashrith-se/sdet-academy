@@ -37,7 +37,6 @@ export function LessonPage() {
       .event({ type: 'lesson-viewed', lessonId: lesson.data.meta.id, language })
       .then(() => progress.reload())
       .catch(() => undefined);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesson.data, language]);
 
   if (lesson.error) return <ErrorBox error={lesson.error} onRetry={lesson.reload} />;

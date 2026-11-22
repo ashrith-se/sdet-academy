@@ -1,5 +1,3 @@
-# Locators: automate a login page
-
 **You will be able to:** find elements on a page the way a user (and a screen reader) would, so your tests do not break when the page styling changes.
 
 **Time:** about 40 minutes. **Needs:** nothing yet; this is the first hands-on lesson.

@@ -1,0 +1,1 @@
+{"id":"weak-mutant","title":"Weak","kind":"guided","lessonId":"x","languages":["js"],"instructions":"x","skills":[],"hints":[],"learnerFile":{"js":"weak.spec.js"},"mutants":["no-hello"],"timeoutMs":60000}

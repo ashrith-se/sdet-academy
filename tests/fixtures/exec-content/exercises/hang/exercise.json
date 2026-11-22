@@ -1,0 +1,1 @@
+{"id":"hang","title":"Hang","kind":"guided","lessonId":"x","languages":["js"],"instructions":"x","skills":[],"hints":[],"learnerFile":{"js":"hang.spec.js"},"mutants":[],"timeoutMs":8000}

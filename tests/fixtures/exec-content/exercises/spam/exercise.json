@@ -1,0 +1,1 @@
+{"id":"spam","title":"Spam","kind":"guided","lessonId":"x","languages":["js"],"instructions":"x","skills":[],"hints":[],"learnerFile":{"js":"spam.spec.js"},"mutants":[],"timeoutMs":60000}
