@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Sign up</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main>
+<h1>Create an account</h1>
+<p><a href="/">Back to practice pages</a></p>
+<form id="signup-form" novalidate>
+<div class="form">
+<div><label for="name">Full name</label><input id="name" name="name" type="text"></div>
+<div><label for="semail">Email address</label><input id="semail" name="email" type="email"></div>
+<div><label for="country">Country</label><select id="country"><option value="">Choose...</option><option value="ca">Canada</option><option value="in">India</option><option value="uk">United Kingdom</option></select></div>
+<fieldset><legend>Plan</legend>
+<label><input type="radio" name="plan" value="free" checked> Free</label>
+<label><input type="radio" name="plan" value="pro"> Pro</label></fieldset>
+<div><label><input id="newsletter" type="checkbox"> Send me the newsletter</label></div>
+<div><label><input id="terms" type="checkbox"> I accept the terms</label></div>
+<div><label for="bio">About you</label><textarea id="bio" rows="3"></textarea></div>
+<div><button type="submit" class="btn btn-primary">Create account</button></div>
+</div>
+</form>
+<ul id="errors" aria-label="Form errors"></ul>
+<p id="done" role="status"></p>
+<script src="/signup.js"></script>
+</main>
+</body>
+</html>

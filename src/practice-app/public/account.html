@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Account</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main>
+<h1>Account</h1>
+<p><a href="/">Back to practice pages</a></p>
+<p id="who" role="status" data-testid="who">Checking your session...</p>
+<p id="role" data-testid="role"></p>
+<section id="admin-link" hidden><a href="/admin.html">Open admin panel</a></section>
+<section aria-labelledby="prefs"><h2 id="prefs">Preferences</h2>
+<label for="theme">Theme</label>
+<select id="theme" data-testid="theme"><option value="light">Light</option><option value="dark">Dark</option></select>
+<button type="button" class="btn" id="accept-cookies">Accept cookies</button>
+<p id="saved" role="status"></p></section>
+<button type="button" class="btn" id="logout">Log out</button>
+<script src="/account.js"></script>
+</main>
+</body>
+</html>

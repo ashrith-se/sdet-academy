@@ -39,7 +39,7 @@ describe('practice app', () => {
     expect(res.status).toBe(200);
     const { token } = (await res.json()) as { token: string };
     const me = await fetch(app.url + '/api/me', { headers: { authorization: `Bearer ${token}` } });
-    expect(await me.json()).toEqual({ email: OK.email });
+    expect(await me.json()).toEqual({ email: OK.email, role: 'user' });
     expect((await fetch(app.url + '/api/me')).status).toBe(401);
     expect((await fetch(app.url + '/api/me', { headers: { authorization: 'Bearer bogus' } })).status).toBe(401);
   });
@@ -95,5 +95,68 @@ describe('practice app', () => {
     const port = Number(new URL(other.url).port);
     await other.close();
     await expect(fetch(`http://127.0.0.1:${port}/health`)).rejects.toThrow();
+  });
+});
+
+describe('phase 3 additions', () => {
+  const ADMIN = { email: 'admin@example.test', password: 'Admin123!' };
+  const login = async (creds: typeof OK, headers: Record<string, string> = {}) => {
+    const res = await post('/api/login', creds, headers);
+    return { res, token: ((await res.json()) as { token?: string }).token ?? '' };
+  };
+  it('login sets an HttpOnly session cookie that works without a bearer header', async () => {
+    const { res, token } = await login(OK);
+    expect(res.headers.get('set-cookie')).toMatch(/session=.+HttpOnly/);
+    const me = await fetch(app.url + '/api/me', { headers: { cookie: `session=${token}` } });
+    expect(await me.json()).toEqual({ email: OK.email, role: 'user' });
+  });
+  it('admin role and 403 for normal users; mutant opens it', async () => {
+    const a = await login(ADMIN);
+    const u = await login(OK);
+    const get = (t: string, h: Record<string, string> = {}) =>
+      fetch(app.url + '/api/admin/users', { headers: { authorization: `Bearer ${t}`, ...h } });
+    expect((await get(a.token)).status).toBe(200);
+    expect((await get(u.token)).status).toBe(403);
+    expect((await get(u.token, { 'x-mutant': 'admin-open-to-all' })).status).toBe(200);
+  });
+  it('logout ends the session; mutant keeps it', async () => {
+    const { token } = await login(OK);
+    await post('/api/logout', {}, { authorization: `Bearer ${token}` });
+    expect((await fetch(app.url + '/api/me', { headers: { authorization: `Bearer ${token}` } })).status).toBe(401);
+    const b = await login(OK);
+    await post('/api/logout', {}, { authorization: `Bearer ${b.token}`, 'x-mutant': 'logout-keeps-session' });
+    expect((await fetch(app.url + '/api/me', { headers: { authorization: `Bearer ${b.token}` } })).status).toBe(200);
+  });
+  it('signup validates; mutant accepts empty form', async () => {
+    expect((await post('/api/signup', { name: '', email: 'x', terms: false })).status).toBe(400);
+    expect((await post('/api/signup', { name: 'Ada', email: 'ada@example.test', terms: true })).status).toBe(201);
+    expect((await post('/api/signup', {}, { 'x-mutant': 'signup-no-validation' })).status).toBe(201);
+  });
+  it('order history lists placed orders; mutant adds one dollar', async () => {
+    const { token } = await login(OK);
+    const auth = { authorization: `Bearer ${token}` };
+    await post('/api/cart', { productId: 1 }, auth);
+    await post('/api/orders', {}, auth);
+    const list = async (h: Record<string, string> = {}) =>
+      ((await (await fetch(app.url + '/api/orders', { headers: { ...auth, ...h } })).json()) as { orders: Array<{ total: number; status: string }> }).orders;
+    const base = await list();
+    expect(base).toHaveLength(1);
+    expect(base[0]!.status).toBe('Placed');
+    expect((await list({ 'x-mutant': 'orders-wrong-total' }))[0]!.total).toBe(base[0]!.total + 1);
+  });
+  it('report is quick by default; 500 mutant fails', async () => {
+    expect((await fetch(app.url + '/api/report?ms=0')).status).toBe(200);
+    expect((await fetch(app.url + '/api/report?ms=0', { headers: { 'x-mutant': 'report-api-500' } })).status).toBe(500);
+  });
+  it('new pages are served and listed on the home page', async () => {
+    const home = await (await fetch(app.url + '/')).text();
+    for (const p of ['account', 'admin', 'orders', 'signup', 'actions', 'report']) {
+      expect(home).toContain(`/${p}.html`);
+      expect((await fetch(`${app.url}/${p}.html`)).status).toBe(200);
+    }
+  });
+  it('every mutant id is documented', () => {
+    expect(Object.keys(MUTANTS)).toHaveLength(11);
+    expect(activeMutants({ headers: { 'x-mutant': 'report-slow' } }).has('report-slow')).toBe(true);
   });
 });

@@ -8,8 +8,10 @@ import type { AddressInfo } from 'node:net';
 import { MUTANTS, activeMutants } from './mutants.js';
 import { PRODUCTS } from './products.js';
 
-const VALID_EMAIL = 'user@example.test';
-const VALID_PASSWORD = 'Password123!';
+const USERS: Record<string, { password: string; role: 'user' | 'admin' }> = {
+  'user@example.test': { password: 'Password123!', role: 'user' },
+  'admin@example.test': { password: 'Admin123!', role: 'admin' },
+};
 const publicDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 
 interface Order {
@@ -17,6 +19,12 @@ interface Order {
   email: string;
   items: Array<{ productId: number; name: string; qty: number; price: number }>;
   total: number;
+  status: string;
+  date: string;
+}
+
+function sessionCookie(req: Pick<Request, 'headers'>): string | undefined {
+  return /(?:^|;\s*)session=([^;]+)/.exec(req.headers.cookie ?? '')?.[1];
 }
 
 export async function startPracticeApp(
@@ -38,7 +46,7 @@ export async function startPracticeApp(
 
   const auth = (req: Request, res: Response, next: NextFunction) => {
     const m = /^Bearer (.+)$/.exec(req.headers.authorization ?? '');
-    const token = m?.[1];
+    const token = m?.[1] ?? sessionCookie(req);
     const email = token ? tokens.get(token) : undefined;
     if (!token || !email) {
       res.status(401).json({ error: 'Unauthorized' });
@@ -46,6 +54,7 @@ export async function startPracticeApp(
     }
     res.locals.token = token;
     res.locals.email = email;
+    res.locals.role = USERS[email]?.role ?? 'user';
     next();
   };
 
@@ -83,18 +92,59 @@ export async function startPracticeApp(
     const email = typeof body.email === 'string' ? body.email : '';
     const password = typeof body.password === 'string' ? body.password : '';
     const m = activeMutants(req);
-    const okPassword = m.has('login-accepts-any-password') ? password.length > 0 : password === VALID_PASSWORD;
-    if (email !== VALID_EMAIL || !okPassword) {
+    const user = Object.hasOwn(USERS, email) ? USERS[email] : undefined;
+    const okPassword = user && (m.has('login-accepts-any-password') ? password.length > 0 : password === user.password);
+    if (!user || !okPassword) {
       res.status(401).json({ error: m.has('login-wrong-error-text') ? 'Something went wrong' : 'Invalid email or password' });
       return;
     }
     const token = randomUUID();
     tokens.set(token, email);
+    res.setHeader('Set-Cookie', `session=${token}; Path=/; HttpOnly; SameSite=Lax`);
     res.json({ token });
   });
 
   app.get('/api/me', auth, (_req, res) => {
-    res.json({ email: res.locals.email as string });
+    res.json({ email: res.locals.email as string, role: res.locals.role as string });
+  });
+  app.post('/api/logout', (req, res) => {
+    const token = sessionCookie(req) ?? /^Bearer (.+)$/.exec(req.headers.authorization ?? '')?.[1];
+    if (token && !activeMutants(req).has('logout-keeps-session')) tokens.delete(token);
+    res.setHeader('Set-Cookie', 'session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0');
+    res.json({ ok: true });
+  });
+  app.get('/api/admin/users', auth, (req, res) => {
+    if (res.locals.role !== 'admin' && !activeMutants(req).has('admin-open-to-all')) {
+      res.status(403).json({ error: 'Admins only' });
+      return;
+    }
+    res.json({ users: Object.entries(USERS).map(([email, u]) => ({ email, role: u.role })) });
+  });
+  app.post('/api/signup', (req, res) => {
+    const b = (req.body ?? {}) as Record<string, unknown>;
+    const str = (k: string) => (typeof b[k] === 'string' ? (b[k] as string).trim() : '');
+    const errors: Record<string, string> = {};
+    if (!activeMutants(req).has('signup-no-validation')) {
+      if (!str('name')) errors.name = 'Name is required';
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(str('email'))) errors.email = 'Enter a valid email';
+      if (b.terms !== true) errors.terms = 'You must accept the terms';
+    }
+    if (Object.keys(errors).length > 0) {
+      res.status(400).json({ errors });
+      return;
+    }
+    res.status(201).json({ id: 'SIGN-' + randomUUID().slice(0, 6), name: str('name'), plan: str('plan') || 'free' });
+  });
+  app.get('/api/report', async (req, res) => {
+    const m = activeMutants(req);
+    const asked = Number.parseInt(String(req.query.ms ?? '1200'), 10);
+    const ms = m.has('report-slow') ? 6000 : Math.min(10000, Math.max(0, Number.isNaN(asked) ? 1200 : asked));
+    await new Promise((r) => setTimeout(r, ms));
+    if (m.has('report-api-500')) {
+      res.status(500).json({ error: 'Report service failed' });
+      return;
+    }
+    res.json({ rows: [{ region: 'North', sales: 120 }, { region: 'South', sales: 80 }, { region: 'West', sales: 45 }] });
   });
 
   app.get('/api/products', (req, res) => {
@@ -139,6 +189,11 @@ export async function startPracticeApp(
     res.json(cartView(req, token));
   });
 
+  app.get('/api/orders', auth, (req, res) => {
+    const bump = activeMutants(req).has('orders-wrong-total') ? 1 : 0;
+    const mine = orders.filter((o) => o.email === res.locals.email).map((o) => ({ ...o, total: o.total + bump }));
+    res.json({ orders: mine });
+  });
   app.post('/api/orders', auth, (req, res) => {
     const token = res.locals.token as string;
     const view = cartView(req, token);
@@ -151,6 +206,8 @@ export async function startPracticeApp(
       email: res.locals.email as string,
       items: view.items,
       total: view.total,
+      status: 'Placed',
+      date: '2026-01-' + String((orders.length % 28) + 1).padStart(2, '0'),
     };
     orders.push(order);
     carts.delete(token);

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Actions lab</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main>
+<h1>Actions lab</h1>
+<p><a href="/">Back to practice pages</a></p>
+<section aria-labelledby="h-hover"><h2 id="h-hover">Hover</h2>
+<button type="button" class="btn" id="hover-me">Hover over me</button> <span id="tip" role="tooltip" hidden>Secret tip: use getByRole</span></section>
+<section aria-labelledby="h-click"><h2 id="h-click">Clicks</h2>
+<button type="button" class="btn" id="dbl">Double-click me</button> <span data-testid="dbl-count">Double clicks: 0</span><br>
+<button type="button" class="btn" id="ctx">Right-click me</button> <span data-testid="ctx-msg"></span></section>
+<section aria-labelledby="h-keys"><h2 id="h-keys">Keyboard</h2>
+<label for="keys">Type here (press Enter to send)</label><input id="keys" type="text"> <span data-testid="key-msg" role="status"></span></section>
+<section aria-labelledby="h-dialog"><h2 id="h-dialog">Dialog</h2>
+<button type="button" class="btn" id="delete">Delete item</button> <span data-testid="dialog-msg" role="status"></span></section>
+<section aria-labelledby="h-file"><h2 id="h-file">File upload</h2>
+<label for="file">Choose a file</label><input id="file" type="file"> <span data-testid="file-name" role="status"></span></section>
+<script src="/actions.js"></script>
+</main>
+</body>
+</html>

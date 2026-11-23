@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Sales report</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main>
+<h1>Sales report</h1>
+<p><a href="/">Back to practice pages</a></p>
+<button type="button" class="btn btn-primary" id="load">Load report</button>
+<p id="spinner" role="progressbar" aria-label="Loading" hidden>Loading...</p>
+<p id="error" role="alert"></p>
+<table aria-label="Sales table" id="table" hidden><thead><tr><th>Region</th><th>Sales</th></tr></thead><tbody id="rows"></tbody></table>
+<script src="/report.js"></script>
+</main>
+</body>
+</html>

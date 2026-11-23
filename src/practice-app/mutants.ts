@@ -7,6 +7,12 @@ export const MUTANTS: Record<string, string> = {
   'login-wrong-error-text': 'Failed login shows the wrong error text.',
   'shop-search-ignored': 'The product search query (q) is ignored.',
   'cart-count-wrong': 'The cart count is off by one.',
+  'logout-keeps-session': 'Logout clears the cookie but the server still accepts the old session.',
+  'admin-open-to-all': 'Normal users can open the admin page and read the admin API.',
+  'signup-no-validation': 'The signup form accepts empty or invalid fields.',
+  'orders-wrong-total': 'Order history shows every total one dollar too high.',
+  'report-slow': 'The report takes 6 seconds to load, longer than the default 5 second check.',
+  'report-api-500': 'The report service fails with a 500 error and the page logs a console error.',
 };
 
 function parseCookies(header: string | undefined): Record<string, string> {
