@@ -1,6 +1,6 @@
 # Project State
 
-_Last updated: 2026-11-23, Phase 2 approved; Phase 3 ready to start._
+_Last updated: 2026-11-23, Phase 3 built and verified; awaiting the user review._
 
 ## Current phase
 **Phase 3 is BUILT and verified; waiting for the user review and explicit approval (see the next section). Phase 4 is not started.**
