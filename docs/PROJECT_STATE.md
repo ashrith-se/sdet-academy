@@ -1,9 +1,21 @@
 # Project State
 
-_Last updated: 2026-11-22, end of Phase 2 (review milestone)._
+_Last updated: 2026-11-23, Phase 2 approved; Phase 3 ready to start._
 
 ## Current phase
-**Phase 2 (Learning foundations, Stages 0-5 + Shop Inspector mini-project): COMPLETE and verified. FORMAL REVIEW MILESTONE: waiting for the user to approve before Phase 3.** Do NOT start Phase 3 or add features; only fix bugs the user reports.
+**Phase 2 is COMPLETE and APPROVED by the user (2026-11-23: "proceed to phase 3"). Phase 3 (Playwright Academy) is APPROVED TO START and has NOT been started yet.** The user asked to clear the chat context first to save tokens; this file is the hand-off. The first message in the new session should be: "Continue with Phase 3".
+
+## PHASE 3 KICKOFF (read this first in a new session)
+**Scope** (from docs/MASTER_CURRICULUM.md; all Phase 3 topics, about 37): Stage 6 Playwright setup and first test (4 topics); Stage 7 locators, actions, assertions, auto-waiting (7; `locators-login` is already built and attached to `s07-locators-user-facing`); Stage 9 contexts, cookies/storage, UI and API login, storage state, roles, emulation (5); Stage 10 hooks, tags, config, projects, parallel/retries/timeouts (3); Stage 11 fixtures (2); Stage 12 Page Objects and framework structure, components, review (4; the e-commerce project stays Phase 6); Stage 13 test data, data-driven, environments and secrets, databases/SQL with local node:sqlite (4); Stage 14 debugging: failure reading, Inspector/Trace Viewer, console/network diagnostics, flaky diagnosis and the 8-defect catalogue (4); Stage 15 reporters and honest metrics (2); Stage 17 Playwright Library and adjacent tools (2). BDD/Cucumber is EXCLUDED. Interactive Elements, API Testing and Network Mocking are Phase 4, CI/CD/accessibility/projects Phase 6.
+**Rules that apply to ALL new content (user requirements, hard):**
+1. Plain, beginner-friendly wording in every topic (CLAUDE.md section "Plain wording", docs/CONTENT_GUIDE.md sections 9 and 10). `tests/content/readability.test.ts` has an EMPTY baseline: any banned idiom or sentence over 30 words fails. Check with `npx tsx scripts/readability.ts --show <prefix>`.
+2. Beginner-first exercises: nobody writes a program from a blank page; starters 80-95% complete with one marked `// 👉 YOUR TURN`; 10-20 minute lessons; a check question or Quick win after every concept; Quick win, Debug mission, Mini boss, quiz; "In plain English:" lines; show expected output.
+3. Learning must be fun and honest: friendly exercise names, quests, XP only from validated evidence; never fake results.
+4. Lessons attach to an inventory topic (`topic` field); add topics to content/inventory first. JS and TS are separate tracks for Playwright topics (`tracks: both` = separate JS and TS exercises).
+5. Author workflow: `content/_wip/<author>/` + `npx tsx scripts/content-tool.ts sandbox|install <author>` (remove.json supported); never edit shared files in parallel.
+6. Review milestone at the END of Phase 3: integrate, run all checks, restart the app (`npm start`, http://127.0.0.1:4310), report URL and limitations, then WAIT for explicit approval. No Phase 4 without it.
+7. Safety: stop processes by exact PID only (never `taskkill /IM`); do not touch the user's other processes (e.g. the mcp-atlassian node process); no admin, no installs without approval; loopback only; `.data/academy.db` is the user's real data, never reset.
+**Practical notes for Phase 3:** Playwright-mode exercises take about 20 s per run (cold start); keep them few per lesson and use node-mode where behaviour can be checked without a browser. The practice app (src/practice-app, port 4320) must grow with pages and planted bugs for each lesson (forms, tables, order history, roles, auth, slow/flaky behaviour); keep its existing 5 mutants working because Phase 2 lessons depend on them. Learner exercises for Playwright topics need JS and TS variants; the TS runner already compiles with `tsc --strict` and rejects type errors. Playwright is pinned to 1.63.0; verify every API against the installed version. Suggested order: (a) lead adds Phase 3 inventory refinements and practice-app pages + tests; (b) fan out 4-5 authors by stage group (6+7, 9, 10+11, 12+13, 14+15+17), each with the plain-wording and beginner-first rules in the brief; (c) lead verifies with the real runner (`ACADEMY_CONTENT_DIR=<sandbox> npx vitest run tests/content/exercises.test.ts -t "<prefix>"`), guards, e2e; (d) update docs (TEST_STATUS, traceability, MASTER_CURRICULUM via `npm run curriculum:doc`), commit, restart app, report.
 
 ### First user review round (2026-11-23): DONE, awaiting the user's second look
 User feedback and what was done (all verified, see TEST_STATUS):
