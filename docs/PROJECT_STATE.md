@@ -1,16 +1,16 @@
 # Project State
 
-_Last updated: 2026-11-23, Phase 3 built and verified; awaiting the user review._
+_Last updated: 2026-11-23, Phase 3 approved by the user; Phase 4 not started (user: not today)._
 
 ## Current phase
-**Phase 3 is BUILT and verified; waiting for the user review and explicit approval (see the next section). Phase 4 is not started.**
+**Phase 3 is COMPLETE and APPROVED by the user (2026-11-23, after a high-level browser check). Phase 4 (Interactive Elements Lab, API Testing Academy, Network Mocking Lab) has NOT been started; the user said it will not start today. Start it only when the user says to continue.**
 
-## PHASE 3 BUILT, AWAITING THE USER REVIEW (2026-11-23)
+## PHASE 3 BUILT AND APPROVED (2026-11-23)
 - **Delivered:** 58 new lessons, 169 exercises, 58 quizzes (JS and TS variants). Totals now **148 lessons, 519 exercises, 147 quizzes**. Stage 6 (7 lessons), Stage 7 (14 incl. locators-login), Stage 9 (7), Stage 10 (5), Stage 11 (3), Stage 12 (5), Stage 13 (5), Stage 14 (8), Stage 15 (2), Stage 17 (3). Fragments in content/curriculum.d (pw-*.json). Cross-group prerequisites added.
 - **Practice app grew:** cookie session login, roles (admin@example.test / Admin123!), /account /admin /orders /signup /actions /report, API logout, admin/users, signup, orders list, report; 6 new mutants (logout-keeps-session, admin-open-to-all, signup-no-validation, orders-wrong-total, report-slow, report-api-500). 11 mutants in total.
 - **Verified (real runs, see TEST_STATUS):** all 169 new exercises through the real runner (solution validated, starter not validated, mutants caught): 351/352 first pass, the one failing starter (s07-sync-explicit-waits-debug) fixed and re-run twice (4/4); guards 901/901; rest of unit suite 1087/1087; Phase 1-2 regression 74/74; e2e 13/13; typecheck and lint clean; readability baseline still empty.
 - **Honest limits:** Inspector, Trace Viewer, codegen, VS Code are taught with text and real command output (they run on the learner machine). The runner allows ONE learner file per exercise and its own config, so multi-file frameworks, multi-project configs, parallel workers, serial mode, sharding are taught with config-object / command-word exercises and quizzes and labelled so. MFA, HTTPS, cross-browser, Allure, AI/MCP are text and quiz only. Rubric-assessed framework review and CSV-from-disk are NOT built (Phase 6 project). pageerror is text only. s09 http-auth uses a loopback-only http server (port 0) inside the hidden spec. Playwright-mode exercises take 20-60 s per run; on a loaded machine the 45 s tsc limit and 120 s default test limit can give false timeouts (validate with --testTimeout=400000 and nothing else running).
-- **Not yet reviewed by a human in a browser.** Phase 4 must NOT start until the user approves Phase 3.
+- **Review:** the user did a high-level browser check, was happy, and approved Phase 3. A deeper hands-on pass may still produce feedback; fix that before new work. Phase 4 starts only on the user's go-ahead (not today).
 
 ## PHASE 3 KICKOFF (read this first in a new session)
 **Scope** (from docs/MASTER_CURRICULUM.md; all Phase 3 topics, about 37): Stage 6 Playwright setup and first test (4 topics); Stage 7 locators, actions, assertions, auto-waiting (7; `locators-login` is already built and attached to `s07-locators-user-facing`); Stage 9 contexts, cookies/storage, UI and API login, storage state, roles, emulation (5); Stage 10 hooks, tags, config, projects, parallel/retries/timeouts (3); Stage 11 fixtures (2); Stage 12 Page Objects and framework structure, components, review (4; the e-commerce project stays Phase 6); Stage 13 test data, data-driven, environments and secrets, databases/SQL with local node:sqlite (4); Stage 14 debugging: failure reading, Inspector/Trace Viewer, console/network diagnostics, flaky diagnosis and the 8-defect catalogue (4); Stage 15 reporters and honest metrics (2); Stage 17 Playwright Library and adjacent tools (2). BDD/Cucumber is EXCLUDED. Interactive Elements, API Testing and Network Mocking are Phase 4, CI/CD/accessibility/projects Phase 6.
