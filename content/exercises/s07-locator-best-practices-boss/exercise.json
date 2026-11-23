@@ -1,0 +1,29 @@
+{
+  "id": "s07-locator-best-practices-boss",
+  "title": "Mini boss: automate a form and a table",
+  "kind": "challenge",
+  "lessonId": "s07-locator-best-practices",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish three tests: a complete sign-up, a sign-up with errors, and one table row.\n\n1. In the first test, choose the `Pro` plan (a radio button) and tick `I accept the terms` (a checkbox).\n2. In the third test, read the price of `Mock Server Kit`. The price is in the third cell of its row. Cells are counted from 0.\n3. Use role-based locators. No CSS and no positions for the form.\n\n**When it works you will see:** 3 passed. A sign-up form that does not check its fields would fail the second test.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "A radio button has the role `radio`. A checkbox has the role `checkbox`. Both can use `.check()`.",
+    "Radio: `page.getByRole('radio', { name: 'Pro' }).check()`.",
+    "Checkbox: `page.getByRole('checkbox', { name: 'I accept the terms' }).check()`.",
+    "Cells are counted from 0: name is 0, category is 1, price is 2. Write `.nth(2)`."
+  ],
+  "learnerFile": {
+    "js": "form-table.spec.js",
+    "ts": "form-table.spec.ts"
+  },
+  "mutants": [
+    "signup-no-validation"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

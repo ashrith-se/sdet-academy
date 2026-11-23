@@ -1,0 +1,26 @@
+{
+  "id": "s13-database-sql-debug",
+  "title": "Debug mission: the join that matches nothing",
+  "kind": "debug",
+  "lessonId": "s13-database-sql",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix a query that should list how much each customer spent.\n\nA JOIN puts rows from two tables side by side. The `ON` part says which rows belong together. Example: an order belongs to a user when `orders.user_id = users.id`.\n\n**The mystery:** the query runs without an error, but it returns an empty list.\n\n**Steps**\n1. Press Run and read the failure message.\n2. Read the `ON` line. Does it link an order to its user?\n3. Fix it near `// 👉 YOUR TURN`.\n\n**When it works you will see:** two rows, one for Ada Lovelace and one for Grace Hopper, each with a total `spent`.\n\nStuck? Hints are free.",
+  "skills": [
+    "database-sql"
+  ],
+  "hints": [
+    "The query runs but returns no rows. Look at the `ON` line. It says how two tables are linked.",
+    "Each order stores the id of its user in the column `user_id`. That column, not `orders.id`, must match `users.id`.",
+    "`JOIN orders ON orders.user_id = users.id`"
+  ],
+  "learnerFile": {
+    "js": "queries.js",
+    "ts": "queries.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

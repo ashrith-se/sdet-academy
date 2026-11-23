@@ -1,0 +1,109 @@
+{
+  "id": "s17-adjacent-tools-ai-quiz",
+  "lessonId": "s17-adjacent-tools-ai",
+  "title": "Check yourself: adjacent tools and AI concepts",
+  "skills": ["pw-library", "performance-awareness"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which tool is built to try API requests by hand and save them in collections?",
+      "options": ["k6", "Postman", "ESLint", "JMeter"],
+      "answer": [1],
+      "explanation": "Postman is for exploring and saving API requests. k6 and JMeter are for load testing. ESLint reads code for mistakes.",
+      "optionNotes": {
+        "0": "k6 sends many requests to measure load.",
+        "2": "ESLint is static analysis of code.",
+        "3": "JMeter is a load testing tool."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A manager wants to know if the site survives 5,000 users at the same time. What do you say?",
+      "options": [
+        "Run the Playwright suite in 5,000 browsers.",
+        "Use a load testing tool such as k6 or JMeter. Keep Playwright for checking that features work.",
+        "Run each Playwright test 5,000 times in a row.",
+        "It cannot be tested."
+      ],
+      "answer": [1],
+      "explanation": "Browsers are heavy, so your test machine would break before the site does. Load tools send light requests and measure response times and errors.",
+      "optionNotes": {
+        "0": "5,000 browsers need far more memory than one machine has.",
+        "2": "Running in a row is one user at a time, not 5,000 at once.",
+        "3": "Load testing exists for exactly this question."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You want to find unused variables and type mistakes in your code before anything runs. Which kind of tool fits?",
+      "options": [
+        "A load testing tool",
+        "Static analysis, such as ESLint or the TypeScript compiler",
+        "A screen reader",
+        "A Postman collection"
+      ],
+      "answer": [1],
+      "explanation": "Static analysis reads the code without running it and reports mistakes in seconds.",
+      "optionNotes": {
+        "0": "Load tools need a running system.",
+        "2": "A screen reader tests accessibility of a running page.",
+        "3": "A collection tests an API that is running."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "An AI assistant wrote a Playwright test. Which steps belong in your review? (Select all that apply.)",
+      "options": [
+        "Read and understand every line.",
+        "Run it, and also run it against a broken version of the app to see that it fails.",
+        "Paste a real customer password into the prompt so the test is realistic.",
+        "Check that locators match what is really on the page."
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Review the code, prove that it can fail, and check the locators. Never put real secrets or customer data into a prompt.",
+      "optionNotes": {
+        "2": "Real passwords and customer data must never go into a prompt. Use made-up data."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "An AI-written test passes on the first try. What does that prove?",
+      "options": [
+        "The test is correct.",
+        "Only that it passes on the healthy app. It does not prove that it can catch a bug.",
+        "The app has no bugs.",
+        "The AI understood the requirement."
+      ],
+      "answer": [1],
+      "explanation": "A passing test can still be weak. You must also see it fail when the app is broken on purpose.",
+      "optionNotes": {
+        "0": "A test with no real checks also passes.",
+        "2": "A weak test can pass on a buggy app.",
+        "3": "Passing does not show understanding."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What does the academy use AI for?",
+      "options": [
+        "It writes your answers.",
+        "Nothing. The academy needs no AI, no cloud and no account. AI is taught only as a concept.",
+        "It marks your exercises.",
+        "It sends your progress to a server."
+      ],
+      "answer": [1],
+      "explanation": "The academy runs on your own computer. Exercises are marked by real runs against the practice app, not by AI.",
+      "optionNotes": {
+        "0": "You write your own answers.",
+        "2": "Marking is done by real test runs.",
+        "3": "Nothing is sent anywhere."
+      }
+    }
+  ]
+}

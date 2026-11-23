@@ -1,0 +1,99 @@
+{
+  "id": "s11-fixtures-scope-options-quiz",
+  "lessonId": "s11-fixtures-scope-options",
+  "title": "Check yourself: scope, dependencies and options",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A file has 5 tests. A fixture with `scope: 'worker'` sets up once and tests run on one worker. How many times does its setup run?",
+      "options": [
+        "5 times",
+        "0 times",
+        "2 times",
+        "1 time"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A worker fixture is built once per worker and shared. With one worker the setup runs one time. A test-scoped fixture would run 5 times.",
+      "optionNotes": {
+        "0": "That is the count for the default test scope."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Fixture `authHeaders` asks for `token`. `token` asks for `request`. A test asks only for `authHeaders`. What happens?",
+      "options": [
+        "Playwright stops, because the test must ask for all three.",
+        "Playwright builds `request`, then `token`, then `authHeaders`, and gives the last one to the test.",
+        "Playwright builds only `authHeaders` and leaves `token` empty.",
+        "Playwright builds them in a random order."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Fixtures list what they need. Playwright builds the chain in the right order. The test only asks for what it uses. Cleanup runs in the reverse order."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "```js\nconst test = base.extend({ userEmail: ['user@example.test', { option: true }] });\n\ntest.describe('admin tests', () => {\n  test.use({ userEmail: 'admin@example.test' });\n  test('one', async ({ userEmail }) => { /* ... */ });\n});\n\ntest('two', async ({ userEmail }) => { /* ... */ });\n```\nWhat email do tests `one` and `two` see?",
+      "options": [
+        "Both see admin@example.test.",
+        "Both see user@example.test.",
+        "`one` sees admin@example.test, and `two` sees user@example.test.",
+        "`one` sees user@example.test, and `two` sees admin@example.test."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`test.use` inside a `describe` changes the option only for the tests in that group. Test `two` is outside the group, so it sees the default.",
+      "optionNotes": {
+        "0": "`test.use` only reaches the group where you wrote it."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "In TypeScript, you write `base.extend<{ session: string }>({ ... })`. What does the type give you?",
+      "options": [
+        "Errors before the run if a test asks for a fixture that does not exist, or if `use` gets a wrong type.",
+        "A faster test run.",
+        "Permission to use worker scope.",
+        "Nothing. The types are only comments."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The type lists the fixture names and their types. TypeScript checks the tests against that list. This catches typos and wrong values early. It does not change speed.",
+      "optionNotes": {
+        "3": "TypeScript checks them before the run."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which fixtures can be worker-scoped without an error? Select all that apply.",
+      "options": [
+        "A fixture that asks for `page`.",
+        "A fixture that builds a label from the worker number and uses no other fixture.",
+        "A fixture that asks for `browser`, which is itself a worker fixture.",
+        "A fixture that asks for `request`."
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explanation": "A worker fixture may only use other worker fixtures, or nothing. `browser` is a worker fixture. `page` and `request` belong to a single test.",
+      "optionNotes": {
+        "0": "`page` belongs to one test, so a worker fixture cannot use it.",
+        "3": "`request` belongs to one test as well."
+      }
+    }
+  ]
+}

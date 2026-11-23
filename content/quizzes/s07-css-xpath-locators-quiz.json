@@ -1,0 +1,103 @@
+{
+  "id": "s07-css-xpath-locators-quiz",
+  "lessonId": "s07-css-xpath-locators",
+  "title": "Check yourself: CSS and XPath locators",
+  "skills": [
+    "locators"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which locator is a CSS locator for an element with id `search`?",
+      "options": [
+        "`page.locator('#search')`",
+        "`page.locator('//search')`",
+        "`page.getByCss('search')`",
+        "`page.locator('search()')`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "In CSS, a hash sign means id. A dot means class. `//` at the start means XPath."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does this locator find?\n\n```js\npage.locator('xpath=//p[@id=\"count\"]')\n```",
+      "options": [
+        "Every `p` tag on the page",
+        "The `p` tag with id `count`",
+        "An element with the text \"count\"",
+        "The first element on the page"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The `//p` part means \"a `p` tag anywhere\". The `[@id=\"count\"]` part keeps only the one whose id is `count`."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "When is CSS a good choice over `getByRole`?",
+      "options": [
+        "Always, because it is shorter",
+        "When the element has no useful role, label or text, or you need to describe where it sits in the page",
+        "Never",
+        "Only in Firefox"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Prefer user-facing locators when they exist. Use CSS or XPath when they do not.",
+      "optionNotes": {
+        "0": "Short is not the same as stable. CSS tied to layout breaks when the layout changes."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which locator is most likely to break when a designer adds a new wrapper `div`?",
+      "options": [
+        "`page.getByLabel('Email')`",
+        "`page.locator('body > div > div:nth-child(2) > input')`",
+        "`page.getByTestId('email')`",
+        "`page.getByRole('textbox', { name: 'Email' })`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A chain of tags and positions copies the layout. When the layout changes, the chain breaks."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "An XPath starts with `/html/body/div[2]/...` all the way from the top. What is the risk?",
+      "options": [
+        "It is too short",
+        "It is tied to the exact page layout, so almost any change breaks it",
+        "XPath cannot be used in Playwright",
+        "It always finds many elements"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Absolute paths are the most fragile kind of locator. If you need XPath, start from something stable, like an id or an attribute."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What does `xpath=` at the start of a locator string do?",
+      "options": [
+        "It tells Playwright the rest is an XPath",
+        "It makes the test faster",
+        "It runs JavaScript",
+        "It is a comment"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Playwright guesses CSS by default. Text that starts with `//` is also read as XPath. The `xpath=` prefix removes any doubt."
+    }
+  ]
+}

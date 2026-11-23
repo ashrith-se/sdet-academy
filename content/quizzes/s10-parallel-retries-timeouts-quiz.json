@@ -1,0 +1,103 @@
+{
+  "id": "s10-parallel-retries-timeouts-quiz",
+  "lessonId": "s10-parallel-retries-timeouts",
+  "title": "Check yourself: workers, retries and time limits",
+  "skills": [
+    "parallel-sharding",
+    "flaky-diagnosis"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A file has three tests. The config has `workers: 4` and no `fullyParallel`. How do the three tests in that one file run?",
+      "options": [
+        "At the same time, on three workers.",
+        "In a random order, on one worker.",
+        "One after the other, in the order they are written, on one worker.",
+        "Only the first test runs."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "By default, Playwright gives whole files to workers. Tests inside one file run in order on one worker. Turn on `fullyParallel: true` to let them run side by side.",
+      "optionNotes": {
+        "0": "That only happens with `fullyParallel: true`."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test passes when you run it alone. It fails when the whole suite runs. Another test places an order for the same user. What is the most likely cause?",
+      "options": [
+        "The browser is too old.",
+        "The failing test assumes shared data is empty, but the other test changed it.",
+        "Playwright has a bug with orders.",
+        "The test needs more retries."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Tests that share data affect each other. The fix is to make each test look only at its own data, for example by finding its order by `id`. Retries only repeat the failure.",
+      "optionNotes": {
+        "3": "A retry may pass by luck, but the real cause stays."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test fails on attempt 1 and passes on attempt 2. The config has `retries: 2`. What does Playwright report?",
+      "options": [
+        "The test is flaky. The run can still finish with exit code 0.",
+        "The test failed, and the run exits with code 1.",
+        "The test passed, and nothing else is shown.",
+        "The test is skipped."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A test that fails and then passes on retry is called flaky. The report lists it, and the run can still succeed. That is why flaky tests are easy to ignore. Read the flaky list and fix them.",
+      "optionNotes": {
+        "2": "The flaky mark is shown, so you can find these tests."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A page needs 6 seconds to show a table. The default `expect` time limit is 5 seconds. The test fails. What is the best next step?",
+      "options": [
+        "Set the expect timeout to 10 minutes so it never fails again.",
+        "Add `retries: 5`.",
+        "Delete the check.",
+        "Ask whether 6 seconds is normal. If the page is meant to be fast, report the slowness as a defect. If 6 seconds is normal, set a limit a little above it."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A failing time limit is information. Do not hide slowness with a huge limit. Decide what is normal for the page, and set the limit a little above that.",
+      "optionNotes": {
+        "0": "A huge limit hides slow pages."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which habits help tests stay safe when they run at the same time? Select all that apply.",
+      "options": [
+        "Each test creates its own data, such as its own user.",
+        "Each test looks up its own record by `id`, not by position in a list.",
+        "Tests share a variable, so test 2 can read what test 1 saved.",
+        "Tests do not rely on running in a fixed order."
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Independent tests work in any order and on any worker. A shared variable only works if the tests happen to run in the same worker and in order.",
+      "optionNotes": {
+        "2": "Workers are separate processes. They do not share variables."
+      }
+    }
+  ]
+}

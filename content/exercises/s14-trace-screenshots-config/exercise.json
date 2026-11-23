@@ -1,0 +1,27 @@
+{
+  "id": "s14-trace-screenshots-config",
+  "title": "Quick win: keep evidence only when a test fails",
+  "kind": "guided",
+  "lessonId": "s14-trace-screenshots",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** set three options so Playwright keeps a trace, a screenshot and a video only for tests that fail.\n\nKeeping everything for every test fills your disk. Keeping evidence only for failures gives you what you need and nothing more.\n\n**Steps**\n1. Read the allowed values in the starter.\n2. Replace each `'off'` with the value that means \"keep it only when the test fails\".\n3. Press Run.\n\n**When it works you will see:** three green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace"
+  ],
+  "hints": [
+    "For trace, the word `retain` means \"keep\". `retain-on-failure` keeps a trace only for runs that failed.",
+    "The screenshot option has a value that starts with `only-on-`.",
+    "video uses the same word as trace: retain-on-failure.",
+    "trace: 'retain-on-failure', screenshot: 'only-on-failure', video: 'retain-on-failure'."
+  ],
+  "learnerFile": {
+    "js": "artefacts.js",
+    "ts": "artefacts.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

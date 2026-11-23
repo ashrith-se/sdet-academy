@@ -1,0 +1,26 @@
+{
+  "id": "s12-components-composition-quick",
+  "title": "Quick win: a menu that only looks inside itself",
+  "kind": "guided",
+  "lessonId": "s12-components-composition",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a component object for the top menu.\n\nA component object is a class for one part of a page, such as a menu. The `NavBar` gets a `root` locator. That locator points at the menu. Every search starts inside it.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `goTo`.\n2. Replace `getByText('TODO')` with a search for a **link** with the name `linkName`.\n3. Keep `this.root` in front, so the search stays inside the menu.\n4. Press Run.\n\n**When it works you will see:** the test \"goTo clicks the link inside the menu\" is green.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Change only the line with `getByText('TODO')`. Keep `this.root` at the start.",
+    "You want a link, so use `getByRole('link', ...)`. The link name is the value `linkName`.",
+    "`await this.root.getByRole('link', { name: linkName }).click();`"
+  ],
+  "learnerFile": {
+    "js": "nav-bar.js",
+    "ts": "nav-bar.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

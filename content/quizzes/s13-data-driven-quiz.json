@@ -1,0 +1,75 @@
+{
+  "id": "s13-data-driven-quiz",
+  "lessonId": "s13-data-driven",
+  "title": "Check yourself: data-driven tests",
+  "skills": ["test-data-management", "testing-test-design"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A table has 20 rows and one test that loops over them. Row 7 fails. What does the report show?",
+      "options": [
+        "One failed test called \"signup\", and you must guess the row",
+        "One failed test with the title of row 7",
+        "All 20 tests failed",
+        "Nothing, loops hide failures"
+      ],
+      "answer": [1],
+      "explanation": "When the loop creates one test per row and uses the row title in the test name, the report shows exactly which row failed.",
+      "optionNotes": {
+        "0": "That happens when you put the loop INSIDE one test. Create the tests in the loop instead."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "```js\nconst template = { email: '' };\nconst rows = [];\nfor (const e of ['a@x.test', 'b@x.test']) {\n  template.email = e;\n  rows.push(template);\n}\n```\nWhat is `rows[0].email`?",
+      "options": ["a@x.test", "b@x.test", "an empty text", "undefined"],
+      "answer": [1],
+      "explanation": "Both entries are the same object. The loop changed its email twice. The last value, b@x.test, is what both rows show. Push a copy instead.",
+      "optionNotes": {
+        "0": "It looks right when you read the loop, but there is only one object."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You want to run only the few most important checks before every merge. What helps most?",
+      "options": [
+        "A tag such as `@smoke` and `--grep @smoke`",
+        "Deleting all other tests",
+        "Renaming the folders every week",
+        "Running tests in random order"
+      ],
+      "answer": [0],
+      "explanation": "Tags group tests. The `--grep` option runs only the tests whose title or tag matches."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A password must be 8 to 20 characters. Which set of lengths tests the boundaries?",
+      "options": ["1, 10, 30", "7, 8, 20, 21", "8, 9, 10", "5, 12, 15"],
+      "answer": [1],
+      "explanation": "Boundaries are the edges: just below the minimum (7), the minimum (8), the maximum (20) and just above it (21).",
+      "optionNotes": {
+        "0": "These are one value from each group, but not the edges where bugs often hide."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Why should a rejected row break only ONE rule?",
+      "options": [
+        "The shop only allows one error at a time",
+        "When it fails, you know which rule is broken",
+        "It makes the table shorter",
+        "It runs faster"
+      ],
+      "answer": [1],
+      "explanation": "If a row has three wrong fields, a failing result does not say which rule failed. One broken rule per row gives a clear signal.",
+      "optionNotes": {
+        "0": "The signup answer can list several errors at once. That is not the reason."
+      }
+    }
+  ]
+}

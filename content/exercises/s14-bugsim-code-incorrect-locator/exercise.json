@@ -1,0 +1,30 @@
+{
+  "id": "s14-bugsim-code-incorrect-locator",
+  "title": "Debug mission: the button that is not there",
+  "kind": "debug",
+  "lessonId": "s14-bugsim-code",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** This login test fails. The error says it was waiting for a button. The page has a button that logs the user in. Why does the test not find it?\n\n**Goal:** fix the locator so the test passes.\n\n**Steps**\n1. Run the starter. Read the call log. Find the locator that waited for nothing.\n2. Look at the visible name of the button on the login page.\n3. Fix the name in the line marked `YOUR TURN`.\n\n**When it works you will see:** the test passes. The academy then runs it on a broken copy of the page. The test must fail there.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis",
+    "locators"
+  ],
+  "hints": [
+    "The call log says `waiting for getByRole('button', { name: 'Sign in' })`. Does the page have a button named like that?",
+    "The login page has a button with the word Login on it.",
+    "Only the text inside `name` changes. Keep `getByRole('button', ...)`.",
+    "await page.getByRole('button', { name: 'Login' }).click();"
+  ],
+  "learnerFile": {
+    "js": "login-locator.spec.js",
+    "ts": "login-locator.spec.ts"
+  },
+  "mutants": [
+    "login-no-success-message"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

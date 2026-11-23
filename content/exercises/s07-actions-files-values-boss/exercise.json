@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-files-values-boss",
+  "title": "Mini boss: upload a file and catch a download",
+  "kind": "challenge",
+  "lessonId": "s07-actions-files-values",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish two helpers. One uploads a file. One catches a file download.\n\n**Steps**\n1. Find the block marked `// 👉 YOUR TURN`. It has two small jobs, numbered 1 and 2.\n2. Job 1: put the ready-made `file` into the **Choose a file** box with `setInputFiles`.\n3. Job 2: click the **Download report** link inside the `Promise.all`, next to the wait for the download.\n\n**When it works you will see:** the page says `Chosen: notes.txt`, and the helper returns the file name `report.csv`.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Job 1 is one line. The target is `page.getByLabel('Choose a file')`. The call is `setInputFiles`.",
+    "Job 2: add a second item to the array in `Promise.all`. It is a click on the link.",
+    "Job 1: `await page.getByLabel('Choose a file').setInputFiles(file);` Job 2: `page.getByRole('link', { name: 'Download report' }).click(),`"
+  ],
+  "learnerFile": {
+    "js": "file-tasks.js",
+    "ts": "file-tasks.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

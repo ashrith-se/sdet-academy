@@ -1,0 +1,28 @@
+{
+  "id": "s11-fixtures-scope-options-scope-debug",
+  "title": "Debug mission: a shared fixture that needs a private tool",
+  "kind": "debug",
+  "lessonId": "s11-fixtures-scope-options",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix the scope of a fixture.\n\nThe **scope** of a fixture says how long it lives. A `test` fixture is made again for every test. A `worker` fixture is made once and shared by all tests of one worker. When you press **Run**, Playwright stops with an error about this fixture. The error says it cannot depend on a fixture named `request`.\n\n**Steps**\n1. Press **Run** and read the error.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Fix the fixture so it can use `request`.\n4. Press **Run** again.\n\n**When it works you will see:** 2 tests pass. Each test gets the number of products that match \"Mug\".\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "`request` belongs to one test. A worker fixture lives longer than one test. So it cannot use `request`.",
+    "The simplest fix: make the fixture a normal test fixture. Remove the `scope` setting.",
+    "Remove the array brackets and the `{ scope: 'worker' }`. The fixture is then just `mugCount: async ({ request }, use) => { ... },`."
+  ],
+  "learnerFile": {
+    "js": "scope-fixture.spec.js",
+    "ts": "scope-fixture.spec.ts"
+  },
+  "mutants": [
+    "shop-search-ignored"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

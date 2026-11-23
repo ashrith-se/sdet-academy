@@ -1,0 +1,28 @@
+{
+  "id": "s07-css-xpath-locators-debug",
+  "title": "Debug mission: the search box that moved",
+  "kind": "debug",
+  "lessonId": "s07-css-xpath-locators",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** this test used to pass. The page changed, and now it fails. Find the cause and fix the locator.\n\n1. Press Run. Read which locator the test waited for.\n2. Look at the shop page in your own browser, or use what you know about it. The search box has a label, a test id and an id.\n3. Change the locator to one that finds the real search box. A label or a test id is best.\n\n**When it works you will see:** 1 passed, exit code 0.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "The output says the test waited for `locator('#search-box')` and never found it. That id does not exist now.",
+    "The real search box has the label `Search products` and the test id `search-input`.",
+    "Use `page.getByLabel('Search products')`. It does not depend on the id."
+  ],
+  "learnerFile": {
+    "js": "stale-id.spec.js",
+    "ts": "stale-id.spec.ts"
+  },
+  "mutants": [
+    "shop-search-ignored"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

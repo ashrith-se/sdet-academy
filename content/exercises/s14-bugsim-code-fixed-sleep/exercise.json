@@ -1,0 +1,27 @@
+{
+  "id": "s14-bugsim-code-fixed-sleep",
+  "title": "Mini boss: stop waiting for a fixed time",
+  "kind": "challenge",
+  "lessonId": "s14-bugsim-code",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** replace a fixed sleep with a wait for a condition.\n\nA test starts a report. The server takes some time to finish. The test sleeps exactly 1 second, then checks. This works on some days and fails on others. It is also slow when the report is quick.\n\nThe starter has a helper `waitUntil(check)` that checks again and again until `check()` is true. You only have to use it.\n\n**Steps**\n1. Find the line marked `YOUR TURN`.\n2. Replace the sleep with a call to `waitUntil` that waits until `report.done` is true.\n3. Press Run.\n\n**When it works you will see:** two green checks. A quick report finishes in much less than a second. A slow report (1.5 seconds) still works.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "`await sleep(1000)` waits for time. The test must wait for the report to be done.",
+    "`waitUntil` takes a small function that gives back true or false.",
+    "The function is `() => report.done`.",
+    "await waitUntil(() => report.done);"
+  ],
+  "learnerFile": {
+    "js": "waiting.js",
+    "ts": "waiting.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

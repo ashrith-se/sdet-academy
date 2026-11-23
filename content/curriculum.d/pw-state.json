@@ -1,0 +1,193 @@
+{
+  "lessons": [
+    {
+      "id": "s09-browser-context-page",
+      "title": "Browser, context and page: tabs and isolation",
+      "topic": "s09-browser-context-page",
+      "stage": 9,
+      "legacyLevel": 9,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "locators-login",
+        "s07-assertions-core",
+        "s07-sync-autowaiting"
+      ],
+      "skills": [
+        "contexts-auth-state"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s09-browser-context-page-two-contexts",
+        "s09-browser-context-page-tabs",
+        "s09-browser-context-page-two-users"
+      ],
+      "quizId": "s09-browser-context-page-quiz"
+    },
+    {
+      "id": "s09-cookies-storage",
+      "title": "Cookies, localStorage and sessionStorage in tests",
+      "topic": "s09-cookies-storage",
+      "stage": 9,
+      "legacyLevel": 9,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s09-browser-context-page"
+      ],
+      "skills": [
+        "contexts-auth-state"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s09-cookies-storage-http-only",
+        "s09-cookies-storage-seed-theme",
+        "s09-cookies-storage-send-cookie"
+      ],
+      "quizId": "s09-cookies-storage-quiz"
+    },
+    {
+      "id": "s09-auth-ui-api-login",
+      "title": "Login: UI login, API login, cookies and tokens",
+      "topic": "s09-auth-ui-api-login",
+      "stage": 9,
+      "legacyLevel": 10,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s09-cookies-storage"
+      ],
+      "skills": [
+        "contexts-auth-state",
+        "security-test-data"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s09-auth-ui-api-login-api-login",
+        "s09-auth-ui-api-login-bearer",
+        "s09-auth-ui-api-login-guard"
+      ],
+      "quizId": "s09-auth-ui-api-login-quiz"
+    },
+    {
+      "id": "s09-auth-storage-state",
+      "title": "Storage state, setup projects and keeping state files secret",
+      "topic": "s09-auth-ui-api-login",
+      "stage": 9,
+      "legacyLevel": 10,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s09-auth-ui-api-login"
+      ],
+      "skills": [
+        "contexts-auth-state",
+        "security-test-data"
+      ],
+      "minutes": 17,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s09-auth-storage-state-save-state",
+        "s09-auth-storage-state-setup-config",
+        "s09-auth-storage-state-ignore"
+      ],
+      "quizId": "s09-auth-storage-state-quiz"
+    },
+    {
+      "id": "s09-auth-roles-sessions",
+      "title": "Roles, logout, expired sessions and MFA",
+      "topic": "s09-auth-roles-sessions",
+      "stage": 9,
+      "legacyLevel": 10,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s09-auth-storage-state"
+      ],
+      "skills": [
+        "contexts-auth-state",
+        "security-test-data"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s09-auth-roles-sessions-two-roles",
+        "s09-auth-roles-sessions-admin-robot",
+        "s09-auth-roles-sessions-logout-robot"
+      ],
+      "quizId": "s09-auth-roles-sessions-quiz"
+    },
+    {
+      "id": "s09-emulation-permissions",
+      "title": "Emulation: locale, time zone, colour scheme, location and devices",
+      "topic": "s09-emulation-permissions",
+      "stage": 9,
+      "legacyLevel": 9,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s09-cookies-storage"
+      ],
+      "skills": [
+        "contexts-auth-state",
+        "a11y-compat"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s09-emulation-permissions-berlin",
+        "s09-emulation-permissions-location",
+        "s09-emulation-permissions-phone"
+      ],
+      "quizId": "s09-emulation-permissions-quiz"
+    },
+    {
+      "id": "s09-emulation-network",
+      "title": "Offline, HTTP login boxes, HTTPS and many browsers",
+      "topic": "s09-emulation-permissions",
+      "stage": 9,
+      "legacyLevel": 9,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s09-emulation-permissions"
+      ],
+      "skills": [
+        "contexts-auth-state",
+        "a11y-compat"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s09-emulation-network-offline",
+        "s09-emulation-network-basic-header",
+        "s09-emulation-network-http-auth"
+      ],
+      "quizId": "s09-emulation-network-quiz"
+    }
+  ]
+}

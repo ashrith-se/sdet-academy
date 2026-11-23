@@ -1,0 +1,27 @@
+{
+  "id": "s14-bugsim-setup-shared-data",
+  "title": "Debug mission: two workers, one user",
+  "kind": "debug",
+  "lessonId": "s14-bugsim-setup",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** Two workers run at the same time. Each one adds ONE item to a cart and then reads the count. The workers expect 1 each. One of them sees 2, and which one changes from run to run. Why?\n\n**Goal:** make the workers independent.\n\nThe shop keeps a cart for each login. The starter logs in once and gives the same login to both workers. So both workers add to the same cart.\n\n**Steps**\n1. Run the starter and read the message.\n2. Find the line marked `YOUR TURN`.\n3. Give each worker its own login: one login for the first, one for the second.\n\n**When it works you will see:** one green check. Both workers see a count of 1.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "The same `token` is used twice. Both workers use the same cart.",
+    "A cart belongs to one login. Two logins give two carts.",
+    "Make a list with two items, and call `login(base)` once for each item.",
+    "const tokens = [await login(base), await login(base)];"
+  ],
+  "learnerFile": {
+    "js": "parallel.js",
+    "ts": "parallel.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

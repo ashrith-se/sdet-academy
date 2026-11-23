@@ -1,0 +1,29 @@
+{
+  "id": "s13-data-driven-quick",
+  "title": "Quick win: predict each row of the signup table",
+  "kind": "guided",
+  "lessonId": "s13-data-driven",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** say what the signup form should do for each row of data.\n\nData-driven testing means one test steps through a table of rows. Each row has the input and the answer you expect. Adding a case is adding a row, not writing a new test.\n\nThe signup rules: the name must not be empty, the email must look like `a@b.c`, and the terms box must be ticked.\n\n**Steps**\n1. Read the four rows. Row 1 is done for you.\n2. Find `// 👉 YOUR TURN`. Replace each `'TODO'` with `'accepted'` or `'rejected'`.\n3. Press Run. A hidden test sends every row to the practice shop and compares.\n\n**When it works you will see:** every row matches what the real shop does.\n\nThe academy also runs your table against a broken shop. A good table catches it.",
+  "skills": [
+    "test-data-management",
+    "testing-test-design"
+  ],
+  "hints": [
+    "Replace each `'TODO'` with `'accepted'` or `'rejected'`.",
+    "The signup needs a name, an email with an `@` and a dot, and the terms ticked. If one is wrong, the row is rejected.",
+    "Rows 2, 3 and 4 each have exactly one wrong field. All three are `'rejected'`."
+  ],
+  "learnerFile": {
+    "js": "cases.js",
+    "ts": "cases.ts"
+  },
+  "mutants": [
+    "signup-no-validation"
+  ],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

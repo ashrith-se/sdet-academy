@@ -1,0 +1,27 @@
+{
+  "id": "s06-install-project-setup-version",
+  "title": "Quick win: read the pinned version",
+  "kind": "guided",
+  "lessonId": "s06-install-project-setup",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** read a `package.json` and name the Playwright version it asks for.\n\n1. Look at the `packageJson` object in the file. It is a tiny copy of a real `package.json`.\n2. Find the line for `@playwright/test`.\n3. Replace `TODO` with that version number, as text. Keep the quotes.\n\n**When it works you will see:** the check says your version matches. This project pins one exact version, so there is no `^` sign.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup",
+    "config-environments"
+  ],
+  "hints": [
+    "Change only the line marked YOUR TURN. The version is inside the `devDependencies` part.",
+    "A version has three numbers with dots between them, for example `'1.2.3'`.",
+    "The line you need says `'@playwright/test': '1.63.0'`. Copy the number into `playwrightVersion`."
+  ],
+  "learnerFile": {
+    "js": "setup-notes.js",
+    "ts": "setup-notes.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

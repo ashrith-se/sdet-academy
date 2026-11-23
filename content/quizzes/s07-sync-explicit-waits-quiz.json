@@ -1,0 +1,87 @@
+{
+  "id": "s07-sync-explicit-waits-quiz",
+  "lessonId": "s07-sync-explicit-waits",
+  "title": "Check yourself: explicit waits and flaky tests",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `await page.waitForURL('**/login.html')` do?",
+      "options": [
+        "Opens the login page",
+        "Waits until the page address matches, then goes on",
+        "Pauses for the time in the address",
+        "Checks that the page title is login"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "It waits for the address to match a pattern. The `**` means \"anything before\". It is useful after a click that moves to another page."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Why do you start `page.waitForResponse(...)` BEFORE the click (inside `Promise.all`)?",
+      "options": [
+        "Because clicks are slow",
+        "The reply can arrive right after the click. If you start listening later, you miss it",
+        "Because Promise.all makes the page faster",
+        "It does not matter"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "You must be ready to catch the event before the thing that causes it happens."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The Actions lab shows a confirm window when you press **Delete item**. You run no code for the window. What happens?",
+      "options": [
+        "The test hangs for ever",
+        "Playwright closes the window by pressing Cancel, and the page says \"Delete cancelled\"",
+        "The page says \"Item deleted\"",
+        "The test fails at once"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "By default Playwright dismisses dialogs. To accept it, listen first: `page.once('dialog', (d) => d.accept())`."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which wait is the weakest choice for a normal test?",
+      "options": [
+        "await expect(page).toHaveURL(/login/)",
+        "await locator.waitFor({ state: 'visible' })",
+        "await page.waitForLoadState('networkidle')",
+        "await page.waitForResponse('**/api/report*')"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "\"Network idle\" waits until the page makes no requests for a while. Pages with polling or analytics never get quiet, and the wait says nothing about the thing you need. Wait for a specific element, address or reply."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "A test passes four times and fails once. Which are likely causes of flaky tests? Select all that apply.",
+      "options": [
+        "A fixed pause that is sometimes too short",
+        "A check that reads a value once",
+        "Waiting for a reply after the click that causes it",
+        "A web-first check on a locator"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The first three depend on timing luck. A web-first check on a locator is the cure, not the cause."
+    }
+  ]
+}

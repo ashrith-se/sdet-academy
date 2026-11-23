@@ -1,0 +1,103 @@
+{
+  "id": "s09-cookies-storage-quiz",
+  "lessonId": "s09-cookies-storage",
+  "title": "Check yourself: cookies and storage in tests",
+  "skills": [
+    "contexts-auth-state"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which call lists ALL cookies of a context, including HttpOnly ones?",
+      "options": [
+        "`page.evaluate(() => document.cookie)`",
+        "`context.cookies()`",
+        "`page.cookies()`",
+        "`localStorage.getItem('cookies')`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`context.cookies()` asks the browser itself, so it sees every cookie. `document.cookie` runs inside the page and cannot see HttpOnly cookies.",
+      "optionNotes": {
+        "0": "This only shows cookies that page scripts may read. An HttpOnly cookie is hidden from it.",
+        "2": "There is no `page.cookies()`. Cookies belong to the context."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test opens a page, then runs `await page.evaluate(() => localStorage.setItem('theme', 'dark'))`. The page is already on screen with the light theme. What is needed to see the dark theme?",
+      "options": [
+        "Nothing, the page changes by itself",
+        "A reload, so the page script reads the saved value again",
+        "Close the browser",
+        "Clear the cookies"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The page script read `theme` when it started. Writing a new value does not run that code again. A reload runs it again, and it reads `dark`.",
+      "optionNotes": {
+        "0": "Saving a value does not tell the page. Only code that listens for it can react."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which statements about storage are true? Select all that apply.",
+      "options": [
+        "localStorage is shared by all tabs of the same site in one context",
+        "sessionStorage belongs to one tab only",
+        "Cookies are sent to the server with each matching request",
+        "localStorage is sent to the server automatically"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "localStorage is shared by tabs of one site in one context. sessionStorage is private to one tab. Cookies travel with requests. localStorage is never sent by itself.",
+      "optionNotes": {
+        "3": "Only cookies are sent automatically."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why is it better to seed state with `context.addCookies(...)` or `localStorage.setItem(...)` than to click through the UI every time?",
+      "options": [
+        "It is faster and the test then checks one thing only",
+        "It never needs a page",
+        "It is the only way to test cookies",
+        "It makes the test run in every browser"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Seeding skips steps that are not the point of the test. The test is faster and fails for one reason only.",
+      "optionNotes": {
+        "1": "You still need a page to see how the app behaves."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Your test must start with a clean login state. Which line does that for the context?",
+      "options": [
+        "`await context.clearCookies()`",
+        "`await page.close()`",
+        "`await page.reload()`",
+        "`await context.cookies()`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`clearCookies()` removes the cookies of the context. Without the session cookie the user is signed out.",
+      "optionNotes": {
+        "3": "`cookies()` only reads. It does not change anything."
+      }
+    }
+  ]
+}

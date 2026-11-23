@@ -1,0 +1,26 @@
+{
+  "id": "s12-pom-basics-debug",
+  "title": "Debug mission: the welcome message arrives too late",
+  "kind": "debug",
+  "lessonId": "s12-pom-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** find out why `welcomeMessage()` is empty after a good login, and fix it.\n\n**The mystery:** a teammate wrote this page object. The test logs in with the right password. Then it asks for the welcome message. The message comes back empty.\n\n**Steps**\n1. Press Run and read the failure message.\n2. Read `login`. Check each line. Does every action finish before the next step?\n3. Fix the line marked `// 👉 YOUR TURN` or the line near it.\n\n**When it works you will see:** all three tests are green. `welcomeMessage()` returns `Welcome, user@example.test`.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "The bug is in `login`, not in `welcomeMessage`. Look at the line that clicks the button.",
+    "Every Playwright action returns a Promise. A Promise is a result that arrives a little later. Something must wait for it.",
+    "Add the word `await` in front of `this.page.getByRole('button', { name: 'Login' }).click()`."
+  ],
+  "learnerFile": {
+    "js": "login-page.js",
+    "ts": "login-page.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

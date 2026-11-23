@@ -1,0 +1,27 @@
+{
+  "id": "s14-inspector-codegen-limits-boss",
+  "title": "Mini boss: what codegen can and cannot do",
+  "kind": "challenge",
+  "lessonId": "s14-inspector-codegen",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** say `true` or `false` for five statements about codegen recordings.\n\n**Steps**\n1. Read the five statements in the starter.\n2. Replace each `null` with `true` or `false`. Write them without quote marks.\n3. Press Run.\n\n**When it works you will see:** five green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace"
+  ],
+  "hints": [
+    "Think about the last debug mission. The recording had no check.",
+    "Codegen records actions. It cannot know what the page SHOULD do.",
+    "Codegen tries to use roles and labels, but you still review each locator.",
+    "a: false, b: true, c: true, d: false, e: false."
+  ],
+  "learnerFile": {
+    "js": "limits.js",
+    "ts": "limits.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s11-fixtures-basics-request",
+  "title": "Quick win: ask for the request fixture",
+  "kind": "guided",
+  "lessonId": "s11-fixtures-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** let the test use the built-in `request` fixture.\n\nA **fixture** is a ready-made helper that Playwright builds for a test. You ask for one by writing its name in the curly braces after `async`. The fixture `request` sends web requests to the app without a browser page.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. In the curly braces, add `request` next to `page`.\n3. Press **Run**.\n\n**When it works you will see:** 1 test passes. The API says there is exactly 1 product for the search word \"Mug\".\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "The error says `request is not defined`. The test never asked for it.",
+    "The names go inside `{ }` and are separated with commas.",
+    "Change `async ({ page })` to `async ({ page, request })`."
+  ],
+  "learnerFile": {
+    "js": "ask-fixture.spec.js",
+    "ts": "ask-fixture.spec.ts"
+  },
+  "mutants": [
+    "shop-search-ignored"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

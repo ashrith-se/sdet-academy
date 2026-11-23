@@ -1,0 +1,64 @@
+{
+  "id": "s09-browser-context-page-quiz",
+  "lessonId": "s09-browser-context-page",
+  "title": "Check yourself: browser, context and page",
+  "skills": ["contexts-auth-state"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which one is the program that starts once and can hold many private profiles?",
+      "options": ["Page", "Browser", "Locator", "Test"],
+      "answer": [1],
+      "explanation": "The browser is the program, for example Chromium. It can hold many contexts. Each context can hold many pages.",
+      "optionNotes": {
+        "0": "A page is one tab. It lives inside a context.",
+        "2": "A locator is an address of an element. It is not a browser part."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test logs in on `page`. Then it runs `const other = await browser.newPage();` and opens the account page. What does `other` show?",
+      "options": ["Signed in, because it is the same browser", "Not signed in, because `browser.newPage()` makes a new context", "An error, because you cannot open two pages", "Signed in, but only for 5 seconds"],
+      "answer": [1],
+      "explanation": "`browser.newPage()` creates a new context with an empty cookie jar. To share the login, open the tab with `context.newPage()`.",
+      "optionNotes": {
+        "0": "The browser is shared, but cookies belong to the context, not the browser."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which things are shared between two pages in the SAME context? Select all that apply.",
+      "options": ["Cookies", "localStorage for the same site", "The tab's scroll position", "The login session cookie"],
+      "answer": [0, 1, 3],
+      "explanation": "Pages in one context share cookies and localStorage. Each page still has its own scroll position and its own sessionStorage.",
+      "optionNotes": {
+        "2": "Scroll position belongs to one tab only."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why does a test that makes its own context need `await context.close()` in a `finally` block?",
+      "options": ["So the context is closed even when an assertion fails", "Because Playwright forbids more than one context", "So the cookies are saved to disk", "It is only needed for the TypeScript version"],
+      "answer": [0],
+      "explanation": "If an assertion throws, the lines after it never run. Code in `finally` always runs. That frees the memory and stops tests from leaking into each other.",
+      "optionNotes": {
+        "2": "Closing does not save anything. Saving state is a different step you learn later."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You want to test an admin and a normal user in the same test, at the same time. What is the cleanest way?",
+      "options": ["One page, log out and log in again each time", "Two contexts, one logged in as each user", "Two tests that share one global variable", "One context, and clear cookies after every step"],
+      "answer": [1],
+      "explanation": "Two contexts are two private browsers. Each one keeps its own login, so both users can act at the same time.",
+      "optionNotes": {
+        "0": "This works but is slow, and you cannot watch both users at once."
+      }
+    }
+  ]
+}

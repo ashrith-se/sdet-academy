@@ -1,0 +1,19 @@
+{
+  "id": "s09-emulation-network-offline",
+  "title": "Quick win: pull the network cable",
+  "kind": "guided",
+  "lessonId": "s09-emulation-network",
+  "languages": ["js", "ts"],
+  "instructions": "**Offline mode** makes the browser behave as if there is no network. Tests use it to check what an app does on a train or in a lift.\n\n**Goal:** switch the network off for the middle part of the test.\n\n1. Read the test. It checks the server is reachable, then offline, then reachable again.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Change `false` to `true` so the network goes off.\n4. Press Run.\n\n**When it works you will see:** one test passes.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "a11y-compat"],
+  "hints": [
+    "Only one word changes, on the first `setOffline` line.",
+    "`setOffline(true)` means: yes, go offline. `setOffline(false)` means: be online.",
+    "Right now both `setOffline` lines say `false`, so the network never goes off.",
+    "`await context.setOffline(true);`"
+  ],
+  "learnerFile": { "js": "offline.spec.js", "ts": "offline.spec.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

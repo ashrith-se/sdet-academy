@@ -1,0 +1,26 @@
+{
+  "id": "s10-config-projects-commands",
+  "title": "Quick win: write the command words",
+  "kind": "guided",
+  "lessonId": "s10-config-projects",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write one run command as a list of words.\n\nThe academy never gives you a real terminal here. So each command is a list of words in quotes. Three commands are done. You write the fourth.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change `runFolderVisible` so the command runs the folder `tests/shop`, only in the project `chromium`, with the browser window visible.\n3. Press **Run**.\n\n**When it works you will see:** 4 checks pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "config-environments"
+  ],
+  "hints": [
+    "Look at the other three commands. They show how a folder or a project is written.",
+    "The flag for a visible browser is `--headed`. The flag for a project is `--project=chromium`.",
+    "Write: `['npx', 'playwright', 'test', 'tests/shop', '--project=chromium', '--headed']`"
+  ],
+  "learnerFile": {
+    "js": "commands.js",
+    "ts": "commands.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "s07-actions-form-controls-quiz",
+  "lessonId": "s07-actions-form-controls",
+  "title": "Check yourself: form controls",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "The terms box is already ticked. You run `await terms.check();`. What happens?",
+      "options": [
+        "It becomes un-ticked",
+        "It stays ticked and the test goes on",
+        "The test fails because it was already ticked",
+        "The page reloads"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`check()` makes sure the box is ticked. If it already is, nothing changes. That is why `check` is safer than `click` for boxes.",
+      "optionNotes": {
+        "0": "That is what `click()` would do. `click` toggles; `check` makes sure."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The Country list has options with the label **Canada** and the value `ca`. Which call does NOT choose Canada?",
+      "options": [
+        "country.selectOption('ca')",
+        "country.selectOption('Canada')",
+        "country.selectOption({ label: 'Canada' })",
+        "country.selectOption('canada')"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Text must match the value or the label exactly. `canada` with a small c matches neither, so Playwright waits and then times out."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why is `getByRole('radio', { name: 'Pro' }).check()` a good way to choose the Pro plan?",
+      "options": [
+        "It finds the radio button by what a user sees, then makes sure it is chosen",
+        "It is the only way Playwright can find a radio button",
+        "It types the word Pro",
+        "It works only in Chrome"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Role and name describe the control the way a user sees it. `check()` then chooses it."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A check box is un-ticked and you run `await newsletter.click();` twice. What is the final state?",
+      "options": [
+        "Ticked",
+        "Un-ticked",
+        "The second click fails",
+        "It depends on the browser"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Each click toggles the box. Two clicks put it back where it started. `check()` twice would leave it ticked."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You need the page to hold the text `Hello` in a text area. Which call is best?",
+      "options": [
+        "textarea.check()",
+        "textarea.selectOption('Hello')",
+        "textarea.fill('Hello')",
+        "textarea.hover()"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`fill` is for text boxes and text areas. `check` is for boxes and radio buttons. `selectOption` is for lists."
+    }
+  ]
+}

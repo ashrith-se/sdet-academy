@@ -1,0 +1,29 @@
+{
+  "id": "s10-parallel-retries-timeouts-orders-debug",
+  "title": "Debug mission: the test that only passes alone",
+  "kind": "debug",
+  "lessonId": "s10-parallel-retries-timeouts",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make both order tests safe to run in any order, or at the same time.\n\nBoth tests sign in as the same user and place one order. Each test then reads the order list. Press **Run**. The first test may pass, but the second one fails.\n\n**Steps**\n1. Press **Run** and read the failing message. Look at what number it expected and what it got.\n2. Find the lines marked `// 👉 YOUR TURN`.\n3. Make each test look only at the order it made itself. The order has an `id`.\n4. Press **Run** again.\n\n**When it works you will see:** 2 tests pass. Each test finds its own order by `id` and checks its total.\n\nStuck? Hints are free.",
+  "skills": [
+    "parallel-sharding",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "Both tests use the same user. The user's order list holds the orders of every test.",
+    "The test cannot say \"the list has exactly 1 order\". It can say \"my order is in the list\".",
+    "Use: `const mine = list.orders.find((o) => o.id === order.id);` and then `expect(mine?.total).toBe(29);`"
+  ],
+  "learnerFile": {
+    "js": "orders-shared.spec.js",
+    "ts": "orders-shared.spec.ts"
+  },
+  "mutants": [
+    "orders-wrong-total"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

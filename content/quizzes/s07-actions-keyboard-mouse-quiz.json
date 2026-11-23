@@ -1,0 +1,86 @@
+{
+  "id": "s07-actions-keyboard-mouse-quiz",
+  "lessonId": "s07-actions-keyboard-mouse",
+  "title": "Check yourself: hover, focus, keys and mouse",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A tooltip shows while the mouse is over a button. Your test runs `button.hover()` and then `box.click()`. Then it looks for the tooltip. What does it find?",
+      "options": [
+        "The tooltip, because hover keeps the mouse there for ever",
+        "No tooltip, because clicking the box moved the mouse away",
+        "An error in the click call",
+        "The tooltip, but only in Firefox"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The mouse stays on the button only until another action moves it. The click moves the mouse to the box, so the page hides the tooltip. Read the tooltip right after `hover()`."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What is the difference between `focus()` and `click()` on a text box?",
+      "options": [
+        "None, they are the same",
+        "`focus()` puts the cursor in the box without a mouse click",
+        "`focus()` empties the box",
+        "`click()` cannot reach a text box"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`focus()` moves the keyboard cursor to the element and sends no mouse click. You can check it later with `toBeFocused()`."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which line presses Control and A together?",
+      "options": [
+        "page.keyboard.press('Control+A')",
+        "page.keyboard.press('Control A')",
+        "page.keyboard.type('Control+A')",
+        "page.keyboard.press('Ctrl', 'A')"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Key combinations are written with a plus sign in one string. `type` would type the letters C, o, n, ... as text."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why is `page.mouse.click(150, 140)` often a weak choice in a real test?",
+      "options": [
+        "It does not work in Chrome",
+        "The position breaks when the window size or layout changes",
+        "It is slower than locators for ever",
+        "It cannot click buttons"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Pixel positions depend on layout. Prefer a locator. Use the raw mouse for special cases such as drawing, maps or drag moves."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these hold a key down while something else happens? Select all that apply.",
+      "options": [
+        "click({ modifiers: ['Shift'] })",
+        "page.keyboard.down('Shift')",
+        "page.keyboard.up('Shift')",
+        "locator.hover()"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "`modifiers` holds keys during one click. `keyboard.down` holds a key until you call `keyboard.up`. `keyboard.up` releases the key. `hover` uses no key."
+    }
+  ]
+}

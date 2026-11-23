@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-drag-scroll-evaluate-debug",
+  "title": "Debug mission: the variable the page cannot see",
+  "kind": "debug",
+  "lessonId": "s07-actions-drag-scroll-evaluate",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The helper `doubleInPage(page, n)` should run a small calculation inside the browser page. It should give back `n` times 2. Instead the run stops with an error that says the name `n` is not defined.\n\n**Steps**\n1. Read the `evaluate` line. Code in the brackets runs inside the **browser**, not in your test.\n2. The browser has no idea what your test variable `n` is.\n3. Pass `n` to the browser as an extra value, and press Run.\n\n**When it works you will see:** the helper returns 14 for 7, and 42 for 21.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Your test and the page run in two different places. A variable of the test does not exist in the page.",
+    "`evaluate` takes a second value. The browser function receives it as its first argument.",
+    "Write: `page.evaluate((x) => x * 2, n)`."
+  ],
+  "learnerFile": {
+    "js": "double-in-page.js",
+    "ts": "double-in-page.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

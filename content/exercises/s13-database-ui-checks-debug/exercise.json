@@ -1,0 +1,27 @@
+{
+  "id": "s13-database-ui-checks-debug",
+  "title": "Debug mission: cleanup fails with a FOREIGN KEY error",
+  "kind": "debug",
+  "lessonId": "s13-database-ui-checks",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix `cleanAll` so it empties both tables without an error.\n\nA foreign key is a column that points to a row in another table. Here `orders.user_id` points to `users.id`. The database refuses to delete a user that an order still uses.\n\nCleanup means removing the data a test created. A cleanup that fails can break the next test.\n\n**The mystery:** `cleanAll` stops with `FOREIGN KEY constraint failed`.\n\n**Steps**\n1. Press Run and read the message.\n2. Read the two `DELETE` lines. Which one must come first?\n3. Fix it near `// 👉 YOUR TURN`.\n\n**When it works you will see:** all tests are green. Both tables are empty after cleanup.\n\nStuck? Hints are free.",
+  "skills": [
+    "database-sql",
+    "test-data-management"
+  ],
+  "hints": [
+    "An order points to a user. The database does not allow a user to be deleted while an order still points to it.",
+    "Which table has to be emptied first, the one that points, or the one that is pointed to?",
+    "Delete from `orders` first, then from `users`."
+  ],
+  "learnerFile": {
+    "js": "cleanup.js",
+    "ts": "cleanup.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

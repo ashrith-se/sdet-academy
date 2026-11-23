@@ -1,0 +1,27 @@
+{
+  "id": "s10-global-setup-testinfo-global-debug",
+  "title": "Debug mission: global setup that never starts",
+  "kind": "debug",
+  "lessonId": "s10-global-setup-testinfo",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix the global setup setting so Playwright can use it.\n\nA **global setup** is code that runs once before all tests. A **global teardown** runs once after all tests. A teammate wrote this config. Playwright refuses it. The teardown line works. The setup line does not.\n\n**Steps**\n1. Compare the `globalSetup` line with the `globalTeardown` line.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Fix it so both settings have the same kind of value. The setup file is `./global-setup.js`.\n4. Press **Run**.\n\n**When it works you will see:** 3 checks pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "config-environments",
+    "parallel-sharding"
+  ],
+  "hints": [
+    "Look at what kind of value `globalTeardown` holds. It is text in quotes.",
+    "Playwright wants the path of a file, written as text. It does not want the function itself.",
+    "Write: `globalSetup: './global-setup.js',`"
+  ],
+  "learnerFile": {
+    "js": "my-config.js",
+    "ts": "my-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

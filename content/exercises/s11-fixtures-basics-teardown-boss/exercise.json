@@ -1,0 +1,28 @@
+{
+  "id": "s11-fixtures-basics-teardown-boss",
+  "title": "Mini boss: a fixture that cleans up after itself",
+  "kind": "challenge",
+  "lessonId": "s11-fixtures-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** add the cleanup step to a fixture, so the session ends after each test.\n\nThe fixture `session` signs in before the test. The code after `await use(...)` is the **teardown**: it runs after the test ends, even when the test fails. The second test checks that the first test's session was closed.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`, after the `use` line.\n2. Send `POST /api/logout` with the same token. Use `request.post` and the header `Authorization: 'Bearer ' + token`.\n3. Press **Run**.\n\n**When it works you will see:** 2 tests pass. The academy also runs a broken app that never ends sessions. Your test must fail there.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "Teardown code goes after `await use(token);` in the same fixture.",
+    "The call is `await request.post('/api/logout', { headers: { Authorization: 'Bearer ' + token } });`",
+    "Write that exact line under the comment."
+  ],
+  "learnerFile": {
+    "js": "session-fixture.spec.js",
+    "ts": "session-fixture.spec.ts"
+  },
+  "mutants": [
+    "logout-keeps-session"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

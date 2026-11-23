@@ -1,0 +1,85 @@
+{
+  "id": "s07-actions-drag-scroll-evaluate-quiz",
+  "lessonId": "s07-actions-drag-scroll-evaluate",
+  "title": "Check yourself: drag, scroll, window size and evaluate",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `await card.dragTo(zone)` do?",
+      "options": [
+        "Presses the mouse on the card, moves to the zone and lets go",
+        "Copies the card text into the zone",
+        "Deletes the card",
+        "Scrolls to the zone"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`dragTo` acts like a person: press on the source, move to the target, release. The page decides what a drop means."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A button is far below the visible part of the page. Do you need to scroll before `button.click()`?",
+      "options": [
+        "Yes, always, or the click fails",
+        "No. Playwright scrolls the element into view before it clicks",
+        "Yes, with page.mouse.wheel",
+        "No, but only in Firefox"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Actions scroll the element into view by themselves. You only scroll on purpose when you want to check what is in view."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You run `const n = 5; await page.evaluate(() => n * 2);`. What happens?",
+      "options": [
+        "It returns 10",
+        "It fails: the page does not know the variable n",
+        "It returns undefined",
+        "It returns 5"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The function runs inside the browser. Pass values in as an argument: `page.evaluate((x) => x * 2, n)`."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why would a test call `page.setViewportSize({ width: 375, height: 667 })`?",
+      "options": [
+        "To make the test faster",
+        "To check how the page behaves on a small phone-sized screen",
+        "To turn off JavaScript",
+        "To zoom the text"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A smaller window can show a different layout, such as a menu button. The viewport is the size of the visible page area."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which is the BEST reason to avoid `locator.evaluate((el) => el.click())` for a normal button?",
+      "options": [
+        "It is slower",
+        "It skips the checks a real click does, so it can hide a bug such as a covered button",
+        "It only works for links",
+        "It needs await"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A real `click()` checks that the element is visible and not covered. A click inside the page skips that, so a test can pass while a user cannot press the button."
+    }
+  ]
+}

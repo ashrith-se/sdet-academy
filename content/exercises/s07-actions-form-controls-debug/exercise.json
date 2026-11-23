@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-form-controls-debug",
+  "title": "Debug mission: the country that cannot be found",
+  "kind": "debug",
+  "lessonId": "s07-actions-form-controls",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The helper `chooseCountry(page)` should pick **Canada** in the Country list on the sign-up page. Instead the run waits a long time and then stops with a timeout. The message says Playwright was waiting for the option.\n\n**Steps**\n1. Open the sign-up page in your mind: the list shows the word **Canada**. The code inside the page uses a short code for it.\n2. Find the line that chooses the country.\n3. Fix it and press Run.\n\n**When it works you will see:** the list shows Canada and both checks are green.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Read the line that has `selectOption`. Compare the word you pass in with the words in the list: Canada, India, United Kingdom.",
+    "`selectOption` matches the option's hidden `value` or its visible label. The text must match exactly, including capital letters.",
+    "Use the visible label with its capital letter: `selectOption('Canada')`. The short code `'ca'` works too."
+  ],
+  "learnerFile": {
+    "js": "choose-country.js",
+    "ts": "choose-country.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

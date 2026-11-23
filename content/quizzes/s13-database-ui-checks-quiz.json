@@ -1,0 +1,89 @@
+{
+  "id": "s13-database-ui-checks-quiz",
+  "lessonId": "s13-database-ui-checks",
+  "title": "Check yourself: UI and database checks",
+  "skills": ["database-sql", "test-data-management"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test confirms that the page shows the total 19.98. Why add a database check too?",
+      "options": [
+        "The page can show a correct total while the saved row is wrong",
+        "Databases are faster than pages",
+        "Playwright cannot read page text",
+        "It is required by SQL"
+      ],
+      "answer": [0],
+      "explanation": "The page and the stored data are two different results of the same action. A good check compares both.",
+      "optionNotes": {
+        "1": "Speed is not the reason for the check."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test runs `BEGIN`, inserts a user, checks the row, then runs `ROLLBACK`. What does the next test see?",
+      "options": [
+        "The user, because the test inserted it",
+        "A database without that user",
+        "An error, because ROLLBACK is not allowed",
+        "A second copy of the database"
+      ],
+      "answer": [1],
+      "explanation": "ROLLBACK throws away all changes since BEGIN. The next test starts clean.",
+      "optionNotes": {
+        "0": "That would be true after COMMIT, not after ROLLBACK."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Tables `users` and `orders` (with `orders.user_id`). Which cleanup order works?",
+      "options": [
+        "Delete users, then orders",
+        "Delete orders, then users",
+        "Either order, it makes no difference",
+        "Delete only users"
+      ],
+      "answer": [1],
+      "explanation": "Orders point to users. Remove the pointing rows first. Then the users can go. This is the reverse of the creating order.",
+      "optionNotes": {
+        "0": "The database refuses with FOREIGN KEY constraint failed."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is the best use of Playwright and SQL together?",
+      "options": [
+        "Use SQL for every user step, to be fast",
+        "Use SQL to seed and check data, and Playwright for the user steps",
+        "Use Playwright to design the database tables",
+        "Never combine them"
+      ],
+      "answer": [1],
+      "explanation": "Each tool has its own job. SQL sets up and checks data. Playwright acts like a user.",
+      "optionNotes": {
+        "0": "Then you do not test what users really do.",
+        "2": "Playwright is not a database design tool."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are good rules for a test database? Choose all that apply.",
+      "options": [
+        "Use made-up data only",
+        "Copy real customer records for realism",
+        "Clean up or roll back after each test",
+        "Use `?` placeholders in queries"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "Synthetic data protects privacy. Cleanup keeps tests isolated. Placeholders keep values as data.",
+      "optionNotes": {
+        "1": "Real records are private. Do not copy them into tests."
+      }
+    }
+  ]
+}

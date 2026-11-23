@@ -1,0 +1,75 @@
+{
+  "id": "s14-logging-breakpoints-quiz",
+  "lessonId": "s14-logging-breakpoints",
+  "title": "Check yourself: logging, breakpoints and developer tools",
+  "skills": ["debugging-trace"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which log line helps you most when you debug the cart total?",
+      "options": [
+        "console.log(total)",
+        "console.log('here')",
+        "console.log('after adding', price, 'total is', total)",
+        "console.log('done')"
+      ],
+      "answer": [2],
+      "explanation": "A label and a value together tell you what the number means and where it came from. A bare number or the word 'here' only tells you the line ran.",
+      "optionNotes": {
+        "0": "You see a number but not what it belongs to.",
+        "1": "It shows the line ran. It shows no value.",
+        "3": "It shows the end of the code. It shows no value."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You set a breakpoint on line 12 and run in debug mode. What happens?",
+      "options": [
+        "The program stops before line 12 so you can look at values and step forward.",
+        "The program skips line 12.",
+        "The program prints line 12.",
+        "The program ends with an error."
+      ],
+      "answer": [0],
+      "explanation": "A breakpoint pauses the run on that line. You can read every variable and then step over, step into or continue.",
+      "optionNotes": {
+        "1": "Nothing is skipped. The run only waits.",
+        "2": "Printing is the job of console.log.",
+        "3": "A breakpoint is not an error."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A page shows a spinner forever. Which developer tools tab shows you whether a request came back with status 500?",
+      "options": ["Elements", "Console only", "Network", "Sources"],
+      "answer": [2],
+      "explanation": "The Network tab lists every request with its status. A status of 500 means the server had an error. The Console tab may also show a message, but the status is in Network.",
+      "optionNotes": {
+        "0": "Elements shows the HTML and CSS, not the requests.",
+        "1": "Console shows printed messages. The page may or may not print one.",
+        "3": "Sources shows the page code, not the request list."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A test fails only on the build server. You cannot reproduce it on your computer. Which tool gives you the most facts about that failed run?",
+      "options": [
+        "A breakpoint on your computer",
+        "A saved trace from the failed run",
+        "Opening developer tools on your computer",
+        "Adding one more log line and hoping"
+      ],
+      "answer": [1],
+      "explanation": "A trace records actions, console messages and network calls of the run that failed. The other tools only work on a run you can watch yourself.",
+      "optionNotes": {
+        "0": "The failure is not on your computer, so the breakpoint never sees it.",
+        "2": "You would look at a different run.",
+        "3": "A new log line only helps after you run again, and it may not fail again."
+      }
+    }
+  ]
+}

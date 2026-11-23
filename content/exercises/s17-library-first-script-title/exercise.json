@@ -1,0 +1,27 @@
+{
+  "id": "s17-library-first-script-title",
+  "title": "Quick win: your first standalone script",
+  "kind": "guided",
+  "lessonId": "s17-library-first-script",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a script that starts a browser, opens a page and returns its title.\n\nThis is a **script**, not a test. It has no `test(...)` and no `expect`. It uses Playwright as a library: you start the browser yourself, and you close it yourself.\n\n**Steps**\n1. Read the script. Find the four steps: launch, new page, go to a page, close.\n2. Find the line marked `YOUR TURN`. It opens the home page.\n3. Change it to open `/report.html`. That page has the title `Sales report`.\n\n**When it works you will see:** two green checks. The browser is also closed at the end.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-library"
+  ],
+  "hints": [
+    "The address is built from `baseUrl` and a path.",
+    "The path of the report page is `/report.html`.",
+    "Change only the text in the quote marks.",
+    "await page.goto(baseUrl + '/report.html');"
+  ],
+  "learnerFile": {
+    "js": "readtitle.js",
+    "ts": "readtitle.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "node"
+}

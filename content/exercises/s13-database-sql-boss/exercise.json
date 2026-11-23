@@ -1,0 +1,27 @@
+{
+  "id": "s13-database-sql-boss",
+  "title": "Mini boss: seed users safely with placeholders",
+  "kind": "challenge",
+  "lessonId": "s13-database-sql",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish two SQL texts so values are never glued into the query.\n\nA parameterised query has `?` marks in the SQL. You pass the real values separately. The database treats them as plain data, never as SQL commands. This stops SQL injection. That is an attack where a value contains SQL that the database then runs by mistake.\n\nExample: `db.prepare('SELECT * FROM users WHERE email = ?').get('ada@example.test')`\n\n**Steps**\n1. Find `// 👉 YOUR TURN`.\n2. Replace both `TODO` marks with the right `?` marks.\n3. Press Run.\n\n**When it works you will see:** users are stored. A name like `Conan O'Brien` works. A name that holds SQL, like `Robert'); DROP TABLE users;--`, is stored as plain text, and the table is still there.\n\nSeeding means putting known test data into a database before a test. This is what `seedUsers` does.",
+  "skills": [
+    "database-sql",
+    "test-data-management"
+  ],
+  "hints": [
+    "Two SQL texts have `TODO`. Each value in a query becomes one `?`.",
+    "The insert has three values: name, email, role. The find has one value: the email.",
+    "`VALUES (?, ?, ?)` and `WHERE email = ?`"
+  ],
+  "learnerFile": {
+    "js": "seed.js",
+    "ts": "seed.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

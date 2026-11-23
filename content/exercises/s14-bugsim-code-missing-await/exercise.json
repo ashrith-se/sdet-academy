@@ -1,0 +1,30 @@
+{
+  "id": "s14-bugsim-code-missing-await",
+  "title": "Quick win: the cart count that is \"not a function\"",
+  "kind": "guided",
+  "lessonId": "s14-bugsim-code",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix a robot that logs in, adds one item to the cart and returns the cart count.\n\nRun the starter first. You will see an error that says `add.json is not a function`. Read it. It is a clue.\n\n**Steps**\n1. Run the starter and read the error.\n2. Find the line marked `YOUR TURN`. The call starts a request but does not wait for the answer.\n3. Add the one missing word in front of `fetch`.\n\n**When it works you will see:** one green check. The academy then runs the robot on a broken copy of the shop where the count is wrong. The robot must catch that too.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis",
+    "debugging-trace"
+  ],
+  "hints": [
+    "`fetch(...)` gives back a Promise: an answer that arrives later. The code needs to wait for it.",
+    "Look at the line above, where the login is done. It has a word in front of `fetch` that this line does not.",
+    "The word is `await`.",
+    "const add = await fetch(`${base}/api/cart`, {"
+  ],
+  "learnerFile": {
+    "js": "cart.js",
+    "ts": "cart.ts"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

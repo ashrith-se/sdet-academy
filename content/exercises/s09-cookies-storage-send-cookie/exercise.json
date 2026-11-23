@@ -1,0 +1,19 @@
+{
+  "id": "s09-cookies-storage-send-cookie",
+  "title": "Mini boss: send the cookie back yourself",
+  "kind": "challenge",
+  "lessonId": "s09-cookies-storage",
+  "languages": ["js", "ts"],
+  "instructions": "A browser does two jobs with a cookie. It stores the `Set-Cookie` value. Then it sends it back in the `Cookie` header. Your code plays the browser.\n\n**Goal:** make the second request carry the session cookie.\n\n1. Read the code. The login part and the cookie reading are already written.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace `TODO` with the right header name.\n4. Press Run.\n\n**When it works you will see:** three tests pass. This run is fast, about one second.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "hints": [
+    "Only the word `TODO` changes, inside `headers: { TODO: cookiePair }`.",
+    "The comment at the top says the browser sends the value in a header called `Cookie`.",
+    "The key before the colon is the header name. The value after it is `cookiePair`.",
+    "`headers: { Cookie: cookiePair }`"
+  ],
+  "learnerFile": { "js": "session.js", "ts": "session.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

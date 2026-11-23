@@ -1,0 +1,27 @@
+{
+  "id": "s14-inspector-codegen-commands",
+  "title": "Quick win: the right command for each goal",
+  "kind": "guided",
+  "lessonId": "s14-inspector-codegen",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** pick the right command or line of code for three goals.\n\nThe academy cannot open the Inspector for you, so you practise the commands as text. You will run them on your own computer later.\n\n**Steps**\n1. Read the three goals and the list of choices in the starter.\n2. Copy one choice into each empty text. Copy it exactly.\n3. Press Run.\n\n**When it works you will see:** three green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace"
+  ],
+  "hints": [
+    "The `--debug` flag opens the Playwright Inspector together with a test run.",
+    "The word `codegen` records your clicks and writes the test for you.",
+    "`page.pause()` is a line inside a test. It stops the test and opens the Inspector.",
+    "openInspector: npx playwright test --debug. recordTest: npx playwright codegen http://127.0.0.1:4320. pauseInCode: await page.pause();"
+  ],
+  "learnerFile": {
+    "js": "commands.js",
+    "ts": "commands.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

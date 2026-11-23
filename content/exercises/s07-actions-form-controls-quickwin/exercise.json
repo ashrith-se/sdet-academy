@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-form-controls-quickwin",
+  "title": "Quick win: tick, untick and choose",
+  "kind": "guided",
+  "lessonId": "s07-actions-form-controls",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** match each form job to the Playwright method that does it.\n\n**Steps**\n1. Open `form-names`. Each answer is the name of one method.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Change the word to the method that chooses one item from a drop-down list. Press Run.\n\n**When it works you will see:** all four checks are green. This is a thinking check. It does not open a browser.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Look at the line with `chooseFromList`. A drop-down list is also called a select box.",
+    "The method name starts with `select`. It ends with `Option`.",
+    "The answer is `selectOption`. Mind the capital O."
+  ],
+  "learnerFile": {
+    "js": "form-names.js",
+    "ts": "form-names.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "node"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-click-fill-debug",
+  "title": "Debug mission: the message that arrives empty",
+  "kind": "debug",
+  "lessonId": "s07-actions-click-fill",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The helper `sendMessage(page, text)` should type a message in the Actions lab and send it with Enter. The page should then say `Sent: hello`. Instead it says `Sent: ` with nothing after it.\n\n**Steps**\n1. Read `sendMessage`. Follow the lines in the order they run.\n2. Find the line that is in the wrong place.\n3. Fix it and press Run.\n\n**When it works you will see:** the page says `Sent: hello` and both checks are green.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Read the three lines from top to bottom. Which one sends the message? Was the text already in the box at that time?",
+    "The page sends whatever is in the box at the moment Enter is pressed. So the text must go in first.",
+    "Swap two lines: `fill(text)` first, then `press('Enter')`."
+  ],
+  "learnerFile": {
+    "js": "send-message.js",
+    "ts": "send-message.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

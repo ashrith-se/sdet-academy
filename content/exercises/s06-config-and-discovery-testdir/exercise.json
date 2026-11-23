@@ -1,0 +1,27 @@
+{
+  "id": "s06-config-and-discovery-testdir",
+  "title": "Quick win: point the config at the test folder",
+  "kind": "guided",
+  "lessonId": "s06-config-and-discovery",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** tell the config where your tests live.\n\n1. Your test files are in a folder named `tests`.\n2. The config says `./test`. That is one letter short.\n3. Change `testDir` so it points to `./tests`.\n\n**When it works you will see:** the check says the config points at the folder with your tests.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup",
+    "config-environments"
+  ],
+  "hints": [
+    "Only the `testDir` line needs a change.",
+    "The folder name is plural: it ends with an `s`.",
+    "Write `testDir: './tests',`."
+  ],
+  "learnerFile": {
+    "js": "playwright.config.js",
+    "ts": "playwright.config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

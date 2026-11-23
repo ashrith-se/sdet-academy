@@ -1,0 +1,74 @@
+{
+  "id": "s09-emulation-network-quiz",
+  "lessonId": "s09-emulation-network",
+  "title": "Check yourself: offline, HTTP login, HTTPS and many browsers",
+  "skills": ["contexts-auth-state", "a11y-compat"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `await context.setOffline(true)` do?",
+      "options": ["Closes the browser", "Makes every page in the context behave as if there is no network", "Clears the cookies", "Slows the network down a little"],
+      "answer": [1],
+      "explanation": "All requests from the pages of that context fail, like on a train in a tunnel. `setOffline(false)` brings the network back.",
+      "optionNotes": {
+        "3": "Slowing down is a different feature. Offline means no connection at all."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A staging site shows a browser login box (HTTP Basic authentication). Which context setting lets a test pass it?",
+      "options": ["`httpCredentials: { username, password }`", "`locale`", "`permissions: ['login']`", "`storageState` with an empty file"],
+      "answer": [0],
+      "explanation": "`httpCredentials` makes the browser answer the box. It sends the `Authorization: Basic ...` header after the server says 401.",
+      "optionNotes": {
+        "3": "Storage state holds cookies. Basic authentication is not a cookie."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why is Basic authentication not safe over plain `http`?",
+      "options": ["Base64 is only a way to write text, anyone who sees the header can decode it", "Base64 is encrypted with a strong key", "The browser refuses to send it", "It only works on weekdays"],
+      "answer": [0],
+      "explanation": "Base64 is not secret. It is an encoding, not encryption. Always use it together with HTTPS so nobody can read the header on the way.",
+      "optionNotes": {
+        "1": "Base64 has no key. Anyone can decode it."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A test environment uses HTTPS with a self-signed certificate. The browser shows a certificate error. Which setting is a reasonable choice for the test environment only?",
+      "options": ["`ignoreHTTPSErrors: true` in the test config", "Turn it on in production too", "Delete the certificate", "Use `http` for the real customers"],
+      "answer": [0],
+      "explanation": "Test environments often have certificates that no public authority signed. `ignoreHTTPSErrors: true` lets the test continue. It must never be the reason a real site is considered safe.",
+      "optionNotes": {
+        "1": "Ignoring certificate errors is a test setting. It does not belong in the product."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which statements about Playwright projects and browsers are true? Select all that apply.",
+      "options": ["A project can run the same tests with other settings, such as another browser", "Projects can be named chromium, firefox and webkit", "Every test file must be copied for each browser", "A phone device can be a project too"],
+      "answer": [0, 1, 3],
+      "explanation": "A project is a named set of settings. The same test files run once for each project. You do not copy files.",
+      "optionNotes": {
+        "2": "That is exactly what projects avoid."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "This academy only installs Chromium. How do you honestly describe a lesson on cross-browser projects?",
+      "options": ["We run the idea on Chromium and read about the other browsers", "We say Firefox and WebKit were tested", "We skip the lesson", "We rename Chromium to Firefox"],
+      "answer": [0],
+      "explanation": "Honest labels matter. The config shows how to add Firefox and WebKit, but the academy runs only Chromium, so it cannot claim cross-browser results.",
+      "optionNotes": {
+        "1": "Claiming results that were never run is the opposite of testing."
+      }
+    }
+  ]
+}

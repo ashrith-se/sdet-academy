@@ -1,0 +1,26 @@
+{
+  "id": "s10-tags-annotations-grep",
+  "title": "Quick win: write the --grep pattern",
+  "kind": "guided",
+  "lessonId": "s10-tags-annotations",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write the text you would type after `--grep` to run only the smoke tests.\n\n`npx playwright test --grep \"@smoke\"` runs only tests whose name or tags match the text after `--grep`. The text is a **regular expression** (a search pattern). For plain words it simply means \"contains this text\".\n\nThe academy checks your text on five made-up test names. It uses the same idea as Playwright.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change the empty text `''` so it matches only tests tagged `@smoke`.\n3. Press **Run**.\n\n**When it works you will see:** 3 checks pass. One test has the plain word \"smoke\" in its title but no tag. It must not run.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "Look at the second export. `skipSlow` already shows how a tag is written inside the quotes.",
+    "The tag starts with `@`. Write the whole tag, not only the word.",
+    "Write: `export const smokeOnly = '@smoke';`"
+  ],
+  "learnerFile": {
+    "js": "grep.js",
+    "ts": "grep.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

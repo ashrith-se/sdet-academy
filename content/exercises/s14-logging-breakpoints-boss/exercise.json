@@ -1,0 +1,27 @@
+{
+  "id": "s14-logging-breakpoints-boss",
+  "title": "Mini boss: choose the right debugging tool",
+  "kind": "challenge",
+  "lessonId": "s14-logging-breakpoints",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** for five situations, choose the debugging tool that fits best.\n\nTools you can choose from:\n\n- `console-log`: print a short line from your code.\n- `breakpoint`: stop the code on a line and step through it in VS Code.\n- `inspector`: the Playwright Inspector. It shows each step and can suggest a locator.\n- `devtools`: the browser developer tools (press F12). They show the HTML tree, styles and network calls.\n- `trace`: a saved recording of a finished run, opened in the Trace Viewer.\n\n**Steps**\n1. Read the five situations in the starter.\n2. Replace each empty text with one tool name.\n3. Press Run.\n\n**When it works you will see:** five green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace"
+  ],
+  "hints": [
+    "Situation 1 says you were not there when it ran. What do you have left?",
+    "Stopping on a line and stepping one line at a time is a breakpoint.",
+    "Suggesting a locator when you click the page is something the Inspector does.",
+    "1: trace, 2: breakpoint, 3: inspector, 4: devtools, 5: console-log."
+  ],
+  "learnerFile": {
+    "js": "tools.js",
+    "ts": "tools.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

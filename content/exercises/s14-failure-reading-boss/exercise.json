@@ -1,0 +1,27 @@
+{
+  "id": "s14-failure-reading-boss",
+  "title": "Mini boss: name the cause of four failures",
+  "kind": "challenge",
+  "lessonId": "s14-failure-reading",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** read four failure messages and name the cause of each.\n\nEach message is a shortened copy of real Playwright output. For each one, choose exactly one cause from this list:\n\n- `wrong-value`: the element was found, but its text or value was different.\n- `element-missing`: an assertion waited for an element and it never appeared.\n- `too-many-matches`: the locator found more than one element, so Playwright refused to guess.\n- `action-timeout`: a click or fill kept waiting for an element until the whole test ran out of time.\n\n**Steps**\n1. Read failures A to D in the starter.\n2. Replace each empty text with one cause from the list.\n3. Press Run.\n\n**When it works you will see:** four green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace"
+  ],
+  "hints": [
+    "Look at the first line of each message. It names the problem in a few words.",
+    "Failure A has `Expected` and `Received` lines. Both are texts, so the element was found.",
+    "B says `element(s) not found` inside an `expect`. C says `resolved to 2 elements`. D says `Test timeout` on a click.",
+    "A: wrong-value, B: element-missing, C: too-many-matches, D: action-timeout."
+  ],
+  "learnerFile": {
+    "js": "diagnosis.js",
+    "ts": "diagnosis.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

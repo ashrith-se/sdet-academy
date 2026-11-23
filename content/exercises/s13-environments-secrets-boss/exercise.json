@@ -1,0 +1,27 @@
+{
+  "id": "s13-environments-secrets-boss",
+  "title": "Mini boss: load the config safely for each environment",
+  "kind": "challenge",
+  "lessonId": "s13-environments-secrets",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish `loadConfig`. It turns environment variables into one safe config object.\n\nThe same tests can run in many environments. An environment is a place where the app runs. There are four. `dev` is a developer computer. `test` is a shared place for tests. `staging` is a copy of the real site for last checks. `production` is the real site that real people use.\n\n**The rules**\n1. The base URL is `env.BASE_URL` if it is set. Otherwise it comes from the `BASE_URLS` table for the chosen environment.\n2. If `USER_PASSWORD` is missing, throw an error that names `USER_PASSWORD`. Do not print any secret in the message.\n3. If the environment is `production`, throw an error. Tests that create data must never run there.\n\n**Steps**\n1. Find `// 👉 YOUR TURN`.\n2. Fix the three places.\n3. Press Run.\n\n**When it works you will see:** a good setup gives a config. Each bad setup stops early with a clear message.",
+  "skills": [
+    "config-environments",
+    "security-test-data"
+  ],
+  "hints": [
+    "Three small places, each marked TODO. The first picks the base URL, the second checks the password, the third refuses production.",
+    "`const baseUrl = env.BASE_URL || BASE_URLS[name];`",
+    "`if (!password) throw new Error('USER_PASSWORD is not set. Put it in your .env file or the secret store of the build server.');` and `if (name === 'production') throw new Error('Refusing to run tests against production.');`"
+  ],
+  "learnerFile": {
+    "js": "load-config.js",
+    "ts": "load-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

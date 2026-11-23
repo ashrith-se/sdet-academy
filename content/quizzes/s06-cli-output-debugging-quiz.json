@@ -1,0 +1,118 @@
+{
+  "id": "s06-cli-output-debugging-quiz",
+  "lessonId": "s06-cli-output-debugging",
+  "title": "Check yourself: output, exit codes and debugging",
+  "skills": [
+    "pw-setup"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A CI job runs `npx playwright test`. All tests pass. What exit code does the process give?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "404"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Exit code 0 means success. CI tools use this number, not the text, to decide if a job is green."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The output ends with `2 passed` and `1 failed`. What is the exit code?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Any failure makes the exit code 1. It is not the number of failures.",
+      "optionNotes": {
+        "2": "It does not count tests. It is 1 for \"something failed\"."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test failed only once in a run with `--retries=2` and passed on the second try. By default, what happens to the exit code?",
+      "options": [
+        "It is 1",
+        "It is 0. The test is reported as flaky, and you can make that an error with `--fail-on-flaky-tests`",
+        "The run crashes",
+        "The test is deleted"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Playwright marks such a test \"flaky\". The run still succeeds unless you choose to fail on flaky tests. Flaky tests are a warning that something is unstable."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "In the failure text you read `Expected string: \"1\"` and `Received string: \"2\"`. What does it mean?",
+      "options": [
+        "The test wanted \"1\" and the page had \"2\"",
+        "The test wanted \"2\" and the page had \"1\"",
+        "Two tests failed",
+        "One test was skipped"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Expected is what your assertion asked for. Received is what the page really had."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which tool lets you go through a test step by step, with a window that shows the next action?",
+      "options": [
+        "`npx playwright test --debug` (the Inspector)",
+        "`npx playwright install`",
+        "`npx playwright --version`",
+        "`npm test`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The Inspector pauses the test and lets you step. In VS Code, the Playwright extension gives the same idea with buttons next to each test."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A test fails in CI but you cannot see why. Which file helps you replay the steps later, with screenshots for each action?",
+      "options": [
+        "A trace file, opened with `npx playwright show-trace`",
+        "The `package.json` file",
+        "The `.gitignore` file",
+        "The `node_modules` folder"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A trace records each action, the page after each action and the network. You can open it after the run is finished."
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "Which command runs again only the tests that failed in the last run?",
+      "options": [
+        "`npx playwright test --last-failed`",
+        "`npx playwright test --again`",
+        "`npx playwright rerun`",
+        "`npx playwright test --retry`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The option `--last-failed` reads the list from the last run and runs just those tests."
+    }
+  ]
+}

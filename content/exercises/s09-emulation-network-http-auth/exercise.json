@@ -1,0 +1,19 @@
+{
+  "id": "s09-emulation-network-http-auth",
+  "title": "Mini boss: pass the login box",
+  "kind": "challenge",
+  "lessonId": "s09-emulation-network",
+  "languages": ["js", "ts"],
+  "instructions": "Some staging sites ask for a name and a password before the page loads. This is HTTP authentication. In Playwright you set `httpCredentials` on the context. The browser then answers the login box by itself.\n\n**Goal:** give the context the right password.\n\n1. Read the file. The user name is done.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace `TODO` with the lab password from the comment.\n4. Press Run.\n\n**When it works you will see:** one test passes. A hidden test starts a tiny lab server on your own computer (address 127.0.0.1) that answers 401 until the right header arrives. It then opens a page with your settings.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "hints": [
+    "Only the word `TODO` changes.",
+    "The password is written in the comment above the line.",
+    "It has two words joined by a dash, all in small letters.",
+    "`password: 'open-sesame',`"
+  ],
+  "learnerFile": { "js": "auth-options.js", "ts": "auth-options.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

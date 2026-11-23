@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-click-fill-quickwin",
+  "title": "Quick win: name the right method",
+  "kind": "guided",
+  "lessonId": "s07-actions-click-fill",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** match each job to the Playwright method that does it.\n\n**Steps**\n1. Open `click-names`. Each answer is the name of one method.\n2. Find the line marked `// 👉 YOUR TURN`. It is wrong right now.\n3. Change the word to the method that presses a button twice, fast. Press Run.\n\n**When it works you will see:** all five checks are green. This one is a thinking check. It does not open a browser.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Look at the line with `pressTwiceFast`. The word `click` is the answer for pressing ONCE.",
+    "The method for two fast presses has \"dbl\" at the start. Say it out loud: double click.",
+    "Write the answer as one word: `dblclick`."
+  ],
+  "learnerFile": {
+    "js": "click-names.js",
+    "ts": "click-names.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "node"
+}

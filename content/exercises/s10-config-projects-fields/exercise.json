@@ -1,0 +1,26 @@
+{
+  "id": "s10-config-projects-fields",
+  "title": "Quick win: give the tests enough time",
+  "kind": "guided",
+  "lessonId": "s10-config-projects",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix one value in a Playwright config object.\n\nThis config gives each test only 1000 milliseconds (1 second). A page test needs more than that. The `timeout` setting is the time limit for one whole test.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change `timeout: 1000` to `timeout: 30000`. That is 30 seconds. The unit is milliseconds.\n3. Press **Run**.\n\n**When it works you will see:** 3 checks pass. The other settings stay the same.\n\nThe academy reads the object you export. Your learner file is not the config that runs your test. The academy writes its own config for that.\n\nStuck? Hints are free.",
+  "skills": [
+    "config-environments"
+  ],
+  "hints": [
+    "Only one number changes. It is on the line under the `// 👉 YOUR TURN` comment.",
+    "1 second is 1000 milliseconds. So 30 seconds is 30 followed by three zeros.",
+    "Write: `timeout: 30000,`"
+  ],
+  "learnerFile": {
+    "js": "my-config.js",
+    "ts": "my-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s12-framework-structure-quick",
+  "title": "Quick win: an API helper that can search products",
+  "kind": "guided",
+  "lessonId": "s12-framework-structure",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish the `products` method of a small API service class.\n\nAn API service class wraps the web calls of one area. Your tests then say `api.products('mug')` and never repeat the web address.\n\nThe practice shop answers `GET /api/products?q=mug` with only the mugs.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `products`.\n2. Add the search word to the address as `?q=`. Use `encodeURIComponent(query)`. It makes the word safe inside an address.\n3. Press Run.\n\n**When it works you will see:** `products('mug')` returns fewer products than `products('')`. All names include \"mug\".\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Change only the `url` line. The search word must travel in the web address.",
+    "A search address looks like `/api/products?q=mug`. The part after `?` is the question.",
+    "``const url = `${this.baseUrl}/api/products?q=${encodeURIComponent(query)}`;``"
+  ],
+  "learnerFile": {
+    "js": "shop-api.js",
+    "ts": "shop-api.ts"
+  },
+  "mutants": [
+    "shop-search-ignored"
+  ],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

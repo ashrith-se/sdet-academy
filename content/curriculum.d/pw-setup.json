@@ -1,0 +1,294 @@
+{
+  "lessons": [
+    {
+      "id": "s06-what-is-playwright",
+      "title": "What Playwright is and where it fits",
+      "topic": "s06-what-is-playwright",
+      "stage": 6,
+      "legacyLevel": 5,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s05-test-levels"
+      ],
+      "skills": [
+        "pw-setup"
+      ],
+      "minutes": 12,
+      "depth": "content",
+      "exerciseIds": [],
+      "quizId": "s06-what-is-playwright-quiz"
+    },
+    {
+      "id": "s06-install-project-setup",
+      "title": "Install Playwright safely and read the project files",
+      "topic": "s06-install-project-setup",
+      "stage": 6,
+      "legacyLevel": 5,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s06-what-is-playwright",
+        "s01-npm-install-safely"
+      ],
+      "skills": [
+        "pw-setup",
+        "config-environments"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s06-install-project-setup-version",
+        "s06-install-project-setup-debug",
+        "s06-install-project-setup-boss"
+      ],
+      "quizId": "s06-install-project-setup-quiz"
+    },
+    {
+      "id": "s06-config-and-discovery",
+      "title": "The config file and how Playwright finds your tests",
+      "topic": "s06-install-project-setup",
+      "stage": 6,
+      "legacyLevel": 5,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s06-install-project-setup"
+      ],
+      "skills": [
+        "pw-setup",
+        "config-environments"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s06-config-and-discovery-testdir",
+        "s06-config-and-discovery-debug",
+        "s06-config-and-discovery-boss"
+      ],
+      "quizId": "s06-config-and-discovery-quiz"
+    },
+    {
+      "id": "s06-first-test",
+      "title": "Your first Playwright test",
+      "topic": "s06-first-test",
+      "stage": 6,
+      "legacyLevel": 5,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s06-config-and-discovery",
+        "s04-html-anatomy"
+      ],
+      "skills": [
+        "pw-setup"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s06-first-test-guided",
+        "s06-first-test-debug",
+        "s06-first-test-boss"
+      ],
+      "quizId": "s06-first-test-quiz"
+    },
+    {
+      "id": "s06-browser-context-page",
+      "title": "Browser, context, page and test isolation",
+      "topic": "s06-first-test",
+      "stage": 6,
+      "legacyLevel": 5,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s06-first-test",
+        "s04-cookies-storage"
+      ],
+      "skills": [
+        "pw-setup"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s06-browser-context-page-match",
+        "s06-browser-context-page-debug",
+        "s06-browser-context-page-boss"
+      ],
+      "quizId": "s06-browser-context-page-quiz"
+    },
+    {
+      "id": "s06-cli-running",
+      "title": "Run tests from the command line",
+      "topic": "s06-cli-running",
+      "stage": 6,
+      "legacyLevel": 5,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s06-first-test",
+        "s00-terminal-basics"
+      ],
+      "skills": [
+        "pw-setup"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s06-cli-running-one",
+        "s06-cli-running-debug",
+        "s06-cli-running-boss"
+      ],
+      "quizId": "s06-cli-running-quiz"
+    },
+    {
+      "id": "s06-cli-output-debugging",
+      "title": "Read the output, exit codes and debugging tools",
+      "topic": "s06-cli-running",
+      "stage": 6,
+      "legacyLevel": 5,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s06-cli-running"
+      ],
+      "skills": [
+        "pw-setup"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s06-cli-output-debugging-read",
+        "s06-cli-output-debugging-debug",
+        "s06-cli-output-debugging-boss"
+      ],
+      "quizId": "s06-cli-output-debugging-quiz"
+    },
+    {
+      "id": "s07-css-xpath-locators",
+      "title": "CSS and XPath locators and when to use them",
+      "topic": "s07-locators-css-xpath-chaining",
+      "stage": 7,
+      "legacyLevel": 6,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "locators-login",
+        "s06-browser-context-page",
+        "s04-css-selectors"
+      ],
+      "skills": [
+        "locators"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-css-xpath-locators-guided",
+        "s07-css-xpath-locators-debug",
+        "s07-css-xpath-locators-boss"
+      ],
+      "quizId": "s07-css-xpath-locators-quiz"
+    },
+    {
+      "id": "s07-chaining-filtering",
+      "title": "Chaining, filtering and positions",
+      "topic": "s07-locators-css-xpath-chaining",
+      "stage": 7,
+      "legacyLevel": 6,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-css-xpath-locators"
+      ],
+      "skills": [
+        "locators"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-chaining-filtering-guided",
+        "s07-chaining-filtering-debug",
+        "s07-chaining-filtering-boss"
+      ],
+      "quizId": "s07-chaining-filtering-quiz"
+    },
+    {
+      "id": "s07-strictness-dynamic",
+      "title": "Strictness, re-evaluation and dynamic elements",
+      "topic": "s07-locators-dynamic-strictness",
+      "stage": 7,
+      "legacyLevel": 6,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-chaining-filtering"
+      ],
+      "skills": [
+        "locators"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-strictness-dynamic-predict",
+        "s07-strictness-dynamic-debug",
+        "s07-strictness-dynamic-boss"
+      ],
+      "quizId": "s07-strictness-dynamic-quiz"
+    },
+    {
+      "id": "s07-locator-best-practices",
+      "title": "Locator best practices: a form and a data table",
+      "topic": "s07-locators-dynamic-strictness",
+      "stage": 7,
+      "legacyLevel": 6,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-strictness-dynamic"
+      ],
+      "skills": [
+        "locators"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-locator-best-practices-rank",
+        "s07-locator-best-practices-debug",
+        "s07-locator-best-practices-boss"
+      ],
+      "quizId": "s07-locator-best-practices-quiz"
+    }
+  ]
+}

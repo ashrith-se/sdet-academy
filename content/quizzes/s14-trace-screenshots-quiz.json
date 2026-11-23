@@ -1,0 +1,96 @@
+{
+  "id": "s14-trace-screenshots-quiz",
+  "lessonId": "s14-trace-screenshots",
+  "title": "Check yourself: traces, screenshots and video",
+  "skills": ["debugging-trace"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Your suite has 800 tests. You want a trace only for tests that fail. Which setting is best?",
+      "options": [
+        "trace: 'on'",
+        "trace: 'off'",
+        "trace: 'retain-on-failure'",
+        "screenshot: 'on'"
+      ],
+      "answer": [2],
+      "explanation": "retain-on-failure records every run but keeps the file only when the test failed. You get evidence where you need it and small storage.",
+      "optionNotes": {
+        "0": "This keeps 800 traces. The files get very big.",
+        "1": "Then you have no trace to read after a failure.",
+        "3": "A screenshot is a different, smaller kind of evidence."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A trace shows: step 9 Click passed, step 10 Expect FAILED, and the request `report` has status 500. Whose problem is it most likely?",
+      "options": [
+        "The test. The button was not found.",
+        "The server or the product. The API answered with an error.",
+        "The browser. It is out of date.",
+        "Nobody. It is flaky."
+      ],
+      "answer": [1],
+      "explanation": "The click worked, so the page was there. The server answered with status 500. This points to a defect in the product (the API).",
+      "optionNotes": {
+        "0": "Step 9 shows the click passed, so the button was found.",
+        "2": "Nothing in the trace points to the browser.",
+        "3": "A failure with a clear status 500 has a cause. Do not label it flaky."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which of these are small pieces of evidence that Playwright can save for a failed test? (Select all that apply.)",
+      "options": [
+        "A screenshot",
+        "A video",
+        "An attachment you add yourself",
+        "The password of the tester"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Screenshots, videos and attachments are all stored with the test result. Passwords are never evidence and must never be saved.",
+      "optionNotes": {
+        "3": "Never save secrets in reports."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Two failures show the same message: element(s) not found. In the first, the console has an error and the request has status 500. In the second, there is no console error and the request never finished. What do you conclude?",
+      "options": [
+        "Both are the same defect.",
+        "The first is a server error. The second is a slow response. The evidence is different.",
+        "Both are caused by the locator.",
+        "Both need a longer timeout."
+      ],
+      "answer": [1],
+      "explanation": "The message only says the element did not appear. The console and requests say why. A server error and a slow response need different fixes.",
+      "optionNotes": {
+        "0": "The same message does not mean the same cause.",
+        "2": "The locator was fine. The page did not show the element in time.",
+        "3": "A longer timeout would not fix a status 500."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A response takes 6 seconds. Your check gives up after 5 seconds. What is the best first step?",
+      "options": [
+        "Set the timeout to 10 minutes.",
+        "Measure how long the response takes and check what the requirement says.",
+        "Delete the check.",
+        "Retry the test five times."
+      ],
+      "answer": [1],
+      "explanation": "You need facts first. If the requirement allows 6 seconds, the test timeout is too short. If the requirement says 2 seconds, the product is too slow and the test found a real defect.",
+      "optionNotes": {
+        "0": "A huge timeout can hide a real performance defect.",
+        "2": "You would lose the check.",
+        "3": "Retries hide the problem and do not explain it."
+      }
+    }
+  ]
+}

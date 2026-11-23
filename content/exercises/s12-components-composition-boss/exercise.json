@@ -1,0 +1,26 @@
+{
+  "id": "s12-components-composition-boss",
+  "title": "Mini boss: build ShopPage from parts instead of a parent class",
+  "kind": "challenge",
+  "lessonId": "s12-components-composition",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make `ShopPage` use a `NavBar` and a `Toast` as parts. It must not extend any class.\n\nComposition means a class holds other objects and uses them. Inheritance means a class extends a parent class. Composition is easier to change later.\n\n**Steps**\n1. Read `OrdersPage`. It builds `this.nav` the right way.\n2. Find `// 👉 YOUR TURN` in the `ShopPage` constructor.\n3. Create `this.nav` and `this.toast` from `page`.\n4. Press Run.\n\n**When it works you will see:** all tests are green. `openOrders()` clicks the Orders link in the menu. `readToast()` returns the status text.\n\nThe tests also check that `ShopPage` has no parent class.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Look at `OrdersPage` below `ShopPage`. It already builds its parts. Copy that idea.",
+    "You need two lines in the constructor. One creates a `NavBar`. One creates a `Toast`. Both get `page`.",
+    "`this.nav = new NavBar(page);` and `this.toast = new Toast(page);`"
+  ],
+  "learnerFile": {
+    "js": "shop-page.js",
+    "ts": "shop-page.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

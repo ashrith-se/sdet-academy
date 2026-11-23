@@ -1,0 +1,87 @@
+{
+  "id": "s07-sync-autowaiting-quiz",
+  "lessonId": "s07-sync-autowaiting",
+  "title": "Check yourself: waiting and timeouts",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multi",
+      "prompt": "Before Playwright clicks a button, it waits until the button passes some checks. Which are among them? Select all that apply.",
+      "options": [
+        "The button is visible",
+        "The button is enabled",
+        "Nothing covers the button",
+        "The button has a red colour"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "These are the **actionability** checks. Playwright also waits for the element to stop moving. The colour does not matter."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "In this academy a whole test may run 20 seconds, and one `expect` waits 5 seconds. The report takes 1.2 seconds. Which check passes?",
+      "options": [
+        "await expect(table).toBeVisible();",
+        "await page.waitForTimeout(100); expect(await table.isVisible()).toBe(true);",
+        "Both",
+        "Neither"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The web-first check keeps looking for up to 5 seconds and finds the table at 1.2 seconds. The second version looks once, after 0.1 seconds."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which line is a **fixed pause**?",
+      "options": [
+        "await expect(table).toBeVisible();",
+        "await page.waitForTimeout(2000);",
+        "await table.waitFor();",
+        "await page.waitForURL('**/login.html');"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`waitForTimeout` always waits the full time. The other lines wait only until the thing they name happens."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why is a fixed pause fragile?",
+      "options": [
+        "It is too short on a slow machine and too long on a fast one",
+        "It only works in Chrome",
+        "It cannot be used with expect",
+        "It changes the page"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Any fixed time is a guess. If it is too short, the test fails at random. If it is too long, every run wastes time."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "The report now takes 6 seconds, and the requirement says \"under 3 seconds\". What should the test do?",
+      "options": [
+        "Raise the timeout to 10 seconds so it passes",
+        "Fail, because the page is slower than the requirement",
+        "Add waitForTimeout(6000)",
+        "Skip the test"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A longer timeout hides a real defect. A slow page is a bug to report. Raise a timeout only when slow work is expected and written in the requirement."
+    }
+  ]
+}

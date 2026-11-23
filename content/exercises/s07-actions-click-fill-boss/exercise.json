@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-click-fill-boss",
+  "title": "Mini boss: the three-trick tour",
+  "kind": "challenge",
+  "lessonId": "s07-actions-click-fill",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** visit the Actions lab and do three tricks. Double-click, right-click, then type a message and send it.\n\n**Steps**\n1. The double-click part is done for you. It clicks twice, so the counter must show 2.\n2. Find the block marked `// 👉 YOUR TURN`. Right-click the **Right-click me** button.\n3. Then type `I did it` in the **Type here** box and press Enter.\n\n**When it works you will see:** the page shows `Double clicks: 2`, `Right-clicked` and `Sent: I did it`.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "The right-click line is the first line under the marker. A normal click is not enough.",
+    "`click` accepts options: `await right.click({ button: 'right' });`",
+    "For the message use `fill` first and `press` second: `await box.fill('I did it'); await box.press('Enter');`"
+  ],
+  "learnerFile": {
+    "js": "actions-tour.js",
+    "ts": "actions-tour.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

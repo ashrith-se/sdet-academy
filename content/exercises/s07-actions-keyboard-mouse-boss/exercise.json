@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-keyboard-mouse-boss",
+  "title": "Mini boss: Shift-click and click by position",
+  "kind": "challenge",
+  "lessonId": "s07-actions-keyboard-mouse",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** do two tricks on a small test page. The page has a button **Select item** and a grey pad.\n\n**Steps**\n1. Find the block marked `// 👉 YOUR TURN`.\n2. Click **Select item** while holding the Shift key.\n3. Click the grey pad with the mouse at page position x = 150 and y = 140.\n\n**When it works you will see:** the page says `Shift+click` and `Pad clicked at 50,40`.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Two changes. The button line needs a modifier key. The pad needs a mouse click with two numbers.",
+    "Shift-click: `await button.click({ modifiers: ['Shift'] });`",
+    "Mouse click at a position: `await page.mouse.click(150, 140);`"
+  ],
+  "learnerFile": {
+    "js": "modifier-mouse.js",
+    "ts": "modifier-mouse.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

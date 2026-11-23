@@ -1,0 +1,19 @@
+{
+  "id": "s09-auth-roles-sessions-admin-robot",
+  "title": "Mini boss: the guard for the admin list",
+  "kind": "challenge",
+  "lessonId": "s09-auth-roles-sessions",
+  "languages": ["js", "ts"],
+  "instructions": "**Role-based access** means that what you may do depends on your role. The admin list `/api/admin/users` is for admins only. The robot checks three people: the admin, a normal user, and a visitor with no login.\n\n**Goal:** finish the two expected status numbers.\n\n1. Read the robot. The admin check is finished.\n2. Find the block marked `// 👉 YOUR TURN`.\n3. A signed-in user who is not an admin is *known but not allowed*. A visitor with no login is *not known*. Each case has its own status number.\n4. Replace the two zeros.\n5. Press Run.\n\n**When it works you will see:** six tests pass. The academy also runs your robot against the broken copy of the app where everybody can open the admin list (planted defect `admin-open-to-all`). The robot must fail there.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "hints": [
+    "You change two numbers, both in the marked block.",
+    "403 means: \"I know who you are, but you are not allowed\". 401 means: \"I do not know who you are\".",
+    "The normal user is known but not allowed. The visitor is not known.",
+    "`const EXPECTED_FOR_USER = 403;` and `const EXPECTED_FOR_NOBODY = 401;`"
+  ],
+  "learnerFile": { "js": "admin-check.js", "ts": "admin-check.ts" },
+  "mutants": ["admin-open-to-all"],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

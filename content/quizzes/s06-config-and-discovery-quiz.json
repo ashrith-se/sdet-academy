@@ -1,0 +1,92 @@
+{
+  "id": "s06-config-and-discovery-quiz",
+  "lessonId": "s06-config-and-discovery",
+  "title": "Check yourself: config and test discovery",
+  "skills": [
+    "pw-setup",
+    "config-environments"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is the main job of `playwright.config`?",
+      "options": [
+        "It holds the test code",
+        "It holds shared settings for all tests, such as the base address, browsers and time limits",
+        "It stores the test results",
+        "It installs the browsers"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The config is the settings file for the whole test run. The tests themselves live in spec files."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The config has `use: { baseURL: 'http://127.0.0.1:4320' }`. What does a test gain?",
+      "options": [
+        "It can write `page.goto('/shop.html')` with a short path",
+        "It runs faster",
+        "It runs in every browser",
+        "It skips the login"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A short path like `/shop.html` is added to the base address. You change the address in one place, not in every test."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which file will the default rule run?",
+      "options": [
+        "`tests/cart.spec.ts`",
+        "`tests/cart-helpers.ts`",
+        "`tests/cart.md`",
+        "`tests/cart.spec.txt`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The default rule looks for names ending in `.spec` or `.test` plus a script ending such as `ts`.",
+      "optionNotes": {
+        "1": "No `.spec` or `.test` in the name, so it is a helper and not a test file."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You run `npx playwright test` and see `Error: No tests found`. What do you check first?",
+      "options": [
+        "That the browsers are installed",
+        "That `testDir` and `testMatch` point at your files and the names end in `.spec` or `.test`",
+        "That Node is version 24",
+        "That the internet works"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "No tests found means discovery found nothing. The folder or the file name pattern is almost always the cause.",
+      "optionNotes": {
+        "0": "A missing browser gives a different error, and only after tests are found."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What does `testIgnore` do?",
+      "options": [
+        "It deletes files",
+        "It skips the matching files during discovery",
+        "It marks tests as failed",
+        "It ignores a failing assertion"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The files stay on disk. Playwright just does not collect tests from them."
+    }
+  ]
+}

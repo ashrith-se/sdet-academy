@@ -1,0 +1,29 @@
+{
+  "id": "s06-cli-output-debugging-debug",
+  "title": "Debug mission: read the red text",
+  "kind": "debug",
+  "lessonId": "s06-cli-output-debugging",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** this test fails on a wrong password. Read the output and fix the test.\n\n1. Press Run. The run ends with exit code 1.\n2. Find the lines `Expected string` and `Received string` in the output.\n3. Fix the expected text in the test.\n\n**When it works you will see:** 1 passed, exit code 0.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "Look for `Expected string` and `Received string` in the output. They sit below the failing line.",
+    "The page is right. The test expects text that the page never shows.",
+    "The real message is `Invalid email or password`.",
+    "Change `toHaveText('Wrong password')` to `toHaveText('Invalid email or password')`."
+  ],
+  "learnerFile": {
+    "js": "login-error.spec.js",
+    "ts": "login-error.spec.ts"
+  },
+  "mutants": [
+    "login-wrong-error-text"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

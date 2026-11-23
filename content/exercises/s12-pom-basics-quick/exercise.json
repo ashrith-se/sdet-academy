@@ -1,0 +1,26 @@
+{
+  "id": "s12-pom-basics-quick",
+  "title": "Quick win: give the login page object its Password field",
+  "kind": "guided",
+  "lessonId": "s12-pom-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a `LoginPage` page object so it can type the password.\n\nA page object is a class that knows how to use one page. Here it holds a `page` and has two actions: `open()` and `login()`.\n\n**Steps**\n1. Read the class. The `login` action fills Email, fills Password, then clicks Login.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace `'TODO'` with the real label of the password field.\n4. Press Run.\n\n**When it works you will see:** the test \"login fills both fields and clicks Login\" shows a green tick.\n\nStuck? Hints are free. They cost nothing.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Find the line with `getByLabel('TODO')`. That is the only line to change.",
+    "The login page has two labels: Email and Password. The first fill already uses Email.",
+    "Change the line to `await this.page.getByLabel('Password').fill(password);`"
+  ],
+  "learnerFile": {
+    "js": "login-page.js",
+    "ts": "login-page.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

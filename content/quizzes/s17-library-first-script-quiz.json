@@ -1,0 +1,80 @@
+{
+  "id": "s17-library-first-script-quiz",
+  "lessonId": "s17-library-first-script",
+  "title": "Check yourself: the Playwright Library",
+  "skills": ["pw-library"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which of these does the Playwright Test runner give you that the plain Library does not?",
+      "options": [
+        "A browser that can open pages",
+        "test(), expect(), retries, reporters and parallel workers",
+        "Locators",
+        "The ability to click buttons"
+      ],
+      "answer": [1],
+      "explanation": "The Library has the browser, pages and locators. The Test Runner adds the test framework around them.",
+      "optionNotes": {
+        "0": "The Library can open pages too.",
+        "2": "Locators are part of the Library.",
+        "3": "Clicking is part of the Library."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Why should `await browser.close()` be in a `finally` block?",
+      "options": [
+        "It makes the script faster.",
+        "It runs whether the work succeeded or threw an error, so the browser never stays open.",
+        "It is a rule of JavaScript.",
+        "It stops the page from loading."
+      ],
+      "answer": [1],
+      "explanation": "An error in the middle of try skips the lines after it. A finally block still runs, so the browser is always closed.",
+      "optionNotes": {
+        "0": "Speed is not the reason.",
+        "2": "JavaScript does not force you to close it. A leak is your own bug.",
+        "3": "Closing happens after the work is done."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A standalone script reads a page title and it is wrong. What happens?",
+      "options": [
+        "The script fails with a red report, as in a test.",
+        "Nothing fails by itself. The script prints or returns the title. You must write a check if you want a failure.",
+        "Playwright retries the script.",
+        "The browser shows a warning."
+      ],
+      "answer": [1],
+      "explanation": "A script has no expect and no report. It only does what you wrote. To fail on a wrong value, throw an error or set a non-zero exit code.",
+      "optionNotes": {
+        "0": "The red report comes from the Test Runner.",
+        "2": "Retries are a Test Runner feature.",
+        "3": "There is no automatic warning."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which job fits the Library better than the Test Runner?",
+      "options": [
+        "A suite of 300 checks that runs in parallel on every code change",
+        "A small tool that opens 40 pages and prints each title",
+        "A set of tests that need retries and an HTML report",
+        "A test that checks a login with expect"
+      ],
+      "answer": [1],
+      "explanation": "A small tool needs a browser and a loop. It does not need test checks, retries or reports. The other three describe test suites.",
+      "optionNotes": {
+        "0": "This needs parallel workers and reports.",
+        "2": "Retries and reports belong to the Test Runner.",
+        "3": "expect belongs to the Test Runner."
+      }
+    }
+  ]
+}

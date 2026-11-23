@@ -1,0 +1,29 @@
+{
+  "id": "s07-css-xpath-locators-boss",
+  "title": "Mini boss: count the results with CSS and XPath",
+  "kind": "challenge",
+  "lessonId": "s07-css-xpath-locators",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** after a search for `Mug`, check three things with three different locators.\n\nThe shop shows each product twice: once in a table row (inside `#rows`) and once in a card (a `li` inside `ul.cards`).\n\n1. `rows`: a CSS locator for the table rows. It must find exactly 1 row.\n2. `cards`: a CSS locator for the cards. It must find exactly 1 card.\n3. `nameCell`: an XPath for the first cell of the row. It must read `Assertion Mug`.\n\n**When it works you will see:** 2 passed, exit code 0. A shop that ignores the search term would fail.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "The rows are `tr` elements inside the element with id `rows`. In CSS: `#rows tr`.",
+    "The cards are `li` elements inside `ul.cards`. In CSS: `ul.cards li`.",
+    "The first cell of each row is a `td`. In XPath: `//tbody[@id=\"rows\"]/tr/td[1]` (the first `td` is number 1).",
+    "Write `page.locator('#rows tr')`, `page.locator('ul.cards li')` and `page.locator('xpath=//tbody[@id=\"rows\"]/tr/td[1]')`."
+  ],
+  "learnerFile": {
+    "js": "css-boss.spec.js",
+    "ts": "css-boss.spec.ts"
+  },
+  "mutants": [
+    "shop-search-ignored"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

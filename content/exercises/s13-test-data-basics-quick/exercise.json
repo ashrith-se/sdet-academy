@@ -1,0 +1,26 @@
+{
+  "id": "s13-test-data-basics-quick",
+  "title": "Quick win: an email that is new every time",
+  "kind": "guided",
+  "lessonId": "s13-test-data-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make `uniqueEmail` give a different email on every call.\n\nUnique data is data that is never used twice. Two tests that sign up with the same email can break each other. That is a collision.\n\nExample: `uniqueEmail('ada')` should give `ada-1@example.test`, then `ada-2@example.test`.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `uniqueEmail`.\n2. Put the `counter` into the email, after the prefix and a dash.\n3. Press Run.\n\n**When it works you will see:** two calls give two different emails. Both end with `@example.test`.\n\nAll emails end with `@example.test`. That is a made-up domain, so no real person is ever involved.",
+  "skills": [
+    "test-data-management"
+  ],
+  "hints": [
+    "Change only the `return` line. Keep the end `@example.test`.",
+    "The counter already goes up each time. Put it into the email text.",
+    "``return `${prefix}-${counter}@example.test`;``"
+  ],
+  "learnerFile": {
+    "js": "test-data.js",
+    "ts": "test-data.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

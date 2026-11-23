@@ -1,0 +1,28 @@
+{
+  "id": "s06-install-project-setup-boss",
+  "title": "Mini boss: label the project and guard the download",
+  "kind": "challenge",
+  "lessonId": "s06-install-project-setup",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** a new project was just made. Name what each item is for, and say which command needs approval.\n\n1. Read the letters in the file. Each letter is one purpose.\n2. Fix the two `TODO` letters in `whatIsIt`.\n3. Set `needsApproval` to the one command that downloads files.\n\n**When it works you will see:** every item has the right letter and you picked the one command that needs approval.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup",
+    "config-environments"
+  ],
+  "hints": [
+    "`playwright-report/` is made AFTER a run. It is the report you open in a browser.",
+    "`test-results/` also appears after a run. It holds screenshots and traces of failed tests.",
+    "Letters: report = D, results folder = E.",
+    "Only `npx playwright install` downloads anything. The other two only run local files."
+  ],
+  "learnerFile": {
+    "js": "project-map.js",
+    "ts": "project-map.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

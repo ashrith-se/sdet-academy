@@ -1,0 +1,26 @@
+{
+  "id": "s12-framework-standards-debug",
+  "title": "Debug mission: the file name with a missing dash",
+  "kind": "debug",
+  "lessonId": "s12-framework-standards",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix `specFileName` so it turns a test title into a clean file name.\n\nA naming standard is a rule everybody follows. Our rule: lower case, words joined by dashes, ending in `.spec.ts`.\n\nExample: `Login with wrong password` becomes `login-with-wrong-password.spec.ts`.\n\n**The mystery:** the function works for two-word titles. For longer titles the name has spaces in it.\n\n**Steps**\n1. Press Run and read the message.\n2. Find the line near `// 👉 YOUR TURN`.\n3. Fix it so every space becomes a dash.\n\n**When it works you will see:** all tests are green.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Try a title with three words in your head. Count the dashes in the result.",
+    "`replace` with a text changes only the FIRST match.",
+    "Use `replaceAll(' ', '-')` so every space becomes a dash."
+  ],
+  "learnerFile": {
+    "js": "names.js",
+    "ts": "names.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

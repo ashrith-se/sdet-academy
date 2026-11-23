@@ -1,0 +1,90 @@
+{
+  "id": "s07-actions-files-values-quiz",
+  "lessonId": "s07-actions-files-values",
+  "title": "Check yourself: files, values and screenshots",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You want to put a file into the file box on a page. Which call is best?",
+      "options": [
+        "box.fill('notes.txt')",
+        "box.setInputFiles('notes.txt')",
+        "box.check()",
+        "page.keyboard.type('notes.txt')"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`setInputFiles` gives the file box a file without any dialog window. `fill` only works on text boxes."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A page shows a download link. Why do you start `waitForEvent('download')` BEFORE you click the link?",
+      "options": [
+        "The click is faster that way",
+        "If the download starts first, the test can miss the event and wait for ever",
+        "Playwright cannot click links",
+        "The order does not matter"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The event can happen right after the click. If you are not yet listening, you miss it. `Promise.all([wait, click])` starts both together."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You type `Ada` into a box with `fill`. What does `getAttribute('value')` return?",
+      "options": [
+        "Ada",
+        "null, because the HTML file has no value attribute",
+        "An empty string",
+        "An error"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The attribute is the text written in the HTML source. The typed text is the live value. Use `inputValue()` to read it.",
+      "optionNotes": {
+        "0": "That is what `inputValue()` returns."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is the difference between `innerText()` and `textContent()`?",
+      "options": [
+        "`innerText` returns the text the user can see. `textContent` returns all text in the element, including hidden text",
+        "They are identical",
+        "`textContent` waits longer",
+        "`innerText` works only for inputs"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Use `innerText` when you want what a person reads. Hidden text can sneak into `textContent`."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are good uses of a screenshot in a test suite? Select all that apply.",
+      "options": [
+        "Evidence in a bug report",
+        "Looking at the page when a test fails",
+        "Replacing every assertion",
+        "Checking that a chart looks right to a human"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A screenshot is evidence for people. It does not replace assertions, because a test cannot read a picture without a comparison tool."
+    }
+  ]
+}

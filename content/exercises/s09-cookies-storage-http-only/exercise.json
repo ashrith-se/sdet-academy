@@ -1,0 +1,19 @@
+{
+  "id": "s09-cookies-storage-http-only",
+  "title": "Debug mission: the cookie nobody can see",
+  "kind": "debug",
+  "lessonId": "s09-cookies-storage",
+  "languages": ["js", "ts"],
+  "instructions": "The user logs in. The server sets a cookie called `session`. But the test says the cookie does not exist.\n\n**Goal:** make the test find the `session` cookie.\n\n1. Press Run and read the error.\n2. Look at the line marked `// 👉 YOUR TURN`. It reads cookies with JavaScript inside the page.\n3. Read the cookie names from the **context** instead.\n4. Press Run again.\n\n**When it works you will see:** one test passes.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "hints": [
+    "The server marks `session` as `HttpOnly`. Scripts in the page cannot read an HttpOnly cookie, so `document.cookie` does not list it.",
+    "Playwright can read every cookie of a context, including HttpOnly ones: `await context.cookies()`.",
+    "The test already has `context`. Replace the whole `page.evaluate` call.",
+    "`const names = (await context.cookies()).map((c) => c.name);`"
+  ],
+  "learnerFile": { "js": "cookie.spec.js", "ts": "cookie.spec.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

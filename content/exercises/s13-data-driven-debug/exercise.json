@@ -1,0 +1,26 @@
+{
+  "id": "s13-data-driven-debug",
+  "title": "Debug mission: every row has the same email",
+  "kind": "debug",
+  "lessonId": "s13-data-driven",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix `buildCases` so each row has its own email.\n\n**The mystery:** `buildCases` should make three rows with three different emails. All three rows show `not-an-email`. The first two should be accepted, but they fail.\n\n**Steps**\n1. Press Run and read the message.\n2. Read the loop. What does `rows.push(template)` store?\n3. Fix it near `// 👉 YOUR TURN`.\n\n**When it works you will see:** all tests are green. Three separate rows, three emails.\n\nStuck? Hints are free.",
+  "skills": [
+    "test-data-management"
+  ],
+  "hints": [
+    "The loop changes `template.email` and then pushes `template`. Is it a new object each time?",
+    "Pushing `template` pushes the SAME object again and again. All rows point at one thing.",
+    "Push a copy: `rows.push({ ...template, email });`"
+  ],
+  "learnerFile": {
+    "js": "build-cases.js",
+    "ts": "build-cases.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

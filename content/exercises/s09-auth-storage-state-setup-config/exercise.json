@@ -1,0 +1,19 @@
+{
+  "id": "s09-auth-storage-state-setup-config",
+  "title": "Debug mission: the setup project nobody can find",
+  "kind": "debug",
+  "lessonId": "s09-auth-storage-state",
+  "languages": ["js", "ts"],
+  "instructions": "A real Playwright config can have a **setup project**. It logs in once. Other projects list it in `dependencies`, so it runs first.\n\nThis lesson cannot run a full multi-project config inside the academy. So the config here is a plain object, and a hidden check works out the run order the same way Playwright does. Playwright's real error for this bug is:\n\n`Project 'chromium' depends on unknown project 'setpu'`\n\n**Goal:** fix the config so the setup project runs first.\n\n1. Press Run and read the error text.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Fix the spelling.\n4. Press Run again.\n\n**When it works you will see:** three tests pass.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state"],
+  "hints": [
+    "The error names the unknown project: `setpu`. No project has that name.",
+    "Look at the `name` of the first project in the list. The dependency must use exactly the same name.",
+    "The first project is called `setup`.",
+    "`dependencies: ['setup'],`"
+  ],
+  "learnerFile": { "js": "config.js", "ts": "config.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

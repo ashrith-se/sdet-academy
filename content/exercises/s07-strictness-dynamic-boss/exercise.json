@@ -1,0 +1,28 @@
+{
+  "id": "s07-strictness-dynamic-boss",
+  "title": "Mini boss: page through the shop with one locator",
+  "kind": "challenge",
+  "lessonId": "s07-strictness-dynamic",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** use one locator many times while the table changes, and show that a search changes the page count.\n\nThe locator `firstName` is made ONCE. Playwright finds the element again every time you use it. This is called re-evaluation.\n\n1. Click the `Next` button. The page then says `Page 2 of 4` and the first product is `Async Hourglass`.\n2. Click `Previous`. The first product is again `Test Pyramid Poster`.\n3. In the second test, check that a search for `Mug` gives `Page 1 of 1`, and that the `Next` button is disabled.\n\n**When it works you will see:** 2 passed. A shop that ignores the search would fail.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "Use `page.getByRole('button', { name: 'Next' }).click()` and the same with `Previous`.",
+    "After each click, check `pageInfo` and `firstName` with `toHaveText`. The check waits until the table has changed.",
+    "For the last line use `await expect(page.getByRole('button', { name: 'Next' })).toBeDisabled();`"
+  ],
+  "learnerFile": {
+    "js": "paging.spec.js",
+    "ts": "paging.spec.ts"
+  },
+  "mutants": [
+    "shop-search-ignored"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

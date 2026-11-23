@@ -1,0 +1,80 @@
+{
+  "id": "s12-framework-structure-quiz",
+  "lessonId": "s12-framework-structure",
+  "title": "Check yourself: framework parts",
+  "skills": ["pom-framework", "config-environments"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Lena must add `CheckoutPage.ts`, a page object. Which folder fits best?",
+      "options": ["utils", "pages", "config", "data"],
+      "answer": [1],
+      "explanation": "Page objects live in `pages`. Utils are small helpers. Config holds settings. Data holds test data.",
+      "optionNotes": {
+        "0": "A page object is not a small helper. It models a page."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which log line is safe and useful?",
+      "options": [
+        "`login as user@example.test with password Password123!`",
+        "`login as user@example.test`",
+        "`token=3f9c-example-token`",
+        "`done`"
+      ],
+      "answer": [1],
+      "explanation": "It says which step ran and for whom. It does not print a password or token. The line `done` is safe but tells nothing.",
+      "optionNotes": {
+        "0": "Never log a password.",
+        "2": "A token works like a password for a short time. Do not log it.",
+        "3": "Safe, but a reader learns nothing from it."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The shop changes its address from `/api/products` to `/api/v2/products`. Tests call `api.products('mug')` through a `ShopApi` class. How many places do you edit?",
+      "options": ["One: the ShopApi class", "One in every test", "None, tests fix themselves", "The browser settings"],
+      "answer": [0],
+      "explanation": "The address is written once, inside the service class. Tests only know the method name.",
+      "optionNotes": {
+        "1": "That would be the case without a service class."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does this function do when `actual` is 3 and `expected` is 2?\n\n```ts\nfunction assertCount(actual, expected, label) {\n  if (actual !== expected) {\n    return `${label}: expected ${expected} but got ${actual}`;\n  }\n}\n```",
+      "options": [
+        "It fails the test with a clear message",
+        "It returns a text and the test keeps going",
+        "It crashes the browser",
+        "It retries until the numbers match"
+      ],
+      "answer": [1],
+      "explanation": "A returned text does not stop anything. The test stays green. Use `throw new Error(...)` so the test fails.",
+      "optionNotes": {
+        "0": "That needs `throw`."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Why does `createContext` receive `env` and `write` as arguments, instead of reading global variables inside?",
+      "options": [
+        "A test can give it different values",
+        "The code is easier to test",
+        "It makes the code run faster",
+        "Each part gets what it needs from outside"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Passing things in (dependency injection) lets a test replace them. It does not change speed.",
+      "optionNotes": {
+        "2": "Speed is not the reason."
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s10-structure-hooks-title-debug",
+  "title": "Debug mission: Playwright refuses to start",
+  "kind": "debug",
+  "lessonId": "s10-structure-hooks",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make this data-driven test run.\n\nThe file has a list of logins and a loop that makes one test for each row. When you press **Run**, Playwright stops before the first test. It prints an error.\n\n**Steps**\n1. Press **Run** and read the first line of the error.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Change the test title so each row gets its own title.\n4. Press **Run** again.\n\n**When it works you will see:** 2 tests pass, one for each row, with different names.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "The error says a title is used twice. Both rows use the same title text.",
+    "A title can hold a value from the row. Use a template string with backticks and `${login.name}`.",
+    "Change the title to: `` `login with ${login.name}` ``"
+  ],
+  "learnerFile": {
+    "js": "login-table.spec.js",
+    "ts": "login-table.spec.ts"
+  },
+  "mutants": [
+    "login-accepts-any-password"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

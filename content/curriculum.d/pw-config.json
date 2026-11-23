@@ -1,0 +1,220 @@
+{
+  "lessons": [
+    {
+      "legacyLevel": 12,
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "depth": "hands-on",
+      "id": "s10-structure-hooks",
+      "title": "Group tests and share setup: describe, hooks, data-driven tests",
+      "topic": "s10-structure-hooks-tags",
+      "stage": 10,
+      "section": "playwright-academy",
+      "prerequisites": [
+        "locators-login",
+        "s07-assertions-core"
+      ],
+      "skills": [
+        "fixtures-hooks"
+      ],
+      "minutes": 20,
+      "exerciseIds": [
+        "s10-structure-hooks-before-each",
+        "s10-structure-hooks-title-debug",
+        "s10-structure-hooks-boss"
+      ],
+      "quizId": "s10-structure-hooks-quiz"
+    },
+    {
+      "legacyLevel": 12,
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "depth": "hands-on",
+      "id": "s10-tags-annotations",
+      "title": "Tags, skip, fixme and slow: label tests and use them honestly",
+      "topic": "s10-structure-hooks-tags",
+      "stage": 10,
+      "section": "playwright-academy",
+      "prerequisites": [
+        "s10-structure-hooks"
+      ],
+      "skills": [
+        "fixtures-hooks"
+      ],
+      "minutes": 20,
+      "exerciseIds": [
+        "s10-tags-annotations-add-tag",
+        "s10-tags-annotations-grep",
+        "s10-tags-annotations-skip-debug",
+        "s10-tags-annotations-boss"
+      ],
+      "quizId": "s10-tags-annotations-quiz"
+    },
+    {
+      "legacyLevel": 12,
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "depth": "hands-on",
+      "id": "s10-config-projects",
+      "title": "The config file, projects and run commands",
+      "topic": "s10-config-projects",
+      "stage": 10,
+      "section": "playwright-academy",
+      "prerequisites": [
+        "s10-tags-annotations"
+      ],
+      "skills": [
+        "config-environments",
+        "parallel-sharding"
+      ],
+      "minutes": 20,
+      "exerciseIds": [
+        "s10-config-projects-fields",
+        "s10-config-projects-commands",
+        "s10-config-projects-dependency-debug",
+        "s10-config-projects-boss"
+      ],
+      "quizId": "s10-config-projects-quiz"
+    },
+    {
+      "legacyLevel": 12,
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "depth": "hands-on",
+      "id": "s10-parallel-retries-timeouts",
+      "title": "Workers, shared data, retries and time limits",
+      "topic": "s10-parallel-retries-timeouts",
+      "stage": 10,
+      "section": "playwright-academy",
+      "prerequisites": [
+        "s10-config-projects"
+      ],
+      "skills": [
+        "parallel-sharding",
+        "flaky-diagnosis"
+      ],
+      "minutes": 20,
+      "exerciseIds": [
+        "s10-parallel-retries-timeouts-orders-debug",
+        "s10-parallel-retries-timeouts-expect-timeout",
+        "s10-parallel-retries-timeouts-ci-config"
+      ],
+      "quizId": "s10-parallel-retries-timeouts-quiz"
+    },
+    {
+      "legacyLevel": 12,
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "depth": "hands-on",
+      "id": "s10-global-setup-testinfo",
+      "title": "Sharding, global setup, TestInfo and exit codes",
+      "topic": "s10-parallel-retries-timeouts",
+      "stage": 10,
+      "section": "playwright-academy",
+      "prerequisites": [
+        "s10-parallel-retries-timeouts"
+      ],
+      "skills": [
+        "parallel-sharding",
+        "config-environments"
+      ],
+      "minutes": 20,
+      "exerciseIds": [
+        "s10-global-setup-testinfo-global-debug",
+        "s10-global-setup-testinfo-attach",
+        "s10-global-setup-testinfo-ci-command"
+      ],
+      "quizId": "s10-global-setup-testinfo-quiz"
+    },
+    {
+      "legacyLevel": 12,
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "depth": "hands-on",
+      "id": "s11-fixtures-basics",
+      "title": "Fixtures: built-in and custom, with setup and cleanup",
+      "topic": "s11-fixtures-basics",
+      "stage": 11,
+      "section": "framework-engineering",
+      "prerequisites": [
+        "s10-structure-hooks"
+      ],
+      "skills": [
+        "fixtures-hooks"
+      ],
+      "minutes": 20,
+      "exerciseIds": [
+        "s11-fixtures-basics-request",
+        "s11-fixtures-basics-use-debug",
+        "s11-fixtures-basics-teardown-boss"
+      ],
+      "quizId": "s11-fixtures-basics-quiz"
+    },
+    {
+      "legacyLevel": 12,
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "depth": "hands-on",
+      "id": "s11-fixtures-scope-options",
+      "title": "Fixtures: scope, dependencies, options and types",
+      "topic": "s11-fixtures-basics",
+      "stage": 11,
+      "section": "framework-engineering",
+      "prerequisites": [
+        "s11-fixtures-basics"
+      ],
+      "skills": [
+        "fixtures-hooks"
+      ],
+      "minutes": 20,
+      "exerciseIds": [
+        "s11-fixtures-scope-options-scope-debug",
+        "s11-fixtures-scope-options-test-use",
+        "s11-fixtures-scope-options-worker-boss"
+      ],
+      "quizId": "s11-fixtures-scope-options-quiz"
+    },
+    {
+      "legacyLevel": 12,
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "depth": "hands-on",
+      "id": "s11-fixtures-practical",
+      "title": "Practical fixtures: signed-in user, API helper and test data",
+      "topic": "s11-fixtures-practical",
+      "stage": 11,
+      "section": "framework-engineering",
+      "prerequisites": [
+        "s11-fixtures-scope-options",
+        "s10-global-setup-testinfo"
+      ],
+      "skills": [
+        "fixtures-hooks",
+        "parallel-sharding"
+      ],
+      "minutes": 20,
+      "exerciseIds": [
+        "s11-fixtures-practical-signed-in-page",
+        "s11-fixtures-practical-cart-debug",
+        "s11-fixtures-practical-order-boss"
+      ],
+      "quizId": "s11-fixtures-practical-quiz"
+    }
+  ]
+}

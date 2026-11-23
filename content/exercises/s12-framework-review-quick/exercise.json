@@ -1,0 +1,26 @@
+{
+  "id": "s12-framework-review-quick",
+  "title": "Quick win: name the problem in five code snippets",
+  "kind": "guided",
+  "lessonId": "s12-framework-review",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** name the problem you see in each snippet. This is a code review skill.\n\nA code smell is a small sign of a bigger problem. The code still runs, but it will hurt later.\n\n**The five names**\n- `hard-coded-wait`: the code waits a fixed time.\n- `duplicated-locator`: the same locator is copied in many places.\n- `giant-page-class`: one class does the work of many pages.\n- `secret-in-code`: a password or key is typed in the code.\n- `unclear-name`: the name does not say what the code does.\n\n**The snippets**\n- `s1`: `await page.waitForTimeout(5000);`\n- `s2`: `const apiKey = 'demo-key-1234';` in a file that is committed.\n- `s3`: `page.getByLabel('Email')` is typed in 14 different test files.\n- `s4`: a class `AppPage` with 90 methods for login, shop, cart, admin and reports.\n- `s5`: `test('test 1', ...)` and a function called `doStuff()`.\n\n**Steps**\n1. Find `// 👉 YOUR TURN`.\n2. Replace each `'TODO'` with one of the five names.\n3. Press Run.\n\n**When it works you will see:** the test \"every snippet has the right name\" is green.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Each answer is one of the five names in the list. Use every name once.",
+    "s1 has a pause of 5000 ms. s2 has a key typed in the code. s3 repeats one locator in many files.",
+    "s1 is `hard-coded-wait`. s2 is `secret-in-code`. s3 is `duplicated-locator`. s4 is `giant-page-class`. s5 is `unclear-name`."
+  ],
+  "learnerFile": {
+    "js": "smells.js",
+    "ts": "smells.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

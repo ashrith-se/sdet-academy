@@ -1,0 +1,71 @@
+{
+  "id": "s15-reporters-quiz",
+  "lessonId": "s15-reporters",
+  "title": "Check yourself: reporters and results",
+  "skills": ["reporting"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Your build server needs a file that it can read to show test results in its own screen. Which reporter fits best?",
+      "options": ["list", "dot", "junit", "line"],
+      "answer": [2],
+      "explanation": "JUnit XML is a format that many build servers read. list, dot and line only print to the terminal.",
+      "optionNotes": {
+        "0": "list prints lines for people. It writes no file.",
+        "1": "dot prints one dot for each test.",
+        "3": "line prints one updating line."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "In the JSON report, one test has results with the statuses `failed`, `failed`, `passed`. What is the test status and why?",
+      "options": [
+        "flaky, because it failed and then passed on a retry",
+        "unexpected, because it failed twice",
+        "skipped, because it ran three times",
+        "expected, because the last try passed and nothing else counts"
+      ],
+      "answer": [0],
+      "explanation": "Playwright calls a test flaky when an earlier try failed and a later try passed. The last try passed, but the earlier failures matter.",
+      "optionNotes": {
+        "1": "It ended with a pass, so it is not unexpected.",
+        "2": "Skipped means it did not run.",
+        "3": "The earlier failures are important evidence of flakiness."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which numbers should you read, apart from the count of passed tests? (Select all that apply.)",
+      "options": [
+        "How many tests failed",
+        "How many tests are flaky",
+        "How many tests were skipped",
+        "How long the run took"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explanation": "A passed count alone hides problems. Failed, flaky and skipped counts show risk. Duration shows if the suite is getting too slow to use.",
+      "optionNotes": {}
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why set `open: 'never'` for the HTML reporter on a build server?",
+      "options": [
+        "Because no person is there to look at a browser window, and it could wait for one.",
+        "Because HTML reports are not allowed on build servers.",
+        "Because it makes tests faster.",
+        "Because it deletes the report."
+      ],
+      "answer": [0],
+      "explanation": "The HTML report is still written. The setting only stops it from trying to open a browser. You download the report from the build artefacts later.",
+      "optionNotes": {
+        "1": "The report is allowed. It is a common artefact.",
+        "2": "It changes nothing about the speed of the tests.",
+        "3": "The report is kept."
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s10-tags-annotations-add-tag",
+  "title": "Quick win: put a @smoke tag on one test",
+  "kind": "guided",
+  "lessonId": "s10-tags-annotations",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** tag the first test as `@smoke`.\n\nA **tag** is a short label on a test. You can run only the tests with one label. Tags start with `@`. You add a tag in the second place of `test(...)`, inside curly braces: `{ tag: '@smoke' }`.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. On the `test(` line below it, add `{ tag: '@smoke' },` between the title and `async`.\n3. Press **Run**.\n\n**When it works you will see:** 2 tests pass. The first test reads its own tags and checks that `@smoke` is there.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "The change goes on the first `test(` line only. The second test already has a tag.",
+    "The shape is: `test('title', { tag: '@smoke' }, async (...) => {`",
+    "Write: `test('a correct password shows a welcome message', { tag: '@smoke' }, async ({ page }, testInfo) => {`"
+  ],
+  "learnerFile": {
+    "js": "tagged-login.spec.js",
+    "ts": "tagged-login.spec.ts"
+  },
+  "mutants": [
+    "login-no-success-message"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

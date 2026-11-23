@@ -1,0 +1,28 @@
+{
+  "id": "s11-fixtures-scope-options-test-use",
+  "title": "Quick win: sign in as the admin with test.use",
+  "kind": "guided",
+  "lessonId": "s11-fixtures-scope-options",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** change a fixture option for one group of tests.\n\nA fixture can have **options**: values a test group can change. Here `userEmail` and `userPassword` are options. The fixture `me` signs in with them. You change them with `test.use({ ... })`. The default user is a normal user. The second group needs the admin.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`, inside the group `an admin`.\n2. Write `test.use({ userEmail: 'admin@example.test', userPassword: 'Admin123!' });`\n3. Press **Run**.\n\n**When it works you will see:** 2 tests pass. The normal user gets \"forbidden\" for the admin list. The admin gets \"ok\". The academy also runs a broken app that lets everyone in.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "`test.use` takes an object. The keys are the option names: `userEmail` and `userPassword`.",
+    "It affects only the tests in the same group, so it belongs inside the `describe`.",
+    "Write: `test.use({ userEmail: 'admin@example.test', userPassword: 'Admin123!' });`"
+  ],
+  "learnerFile": {
+    "js": "fixture-options.spec.js",
+    "ts": "fixture-options.spec.ts"
+  },
+  "mutants": [
+    "admin-open-to-all"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

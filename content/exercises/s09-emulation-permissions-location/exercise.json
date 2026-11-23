@@ -1,0 +1,19 @@
+{
+  "id": "s09-emulation-permissions-location",
+  "title": "Debug mission: the location nobody may read",
+  "kind": "debug",
+  "lessonId": "s09-emulation-permissions",
+  "languages": ["js", "ts"],
+  "instructions": "A page that asks for the visitor's location needs two things from the test. One is a **position** to report. The other is **permission**, because a real browser asks the visitor first. In a test nobody can click \"Allow\", so the test must grant it.\n\nThis test sets a position. It forgets the permission. The page answers `User denied Geolocation`.\n\n**Goal:** make the page receive the position.\n\n1. Press Run and read the error. The page got `ok: false`.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Add the setting that grants the `geolocation` permission.\n4. Press Run again.\n\n**When it works you will see:** one test passes.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "a11y-compat"],
+  "hints": [
+    "A setting is a key and a value inside the curly brackets. The comment shows where to add it.",
+    "The key is called `permissions`. Its value is a list of permission names.",
+    "The permission name for the location is `geolocation`.",
+    "`permissions: ['geolocation'],`"
+  ],
+  "learnerFile": { "js": "location.spec.js", "ts": "location.spec.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

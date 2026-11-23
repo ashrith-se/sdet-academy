@@ -1,0 +1,26 @@
+{
+  "id": "s07-assertions-core-quickwin",
+  "title": "Quick win: name the assertion",
+  "kind": "guided",
+  "lessonId": "s07-assertions-core",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** match each check to the `expect` method that does it.\n\n**Steps**\n1. Open `assertion-names`. Each answer is the name of one assertion.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Change the word to the assertion that checks how many elements match a locator. Press Run.\n\n**When it works you will see:** all five checks are green. This is a thinking check. It does not open a browser.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Look at `howManyElements`. The assertion name starts with `toHave`.",
+    "It ends with the word for a number of things. A count.",
+    "The word is `toHaveCount`. Example: `await expect(rows).toHaveCount(3)`."
+  ],
+  "learnerFile": {
+    "js": "assertion-names.js",
+    "ts": "assertion-names.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "node"
+}

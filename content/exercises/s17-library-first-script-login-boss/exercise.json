@@ -1,0 +1,30 @@
+{
+  "id": "s17-library-first-script-login-boss",
+  "title": "Mini boss: log in with a script",
+  "kind": "challenge",
+  "lessonId": "s17-library-first-script",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write the three lines that log in, inside a standalone script.\n\nThe script opens the login page, logs in with the email and password it receives, and returns the message that the page shows. A good login shows `Welcome, <email>`. A wrong password shows `Invalid email or password`.\n\n**Steps**\n1. Find the block marked `YOUR TURN`.\n2. Fill the Email field and the Password field with `getByLabel`, then click the button named `Login`.\n3. Press Run.\n\n**When it works you will see:** three green checks. The academy then runs the script against a page that never shows the welcome message. The script must fail there.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-library",
+    "locators"
+  ],
+  "hints": [
+    "This is the same login you wrote in a test. The only change: no `expect`, and the values come from the function arguments.",
+    "`page.getByLabel('Email').fill(email)` types in the field.",
+    "The button: `page.getByRole('button', { name: 'Login' }).click()`",
+    "await page.getByLabel('Email').fill(email); await page.getByLabel('Password').fill(password); await page.getByRole('button', { name: 'Login' }).click();"
+  ],
+  "learnerFile": {
+    "js": "loginscript.js",
+    "ts": "loginscript.ts"
+  },
+  "mutants": [
+    "login-no-success-message"
+  ],
+  "timeoutMs": 180000,
+  "mode": "node"
+}

@@ -1,0 +1,242 @@
+{
+  "lessons": [
+    {
+      "id": "s07-actions-click-fill",
+      "title": "Actions 1: click, double-click, right-click, fill and press",
+      "topic": "s07-actions-basic",
+      "stage": 7,
+      "legacyLevel": 7,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "locators-login",
+        "s06-first-test"
+      ],
+      "skills": [
+        "actions-assertions-sync"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-actions-click-fill-quickwin",
+        "s07-actions-click-fill-debug",
+        "s07-actions-click-fill-boss"
+      ],
+      "quizId": "s07-actions-click-fill-quiz"
+    },
+    {
+      "id": "s07-actions-form-controls",
+      "title": "Actions 2: check boxes, radio buttons, drop-down lists and whole forms",
+      "topic": "s07-actions-basic",
+      "stage": 7,
+      "legacyLevel": 7,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-actions-click-fill"
+      ],
+      "skills": [
+        "actions-assertions-sync"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-actions-form-controls-quickwin",
+        "s07-actions-form-controls-debug",
+        "s07-actions-form-controls-boss"
+      ],
+      "quizId": "s07-actions-form-controls-quiz"
+    },
+    {
+      "id": "s07-actions-keyboard-mouse",
+      "title": "Actions 3: hover, focus, keyboard, modifier keys and the mouse",
+      "topic": "s07-actions-basic",
+      "stage": 7,
+      "legacyLevel": 7,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-actions-form-controls"
+      ],
+      "skills": [
+        "actions-assertions-sync"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-actions-keyboard-mouse-quickwin",
+        "s07-actions-keyboard-mouse-debug",
+        "s07-actions-keyboard-mouse-boss"
+      ],
+      "quizId": "s07-actions-keyboard-mouse-quiz"
+    },
+    {
+      "id": "s07-actions-files-values",
+      "title": "Actions 4: upload and download files, read values, take screenshots",
+      "topic": "s07-actions-advanced",
+      "stage": 7,
+      "legacyLevel": 7,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-actions-keyboard-mouse"
+      ],
+      "skills": [
+        "actions-assertions-sync"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-actions-files-values-quickwin",
+        "s07-actions-files-values-debug",
+        "s07-actions-files-values-boss"
+      ],
+      "quizId": "s07-actions-files-values-quiz"
+    },
+    {
+      "id": "s07-actions-drag-scroll-evaluate",
+      "title": "Actions 5: drag and drop, scrolling, window size and code inside the page",
+      "topic": "s07-actions-advanced",
+      "stage": 7,
+      "legacyLevel": 7,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-actions-files-values"
+      ],
+      "skills": [
+        "actions-assertions-sync"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-actions-drag-scroll-evaluate-quickwin",
+        "s07-actions-drag-scroll-evaluate-debug",
+        "s07-actions-drag-scroll-evaluate-boss"
+      ],
+      "quizId": "s07-actions-drag-scroll-evaluate-quiz"
+    },
+    {
+      "id": "s07-assertions-core",
+      "title": "Assertions 1: what to check, and how strong a check should be",
+      "topic": "s07-assertions",
+      "stage": 7,
+      "legacyLevel": 8,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-actions-drag-scroll-evaluate",
+        "s07-actions-click-fill"
+      ],
+      "skills": [
+        "actions-assertions-sync"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-assertions-core-quickwin",
+        "s07-assertions-core-debug",
+        "s07-assertions-core-boss"
+      ],
+      "quizId": "s07-assertions-core-quiz"
+    },
+    {
+      "id": "s07-assertions-retry-soft",
+      "title": "Assertions 2: checks that retry, soft checks and clear messages",
+      "topic": "s07-assertions",
+      "stage": 7,
+      "legacyLevel": 8,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-assertions-core"
+      ],
+      "skills": [
+        "actions-assertions-sync"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-assertions-retry-soft-quickwin",
+        "s07-assertions-retry-soft-debug",
+        "s07-assertions-retry-soft-boss"
+      ],
+      "quizId": "s07-assertions-retry-soft-quiz"
+    },
+    {
+      "id": "s07-sync-autowaiting",
+      "title": "Waiting: what Playwright waits for, timeouts, and why fixed pauses fail",
+      "topic": "s07-sync-autowaiting",
+      "stage": 7,
+      "legacyLevel": 8,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-assertions-retry-soft"
+      ],
+      "skills": [
+        "actions-assertions-sync",
+        "flaky-diagnosis"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-sync-autowaiting-quickwin",
+        "s07-sync-autowaiting-debug",
+        "s07-sync-autowaiting-boss"
+      ],
+      "quizId": "s07-sync-autowaiting-quiz"
+    },
+    {
+      "id": "s07-sync-explicit-waits",
+      "title": "Waiting: addresses, server replies, events, load states and flaky tests",
+      "topic": "s07-sync-autowaiting",
+      "stage": 7,
+      "legacyLevel": 8,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-sync-autowaiting"
+      ],
+      "skills": [
+        "actions-assertions-sync",
+        "flaky-diagnosis"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-sync-explicit-waits-quickwin",
+        "s07-sync-explicit-waits-debug",
+        "s07-sync-explicit-waits-boss"
+      ],
+      "quizId": "s07-sync-explicit-waits-quiz"
+    }
+  ]
+}

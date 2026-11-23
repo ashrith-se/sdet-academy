@@ -1,0 +1,75 @@
+{
+  "id": "s09-auth-storage-state-quiz",
+  "lessonId": "s09-auth-storage-state",
+  "title": "Check yourself: storage state and setup projects",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `await context.storageState({ path: 'auth/user.json' })` do?",
+      "options": ["It logs the user in", "It writes the cookies and local storage of the context to a file", "It deletes the cookies", "It opens the file in the browser"],
+      "answer": [1],
+      "explanation": "It saves what the context holds right now. If nobody logged in before this line, the file holds nothing useful.",
+      "optionNotes": {
+        "0": "It only saves. The login must happen before it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test saves the state BEFORE logging in. A second context loads the file and opens the account page. What does the page show?",
+      "options": ["Signed in as user@example.test", "You are not signed in", "An error from the file system", "The login page after a redirect"],
+      "answer": [1],
+      "explanation": "The file was saved when the context was empty. Loading an empty state gives an empty context, so the user is not signed in.",
+      "optionNotes": {
+        "2": "The file exists, it just holds no login."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "In a config, the project `chromium` has `dependencies: ['setup']`. What happens?",
+      "options": ["`chromium` runs first, then `setup`", "`setup` runs first, and `chromium` starts only if `setup` passes", "Both run at the same time", "`setup` is ignored"],
+      "answer": [1],
+      "explanation": "A dependency runs first. If the setup project fails, the dependent project does not run.",
+      "optionNotes": {
+        "2": "Dependencies exist to put things in order."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Why must a storage-state file never be committed? Select all that apply.",
+      "options": ["It holds a real session cookie that works like a password", "Anyone with the repository could act as that user", "It is too big for Git", "It may stay valid after the commit"],
+      "answer": [0, 1, 3],
+      "explanation": "A session cookie proves who you are, so it is a secret. Once committed, it stays in the Git history even if you delete the file later.",
+      "optionNotes": {
+        "2": "The file is small. Size is not the problem."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which `.gitignore` line keeps every file in the `playwright/.auth/` folder out of Git?",
+      "options": ["playwright/.auth/", "playwright", "auth.json", "*"],
+      "answer": [0],
+      "explanation": "A line that ends with a slash names a folder. Git then skips everything inside it.",
+      "optionNotes": {
+        "1": "This would also ignore other files under a folder or file named playwright. It is too wide.",
+        "3": "This ignores everything, even your tests."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Your suite has users `user` and `admin`. How many state files does a clean setup create?",
+      "options": ["One file shared by both", "One file for each role", "One file per test", "None, state is only kept in memory"],
+      "answer": [1],
+      "explanation": "Each role needs its own login, so each gets its own state file, for example `user.json` and `admin.json`.",
+      "optionNotes": {
+        "0": "One state file holds one login."
+      }
+    }
+  ]
+}

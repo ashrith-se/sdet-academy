@@ -1,0 +1,19 @@
+{
+  "id": "s09-auth-ui-api-login-api-login",
+  "title": "Quick win: log in as admin without a browser",
+  "kind": "guided",
+  "lessonId": "s09-auth-ui-api-login",
+  "languages": ["js", "ts"],
+  "instructions": "An **API login** asks the server for a token straight away. It does not open the login page. It is fast.\n\n**Goal:** make `apiLogin` work for the admin too.\n\n1. Read the code. It sends the email and password to `/api/login`.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace `TODO` with the admin password: `Admin123!`.\n4. Press Run.\n\n**When it works you will see:** two tests pass in about one second.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "hints": [
+    "Only the word `TODO` changes. It is the admin's password in the `PASSWORDS` list.",
+    "The server answers a wrong password with status 401. That is why `apiLogin` throws an error now.",
+    "The admin account is `admin@example.test`. Its password is `Admin123!`, with a capital A and an exclamation mark.",
+    "`'admin@example.test': 'Admin123!',`"
+  ],
+  "learnerFile": { "js": "login.js", "ts": "login.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s10-structure-hooks-boss",
+  "title": "Mini boss: a fresh signed-in shop for every test",
+  "kind": "challenge",
+  "lessonId": "s10-structure-hooks",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** give every shop test the same clean start, using one hook.\n\nThe three tests below add products to the cart. Each test needs the shop page open and a signed-in user. Nobody does that yet. Each test starts with an empty cart, because each test signs in again.\n\n**Steps**\n1. Find the `// 👉 YOUR TURN` comment in `test.beforeEach`.\n2. Open `/shop.html` with `page.goto`.\n3. Click the button named `Sign in as demo user`.\n4. Press **Run**.\n\n**When it works you will see:** 3 tests pass. The last line of the hook, which waits for \"Signed in\", is already written for you.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "You need two lines inside `test.beforeEach`: one `goto`, one `click`.",
+    "Use `page.getByRole('button', { name: 'Sign in as demo user' }).click()`.",
+    "First line: `await page.goto('/shop.html');` Second line: the click from hint 2."
+  ],
+  "learnerFile": {
+    "js": "shop-cart.spec.js",
+    "ts": "shop-cart.spec.ts"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "s14-logging-breakpoints-log-label",
+  "title": "Quick win: a log line with a label and a value",
+  "kind": "guided",
+  "lessonId": "s14-logging-breakpoints",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make `logLine` return a clear log line such as `count: 2`.\n\nA log line with only a label tells you nothing. A line with a label and a value is a real clue.\n\n**Steps**\n1. Find the line marked `YOUR TURN`.\n2. Return the label, then a colon and a space, then the value written as JSON text.\n3. Use `JSON.stringify(value)` to write the value. It also works for lists and objects.\n\n**When it works you will see:** four green checks. For example `logLine('count', 2)` gives `count: 2`.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace"
+  ],
+  "hints": [
+    "The starter returns only the label. You need to add the value.",
+    "Join three parts: the label, `: ` and the value.",
+    "A template string joins parts: `${label}: ${...}`.",
+    "return `${label}: ${JSON.stringify(value)}`;"
+  ],
+  "learnerFile": {
+    "js": "logline.js",
+    "ts": "logline.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

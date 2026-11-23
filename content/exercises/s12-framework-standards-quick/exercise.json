@@ -1,0 +1,26 @@
+{
+  "id": "s12-framework-standards-quick",
+  "title": "Quick win: put every file in its home folder",
+  "kind": "guided",
+  "lessonId": "s12-framework-standards",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** tell the framework which folder each kind of file belongs in.\n\nA folder structure is the plan of where files live. A good plan means a new teammate finds things without asking.\n\nOur framework uses six folders: `pages`, `tests`, `data`, `config`, `utils` and `fixtures`.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in the table.\n2. Replace each `'TODO'` with the right folder name.\n3. Press Run.\n\n**When it works you will see:** the test \"every kind of file has the right folder\" is green.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Replace each `'TODO'` with one of these words: pages, tests, data, config, utils, fixtures.",
+    "A page object goes in `pages`. A test file goes in `tests`. Test data goes in `data`.",
+    "Environment settings go in `config`. A helper function goes in `utils`. A custom fixture goes in `fixtures`."
+  ],
+  "learnerFile": {
+    "js": "layout.js",
+    "ts": "layout.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

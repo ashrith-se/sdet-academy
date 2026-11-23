@@ -1,0 +1,63 @@
+{
+  "id": "s09-auth-ui-api-login-quiz",
+  "lessonId": "s09-auth-ui-api-login",
+  "title": "Check yourself: UI login, API login, cookies and tokens",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You have 40 tests that need a signed-in user. Where should the full UI login (fill, click, wait) happen?",
+      "options": ["At the start of all 40 tests", "In one test that checks the login page itself", "Nowhere, UI login is not allowed", "Only in the last test"],
+      "answer": [1],
+      "explanation": "The login page needs its own test. The other 39 tests care about other things. They can sign in faster with the API or with saved state.",
+      "optionNotes": {
+        "0": "This works, but it repeats a slow step 40 times and makes every test depend on the login page."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test runs `await page.request.post('/api/login', { data: { ... } })` and then `await page.goto('/account.html')`. Why is the user signed in on the page?",
+      "options": ["The page reads the token from the request body", "The server sent a session cookie and `page.request` stored it in the page's context", "Playwright signs everyone in by default", "The page always asks the API again"],
+      "answer": [1],
+      "explanation": "`page.request` shares the cookie jar of the page's context. The `Set-Cookie` header of the login answer is stored there, and the browser sends it with the next page load.",
+      "optionNotes": {
+        "2": "A new context always starts signed out."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A call to `/api/me` with the header `Authorization: abc123` returns 401, although `abc123` is a good token. What is the most likely fix?",
+      "options": ["Use `Authorization: Bearer abc123`", "Use a longer token", "Use POST instead of GET", "Send the token in the URL"],
+      "answer": [0],
+      "explanation": "This server expects the word `Bearer`, a space, then the token. Without the word, it does not read the header as a token.",
+      "optionNotes": {
+        "2": "The method is not the problem. `/api/me` is a GET route."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "After a login, the practice app gives you a token in the answer AND a session cookie. Which statements are true? Select all that apply.",
+      "options": ["The browser sends the cookie by itself with later requests", "Your code must add the token to a header itself", "The token must be typed into the page by hand", "Either one can prove who you are to `/api/me`"],
+      "answer": [0, 1, 3],
+      "explanation": "Cookies travel automatically. Tokens need your code to add the Authorization header. The server accepts either one for `/api/me`.",
+      "optionNotes": {
+        "2": "Nobody types tokens by hand. Code or the browser sends them."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Where should the password of a real test account live?",
+      "options": ["In the test file, so it is easy to find", "In an environment variable or a secret store, never in committed code", "In the test title", "In a comment next to the login line"],
+      "answer": [1],
+      "explanation": "Anything in a committed file can be read by everyone with the repository, for ever. The practice app uses made-up passwords. Real projects read secrets from the environment.",
+      "optionNotes": {
+        "0": "Easy to find also means easy to steal."
+      }
+    }
+  ]
+}

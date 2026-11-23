@@ -1,0 +1,72 @@
+{
+  "id": "s09-emulation-permissions-quiz",
+  "lessonId": "s09-emulation-permissions",
+  "title": "Check yourself: location, device, language and colour scheme",
+  "skills": ["contexts-auth-state", "a11y-compat"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test sets `geolocation: { latitude: 52.52, longitude: 13.405 }` on a context. The page still cannot read the location. What is missing?",
+      "options": ["`permissions: ['geolocation']`", "`locale: 'de-DE'`", "`isMobile: true`", "A page reload"],
+      "answer": [0],
+      "explanation": "The position and the permission are two separate settings. Without the permission, the browser denies the request, as it would for a visitor who clicks Block.",
+      "optionNotes": {
+        "1": "Locale changes the language and number format, not the permission."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The shop shows the date `1.2.2026` for a German visitor and `2/1/2026` for a US visitor, for the same moment. Which settings make a test show the German text?",
+      "options": ["`locale: 'de-DE'` and `timezoneId: 'Europe/Berlin'`", "Only `viewport`", "Only `colorScheme: 'dark'`", "Only `geolocation`"],
+      "answer": [0],
+      "explanation": "The locale decides the format. The time zone decides which day it is. A date near midnight can be a different day in another zone.",
+      "optionNotes": {
+        "3": "A location does not change how the browser writes a date."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does `...devices['Pixel 7']` put into your context settings?",
+      "options": ["A ready-made bundle: screen size, touch, mobile flag and browser text", "Only the screen width", "A real phone connected to the computer", "The Pixel 7 app"],
+      "answer": [0],
+      "explanation": "A device descriptor is only a set of settings. The browser on your computer pretends to be that phone. It is not the real hardware.",
+      "optionNotes": {
+        "2": "Emulation is a pretend phone inside the same browser. A real phone needs a different set-up."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which settings can you give to `browser.newContext({ ... })`? Select all that apply.",
+      "options": ["`locale`", "`timezoneId`", "`colorScheme`", "`geolocation`"],
+      "answer": [0, 1, 2, 3],
+      "explanation": "All four are context settings. Each one changes what the page can see. They are set at the start, and some can be changed later, for example `context.setGeolocation(...)`.",
+      "optionNotes": {}
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A test needs the same checks on a small phone screen and on a desktop screen. What is the cleanest approach?",
+      "options": ["Copy the test file and edit the numbers", "Run the same test under two sets of context settings, for example two projects", "Resize the window by hand while the test runs", "Skip the phone, desktop is enough"],
+      "answer": [1],
+      "explanation": "One test, two settings. In a config you do this with projects. A bug in the test is then fixed once.",
+      "optionNotes": {
+        "0": "Copies drift apart over time."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Why does a good test of a dark-mode page set `colorScheme: 'dark'` instead of clicking a theme button?",
+      "options": ["The page may follow the visitor's system setting, which only the context can change", "Buttons cannot be clicked in tests", "Dark mode cannot be tested any other way", "It is required by Playwright"],
+      "answer": [0],
+      "explanation": "A page can react to `prefers-color-scheme`. That is a setting of the browser, not a button on the page. The context can set it directly.",
+      "optionNotes": {
+        "1": "Buttons can be clicked. The point is that the visitor's system setting is a different input."
+      }
+    }
+  ]
+}

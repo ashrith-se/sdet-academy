@@ -1,0 +1,29 @@
+{
+  "id": "s13-data-driven-boss",
+  "title": "Mini boss: design a signup table that catches bugs",
+  "kind": "challenge",
+  "lessonId": "s13-data-driven",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** add rows to the table so it covers each rule of the signup form.\n\nEquivalence partitioning means you group inputs that should behave the same, then test one from each group. A boundary is the edge of a group, such as the shortest valid email.\n\nThe table has two rows. Add four more.\n\n**Rows to add**\n1. A row where only the **name** is empty. Expected: `rejected`.\n2. A row where only the **email** is wrong. Expected: `rejected`.\n3. A row where only the **terms** box is not ticked. Expected: `rejected`.\n4. A row with the shortest valid email `a@b.co`. Expected: `accepted`.\n\n**Steps**\n1. Find `// 👉 YOUR TURN`.\n2. Add the four rows. Copy the shape of the first row.\n3. Press Run.\n\n**When it works you will see:** every row matches the real shop. The three rejected rows trigger three different errors.\n\nThe academy also runs your table against a broken shop that accepts everything. Your table must catch it.",
+  "skills": [
+    "test-data-management",
+    "testing-test-design"
+  ],
+  "hints": [
+    "Add four rows. Each rejected row must break exactly ONE rule, so you know which rule works.",
+    "Break the name, then the email, then the terms. Add one more good row with the shortest email, `a@b.co`.",
+    "`{ title: 'name is empty', name: '', email: 'a@example.test', terms: true, expected: 'rejected' },`"
+  ],
+  "learnerFile": {
+    "js": "signup-cases.js",
+    "ts": "signup-cases.ts"
+  },
+  "mutants": [
+    "signup-no-validation"
+  ],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

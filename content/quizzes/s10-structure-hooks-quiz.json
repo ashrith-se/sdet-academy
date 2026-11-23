@@ -1,0 +1,100 @@
+{
+  "id": "s10-structure-hooks-quiz",
+  "lessonId": "s10-structure-hooks",
+  "title": "Check yourself: groups, hooks and data-driven tests",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `test.describe('login page', () => { ... })` do?",
+      "options": [
+        "It makes the tests inside run faster.",
+        "It puts the tests inside under one name, so they can share hooks.",
+        "It skips the tests inside.",
+        "It runs the tests inside in another browser."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A `describe` is a named group. The group name shows in the report. Hooks inside the group apply to its tests. It does not change speed, browser or skipping.",
+      "optionNotes": {
+        "0": "A group is only a label and a box. It has no effect on speed."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does this file print when you run it? Read the order of the hooks.\n\n```js\ntest.describe('cart', () => {\n  test.beforeEach(async () => { console.log('B'); });\n  test.afterEach(async () => { console.log('A'); });\n  test('one', async () => { console.log('1'); });\n  test('two', async () => { console.log('2'); });\n});\n```",
+      "options": [
+        "B 1 A B 2 A",
+        "B B 1 2 A A",
+        "1 2 B A",
+        "B 1 2 A"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`beforeEach` and `afterEach` run around every test. So you get B, 1, A for the first test. Then B, 2, A for the second test.",
+      "optionNotes": {
+        "1": "That is the order for `beforeAll` and `afterAll` style thinking. Each test gets its own before and after."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test needs the login page to be open before it starts. It needs a fresh page each time. Which hook fits best?",
+      "options": [
+        "`test.beforeAll`",
+        "`test.beforeEach`",
+        "`test.afterEach`",
+        "`test.afterAll`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A new page is made for every test. So open it in `beforeEach`. Playwright does not allow the `page` in `beforeAll`, because a page belongs to one test.",
+      "optionNotes": {
+        "0": "`beforeAll` runs once, and it cannot use `page`.",
+        "2": "`afterEach` runs after the test. The test would already be over."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A loop makes two tests. Both use the title `'login check'`. What happens when you run the file?",
+      "options": [
+        "Both tests run and the report shows the same name twice.",
+        "Playwright stops with a \"duplicate test title\" error and runs no tests.",
+        "Only the first test runs.",
+        "The second test replaces the first test."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Playwright needs each title in a file to be different. Put a value from the data row in the title, for example `` `login with ${row.name}` ``."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are good reasons to use `beforeEach`? Select all that apply.",
+      "options": [
+        "Every test needs the same page to be open first.",
+        "Every test should start from a clean state.",
+        "Test 2 should use data that test 1 created.",
+        "You want to write the shared lines once, not in every test."
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "`beforeEach` gives each test the same clean start, written once. Tests that rely on each other are fragile. They fail when you run one alone or in another order.",
+      "optionNotes": {
+        "2": "Tests that depend on each other break when the order changes or when tests run at the same time."
+      }
+    }
+  ]
+}

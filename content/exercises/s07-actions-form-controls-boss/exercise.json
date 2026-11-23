@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-form-controls-boss",
+  "title": "Mini boss: sign up with every kind of control",
+  "kind": "challenge",
+  "lessonId": "s07-actions-form-controls",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fill the whole sign-up form and send it. It has text boxes, a list, radio buttons, check boxes and a text area.\n\n**Steps**\n1. The name, email, text area and Create account button are done for you.\n2. Find the block marked `// 👉 YOUR TURN`. Choose **India** in the Country list.\n3. Choose the **Pro** plan (a radio button). Tick **I accept the terms**. Do not tick the newsletter.\n\n**When it works you will see:** the page says `Account created: SIGN-... (pro plan)`.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "You need three lines under the marker: one for the list, one for the radio button, one for the check box.",
+    "The list uses `selectOption`. The radio button and the check box both use `check`.",
+    "Shape: `await page.getByLabel('Country').selectOption('India');` then `await page.getByRole('radio', { name: 'Pro' }).check();` then `await page.getByLabel('I accept the terms').check();`"
+  ],
+  "learnerFile": {
+    "js": "sign-up.js",
+    "ts": "sign-up.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

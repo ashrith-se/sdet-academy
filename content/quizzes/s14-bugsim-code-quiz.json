@@ -1,0 +1,96 @@
+{
+  "id": "s14-bugsim-code-quiz",
+  "lessonId": "s14-bugsim-code",
+  "title": "Check yourself: Bug Simulator part 1",
+  "skills": ["flaky-diagnosis", "debugging-trace"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is wrong here?\n\n```js\nawait page.getByLabel('Email').fill('a@b.test');\npage.getByRole('button', { name: 'Login' }).click();\nawait expect(page.getByRole('status')).toBeVisible();\n```",
+      "options": [
+        "The click has no await, so the test may check before the click happens.",
+        "The fill has too many letters.",
+        "The status role does not exist.",
+        "Nothing is wrong."
+      ],
+      "answer": [0],
+      "explanation": "click() returns a Promise. Without await the test moves on while the click is still going. The check may run too early or the order may change between runs.",
+      "optionNotes": {
+        "1": "Length of text does not matter here.",
+        "2": "The status role is used on the practice login page.",
+        "3": "A missing await is a real defect, even when the test sometimes passes."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test waits for `getByRole('button', { name: 'Sign in' })` and times out. The page shows a button with the text `Login`. What is the best fix?",
+      "options": [
+        "Increase the timeout to 60 seconds.",
+        "Change the name in the locator to the real name, `Login`.",
+        "Add a fixed sleep before the click.",
+        "Use a CSS selector with the position of the button."
+      ],
+      "answer": [1],
+      "explanation": "The locator describes a button that does not exist. Longer waiting cannot create it. Use the real name from the page.",
+      "optionNotes": {
+        "0": "A longer wait does not change the name.",
+        "2": "Sleeping does not change the name either.",
+        "3": "A position-based selector breaks when the layout changes."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which check is the weakest?",
+      "options": [
+        "expect(items.length).toBeGreaterThanOrEqual(0)",
+        "expect(items).toHaveLength(1)",
+        "expect(names.every((n) => n.includes('mug'))).toBe(true)",
+        "expect(total).toBe(9.99)"
+      ],
+      "answer": [0],
+      "explanation": "A list always has zero or more items, so this check can never fail. The other checks say exactly what the result must be.",
+      "optionNotes": {
+        "1": "This fails if the list does not have exactly one item.",
+        "2": "This fails if any name does not contain mug.",
+        "3": "This fails if the total is not 9.99."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A test uses `await page.waitForTimeout(3000)` before it checks a table. What is the best change?",
+      "options": [
+        "Use 6000 instead.",
+        "Remove it and use a web-first check such as expect(table).toBeVisible(), which waits as long as needed.",
+        "Keep it and add a retry.",
+        "Run the test only on fast computers."
+      ],
+      "answer": [1],
+      "explanation": "A web-first check waits only until the table is there. It is fast when the page is fast and patient when the page is slow.",
+      "optionNotes": {
+        "0": "A longer sleep is still a guess. It is slow every time and may still be too short.",
+        "2": "A retry hides the sleep problem.",
+        "3": "Tests must work on every machine the team uses."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Match the clue to the defect. Which pairs are correct? (Select all that apply.)",
+      "options": [
+        "\"x.json is not a function\" points to a missing await.",
+        "A green test that cannot fail points to a weak assertion.",
+        "Passes on fast machines and fails on slow ones points to a fixed sleep.",
+        "A timeout waiting for a button that the page does not have points to a missing await."
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "The last pair is wrong. A timeout waiting for something the page does not have points to an incorrect locator, not a missing await.",
+      "optionNotes": {
+        "3": "This is an incorrect locator."
+      }
+    }
+  ]
+}

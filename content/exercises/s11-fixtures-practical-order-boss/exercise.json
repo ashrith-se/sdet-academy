@@ -1,0 +1,30 @@
+{
+  "id": "s11-fixtures-practical-order-boss",
+  "title": "Mini boss: a fixture that places an order",
+  "kind": "challenge",
+  "lessonId": "s11-fixtures-practical",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish the fixture `placedOrder`, so three tests can start from an order that already exists.\n\nThree fixtures build on each other: `authHeaders` signs in, `cartWithItem` adds an Assertion Mug (price 9.99), and `placedOrder` turns the cart into an order. Only `placedOrder` is unfinished.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Send `POST /api/orders` with `headers: authHeaders`.\n3. Give the order (the JSON of the response) to the test with `use`.\n4. Press **Run**.\n\n**When it works you will see:** 3 tests pass. Each test finds its own order by its `id`. This makes the tests safe to run at the same time as other tests.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks",
+    "parallel-sharding"
+  ],
+  "hints": [
+    "`cartWithItem` is in the list so that it runs first. You do not call it. You only call `request.post`.",
+    "The request: `const res = await request.post('/api/orders', { headers: authHeaders });`",
+    "Then: `await use(await res.json());` Replace the placeholder `use` line with these two lines."
+  ],
+  "learnerFile": {
+    "js": "order-fixture.spec.js",
+    "ts": "order-fixture.spec.ts"
+  },
+  "mutants": [
+    "orders-wrong-total",
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s13-test-data-basics-boss",
+  "title": "Mini boss: a user factory with overrides",
+  "kind": "challenge",
+  "lessonId": "s13-test-data-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish `makeUser` so a test can change only the fields it cares about.\n\nA data factory is a function that builds ready-made test data. Overrides are the few fields you change on top. Example: `makeUser({ plan: 'pro' })` is the normal user with the plan changed.\n\nThe factory already makes unique emails. The helper `makeBadEmailUser()` uses your overrides.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `makeUser`.\n2. Return the base user with the overrides on top.\n3. Press Run.\n\n**When it works you will see:** the real practice shop accepts a normal user (status 201), keeps the plan `pro`, and refuses the bad email (status 400).",
+  "skills": [
+    "test-data-management"
+  ],
+  "hints": [
+    "You change one line: the `return` in `makeUser`.",
+    "A spread copies all fields of an object. `{ ...base }` copies `base`. Put `...overrides` after it so the new values win.",
+    "`return { ...base, ...overrides };`"
+  ],
+  "learnerFile": {
+    "js": "factory.js",
+    "ts": "factory.ts"
+  },
+  "mutants": [
+    "signup-no-validation"
+  ],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

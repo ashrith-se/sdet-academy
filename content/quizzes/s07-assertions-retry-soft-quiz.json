@@ -1,0 +1,100 @@
+{
+  "id": "s07-assertions-retry-soft-quiz",
+  "lessonId": "s07-assertions-retry-soft",
+  "title": "Check yourself: retrying, soft checks and messages",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test runs `expect(await rows.count()).toBe(3)` right after a click. The rows need one second to load. What happens?",
+      "options": [
+        "It waits up to 5 seconds and passes",
+        "It reads the count once, sees 0 and fails",
+        "It passes because count() waits",
+        "It skips the check"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`await rows.count()` finishes first and gives one number. `expect` then compares that single number. It cannot retry. Use `await expect(rows).toHaveCount(3)`."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which of these checks RETRIES until it passes or times out?",
+      "options": [
+        "expect(await locator.innerText()).toBe('Done')",
+        "await expect(locator).toHaveText('Done')",
+        "expect(await locator.isVisible()).toBe(true)",
+        "expect('Done').toBe('Done')"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Assertions on a locator or a page are **web-first**. They check again and again. The others work on a plain value that was read once."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "When is `expect.poll` useful?",
+      "options": [
+        "When the value comes from your own function, such as an API call, and may need time to be right",
+        "When you want to wait for a fixed time",
+        "When you want to skip a check",
+        "When you check a screenshot"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`expect.poll(fn)` calls your function again and again until the value matches. It adds the retry that a plain value does not have."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A test has three `expect.soft` checks. The first and the third fail. What is the result?",
+      "options": [
+        "The test passes",
+        "The test stops at the first failure",
+        "The test runs all three, then fails and reports both failures",
+        "Only the last failure is reported"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A soft check records the failure and keeps going. At the end, the test is marked failed and shows every failure."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "When should you NOT use a soft check?",
+      "options": [
+        "When two checks on one screen are independent",
+        "When the next steps make no sense if this check fails, for example \"login worked\"",
+        "When you want a full list of problems",
+        "When you check text"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "If a step is the base for the next ones, stop at once with a normal `expect`. Use soft checks for independent facts, such as several error messages."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What is the second place in `expect(locator, 'Welcome message after login')` for?",
+      "options": [
+        "A time limit",
+        "A custom message shown in the failure report",
+        "A second locator",
+        "A retry count"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The text is shown when the check fails. It tells the reader what this check was about without reading the code."
+    }
+  ]
+}

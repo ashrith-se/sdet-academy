@@ -1,0 +1,27 @@
+{
+  "id": "s14-flaky-diagnosis-triage-boss",
+  "title": "Mini boss: which failure do you fix first?",
+  "kind": "challenge",
+  "lessonId": "s14-flaky-diagnosis",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** put four failures in the order you would work on them.\n\nUse these rules, from first to last:\n\n1. A failure that happens every time on a main user flow (login, shop, checkout).\n2. A failure that happens every time on another page.\n3. A flaky failure (it passes on some runs).\n4. A one-time failure of the environment that is already gone.\n\n**Steps**\n1. Read failures A to D in the starter.\n2. Write their letters in the right order in the list.\n3. Press Run.\n\n**When it works you will see:** two green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "Decide which rule fits each failure first.",
+    "A fits rule 1 (checkout is a main flow). D fits rule 2. B fits rule 3. C fits rule 4.",
+    "The list holds four letters in the order of the rules.",
+    "['A', 'D', 'B', 'C']"
+  ],
+  "learnerFile": {
+    "js": "triage.js",
+    "ts": "triage.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

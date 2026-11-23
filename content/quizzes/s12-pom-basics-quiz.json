@@ -1,0 +1,92 @@
+{
+  "id": "s12-pom-basics-quiz",
+  "lessonId": "s12-pom-basics",
+  "title": "Check yourself: page objects",
+  "skills": ["pom-framework"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Thirty tests each type `getByLabel('Email')`. The label on the page changes to `E-mail`. What is the main problem?",
+      "options": [
+        "Playwright cannot find labels any more",
+        "You must change the same text in thirty places",
+        "The tests will run slower",
+        "The page needs a new URL"
+      ],
+      "answer": [1],
+      "explanation": "The same detail is copied in many tests. A page object keeps it in one place, so one edit fixes every test.",
+      "optionNotes": {
+        "0": "Playwright can find the new label. Your old text no longer matches it.",
+        "2": "Speed is not the problem here. Maintenance is."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which statement about a page object is TRUE?",
+      "options": [
+        "It holds the locators and actions of one page",
+        "It holds all the locators of the whole site",
+        "It decides which test data is correct",
+        "It replaces the browser"
+      ],
+      "answer": [0],
+      "explanation": "A page object is a class for ONE page. It keeps that page's locators and offers actions with clear names.",
+      "optionNotes": {
+        "1": "That is a giant page class. Split it by page.",
+        "2": "The test decides what is expected. The page object only knows how to use the page."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which line belongs in the TEST and not in the page object?",
+      "options": [
+        "`await this.page.getByLabel('Email').fill(email);`",
+        "`await expect(login.welcome()).toHaveText('Welcome, user@example.test');`",
+        "`await this.page.goto('/login.html');`",
+        "`welcome() { return this.page.getByRole('status'); }`"
+      ],
+      "answer": [1],
+      "explanation": "The expected text is the test's idea of what is right. The page object only says where things are and how to act.",
+      "optionNotes": {
+        "0": "Filling a field is an action. Actions live in the page object.",
+        "3": "A locator method says WHERE the message is. That belongs in the page object."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A page object has `login()` with `this.page.getByRole('button', { name: 'Login' }).click();` and no `await`. A test calls `await login.login(...)` and then reads the welcome message. What happens?",
+      "options": [
+        "It always works, because the test used await",
+        "The message may still be empty, because the click had not finished",
+        "Playwright throws a syntax error",
+        "The page object is skipped"
+      ],
+      "answer": [1],
+      "explanation": "The test waits for login() to end. But login() ended before the click finished. Every Playwright action inside the page object needs its own await.",
+      "optionNotes": {
+        "0": "The await in the test only waits for the function to end. The click inside was not awaited.",
+        "2": "It is valid code. That is why this bug is easy to miss."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are good reasons to use page objects? Choose all that apply.",
+      "options": [
+        "A page change needs one edit",
+        "Tests read like short stories",
+        "Tests never fail any more",
+        "Locators are not copied in many files"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Page objects reduce copying and make tests easier to read. They cannot stop a real bug from failing a test, and they should not.",
+      "optionNotes": {
+        "2": "A test should fail when the app is wrong. Page objects do not change that."
+      }
+    }
+  ]
+}

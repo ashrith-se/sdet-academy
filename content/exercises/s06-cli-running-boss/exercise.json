@@ -1,0 +1,27 @@
+{
+  "id": "s06-cli-running-boss",
+  "title": "Mini boss: four commands for four jobs",
+  "kind": "challenge",
+  "lessonId": "s06-cli-running",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write four commands from the CLI cheat sheet in the lesson.\n\nThe config has three projects named `chromium`, `firefox` and `webkit`.\n\n1. `runFolder`: run all tests in the folder `tests/cart`.\n2. `runByTitle`: run only tests with the word `checkout` in their title.\n3. `runFirefoxVisible`: run only the `firefox` project, with a visible browser window.\n4. `listOnly`: list the tests without running them.\n\n**When it works you will see:** all four commands are correct. Each one must start with `npx playwright test`.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "A folder name works like a file name: put it at the end of the command.",
+    "`-g checkout` (or `--grep checkout`) filters tests by title.",
+    "`--project=firefox` picks the project. `--headed` shows the window.",
+    "The list option is `--list`."
+  ],
+  "learnerFile": {
+    "js": "cheat-sheet.js",
+    "ts": "cheat-sheet.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

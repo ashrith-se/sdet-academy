@@ -4,7 +4,7 @@ _Generated from `content/inventory/*.json` by `npm run curriculum:doc`. Do not e
 
 This is the curriculum baseline. Every topic required by the Master Brief (MB), the Expansion (EX) and the Execution Prompt (EP) is listed here with its build phase. A topic is only "done" when a lesson attached to it exists at the stated depth; the **Built** column reflects the real lessons in `content/curriculum.json`.
 
-**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 49. Topics not yet built: 74.
+**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 85. Topics not yet built: 38.
 
 ## Phase map
 
@@ -474,28 +474,28 @@ Section: `playwright-academy` · Build phase: 3 · Source: EX §10
 
 ### s06-what-is-playwright: What Playwright is and where it fits
 
-- Phase 3 · target depth: content · tracks: both · original levels: 5 · Built: not built
+- Phase 3 · target depth: content · tracks: both · original levels: 5 · Built: s06-what-is-playwright (content)
 - Skills: pw-setup · Sources: EX §10, MB L5
 - Subtopics: What Playwright is and which problems it solves; Playwright versus Selenium and Cypress (conceptual); Playwright Test versus Playwright Library; Supported browser engines and browser channels
 - Practice and assessment: Choose-the-tool scenarios
 
 ### s06-install-project-setup: Installation, project structure and configuration
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 5 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 5 · Built: s06-install-project-setup (hands-on), s06-config-and-discovery (hands-on)
 - Skills: pw-setup, config-environments · Sources: EX §10, MB L5
 - Subtopics: Project setup and version awareness; Install/verify Playwright only in an approved environment; Browser installation and browser engines (never download without approval); Generated files and project structure; playwright.config purpose; Test discovery
 - Practice and assessment: Read and repair a playwright.config; explain each generated file
 
 ### s06-first-test: Your first Playwright test (JavaScript and TypeScript)
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 5 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 5 · Built: s06-first-test (hands-on), s06-browser-context-page (hands-on)
 - Skills: pw-setup · Sources: EX §10, MB L5
 - Subtopics: test, expect, test.describe; Browser, BrowserContext and Page; Test isolation; page.goto and navigation; test and expect fixtures introduced
 - Practice and assessment: Guided: write and run a first test in JS and in TS against the practice app; Debug a failing first test
 
 ### s06-cli-running: Running tests from the CLI and reading output
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 5 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 5 · Built: s06-cli-running (hands-on), s06-cli-output-debugging (hands-on)
 - Skills: pw-setup · Sources: EX §10, MB L5
 - Subtopics: Run one test, a file, a folder, filtered tests; Headed versus headless; browser selection and projects; Command output, failures and exit codes; VS Code workflow and debugging; CLI cheat sheet
 - Practice and assessment: Command-builder and output-interpretation exercises; real runs show exit codes
@@ -514,42 +514,42 @@ Section: `playwright-academy` · Build phase: 3 · Source: EX §11
 
 ### s07-locators-css-xpath-chaining: CSS/XPath, chaining and filtering
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 6 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 6 · Built: s07-css-xpath-locators (hands-on), s07-chaining-filtering (hands-on)
 - Skills: locators · Sources: EX §11, MB L6
 - Subtopics: CSS and XPath locators and when to use them; Locator chaining and nesting; filter, has, hasText; and / or where appropriate; first, last, nth, count and positional-locator risks
 - Practice and assessment: Locate row-scoped elements in a data table
 
 ### s07-locators-dynamic-strictness: Strictness, dynamic elements and locator anti-patterns
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 6 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 6 · Built: s07-strictness-dynamic (hands-on), s07-locator-best-practices (hands-on)
 - Skills: locators · Sources: EX §11, MB L6
 - Subtopics: Strictness and multiple matches; Locator re-evaluation; Dynamic and duplicate elements; Best practices and anti-patterns; Practical outcome: automate a complex form and data table
 - Practice and assessment: Fix strict-mode violations; automate a complex form and table
 
 ### s07-actions-basic: Actions: click, fill, type, press, check, select, hover, focus
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 7 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 7 · Built: s07-actions-click-fill (hands-on), s07-actions-form-controls (hands-on), s07-actions-keyboard-mouse (hands-on)
 - Skills: actions-assertions-sync · Sources: EX §11, MB L7
 - Subtopics: Click, double-click, right-click; Fill, clear, type, press; Check, uncheck, select option; Hover and focus/blur; Keyboard and modifier keys; Mouse
 - Practice and assessment: Automate a form with mixed controls
 
 ### s07-actions-advanced: Actions: drag, scroll, files, screenshots, reading values, evaluate
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 7 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 7 · Built: s07-actions-files-values (hands-on), s07-actions-drag-scroll-evaluate (hands-on)
 - Skills: actions-assertions-sync · Sources: EX §11, MB L7
 - Subtopics: Drag and drop, scroll, viewport; File chooser and download; Screenshots; Read text, input values, attributes; Browser-side evaluation and its limitations
 - Practice and assessment: Multi-step form including file handling
 
 ### s07-assertions: Assertions
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 8 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 8 · Built: s07-assertions-core (hands-on), s07-assertions-retry-soft (hands-on)
 - Skills: actions-assertions-sync · Sources: EX §11, MB L8
 - Subtopics: expect: text, visibility, count, URL, title, attribute, value, state; Locator, page and response assertions; Soft assertions and appropriate use; Polling and retrying assertions; eventual consistency; Custom assertion messages; Weak versus strong assertions
 - Practice and assessment: Strengthen weak assertions (mutant-validated)
 
 ### s07-sync-autowaiting: Auto-waiting, timeouts and synchronisation
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 8 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 8 · Built: s07-sync-autowaiting (hands-on), s07-sync-explicit-waits (hands-on)
 - Skills: actions-assertions-sync, flaky-diagnosis · Sources: EX §11, MB L8
 - Subtopics: Auto-waiting and actionability; Test and expect timeouts; waitFor, waitForURL, response and event waits; Load states and navigation; Why fixed sleeps are fragile; Diagnose race conditions and flaky waits
 - Practice and assessment: Replace fragile waits with reliable synchronisation (practical outcome)
@@ -650,35 +650,35 @@ Section: `playwright-academy` · Build phase: 3 · Source: EX §13
 
 ### s09-browser-context-page: Browser, BrowserContext, Page and Locator; tabs and isolation
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 9 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 9 · Built: s09-browser-context-page (hands-on)
 - Skills: contexts-auth-state · Sources: EX §13, MB L9
 - Subtopics: Browser versus BrowserContext; Pages and multiple tabs; Context isolation; Page and context lifecycle and cleanup
 - Practice and assessment: Prove isolation: two contexts, separate cookies
 
 ### s09-cookies-storage: Cookies, localStorage and sessionStorage in tests
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 9, 10 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 9, 10 · Built: s09-cookies-storage (hands-on)
 - Skills: contexts-auth-state · Sources: EX §13, MB L9
 - Subtopics: Cookies; localStorage and sessionStorage; Inspect, set and clear state
 - Practice and assessment: Seed state and assert behaviour
 
 ### s09-auth-ui-api-login: Authentication: UI login, API login and storage state
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 10 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 10 · Built: s09-auth-ui-api-login (hands-on), s09-auth-storage-state (hands-on)
 - Skills: contexts-auth-state, security-test-data · Sources: EX §13, MB L10
 - Subtopics: UI-based login; API-based login; Storage state save and reuse; Cookies and tokens; Setup projects and dependencies; Secure handling of storage-state files (never commit)
 - Practice and assessment: Create a setup project that saves state and reuse it
 
 ### s09-auth-roles-sessions: Roles, expired sessions, logout and MFA strategies
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 10, 19 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 10, 19 · Built: s09-auth-roles-sessions (hands-on)
 - Skills: contexts-auth-state, security-test-data · Sources: EX §13, MB L10, MB L19
 - Subtopics: Multiple user roles; role-based scenarios; Expired sessions and logout; MFA test strategies using safe test environments; Multi-user workflows; Role-based access
 - Practice and assessment: Reuse authenticated state across roles and validate role-based behaviour (practical outcome)
 
 ### s09-emulation-permissions: Emulation, permissions, locale, offline, HTTP auth and certificates
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 9, 19 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 9, 19 · Built: s09-emulation-permissions (hands-on), s09-emulation-network (hands-on)
 - Skills: contexts-auth-state, a11y-compat · Sources: EX §13, MB L9
 - Subtopics: Geolocation and permissions; Viewport and device emulation; Locale, timezone, colour scheme; Offline mode; HTTP authentication; HTTPS and certificate settings; Cross-browser projects
 - Practice and assessment: Assert locale/timezone-dependent UI under emulation
@@ -690,21 +690,21 @@ Section: `playwright-academy` · Build phase: 3 · Source: EX §14
 
 ### s10-structure-hooks-tags: Test structure: describe, hooks, annotations, tags, parameterisation
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: s10-structure-hooks (hands-on), s10-tags-annotations (hands-on)
 - Skills: fixtures-hooks · Sources: EX §14, MB L12
 - Subtopics: test.describe; beforeEach, afterEach, beforeAll, afterAll; Annotations, tags, grep and filtering; skip, fixme, slow and conditional tests; responsible use; Parameterised tests
 - Practice and assessment: Restructure a flat file using hooks and tags
 
 ### s10-config-projects: Configuration, projects and browser matrix
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: s10-config-projects (hands-on)
 - Skills: config-environments, parallel-sharding · Sources: EX §14, MB L12
 - Subtopics: Config structure; Projects and browser matrix; Project dependencies; Run one test, file, folder, project; Debug and headed modes
 - Practice and assessment: Add a project and a project dependency
 
 ### s10-parallel-retries-timeouts: Parallelism, retries, timeouts, sharding and global setup
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: s10-parallel-retries-timeouts (hands-on), s10-global-setup-testinfo (hands-on)
 - Skills: parallel-sharding, flaky-diagnosis · Sources: EX §14, MB L12
 - Subtopics: Workers and parallelism; Serial execution and why it is usually avoided; Retries and why they must not hide defects; Test and expect timeouts; Sharding; Global setup and teardown; TestInfo; Output and exit codes
 - Practice and assessment: Make a shared-data suite parallel-safe
@@ -716,14 +716,14 @@ Section: `framework-engineering` · Build phase: 3 · Source: EX §15
 
 ### s11-fixtures-basics: Fixtures: built-in, custom, scope and dependencies
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: s11-fixtures-basics (hands-on), s11-fixtures-scope-options (hands-on)
 - Skills: fixtures-hooks · Sources: EX §15, MB L12
 - Subtopics: What fixtures are and why they exist; Built-in and custom fixtures; Test-scoped versus worker-scoped; Fixture dependencies, setup and teardown; Extend the test object; Custom fixture options; Type-safe fixtures in TS and equivalent JS
 - Practice and assessment: Write a custom fixture with teardown; fix a wrong-scope fixture
 
 ### s11-fixtures-practical: Practical fixtures: authenticated user, API and data
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: s11-fixtures-practical (hands-on)
 - Skills: fixtures-hooks, parallel-sharding · Sources: EX §15, MB L12
 - Subtopics: Reusable API / authenticated-user / data fixtures; Fixture composition and avoiding excessive abstraction; Practical outcome: maintainable suite with fixtures, multiple projects and controlled parallelism
 - Practice and assessment: Build a fixture-based suite and run it in parallel
@@ -735,28 +735,28 @@ Section: `framework-engineering` · Build phase: 3 · Source: EX §16
 
 ### s12-pom-basics: Page Object Model principles
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: s12-pom-basics (hands-on)
 - Skills: pom-framework · Sources: EX §16, MB L15
 - Subtopics: Why framework architecture matters; POM principles, page classes and locators; Page actions and assertions
 - Practice and assessment: Refactor a flat test into page objects
 
 ### s12-components-composition: Component objects, base pages, inheritance versus composition
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: s12-components-composition (hands-on)
 - Skills: pom-framework · Sources: EX §16, MB L15
 - Subtopics: Reusable component objects; Base-page benefits and trade-offs; Inheritance versus composition; Avoid giant page classes and over-abstraction; SOLID principles and useful design patterns
 - Practice and assessment: Replace a base-page hierarchy with composition
 
 ### s12-framework-structure: Framework structure, utilities, logging, standards and documentation
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: s12-framework-structure (hands-on), s12-framework-standards (hands-on)
 - Skills: pom-framework, config-environments · Sources: EX §16, MB L15
 - Subtopics: Project folder structure; Fixtures and dependency management; Reusable utilities; Logging and error handling; Custom assertions; API service classes; Test organisation, naming and coding standards; ESLint and Prettier; Secrets and configuration separation; Documentation and onboarding; Practical outcome: small reusable framework
 - Practice and assessment: Build a small framework from a starter workspace; validated by running its suite and mutants
 
 ### s12-framework-review: Framework code review, safe refactoring and explaining trade-offs
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 15, 20 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 15, 20 · Built: s12-framework-review (hands-on)
 - Skills: pom-framework, interview-communication · Sources: EX §16
 - Subtopics: Framework code review; Safe refactoring; Separate test intent from implementation; Explain design decisions and trade-offs in interviews
 - Practice and assessment: Review a flawed framework; written explanation rubric-assessed
@@ -775,28 +775,28 @@ Section: `framework-engineering` · Build phase: 3 · Source: EX §17
 
 ### s13-test-data-basics: Test data: static, generated, unique, factories
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 16 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 16 · Built: s13-test-data-basics (hands-on)
 - Skills: test-data-management · Sources: EX §17, MB L16
 - Subtopics: Static versus generated data; Unique data and collisions; Setup, cleanup and isolation; Data factories and builders; JSON, CSV and spreadsheet input concepts; Synthetic data and privacy
 - Practice and assessment: Write a data factory; fix a collision bug
 
 ### s13-data-driven: Data-driven and dynamically generated tests
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 16 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 16 · Built: s13-data-driven (hands-on)
 - Skills: test-data-management, testing-test-design · Sources: EX §17, MB L16
 - Subtopics: Data-driven testing; Dynamic test generation; Test categorisation; Dependencies and isolation; repeatability; Parallel-safe data and cleanup; Negative and boundary testing; Equivalence partitioning and pairwise applied
 - Practice and assessment: Design a data-driven suite with reliable isolation (practical outcome)
 
 ### s13-environments-secrets: Environments, base URLs and secrets
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: s13-environments-secrets (hands-on)
 - Skills: config-environments, security-test-data · Sources: EX §17, MB L15
 - Subtopics: Environment variables and base URLs; Development / test / staging / production concepts; Secrets management; never hard-code or commit credentials; Environment validation and reproducibility
 - Practice and assessment: Parameterise a suite by environment; spot a leaked secret
 
 ### s13-database-sql: Databases and SQL for test data
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 17 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 17 · Built: s13-database-sql (hands-on), s13-database-ui-checks (hands-on)
 - Skills: database-sql, test-data-management · Sources: MB L17
 - Subtopics: SQL basics; Relational database concepts; PostgreSQL / MySQL concepts (conceptual; no server installs); Node database clients; UI versus database validation; Data seeding and cleanup; Transactions; Test isolation; Synthetic data and privacy; Why Playwright is not a database testing tool
 - Practice and assessment: Seed, query and clean a local node:sqlite database; validate a workflow via UI and DB (practical outcome)
@@ -808,28 +808,28 @@ Section: `debugging-reliability` · Build phase: 3 · Source: EX §18
 
 ### s14-failure-reading: Reading failures: assertions, stack traces, logging, breakpoints
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: s14-failure-reading (hands-on), s14-logging-breakpoints (hands-on)
 - Skills: debugging-trace · Sources: EX §18, MB L14
 - Subtopics: Assertion failures and stack traces; Error stack interpretation; Logging and breakpoints; Browser developer tools; VS Code breakpoints
 - Practice and assessment: Diagnose supplied failure output
 
 ### s14-inspector-trace-viewer: Playwright Inspector, codegen, Trace Viewer, screenshots and video
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: s14-inspector-codegen (hands-on), s14-trace-screenshots (hands-on)
 - Skills: debugging-trace · Sources: EX §18, MB L14
 - Subtopics: Playwright Inspector and PWDEBUG/debug mode; Codegen and its limitations; Trace Viewer (downloadable trace plus show-trace command); Screenshots, video, attachments; Practical outcome: diagnose a failure with trace, screenshot, logs and error details
 - Practice and assessment: Diagnose a broken test from a real captured trace and screenshot
 
 ### s14-console-network-diagnostics: Console messages, page errors and failed requests
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: s14-console-network-diagnostics (hands-on)
 - Skills: debugging-trace, network-monitoring · Sources: EX §18, MB L14
 - Subtopics: Console messages and page errors; Failed requests; Attachments and TestInfo
 - Practice and assessment: Surface a hidden page error with listeners
 
 ### s14-flaky-diagnosis: Flaky tests, root cause and the Bug Simulator catalogue
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: s14-flaky-diagnosis (hands-on), s14-bugsim-code (hands-on), s14-bugsim-setup (hands-on)
 - Skills: flaky-diagnosis, debugging-trace · Sources: EX §18, MB L14, MB §6.8, MB §5.4
 - Subtopics: Reproduce failures; product versus test versus environment defects; Flakiness causes: missing awaits, bad locators, races, shared data, fixed sleeps, unstable dependencies; Retry analysis and root-cause analysis; Failure triage; Authored defect catalogue: missing await, incorrect locator, weak assertion, fixed sleep, wrong timeout, wrong fixture scope, shared data in parallel, wrong API endpoint/payload
 - Practice and assessment: One broken-test exercise per defect type; track independent solve versus hint usage
@@ -841,14 +841,14 @@ Section: `cicd-reporting` · Build phase: 3 · Source: EX §19
 
 ### s15-reporters: Reporters and result artefacts
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: s15-reporters (hands-on)
 - Skills: reporting · Sources: EX §19, MB L14
 - Subtopics: HTML, list, JSON and JUnit reporters; Custom reporters overview; Allure concepts only if useful and approved; Result states, screenshots, traces, logs
 - Practice and assessment: Configure reporters and read the generated JSON/JUnit
 
 ### s15-quality-metrics: Quality metrics and honest reporting
 
-- Phase 3 · target depth: content · tracks: shared · original levels: 14, 20 · Built: not built
+- Phase 3 · target depth: content · tracks: shared · original levels: 14, 20 · Built: s15-quality-metrics (content)
 - Skills: reporting, interview-communication · Sources: EX §19, MB L20
 - Subtopics: Failure summaries; Pass-rate limitations, flaky-test tracking, duration; Coverage versus quality; Stakeholder-friendly reporting; Never hide failures or use vanity metrics
 - Practice and assessment: Critique a misleading dashboard
@@ -893,14 +893,14 @@ Section: `playwright-academy` · Build phase: 3 · Source: EX §21
 
 ### s17-library-standalone: Playwright Library: standalone automation
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 23 · Built: not built
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 23 · Built: s17-library-first-script (hands-on), s17-library-services (hands-on)
 - Skills: pw-library · Sources: EX §21, MB L23
 - Subtopics: Test Runner versus Library; BrowserType, Browser, Context, Page, Locator, Frame; APIRequestContext; Launch browser, create context/page, cleanup (lifecycle); Standalone Node scripts; Event-driven automation; Reusable automation services and CLI automation; When to use Playwright Test and when not to; Practical outcome: standalone script compared with a Test suite
 - Practice and assessment: Write and run a standalone script through the real runner
 
 ### s17-adjacent-tools-ai: Adjacent tools and AI/MCP concepts
 
-- Phase 3 · target depth: content · tracks: shared · original levels: 23 · Built: not built
+- Phase 3 · target depth: content · tracks: shared · original levels: 23 · Built: s17-adjacent-tools-ai (content)
 - Skills: pw-library, performance-awareness · Sources: EX §21, MB L23
 - Subtopics: Postman, k6, JMeter, accessibility tools, static analysis awareness; UI tests are not a substitute for load testing; Browser automation integrations and AI/MCP concepts (concept only; no AI dependency)
 - Practice and assessment: Tool-selection scenarios

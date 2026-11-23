@@ -1,0 +1,27 @@
+{
+  "id": "s10-config-projects-boss",
+  "title": "Mini boss: add a phone project",
+  "kind": "challenge",
+  "lessonId": "s10-config-projects",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** add a third project that runs the tests as a phone.\n\nA **browser matrix** is a list of browsers and devices that you run the same tests on. Playwright has ready-made device settings in `devices`. The device named `Pixel 7` is a phone.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Add a project named `mobile`. Use the settings of `devices['Pixel 7']`.\n3. Make it wait for the `setup` project, like `chromium` does.\n4. Press **Run**.\n\n**When it works you will see:** 4 checks pass. You have 3 projects: setup, chromium and mobile.\n\nThe academy's browser store holds only Chromium. So this matrix is for learning. The academy cannot run it for you.\n\nStuck? Hints are free.",
+  "skills": [
+    "config-environments",
+    "parallel-sharding"
+  ],
+  "hints": [
+    "Copy the shape of the `chromium` project. Change the name and the device.",
+    "Spread the device settings into `use`: `use: { ...devices['Pixel 7'] }`.",
+    "Write: `{ name: 'mobile', use: { ...devices['Pixel 7'] }, dependencies: ['setup'] },`"
+  ],
+  "learnerFile": {
+    "js": "my-config.js",
+    "ts": "my-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

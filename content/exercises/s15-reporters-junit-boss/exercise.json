@@ -1,0 +1,27 @@
+{
+  "id": "s15-reporters-junit-boss",
+  "title": "Mini boss: read the JUnit file",
+  "kind": "challenge",
+  "lessonId": "s15-reporters",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** read a JUnit XML report and write down six facts.\n\nJUnit XML is a file format that many build servers understand. The numbers in the first line count all tests. Each `<testcase>` is one test. A `<failure>` inside it means the test failed. A `<skipped/>` means it did not run.\n\n**Steps**\n1. Read the XML in the starter.\n2. Fill in the six answers.\n3. Press Run.\n\n**When it works you will see:** four green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "reporting"
+  ],
+  "hints": [
+    "The first line has `tests=\"4\"`. Find `failures=` and `skipped=` on the same line.",
+    "The test with a `<failure>` inside is the failed one. Its name is in `name=\"...\"`.",
+    "The `time` attribute is in seconds. The biggest number is the slowest test.",
+    "The failure message says `Expected: 29` and `Received: 30`."
+  ],
+  "learnerFile": {
+    "js": "junit.js",
+    "ts": "junit.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

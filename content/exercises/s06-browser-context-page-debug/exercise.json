@@ -1,0 +1,29 @@
+{
+  "id": "s06-browser-context-page-debug",
+  "title": "Debug mission: the login that vanished",
+  "kind": "debug",
+  "lessonId": "s06-browser-context-page",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** the first test logs in. The second test expects the user to still be logged in. It fails. Find out why and fix it.\n\n1. Press Run. Read which test failed, and what the page showed.\n2. Remember: every test gets a new, clean browser context. Nothing carries over.\n3. Fix the second test. The file already has a `login(page)` helper.\n\n**When it works you will see:** 2 passed, exit code 0.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "The error says the page shows \"You are not signed in\". The second test starts with no cookies.",
+    "A test cannot use the login of an earlier test. Each test must log in for itself.",
+    "The helper `login(page)` already does the login steps. Call it at the start of the second test.",
+    "Add `await login(page);` before `page.goto('/account.html')`."
+  ],
+  "learnerFile": {
+    "js": "isolation.spec.js",
+    "ts": "isolation.spec.ts"
+  },
+  "mutants": [
+    "login-no-success-message"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

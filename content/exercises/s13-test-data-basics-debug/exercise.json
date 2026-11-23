@@ -1,0 +1,26 @@
+{
+  "id": "s13-test-data-basics-debug",
+  "title": "Debug mission: two users, one email",
+  "kind": "debug",
+  "lessonId": "s13-test-data-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix `makeUser` so two users made quickly never share an email.\n\n**The mystery:** the data looks unique because the email has the current time in it. But in a busy run, two tests sign up with the same email, and one of them fails.\n\n**Steps**\n1. Press Run and read the message. It says how many different emails were made.\n2. Read `makeUser`. Why can two users get the same time?\n3. Fix it near `// 👉 YOUR TURN`. A counter that goes up each time is enough.\n\n**When it works you will see:** all tests are green. Fifty users get fifty different emails.\n\nStuck? Hints are free.",
+  "skills": [
+    "test-data-management"
+  ],
+  "hints": [
+    "A computer is fast. Two calls can happen in the same millisecond.",
+    "`Date.now()` gives the time in milliseconds. Two users made in the same millisecond get the same number.",
+    "Add a counter that goes up on each call, and put it next to the time."
+  ],
+  "learnerFile": {
+    "js": "test-data.js",
+    "ts": "test-data.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

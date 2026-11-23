@@ -1,0 +1,28 @@
+{
+  "id": "s07-chaining-filtering-guided",
+  "title": "Quick win: add a product from its own row",
+  "kind": "guided",
+  "lessonId": "s07-chaining-filtering",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** add one product to the cart by finding its table row first, and then the button inside that row.\n\n1. Read the test. The login lines are done for you.\n2. Find the line marked YOUR TURN. Replace `TODO` with the product name `Locator Cookbook`.\n3. Press Run.\n\n**When it works you will see:** 1 passed. The cart count is `1` and the cart list shows `Locator Cookbook x1`.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "A table row has the role `row`. Its name is made from the text inside it.",
+    "The name you need is the product name, exactly as shown in the first column.",
+    "Write `page.getByRole('row', { name: 'Locator Cookbook' })`."
+  ],
+  "learnerFile": {
+    "js": "row-scope.spec.js",
+    "ts": "row-scope.spec.ts"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

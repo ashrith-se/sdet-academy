@@ -1,0 +1,28 @@
+{
+  "id": "s07-assertions-retry-soft-boss",
+  "title": "Mini boss: three errors, one run, clear messages",
+  "kind": "challenge",
+  "lessonId": "s07-assertions-retry-soft",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** send the sign-up form empty. Check that **all three** error messages appear. Use soft checks so one failure does not hide the others. Give each check a clear message.\n\n**Steps**\n1. Find the block marked `// 👉 YOUR TURN`. First, press **Create account** with nothing filled in.\n2. One soft check is done for you. Copy its shape for the other two errors: `Enter a valid email` and `You must accept the terms`.\n3. Give each new check a message in the second place, like the first one.\n\n**When it works you will see:** the test passes on the healthy page. It fails on the broken copy that accepts an empty form. The result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "You need one click line and two new check lines.",
+    "The click: `page.getByRole('button', { name: 'Create account' }).click()`. The new checks copy the shape of the first one.",
+    "`await expect.soft(errors.filter({ hasText: 'Enter a valid email' }), 'The email error is missing').toBeVisible();` and the same for `You must accept the terms`."
+  ],
+  "learnerFile": {
+    "js": "signup-errors.spec.js",
+    "ts": "signup-errors.spec.ts"
+  },
+  "mutants": [
+    "signup-no-validation"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

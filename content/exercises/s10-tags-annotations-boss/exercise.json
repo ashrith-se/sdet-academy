@@ -1,0 +1,29 @@
+{
+  "id": "s10-tags-annotations-boss",
+  "title": "Mini boss: label a slow report test",
+  "kind": "challenge",
+  "lessonId": "s10-tags-annotations",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** mark the report test as `@slow` and give it more time.\n\nThe report page takes about 1.2 seconds to load. A slow test is a normal thing, but it should be labelled. The test already skips itself on browsers other than Chromium. That is a **conditional skip**, with a reason.\n\n**Steps**\n1. Find the `// 👉 YOUR TURN` comment.\n2. Add the tag `@slow` to the test, in curly braces after the title.\n3. Add `test.slow();` as the first line inside the test. It triples the time limit of this one test.\n4. Press **Run**.\n\n**When it works you will see:** 1 test passes. The test reads its own tags and time limit and checks both.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "Two changes: the tag on the `test(` line, and one new line inside the test.",
+    "Tag shape: `{ tag: '@slow' },` between the title and `async`.",
+    "The new line is `test.slow();`. Put it above the conditional skip line."
+  ],
+  "learnerFile": {
+    "js": "report-slow.spec.js",
+    "ts": "report-slow.spec.ts"
+  },
+  "mutants": [
+    "report-slow",
+    "report-api-500"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

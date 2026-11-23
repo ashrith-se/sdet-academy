@@ -1,0 +1,29 @@
+{
+  "id": "s14-bugsim-setup-fixture-scope",
+  "title": "Debug mission: the cart that is not empty",
+  "kind": "debug",
+  "lessonId": "s14-bugsim-setup",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** Two tests each add ONE item to a cart and expect the count to be 1. The first test passes. The second test sees a count of 2. The tests are the same. Why does the second one fail?\n\nA **fixture** is something a test needs before it starts, such as a logged-in session. The **scope** says how long a fixture lives:\n\n- `'test'`: a new one is made for every test.\n- `'worker'`: one is made once and shared by all tests in the same worker.\n\nThe starter is a small model of this rule. It is a simulation, not the real Playwright code, but the scope names and the effect are the same. The shop calls are real.\n\n**Steps**\n1. Run the starter and read the message. Note which test fails.\n2. Find the line marked `YOUR TURN`.\n3. Change the scope so that each test gets its own fresh session.\n\n**When it works you will see:** one green check. Both tests see a count of 1.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "The session holds the cart. Two tests that share one session also share one cart.",
+    "The second test adds a second item to the same cart, so the count is 2.",
+    "Which scope makes a new session for every test?",
+    "export const sessionScope: Scope = 'test';"
+  ],
+  "learnerFile": {
+    "js": "fixture.js",
+    "ts": "fixture.ts"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

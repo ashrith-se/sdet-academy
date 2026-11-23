@@ -1,0 +1,29 @@
+{
+  "id": "s07-sync-autowaiting-debug",
+  "title": "Debug mission: the pause that is too short",
+  "kind": "debug",
+  "lessonId": "s07-sync-autowaiting",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** A tester added a pause of half a second after the click. On the tester's old laptop the test was green. Now it is red: the report table is not visible yet. The report needs about 1.2 seconds.\n\n**Steps**\n1. Find the pause. It is a guess about time.\n2. Remove the guess. Check for the table with a check that waits for it.\n3. Press Run.\n\n**When it works you will see:** the test passes on the healthy page. It fails on both broken copies: one where the report is very slow and one where the report service fails. The result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "The line `waitForTimeout(500)` waits for 500 milliseconds, whatever the page does. The last line also reads the table once.",
+    "Delete the pause. Replace the last line with a web-first check on the table.",
+    "`await expect(table).toBeVisible();`"
+  ],
+  "learnerFile": {
+    "js": "report-wait.spec.js",
+    "ts": "report-wait.spec.ts"
+  },
+  "mutants": [
+    "report-slow",
+    "report-api-500"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s07-assertions-core-boss",
+  "title": "Mini boss: strong checks for the shop search",
+  "kind": "challenge",
+  "lessonId": "s07-assertions-core",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a test for the shop search. A search for `book` should narrow the list to three products.\n\n**Steps**\n1. The test opens the shop, types `book` and presses Search. The `rows` locator is ready.\n2. Find the block marked `// 👉 YOUR TURN`. Add three checks.\n3. Check the count text `3 products found`, the number of table rows (3), and the page address and title (the title is `Shop`).\n\n**When it works you will see:** the test passes on the healthy shop. It fails on the broken copy where the search is ignored. The result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "The count text is in an element with the test id `result-count`: `page.getByTestId('result-count')`.",
+    "Use `toHaveText` for the count text, `toHaveCount` for `rows`, `toHaveURL` and `toHaveTitle` for the page.",
+    "`await expect(page.getByTestId('result-count')).toHaveText('3 products found');` then `await expect(rows).toHaveCount(3);` then `await expect(page).toHaveURL(/shop\\.html/);` and `await expect(page).toHaveTitle('Shop');`"
+  ],
+  "learnerFile": {
+    "js": "shop-search.spec.js",
+    "ts": "shop-search.spec.ts"
+  },
+  "mutants": [
+    "shop-search-ignored"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

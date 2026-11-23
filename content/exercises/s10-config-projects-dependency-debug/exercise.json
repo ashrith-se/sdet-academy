@@ -1,0 +1,27 @@
+{
+  "id": "s10-config-projects-dependency-debug",
+  "title": "Debug mission: the project that waits for nobody",
+  "kind": "debug",
+  "lessonId": "s10-config-projects",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make the `chromium` project wait for the `setup` project.\n\nA teammate says: \"Playwright stops at start and says a project does not exist.\" The config has two projects. The `chromium` project should wait until `setup` has finished.\n\n**Steps**\n1. Read the `projects` list slowly. Compare each name with each `dependencies` entry.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Fix the mismatch. Then press **Run**.\n\n**When it works you will see:** 4 checks pass. Every dependency names a project that exists.\n\nStuck? Hints are free.",
+  "skills": [
+    "config-environments",
+    "parallel-sharding"
+  ],
+  "hints": [
+    "A dependency is a project name written as text. It must match another project name exactly.",
+    "Compare `'setups'` with `'setup'`. One letter is different.",
+    "Change `name: 'setups'` to `name: 'setup'`."
+  ],
+  "learnerFile": {
+    "js": "my-config.js",
+    "ts": "my-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

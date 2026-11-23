@@ -1,0 +1,27 @@
+{
+  "id": "s06-cli-output-debugging-boss",
+  "title": "Mini boss: the debugging toolbox",
+  "kind": "challenge",
+  "lessonId": "s06-cli-output-debugging",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write the exit codes and the two commands you reach for when a test fails.\n\n1. `exitWhenAllPass` and `exitWhenOneFails`: the exit codes (numbers).\n2. `exitWhenNoTestsFound`: the exit code when you see `Error: No tests found`.\n3. `debugLogin`: run only `login.spec` with the Playwright Inspector (the step-by-step debugger).\n4. `openReport`: open the HTML report from the last run.\n\n**When it works you will see:** all five answers are right.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "Zero means success. A failure, including \"no tests found\", makes it 1.",
+    "The debug option is `--debug`. Add it to a command that names the login file.",
+    "The report command has two words after `npx playwright`: `show-report` only.",
+    "Write `'npx playwright test tests/login.spec.js --debug'` and `'npx playwright show-report'`."
+  ],
+  "learnerFile": {
+    "js": "toolbox.js",
+    "ts": "toolbox.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

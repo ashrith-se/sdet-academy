@@ -1,0 +1,27 @@
+{
+  "id": "s07-strictness-dynamic-predict",
+  "title": "Quick win: predict how many elements match",
+  "kind": "guided",
+  "lessonId": "s07-strictness-dynamic",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** guess how many elements each locator finds on the shop page. Then let Playwright count for real.\n\n1. Read the five locators in the test.\n2. Replace each `0` in `predictions` with your guess.\n3. Press Run. If a guess is wrong, the output shows `Expected` (your guess) and `Received` (the real count).\n\n**When it works you will see:** 1 passed. All five counts match.\n\nStuck? Hints are free. The page shows 6 products per page, each in a table row and in a card.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "Run once with the zeros. The output lists every wrong count at once.",
+    "Rows: 6 products plus 1 header row. Buttons: each product has an Add button in its row and in its card.",
+    "The page has two paragraphs with the role `status`: one near the top and one under the cart.",
+    "The numbers are 1, 7, 2, 12 and 2 (tables, rows, Cookbook text, Add buttons, status areas)."
+  ],
+  "learnerFile": {
+    "js": "predict.spec.js",
+    "ts": "predict.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

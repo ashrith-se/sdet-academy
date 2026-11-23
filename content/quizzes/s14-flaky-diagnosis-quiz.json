@@ -1,0 +1,96 @@
+{
+  "id": "s14-flaky-diagnosis-quiz",
+  "lessonId": "s14-flaky-diagnosis",
+  "title": "Check yourself: flaky tests and triage",
+  "skills": ["flaky-diagnosis", "debugging-trace"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test fails 2 of 10 runs with the same code and the same app. What is it called, and what do you do first?",
+      "options": [
+        "It is flaky. I repeat it to measure it and keep the trace of a failed run.",
+        "It is fine. I add a retry and move on.",
+        "It is a product defect. I close it.",
+        "It is an environment problem. I wait."
+      ],
+      "answer": [0],
+      "explanation": "Sometimes passing and sometimes failing, with nothing changed, is the meaning of flaky. You measure it and collect evidence before you decide the group.",
+      "optionNotes": {
+        "1": "A retry only hides the problem.",
+        "2": "You do not know the group yet.",
+        "3": "You do not know that either. Collect evidence first."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test uses `await page.waitForTimeout(2000)` before it checks a message. It passes on your laptop and fails on the build server. What is the cause?",
+      "options": [
+        "A fixed sleep. Two seconds is enough on one machine and too short on the other.",
+        "A missing await.",
+        "A wrong API endpoint.",
+        "The test is too long."
+      ],
+      "answer": [0],
+      "explanation": "A fixed sleep waits for time, not for a condition. The build server is slower, so the message is not there yet after two seconds. Wait for the message itself with a web-first check.",
+      "optionNotes": {
+        "1": "The await is there in this line.",
+        "2": "Nothing in the story is about an API.",
+        "3": "Length is not the problem. Waiting for time is."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The report shows 5 tests marked flaky and the run is green. What is the best reading?",
+      "options": [
+        "All is fine. The run is green.",
+        "Five tests failed first and passed on a retry. They need a root-cause fix.",
+        "Five tests were skipped.",
+        "The retries are broken."
+      ],
+      "answer": [1],
+      "explanation": "Flaky means failed and then passed on retry. The green run hides five unreliable tests. Treat the list as work to do.",
+      "optionNotes": {
+        "0": "Green with flaky tests means the suite is not trustworthy yet.",
+        "2": "Skipped is a different state.",
+        "3": "Retries worked as designed. That is how the flaky tests were found."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which failure do you fix first?",
+      "options": [
+        "A checkout test that fails 10 of 10 runs.",
+        "A signup test that fails 1 of 10 runs.",
+        "A one-time failure when the network was down at night.",
+        "A test on a rarely used page that is flaky."
+      ],
+      "answer": [0],
+      "explanation": "A failure that happens every time on a main user flow hurts the most users and blocks the pipeline. It comes first. The others can wait.",
+      "optionNotes": {
+        "1": "This is flaky and matters, but it is less urgent than a failure every time on checkout.",
+        "2": "The cause is gone. Tell the owner and keep watching.",
+        "3": "Low impact and flaky. It comes later."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these are good ways to handle a flaky test? (Select all that apply.)",
+      "options": [
+        "Repeat it with --repeat-each to measure how often it fails.",
+        "Keep a trace of the first failed try.",
+        "Delete it so the report is green.",
+        "Find out whether it races against the page, shares data or uses a fixed sleep."
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Measure, collect evidence and look for a known cause. Deleting the test hides the problem, so it is never a good fix.",
+      "optionNotes": {
+        "2": "A deleted test cannot warn you any more. If the test is no longer needed, say so openly and record why."
+      }
+    }
+  ]
+}

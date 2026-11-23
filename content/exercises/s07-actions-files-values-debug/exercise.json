@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-files-values-debug",
+  "title": "Debug mission: the name that reads as null",
+  "kind": "debug",
+  "lessonId": "s07-actions-files-values",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The helper `readName(page, name)` types a name in the **Full name** box and then reads the box back. The box clearly shows the name on the screen. But the helper returns `null`.\n\n**Steps**\n1. Read the last line of the helper. It asks the page for something.\n2. Think: is the typed text an **attribute** in the HTML, or the **value** that lives in the box?\n3. Fix the line and press Run.\n\n**When it works you will see:** the helper returns the same name that was typed.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Look at the last line. `getAttribute('value')` reads what was written in the HTML file, not what you typed.",
+    "The text you type lives in the live value of the box. Playwright has a method for that.",
+    "Use `inputValue()`: `return await page.getByLabel('Full name').inputValue();`"
+  ],
+  "learnerFile": {
+    "js": "read-name.js",
+    "ts": "read-name.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

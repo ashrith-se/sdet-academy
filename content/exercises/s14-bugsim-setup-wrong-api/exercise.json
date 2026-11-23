@@ -1,0 +1,30 @@
+{
+  "id": "s14-bugsim-setup-wrong-api",
+  "title": "Mini boss: the wrong address and the wrong body",
+  "kind": "challenge",
+  "lessonId": "s14-bugsim-setup",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix the request that adds an item to the cart.\n\nThe robot logs in and then adds product 1 to the cart. It should get status `201` and a cart count of `1`. Right now it gets status `404`. The status says \"not found\". That tells you the address is wrong.\n\nThe correct shop API is:\n- Address: `POST /api/cart`\n- Body: `{ productId: 1, qty: 1 }`\n\n**Steps**\n1. Find the block marked `YOUR TURN`.\n2. Fix the address (the word `carts` is wrong).\n3. Fix the two names in the body.\n\n**When it works you will see:** the robot gets status 201 and count 1. The academy then runs it on a broken copy of the shop where the count is wrong. The check must fail there.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis",
+    "network-monitoring"
+  ],
+  "hints": [
+    "Read the status in the failing message. 404 means the address does not exist.",
+    "The address has one letter too many. The body has two wrong names.",
+    "Compare the body with `{ productId: 1, qty: 1 }`.",
+    "fetch(`${base}/api/cart`, ...) and body: JSON.stringify({ productId: 1, qty: 1 })"
+  ],
+  "learnerFile": {
+    "js": "cartapi.js",
+    "ts": "cartapi.ts"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

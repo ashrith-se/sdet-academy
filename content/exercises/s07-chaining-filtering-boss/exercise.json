@@ -1,0 +1,28 @@
+{
+  "id": "s07-chaining-filtering-boss",
+  "title": "Mini boss: one from a card, one from a row",
+  "kind": "challenge",
+  "lessonId": "s07-chaining-filtering",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** add `Mock Server Kit` from its CARD and `Assertion Mug` from its table ROW. Then check the cart total.\n\nThe prices are $54.00 and $9.99. Add them to get the total (no dollar sign on the page).\n\n1. `card`: the list item in the list named `Product cards` that has the text `Mock Server Kit`. Use `filter({ hasText })`.\n2. `row`: the table row that has the text `Assertion Mug`. Use `filter({ hasText })`.\n3. `expectedTotal`: the total as text.\n\n**When it works you will see:** 1 passed. The count is `2` and the total is what you wrote.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "Both lines already have `filter({ hasText: 'TODO' })`. Replace each `TODO` with the product name.",
+    "The first name is `Mock Server Kit`. The second is `Assertion Mug`.",
+    "54 + 9.99 = 63.99. Write it as text: `'63.99'`."
+  ],
+  "learnerFile": {
+    "js": "filter-boss.spec.js",
+    "ts": "filter-boss.spec.ts"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

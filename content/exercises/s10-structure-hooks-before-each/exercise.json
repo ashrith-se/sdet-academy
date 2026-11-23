@@ -1,0 +1,29 @@
+{
+  "id": "s10-structure-hooks-before-each",
+  "title": "Quick win: open the page once with beforeEach",
+  "kind": "guided",
+  "lessonId": "s10-structure-hooks",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** open the login page in one place, so both tests start on it.\n\nBoth tests below need to be on the login page. Right now nobody opens it. A **hook** is a function that Playwright runs for you at a set moment. `test.beforeEach` runs before every test in its group.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN` inside `test.beforeEach`.\n2. Write one line that opens the page: `await page.goto('/login.html');`\n3. Press **Run**.\n\n**When it works you will see:** 2 tests pass. The tests do not call `goto` themselves.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "The line goes inside `test.beforeEach`, right under the `// 👉 YOUR TURN` comment.",
+    "The hook receives `{ page }`, just like a test does. Use it the same way.",
+    "Write exactly this line: `await page.goto('/login.html');`"
+  ],
+  "learnerFile": {
+    "js": "login-group.spec.js",
+    "ts": "login-group.spec.ts"
+  },
+  "mutants": [
+    "login-no-success-message",
+    "login-wrong-error-text"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "s07-strictness-dynamic-debug",
+  "title": "Debug mission: two strict mode errors",
+  "kind": "debug",
+  "lessonId": "s07-strictness-dynamic",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** two tests fail with a strict mode error. Fix both so they pass.\n\n1. Press Run. Read the error. It says `strict mode violation` and lists the elements that matched.\n2. Make each locator match exactly one element. Do not use `.first()`.\n3. For the status message, keep the text check. For the product name, look only inside the table.\n\n**When it works you will see:** 2 passed, exit code 0.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "The error lists each element that matched. Count them: that is why Playwright refused to guess.",
+    "The status area you want has the text `Signed in`. Narrow the locator with `filter({ hasText: ... })`, or look for the text.",
+    "For the product name, start from the table: `page.getByRole('table')`, then `getByText(...)`.",
+    "Use `page.getByRole('status').filter({ hasText: 'Signed in' })` and `page.getByRole('table').getByText('Locator Cookbook')`."
+  ],
+  "learnerFile": {
+    "js": "strict.spec.js",
+    "ts": "strict.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

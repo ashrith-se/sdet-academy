@@ -1,0 +1,94 @@
+{
+  "id": "s10-tags-annotations-quiz",
+  "lessonId": "s10-tags-annotations",
+  "title": "Check yourself: tags, grep and annotations",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You want to run only the tests that carry the tag `@smoke`. Which command does it?",
+      "options": [
+        "`npx playwright test --only \"@smoke\"`",
+        "`npx playwright test --label @smoke`",
+        "`npx playwright test --grep \"@smoke\"`",
+        "`npx playwright test --filter smoke`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`--grep` takes a pattern. Playwright runs the tests whose long name matches it. The long name includes the tags. The other flags do not exist in Playwright.",
+      "optionNotes": {
+        "0": "There is no `--only` flag. `test.only` exists inside code, but it is a different thing."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "prompt": "A file has these four tests. You run `npx playwright test --grep-invert \"@slow\"`. Which tests run? Select all that apply.\n\n```js\ntest('login works @smoke', ...)\ntest('report loads @slow', ...)\ntest('search works @smoke @slow', ...)\ntest('cart count is right', ...)\n```",
+      "options": [
+        "login works",
+        "report loads",
+        "cart count is right",
+        "search works"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "`--grep-invert` leaves out every test that matches the pattern. The tests with `@slow` are left out. So `login works` and `cart count is right` run."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test calls `test.slow()`. What does it do?",
+      "options": [
+        "It makes the app run slower on purpose.",
+        "It gives that test three times the normal time limit.",
+        "It skips the test when the computer is slow.",
+        "It adds a one-second pause before each step."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`test.slow()` triples the time limit of that test. It does not slow the app or add pauses. Use it for tests that are honestly long, and label them."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A teammate adds `test.skip('wrong password shows an error', ...)` so the build turns green. Nobody knows why it fails. What is the best response?",
+      "options": [
+        "Leave it. A green build is the goal.",
+        "Delete the test, because skipped tests are noise.",
+        "Keep the skip, and add a comment saying \"later\".",
+        "Run the test, find out why it fails, and fix the test or report the bug. Skip only with a reason and a ticket."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A skipped test checks nothing. The failure may be a real bug or a bad test. Both need a decision. If you must skip, write a reason and a ticket so someone comes back to it.",
+      "optionNotes": {
+        "2": "\"Later\" is not a reason. Nobody will find it."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which uses of skip are honest? Select all that apply.",
+      "options": [
+        "`test.skip(browserName !== 'chromium', 'Only checked in Chromium')`",
+        "`test.fixme(true, 'SHOP-77: login error text is wrong')`",
+        "`test.skip()` with no reason, because the test is flaky",
+        "`test.skip(process.env.CI, 'Needs a local file that CI does not have')`"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "An honest skip has a clear condition or ticket and a reason. A skip with no reason hides a problem. Flaky tests need a fix, not silence."
+    }
+  ]
+}

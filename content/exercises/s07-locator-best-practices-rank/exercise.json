@@ -1,0 +1,26 @@
+{
+  "id": "s07-locator-best-practices-rank",
+  "title": "Quick win: pick the sturdiest locator",
+  "kind": "guided",
+  "lessonId": "s07-locator-best-practices",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** for four elements, choose the locator that will break least often.\n\n1. Read the three choices (A, B, C) for each element in the file.\n2. Replace each `TODO` with the letter of the best choice.\n\n**When it works you will see:** all four choices are the sturdiest ones.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "Best first: role with a name, label, text, test id. Weakest: long CSS chains, positions and absolute XPath.",
+    "The Login button: a role and a name beats a chain of tags.",
+    "Answers in order: B, C, B, B."
+  ],
+  "learnerFile": {
+    "js": "sturdy.js",
+    "ts": "sturdy.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

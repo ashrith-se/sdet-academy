@@ -1,0 +1,29 @@
+{
+  "id": "s12-pom-basics-boss",
+  "title": "Mini boss: write login() and run it on the real practice site",
+  "kind": "challenge",
+  "lessonId": "s12-pom-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** complete the `LoginPage` page object. A real browser test uses it on the practice site.\n\nThe page object already has `open()`, `welcome()` and `error()`. These two return locators. The test itself checks the text. This keeps the checks in the test, and the page object only knows where things are.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `login`.\n2. Fill the Email field, fill the Password field, then click Login. Use `await` on each line.\n3. Press Run. This one starts a real browser, so it takes about 20 seconds.\n\n**When it works you will see:** two tests turn green. One logs in with `user@example.test`. One uses a wrong password and sees the error.\n\nThe academy also runs your page object against broken copies of the site. It must still catch them.",
+  "skills": [
+    "pom-framework",
+    "locators"
+  ],
+  "hints": [
+    "You only write the body of `login`. Three lines are enough.",
+    "Use the same locators as the lesson: `getByLabel('Email')`, `getByLabel('Password')` and `getByRole('button', { name: 'Login' })`.",
+    "`await this.page.getByLabel('Email').fill(email);` then the same for Password, then `await this.page.getByRole('button', { name: 'Login' }).click();`"
+  ],
+  "learnerFile": {
+    "js": "login-page.js",
+    "ts": "login-page.ts"
+  },
+  "mutants": [
+    "login-no-success-message"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

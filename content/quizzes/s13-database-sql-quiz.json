@@ -1,0 +1,91 @@
+{
+  "id": "s13-database-sql-quiz",
+  "lessonId": "s13-database-sql",
+  "title": "Check yourself: SQL basics",
+  "skills": ["database-sql", "test-data-management"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Table `users` has columns id, name, email, role. Which query returns the emails of all users whose role is `user`?",
+      "options": [
+        "`SELECT email FROM users WHERE role = 'user'`",
+        "`SELECT role FROM users WHERE email = 'user'`",
+        "`FROM users SELECT email`",
+        "`SELECT * WHERE role = 'user'`"
+      ],
+      "answer": [0],
+      "explanation": "SELECT names the column, FROM names the table, WHERE keeps matching rows.",
+      "optionNotes": {
+        "1": "Columns and values are swapped.",
+        "3": "FROM is missing, so the database does not know the table."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A JOIN of `users` and `orders` returns no rows. The `ON` line says `orders.id = users.id`. What is the likely cause?",
+      "options": [
+        "There are too many users",
+        "The ON line compares an order number with a user number. It should use `orders.user_id`",
+        "SQL does not allow joins",
+        "The table names are wrong"
+      ],
+      "answer": [1],
+      "explanation": "The link must be the foreign key `orders.user_id = users.id`. A wrong ON often gives no error, only wrong or empty results.",
+      "optionNotes": {
+        "3": "If the table names were wrong, the database would show an error."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test needs to find a user by an email that comes from a variable. Which is the safest way?",
+      "options": [
+        "`db.exec(\"SELECT * FROM users WHERE email = '\" + email + \"'\")`",
+        "`db.prepare('SELECT * FROM users WHERE email = ?').get(email)`",
+        "`db.exec(\"SELECT * FROM users WHERE email = \" + email)`",
+        "Remove all quotes from the email first"
+      ],
+      "answer": [1],
+      "explanation": "A placeholder keeps the value as data. It also works for names with quotes, such as O'Brien.",
+      "optionNotes": {
+        "0": "Gluing values into the text allows SQL injection.",
+        "2": "Same problem. The value becomes part of the command.",
+        "3": "Removing characters is fragile and changes the data."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You write `UPDATE users SET role = 'admin'` and press run. What happens?",
+      "options": [
+        "Nothing, WHERE is required",
+        "Every user becomes an admin",
+        "Only the first user becomes an admin",
+        "The database asks which user"
+      ],
+      "answer": [1],
+      "explanation": "Without WHERE, the change applies to every row. Always add WHERE to UPDATE and DELETE.",
+      "optionNotes": {
+        "0": "The database does not require it. That is why this mistake is dangerous."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which statements about SQLite and PostgreSQL are true? Choose all that apply.",
+      "options": [
+        "SQLite can live inside your program and needs no server",
+        "The SELECT, WHERE and JOIN ideas are almost the same in PostgreSQL",
+        "PostgreSQL needs a server that runs somewhere",
+        "This course installs PostgreSQL for you"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "SQLite is small and local. PostgreSQL is a server database. The SQL you learn transfers. The academy installs nothing extra.",
+      "optionNotes": {
+        "3": "No server installs are made. Only SQLite runs here."
+      }
+    }
+  ]
+}

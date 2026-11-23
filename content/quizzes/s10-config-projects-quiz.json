@@ -1,0 +1,98 @@
+{
+  "id": "s10-config-projects-quiz",
+  "lessonId": "s10-config-projects",
+  "title": "Check yourself: config, projects and run commands",
+  "skills": [
+    "config-environments"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A config says `timeout: 30`. A page test needs about 3 seconds. What happens?",
+      "options": [
+        "The test gets 30 seconds, so it passes.",
+        "The test gets 30 minutes, so it passes.",
+        "The test gets 30 milliseconds, so it times out.",
+        "Playwright ignores the value and uses its default."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Playwright counts time in milliseconds. `30` means 30 milliseconds. A page test needs thousands. Write `30000` for 30 seconds.",
+      "optionNotes": {
+        "0": "Easy to assume, but the unit is milliseconds."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A suite has 4 test files with 1 test each. The config has 3 projects: `chromium`, `firefox` and `mobile`. You run all projects. How many test runs happen?",
+      "options": [
+        "4",
+        "12",
+        "7",
+        "3"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Each project runs every test. So 4 tests times 3 projects is 12 runs. This is why a big matrix makes a suite slower.",
+      "optionNotes": {
+        "0": "That would be only one project."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Project `chromium` has `dependencies: ['setup']`. The `setup` project fails. What happens to `chromium`?",
+      "options": [
+        "It runs anyway, and ignores the failure.",
+        "It runs first, then `setup` runs.",
+        "It runs, but its tests are marked flaky.",
+        "It does not run, because the project it waits for failed."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A dependency runs first. If it fails, the projects that wait for it do not start. This keeps you from running tests that need a sign-in that did not work."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You want to run only the test that starts on line 12 of `tests/login.spec.js`, in the project `chromium`, with the browser visible. Which command is right?",
+      "options": [
+        "`npx playwright test tests/login.spec.js:12 --project=chromium --headed`",
+        "`npx playwright test tests/login.spec.js --line 12 --project=chromium --visible`",
+        "`npx playwright test --file tests/login.spec.js --test 12 --headed`",
+        "`npx playwright test login 12 chromium`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A file name, a colon and a line number pick one test. `--project=` picks the project. `--headed` shows the browser. The other flags do not exist.",
+      "optionNotes": {
+        "3": "Playwright reads these as file name filters, not as a line or a project."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "You want to watch one failing test step by step. Which are good choices? Select all that apply.",
+      "options": [
+        "Run the whole suite with `--debug`.",
+        "Run that one test with `--debug`.",
+        "Run that one file with `--headed`.",
+        "Add `retries: 5` to the config."
+      ],
+      "answer": [
+        1,
+        2
+      ],
+      "explanation": "`--debug` opens the Inspector and pauses, so use it on one test. `--headed` shows the browser, and it works well on one file. Retries do not help you see what goes wrong. They only repeat the failure.",
+      "optionNotes": {
+        "0": "The Inspector pauses at every step. With a whole suite it would pause for a very long time."
+      }
+    }
+  ]
+}

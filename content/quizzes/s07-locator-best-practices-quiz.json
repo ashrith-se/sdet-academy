@@ -1,0 +1,108 @@
+{
+  "id": "s07-locator-best-practices-quiz",
+  "lessonId": "s07-locator-best-practices",
+  "title": "Check yourself: best practices",
+  "skills": [
+    "locators"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Put these in order, from the best to the weakest choice for most elements.",
+      "options": [
+        "Role with name, then label or text, then test id, then CSS chain",
+        "CSS chain, then test id, then label, then role",
+        "Test id, then CSS chain, then role",
+        "XPath from the top, then role"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "User-facing locators come first because they match how people use the page. A test id is the next best when nothing visible is stable. Layout-based CSS and XPath come last."
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "prompt": "Which of these are locator anti-patterns? Choose all that apply.",
+      "options": [
+        "`page.locator('div > div:nth-child(7) > span')`",
+        "`page.getByRole('button', { name: 'Login' })`",
+        "`page.locator('.css-1x2y3z')` (a class made by a build tool)",
+        "`await page.waitForTimeout(3000)` instead of waiting for the element"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A layout chain, a generated class name and a fixed sleep are all fragile. The role-based locator is the good one.",
+      "optionNotes": {
+        "1": "This is the recommended style."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A product row has several cells. You want the price. What is the sturdiest way?",
+      "options": [
+        "Find the row by the product name, then read the cell in the price column",
+        "`page.locator('td').nth(14)`",
+        "Copy the CSS path from DevTools",
+        "Search for the text `$`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Start from something with meaning (the product name). Then go one step inside it. The column position is the only fixed part.",
+      "optionNotes": {
+        "1": "The 15th cell on the page changes when any row is added or removed."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "The sign-up form shows three alerts. A test checks one message. Which is the better locator?",
+      "options": [
+        "`page.getByRole('alert').first()`",
+        "`page.getByRole('alert').filter({ hasText: 'Name is required' })`",
+        "`page.locator('li').nth(0)`",
+        "`page.locator('ul')`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "It says which alert you mean. If the order of messages changes, the test still works."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A developer adds `data-testid=\"sales-chart\"` for tests. Is this a good practice?",
+      "options": [
+        "Yes, when an element has no stable role, label or text",
+        "No, test ids are always wrong",
+        "Only for buttons",
+        "Only in production"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A test id is a promise between developers and testers. It does not change with styling or layout."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Why is a fixed sleep such as `waitForTimeout(3000)` a poor choice?",
+      "options": [
+        "It is too short for a slow page and wastes time on a fast page",
+        "It is not allowed in Playwright",
+        "It makes tests too reliable",
+        "It hides the browser"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Playwright already waits for elements and for expected text. Use those waits instead of guessing a number of seconds."
+    }
+  ]
+}

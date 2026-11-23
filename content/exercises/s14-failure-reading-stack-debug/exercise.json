@@ -1,0 +1,27 @@
+{
+  "id": "s14-failure-reading-stack-debug",
+  "title": "Debug mission: find the line in YOUR code",
+  "kind": "debug",
+  "lessonId": "s14-failure-reading",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** A stack trace lists many lines. A teammate wrote a small helper that should show the first line that belongs to your own test code. It shows a line from a library instead. Why?\n\n**Goal:** make `firstFrameInMyCode` return the first frame from your own tests.\n\n**Steps**\n1. Run the starter. Read the failing message.\n2. Look at the sample stack. Your own tests live in a folder. Find its name in the frames.\n3. Change `MY_CODE_FOLDER` so only your own frames contain it.\n\n**When it works you will see:** all three checks are green.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace"
+  ],
+  "hints": [
+    "The helper keeps the first frame that contains `MY_CODE_FOLDER`. An empty text is inside every line, so the first line always wins.",
+    "Look at the sample stack. Library frames contain `node_modules`. Your frames contain the folder where your spec files live.",
+    "Your test file is in a folder called `tests`. Write the folder with slashes around it so it does not match other words.",
+    "Set `MY_CODE_FOLDER = '/tests/'`."
+  ],
+  "learnerFile": {
+    "js": "frames.js",
+    "ts": "frames.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

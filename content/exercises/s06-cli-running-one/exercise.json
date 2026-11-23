@@ -1,0 +1,26 @@
+{
+  "id": "s06-cli-running-one",
+  "title": "Quick win: run only the login file",
+  "kind": "guided",
+  "lessonId": "s06-cli-running",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** build the command that runs one test file.\n\nThe academy does not give you a real terminal. So you write the command as text, and the check reads it.\n\n1. Look at the command in the file. It runs every test.\n2. Add the file name at the end, after a space: `tests/login.spec.js` (in the TypeScript track `tests/login.spec.ts`).\n\n**When it works you will see:** the check says the command runs one file only.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "The file name goes at the END of the command.",
+    "Keep `npx playwright test` as it is. Add a space and the file path.",
+    "Write `'npx playwright test tests/login.spec.js'`."
+  ],
+  "learnerFile": {
+    "js": "commands.js",
+    "ts": "commands.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

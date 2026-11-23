@@ -1,0 +1,28 @@
+{
+  "id": "s11-fixtures-practical-cart-debug",
+  "title": "Debug mission: two fixtures, two sessions",
+  "kind": "debug",
+  "lessonId": "s11-fixtures-practical",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make the cart test see the product that the fixture added.\n\nTwo fixtures work together. `authHeaders` signs in. `cartWithItem` adds a product to the cart. The test then reads the cart. Press **Run**. The test says the cart is empty, but the fixture did add a product.\n\n**Steps**\n1. Press **Run** and read how many items the cart has.\n2. Read both fixtures. Count how many times the code signs in.\n3. Find the line marked `// 👉 YOUR TURN` and fix the second fixture so it reuses the first.\n4. Press **Run** again.\n\n**When it works you will see:** 1 test passes. The cart has 1 item named Assertion Mug.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "A cart belongs to one session. The fixture `cartWithItem` signs in by itself, so its cart belongs to a second session.",
+    "Ask for `authHeaders` in the curly braces, and delete the sign-in lines.",
+    "Use `headers: authHeaders` in the cart request. The fixture becomes: `async ({ request, authHeaders }, use) => { await request.post('/api/cart', { headers: authHeaders, data: { productId: 5, qty: 1 } }); await use('Assertion Mug'); }`"
+  ],
+  "learnerFile": {
+    "js": "cart-fixtures.spec.js",
+    "ts": "cart-fixtures.spec.ts"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

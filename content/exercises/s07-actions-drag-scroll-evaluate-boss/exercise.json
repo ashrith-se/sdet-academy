@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-drag-scroll-evaluate-boss",
+  "title": "Mini boss: drag a card, shrink the window, scroll to the footer",
+  "kind": "challenge",
+  "lessonId": "s07-actions-drag-scroll-evaluate",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** use three of the actions from this lesson on a small test page.\n\n**Steps**\n1. Find the block marked `// 👉 YOUR TURN`. The three targets `card`, `zone` and `footer` are ready for you.\n2. Drag the card onto the zone.\n3. Make the window 800 wide and 400 high. Then scroll the footer into view.\n\n**When it works you will see:** the page says `Dropped: Task A`. The window is 800 by 400. The footer is on screen.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Three lines: one drag, one window size, one scroll.",
+    "Drag: `await card.dragTo(zone);` Window: `await page.setViewportSize({ width: 800, height: 400 });`",
+    "Scroll: `await footer.scrollIntoViewIfNeeded();` Do the window size first, then the scroll."
+  ],
+  "learnerFile": {
+    "js": "move-and-scroll.js",
+    "ts": "move-and-scroll.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

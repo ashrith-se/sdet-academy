@@ -1,0 +1,30 @@
+{
+  "id": "s14-console-network-diagnostics-responses-boss",
+  "title": "Mini boss: list failed responses and attach them",
+  "kind": "challenge",
+  "lessonId": "s14-console-network-diagnostics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** record every response with status 400 or more, attach the list to the test result, and fail the test when the list is not empty.\n\nThe starter already loads the report page, attaches the list with `testInfo.attach`, and checks the list. One piece is missing: the code that fills the list.\n\n**Steps**\n1. Find the `response` listener marked `YOUR TURN`. It is empty.\n2. When `response.status()` is 400 or more, add the text `` `${response.status()} ${response.url()}` `` to `badResponses`.\n3. Press Run.\n\n**When it works you will see:** the test passes on the healthy app. The academy then runs it on a broken copy where the report server fails. The test must fail there.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-monitoring",
+    "debugging-trace"
+  ],
+  "hints": [
+    "The listener receives one `response` each time the page gets an answer from a server.",
+    "An `if` statement can compare `response.status()` with 400.",
+    "Inside the `if`, use `badResponses.push(...)`.",
+    "if (response.status() >= 400) { badResponses.push(`${response.status()} ${response.url()}`); }"
+  ],
+  "learnerFile": {
+    "js": "bad-responses.spec.js",
+    "ts": "bad-responses.spec.ts"
+  },
+  "mutants": [
+    "report-api-500"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

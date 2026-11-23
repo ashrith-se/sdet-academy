@@ -1,0 +1,19 @@
+{
+  "id": "s09-auth-storage-state-save-state",
+  "title": "Quick win: log in once, reuse the state",
+  "kind": "guided",
+  "lessonId": "s09-auth-storage-state",
+  "languages": ["js", "ts"],
+  "instructions": "**Storage state** is a file that holds the cookies and local storage of a context. The test below logs in once and saves that file. Then a new context starts from the file and is already signed in.\n\n**Goal:** give the new context the saved file.\n\n1. Read Step 1. It logs in and saves `auth/user.json`.\n2. In Step 2, find the line marked `// 👉 YOUR TURN`.\n3. Put `{ storageState: stateFile }` inside the brackets of `browser.newContext()`.\n4. Press Run.\n\n**When it works you will see:** one test passes. The academy keeps the file inside a temporary folder and deletes it after the run.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "hints": [
+    "Only the `browser.newContext()` line in Step 2 changes.",
+    "Right now the new context is empty, so the account page says `You are not signed in`.",
+    "`newContext` takes an options object. One option is called `storageState`. Its value is the file path.",
+    "`const userContext = await browser.newContext({ storageState: stateFile });`"
+  ],
+  "learnerFile": { "js": "state.spec.js", "ts": "state.spec.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

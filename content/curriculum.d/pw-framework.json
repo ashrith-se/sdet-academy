@@ -1,0 +1,275 @@
+{
+  "lessons": [
+    {
+      "id": "s12-pom-basics",
+      "title": "Page objects: one class per page",
+      "topic": "s12-pom-basics",
+      "stage": 12,
+      "legacyLevel": 15,
+      "section": "framework-engineering",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "locators-login",
+        "s07-actions-click-fill",
+        "s07-assertions-core"
+      ],
+      "skills": [
+        "pom-framework"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s12-pom-basics-quick",
+        "s12-pom-basics-debug",
+        "s12-pom-basics-boss"
+      ],
+      "quizId": "s12-pom-basics-quiz"
+    },
+    {
+      "id": "s12-components-composition",
+      "title": "Components and composition instead of big parent classes",
+      "topic": "s12-components-composition",
+      "stage": 12,
+      "legacyLevel": 16,
+      "section": "framework-engineering",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s12-pom-basics"
+      ],
+      "skills": [
+        "pom-framework"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s12-components-composition-quick",
+        "s12-components-composition-debug",
+        "s12-components-composition-boss"
+      ],
+      "quizId": "s12-components-composition-quiz"
+    },
+    {
+      "id": "s12-framework-structure",
+      "title": "Framework parts: folders, fixtures, logging, custom checks and API helpers",
+      "topic": "s12-framework-structure",
+      "stage": 12,
+      "legacyLevel": 16,
+      "section": "framework-engineering",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s12-components-composition"
+      ],
+      "skills": [
+        "pom-framework",
+        "config-environments"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s12-framework-structure-quick",
+        "s12-framework-structure-debug",
+        "s12-framework-structure-boss"
+      ],
+      "quizId": "s12-framework-structure-quiz"
+    },
+    {
+      "id": "s12-framework-standards",
+      "title": "Framework standards: naming, lint, secrets, docs and a small framework",
+      "topic": "s12-framework-structure",
+      "stage": 12,
+      "legacyLevel": 15,
+      "section": "framework-engineering",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s12-framework-structure"
+      ],
+      "skills": [
+        "pom-framework",
+        "config-environments"
+      ],
+      "minutes": 16,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s12-framework-standards-quick",
+        "s12-framework-standards-debug",
+        "s12-framework-standards-boss"
+      ],
+      "quizId": "s12-framework-standards-quiz"
+    },
+    {
+      "id": "s12-framework-review",
+      "title": "Framework review: find smells, refactor safely, explain trade-offs",
+      "topic": "s12-framework-review",
+      "stage": 12,
+      "legacyLevel": 15,
+      "section": "framework-engineering",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s12-framework-standards"
+      ],
+      "skills": [
+        "pom-framework",
+        "interview-communication"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s12-framework-review-quick",
+        "s12-framework-review-debug",
+        "s12-framework-review-boss"
+      ],
+      "quizId": "s12-framework-review-quiz"
+    },
+    {
+      "id": "s13-test-data-basics",
+      "title": "Test data: unique, generated and built by factories",
+      "topic": "s13-test-data-basics",
+      "stage": 13,
+      "legacyLevel": 16,
+      "section": "framework-engineering",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s02-objects-modern",
+        "s10-structure-hooks"
+      ],
+      "skills": [
+        "test-data-management"
+      ],
+      "minutes": 16,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s13-test-data-basics-quick",
+        "s13-test-data-basics-debug",
+        "s13-test-data-basics-boss"
+      ],
+      "quizId": "s13-test-data-basics-quiz"
+    },
+    {
+      "id": "s13-data-driven",
+      "title": "Data-driven tests: one test, many rows",
+      "topic": "s13-data-driven",
+      "stage": 13,
+      "legacyLevel": 16,
+      "section": "framework-engineering",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s13-test-data-basics",
+        "s05-equivalence-boundaries"
+      ],
+      "skills": [
+        "test-data-management",
+        "testing-test-design"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s13-data-driven-quick",
+        "s13-data-driven-debug",
+        "s13-data-driven-boss"
+      ],
+      "quizId": "s13-data-driven-quiz"
+    },
+    {
+      "id": "s13-environments-secrets",
+      "title": "Environments, base URLs and secrets",
+      "topic": "s13-environments-secrets",
+      "stage": 13,
+      "legacyLevel": 15,
+      "section": "framework-engineering",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s02-modules-json"
+      ],
+      "skills": [
+        "config-environments",
+        "security-test-data"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s13-environments-secrets-quick",
+        "s13-environments-secrets-debug",
+        "s13-environments-secrets-boss"
+      ],
+      "quizId": "s13-environments-secrets-quiz"
+    },
+    {
+      "id": "s13-database-sql",
+      "title": "SQL basics with a local database",
+      "topic": "s13-database-sql",
+      "stage": 13,
+      "legacyLevel": 17,
+      "section": "framework-engineering",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s02-objects-modern"
+      ],
+      "skills": [
+        "database-sql",
+        "test-data-management"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s13-database-sql-quick",
+        "s13-database-sql-debug",
+        "s13-database-sql-boss"
+      ],
+      "quizId": "s13-database-sql-quiz"
+    },
+    {
+      "id": "s13-database-ui-checks",
+      "title": "Checking a database after a UI action: transactions and isolation",
+      "topic": "s13-database-sql",
+      "stage": 13,
+      "legacyLevel": 17,
+      "section": "framework-engineering",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s13-database-sql"
+      ],
+      "skills": [
+        "database-sql",
+        "test-data-management"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s13-database-ui-checks-quick",
+        "s13-database-ui-checks-debug",
+        "s13-database-ui-checks-boss"
+      ],
+      "quizId": "s13-database-ui-checks-quiz"
+    }
+  ]
+}

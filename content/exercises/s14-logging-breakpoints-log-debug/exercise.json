@@ -1,0 +1,27 @@
+{
+  "id": "s14-logging-breakpoints-log-debug",
+  "title": "Debug mission: the total that never adds up",
+  "kind": "debug",
+  "lessonId": "s14-logging-breakpoints",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** `cartTotal([10, 20, 30])` should give 60. It gives a different number. The function already prints one log line for each item.\n\n**Goal:** use the log lines to find the bug, then fix it.\n\n**Steps**\n1. Press Run. Open the output and read the lines that start with `after adding`.\n2. Compare each total with what you expect after that item.\n3. Fix the line marked `YOUR TURN`.\n\n**When it works you will see:** three green checks. The log shows totals 10, 30 and 60.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace"
+  ],
+  "hints": [
+    "Read the log lines in the output. After adding 20, what total do you expect? What did the log say?",
+    "The total should grow. In the log it only shows the last price.",
+    "The line replaces the total each time instead of adding to it.",
+    "total = total + price;"
+  ],
+  "learnerFile": {
+    "js": "total.js",
+    "ts": "total.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

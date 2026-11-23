@@ -1,0 +1,19 @@
+{
+  "id": "s09-auth-storage-state-ignore",
+  "title": "Mini boss: keep the login file out of Git",
+  "kind": "challenge",
+  "lessonId": "s09-auth-storage-state",
+  "languages": ["js", "ts"],
+  "instructions": "A saved state file such as `auth/user.json` holds a real session cookie. If it is committed, anyone with the repository can sign in as that user. Git skips files that match lines in a `.gitignore` file.\n\nThe academy never gives you a shell, so the `.gitignore` text lives in a string. A hidden checker reads it with the same three line kinds that the comment at the top shows.\n\n**Goal:** make Git ignore everything inside the `auth/` folder, and nothing else new.\n\n1. Read the comment at the top of the file.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Add one line for the `auth/` folder.\n4. Press Run.\n\n**When it works you will see:** three tests pass. This run takes about one second.\n\nStuck? The hints are free.",
+  "skills": ["security-test-data", "contexts-auth-state"],
+  "hints": [
+    "You add exactly one new line inside the backticks, under the comment.",
+    "A folder is written with a slash at the end, like `node_modules/`.",
+    "The folder is called `auth`.",
+    "Add the line `auth/`"
+  ],
+  "learnerFile": { "js": "gitignore.js", "ts": "gitignore.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

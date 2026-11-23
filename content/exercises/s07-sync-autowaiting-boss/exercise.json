@@ -1,0 +1,29 @@
+{
+  "id": "s07-sync-autowaiting-boss",
+  "title": "Mini boss: follow the spinner",
+  "kind": "challenge",
+  "lessonId": "s07-sync-autowaiting",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write a test that follows the loading of the sales report from start to end. No pauses.\n\n**Steps**\n1. Open the report and press **Load report**. These lines are done.\n2. Find the block marked `// 👉 YOUR TURN`. Add three checks, in this order.\n3. Check that the spinner (role `progressbar`) is visible. Then check that it is hidden. Then check that the cell `North` is visible.\n\n**When it works you will see:** the test passes on the healthy page. It fails on both broken copies (a very slow report and a failing report). The result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "The spinner is `page.getByRole('progressbar')`. The cell is `page.getByRole('cell', { name: 'North' })`.",
+    "Use `toBeVisible()`, then `toBeHidden()`, then `toBeVisible()` again for the cell. Each one waits.",
+    "`await expect(spinner).toBeVisible();` then `await expect(spinner).toBeHidden();` then `await expect(page.getByRole('cell', { name: 'North' })).toBeVisible();`"
+  ],
+  "learnerFile": {
+    "js": "follow-spinner.spec.js",
+    "ts": "follow-spinner.spec.ts"
+  },
+  "mutants": [
+    "report-slow",
+    "report-api-500"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

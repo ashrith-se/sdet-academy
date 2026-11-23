@@ -1,0 +1,30 @@
+{
+  "id": "s09-auth-ui-api-login-guard",
+  "title": "Mini boss: guard the login door",
+  "kind": "challenge",
+  "lessonId": "s09-auth-ui-api-login",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The file holds three checks. The first two are finished. The third must refuse a wrong password, and you write its answers.\n\n**Goal:** finish the third check. The academy then runs your test against the healthy app and against a broken copy of the login. In the broken copy, any password is accepted. Your test must fail there.\n\n1. Read the first two checks. They show how UI login and API login look.\n2. Find the block marked `// 👉 YOUR TURN`.\n3. Replace `0` with the status number for \"not allowed to log in\".\n4. Replace `'TODO'` with the exact error message: `Invalid email or password`.\n5. Press Run.\n\n**When it works you will see:** three tests pass, and the result says that the broken copy was caught. This takes about a minute.\n\nStuck? The hints are free.",
+  "skills": [
+    "contexts-auth-state",
+    "security-test-data"
+  ],
+  "hints": [
+    "Two values change, both inside the marked block: a number and a text.",
+    "A refused login returns HTTP status 401. That means \"you are not who you say you are\".",
+    "The message is the same text the login page shows in the red alert.",
+    "`expect(login.status()).toBe(401);` and `expect(body.error).toBe('Invalid email or password');`"
+  ],
+  "learnerFile": {
+    "js": "login-guard.spec.js",
+    "ts": "login-guard.spec.ts"
+  },
+  "mutants": [
+    "login-accepts-any-password"
+  ],
+  "timeoutMs": 100000,
+  "mode": "playwright"
+}

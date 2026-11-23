@@ -1,0 +1,31 @@
+{
+  "id": "s10-tags-annotations-skip-debug",
+  "title": "Debug mission: the green run that hides a bug",
+  "kind": "debug",
+  "lessonId": "s10-tags-annotations",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make both login tests really run and pass.\n\nPress **Run** first. The result looks green. But the academy also tests your file against broken copies of the app, and it says the broken copies were not caught.\n\n**Steps**\n1. Press **Run** and read the summary. How many tests ran, and how many were skipped?\n2. Find out why a check is missing.\n3. Fix the file so 2 tests run and pass.\n\n**When it works you will see:** 2 tests pass, 0 skipped. Both broken copies are caught.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "Count the tests in the result. Then look at how each test is declared.",
+    "A test that is skipped cannot find any bug. Someone added `test.skip` to hide it.",
+    "Change `test.skip(` to `test(`. Then run again, and read the new error. The message in the check may also be wrong.",
+    "The page shows exactly: `Invalid email or password`. Use that text in the second test."
+  ],
+  "learnerFile": {
+    "js": "login-skip.spec.js",
+    "ts": "login-skip.spec.ts"
+  },
+  "mutants": [
+    "login-wrong-error-text",
+    "login-accepts-any-password"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

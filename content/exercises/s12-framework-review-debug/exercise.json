@@ -1,0 +1,26 @@
+{
+  "id": "s12-framework-review-debug",
+  "title": "Debug mission: the refactor that changed the price",
+  "kind": "debug",
+  "lessonId": "s12-framework-review",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix `newShippingCost` so it behaves exactly like the old `shippingCost`.\n\nRefactoring means changing how code is written without changing what it does. A safe refactor keeps the old tests green.\n\nThe old rules: total 50 or more costs 0. Total 20 or more costs 3. Anything less costs 5.\n\n**The mystery:** a teammate moved the rules into a table to make the code shorter. A total of exactly 50 now costs 3 and not 0.\n\n**Steps**\n1. Press Run and read which total fails.\n2. Compare `shippingCost` and `newShippingCost` at their limits.\n3. Fix the line near `// 👉 YOUR TURN`. Do not change `shippingCost`.\n\n**When it works you will see:** all tests are green. The new function gives the same answer as the old one for every total.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Compare the two functions at the exact limits: 20 and 50.",
+    "The old code uses `>=` (at least). The new code uses `>` (more than). That is a different rule.",
+    "Change `total > rule.min` to `total >= rule.min`."
+  ],
+  "learnerFile": {
+    "js": "refactor.js",
+    "ts": "refactor.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

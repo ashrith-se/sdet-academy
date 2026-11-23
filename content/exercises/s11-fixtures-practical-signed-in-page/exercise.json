@@ -1,0 +1,28 @@
+{
+  "id": "s11-fixtures-practical-signed-in-page",
+  "title": "Quick win: a page that starts signed in",
+  "kind": "guided",
+  "lessonId": "s11-fixtures-practical",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a fixture that gives the test a browser page that is already signed in.\n\nSigning in through the form in every test is slow. A faster way: sign in with the API, then give the browser the **session cookie** (a small note that proves you are signed in). The fixture `sessionToken` does the API sign-in. The fixture `signedInPage` uses it.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Write the line shown in the comment. It adds the cookie named `session` to the browser.\n3. Press **Run**.\n\n**When it works you will see:** 2 tests pass. The account page says who you are. The second test logs out, and the old token stops working. The academy also checks a broken app that keeps sessions alive.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "The fixture already has `page`, `baseURL` and `sessionToken` in its curly braces. You only add one line.",
+    "The call is `page.context().addCookies([...])`. It needs `await`.",
+    "Write: `await page.context().addCookies([{ name: 'session', value: sessionToken, url: baseURL }]);`"
+  ],
+  "learnerFile": {
+    "js": "signed-in-page.spec.js",
+    "ts": "signed-in-page.spec.ts"
+  },
+  "mutants": [
+    "logout-keeps-session"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

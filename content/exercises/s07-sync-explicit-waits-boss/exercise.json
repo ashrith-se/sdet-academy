@@ -1,0 +1,28 @@
+{
+  "id": "s07-sync-explicit-waits-boss",
+  "title": "Mini boss: wait for the server reply",
+  "kind": "challenge",
+  "lessonId": "s07-sync-explicit-waits",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write a test that waits for the server reply to the report request, and checks that the reply is a success.\n\n**Steps**\n1. The test opens the report page. Find the block marked `// 👉 YOUR TURN`.\n2. Start waiting for the reply to `**/api/report*` and press **Load report** at the same time, with `Promise.all`.\n3. Check that the reply status is 200. Then check that the table is visible.\n\n**When it works you will see:** the test passes on the healthy page. It fails on the broken copy where the report service returns an error. The result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "The shape is the same as the download in an earlier lesson: `const [response] = await Promise.all([ wait, click ]);`",
+    "The wait is `page.waitForResponse('**/api/report*')`. The click is on the button **Load report**.",
+    "`const [response] = await Promise.all([page.waitForResponse('**/api/report*'), page.getByRole('button', { name: 'Load report' }).click()]);` then `expect(response.status()).toBe(200);` then `await expect(page.getByRole('table', { name: 'Sales table' })).toBeVisible();`"
+  ],
+  "learnerFile": {
+    "js": "report-reply.spec.js",
+    "ts": "report-reply.spec.ts"
+  },
+  "mutants": [
+    "report-api-500"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

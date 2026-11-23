@@ -1,0 +1,19 @@
+{
+  "id": "s09-browser-context-page-tabs",
+  "title": "Debug mission: the tab that forgot you",
+  "kind": "debug",
+  "lessonId": "s09-browser-context-page",
+  "languages": ["js", "ts"],
+  "instructions": "A teammate logs in and then opens a second tab. The second tab says `You are not signed in`. They think the login is flaky. It is not.\n\n**Goal:** fix the test so the second tab shows `Signed in as user@example.test`.\n\n1. Press Run and read the error message.\n2. Look at the line marked `// 👉 YOUR TURN`.\n3. Change how the second tab is opened. Hint: a tab that shares the login must live in the same context.\n4. Press Run again.\n\n**When it works you will see:** one test passes.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state"],
+  "hints": [
+    "Read the error. The second tab says `You are not signed in`, so it does not have the session cookie.",
+    "`browser.newPage()` creates a brand new context. A new context starts with an empty cookie jar.",
+    "Ask the context that already holds the login to open the tab: `page.context().newPage()`.",
+    "Change the line to `const secondTab = await page.context().newPage();`."
+  ],
+  "learnerFile": { "js": "tabs.spec.js", "ts": "tabs.spec.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

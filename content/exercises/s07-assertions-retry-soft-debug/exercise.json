@@ -1,0 +1,28 @@
+{
+  "id": "s07-assertions-retry-soft-debug",
+  "title": "Debug mission: the count that is read too early",
+  "kind": "debug",
+  "lessonId": "s07-assertions-retry-soft",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The test loads the sales report and expects three rows. The report page needs a little time to load. The test fails with `Expected: 3, Received: 0`. When you look at the page by hand, the three rows are there.\n\n**Steps**\n1. Read the last line. How many times does it look at the rows?\n2. Replace it with a check that **retries** until the rows appear.\n3. Press Run.\n\n**When it works you will see:** the test passes on the healthy page. It fails on the broken copy where the report service returns an error. The result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "The last line counts the rows one time, right after the click. At that moment the report is still loading.",
+    "Do not use `rows.count()` inside a normal `expect(...)`. Use an assertion on the locator itself: it checks again and again.",
+    "`await expect(rows).toHaveCount(3);`"
+  ],
+  "learnerFile": {
+    "js": "report-rows.spec.js",
+    "ts": "report-rows.spec.ts"
+  },
+  "mutants": [
+    "report-api-500"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

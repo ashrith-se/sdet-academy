@@ -1,0 +1,80 @@
+{
+  "id": "s12-framework-standards-quiz",
+  "lessonId": "s12-framework-standards",
+  "title": "Check yourself: framework standards",
+  "skills": ["pom-framework", "config-environments"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You write a function that builds a random test email. Which folder fits best?",
+      "options": ["tests", "pages", "data", "config"],
+      "answer": [2],
+      "explanation": "Factories and test data live in `data`. Tests hold the checks. Pages model pages. Config holds settings.",
+      "optionNotes": {
+        "0": "Tests hold the checks, not the data builders."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which file name follows the standard: lower case, dashes, ends with `.spec.ts`?",
+      "options": ["LoginTests.ts", "login_wrong_password.spec.ts", "login-with-wrong-password.spec.ts", "Test1.spec.ts"],
+      "answer": [2],
+      "explanation": "Lower case, words joined with dashes, and the `.spec.ts` ending. The other names break at least one rule.",
+      "optionNotes": {
+        "1": "Underscores instead of dashes break the standard."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A new teammate asks where the test password goes. Which answer is best?",
+      "options": [
+        "In `config.ts`, committed to git",
+        "In a `.env` file that git ignores, with names listed in `.env.example`",
+        "In the test title so everybody sees it",
+        "In a comment next to the login code"
+      ],
+      "answer": [1],
+      "explanation": "Secrets stay outside git. The `.env.example` file shows the names to set, without the values.",
+      "optionNotes": {
+        "0": "A committed secret stays in the git history for ever.",
+        "2": "Titles show in reports that many people read.",
+        "3": "A comment is still part of the committed code."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is the job of Prettier?",
+      "options": [
+        "Find bugs such as a missing await",
+        "Rewrite the code in one fixed style",
+        "Run the tests",
+        "Hide secrets"
+      ],
+      "answer": [1],
+      "explanation": "Prettier formats code (spaces, quotes, line breaks). ESLint finds mistakes.",
+      "optionNotes": {
+        "0": "That is ESLint."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which items belong in a good README for a test framework? Choose all that apply.",
+      "options": [
+        "How to install and run the tests",
+        "The real production password",
+        "Which settings to put in `.env`",
+        "Where to add a new test"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "A README helps a new person start. It never contains a secret value.",
+      "optionNotes": {
+        "1": "A README is committed. It must never hold a password."
+      }
+    }
+  ]
+}

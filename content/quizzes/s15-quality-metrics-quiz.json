@@ -1,0 +1,114 @@
+{
+  "id": "s15-quality-metrics-quiz",
+  "lessonId": "s15-quality-metrics",
+  "title": "Check yourself: quality metrics and honest reporting",
+  "skills": ["reporting", "interview-communication"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "404 of 412 tests passed (98 percent). All 8 failures are checkout payment tests. What is the best conclusion?",
+      "options": [
+        "The product is healthy. 98 percent is high.",
+        "The most important flow is broken, so the release is not safe.",
+        "The 8 tests are probably wrong and can be deleted.",
+        "Pass rate is the only number you need."
+      ],
+      "answer": [1],
+      "explanation": "The pass rate hides which flows fail. Payment is critical. Eight failing tests there matter more than 404 passing tests elsewhere.",
+      "optionNotes": {
+        "0": "A high average can hide a serious failure.",
+        "2": "You cannot assume that. Find the cause first.",
+        "3": "The pass rate cannot tell you which area fails or how important it is."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The number of flaky tests went 5, 8, 12, 25 over four weeks. What does the trend tell you?",
+      "options": [
+        "The suite is becoming less trustworthy, and the causes need fixing.",
+        "The suite is improving.",
+        "Nothing. Flaky tests do not matter if the run is green.",
+        "The product has fewer bugs."
+      ],
+      "answer": [0],
+      "explanation": "More flaky tests means more results that cannot be trusted. A rising trend says to stop and fix causes, such as races and shared data.",
+      "optionNotes": {
+        "1": "A rising count is the opposite of improving.",
+        "2": "Green with many flaky tests hides risk.",
+        "3": "Flaky counts are about the tests, not directly about product bugs."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A project has 91 percent code coverage. Which statement is correct?",
+      "options": [
+        "91 percent of the code is checked and correct.",
+        "91 percent of the lines ran at least once during the tests. It does not show that results were checked.",
+        "The product has 9 percent bugs.",
+        "Nothing needs to be tested any more."
+      ],
+      "answer": [1],
+      "explanation": "Coverage counts lines that ran. A test without a check can still cover a line. Coverage cannot see missing features or weak checks.",
+      "optionNotes": {
+        "0": "Running is not the same as checking.",
+        "2": "Coverage says nothing about the number of bugs.",
+        "3": "Untested behaviour and weak checks remain."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which actions keep a report honest? (Select all that apply.)",
+      "options": [
+        "List the failed tests and the flow each one covers.",
+        "Say how many tests were skipped and why.",
+        "Delete a failing test so the pass rate rises.",
+        "State what the numbers do not show."
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "An honest report shows failures, skipped tests and limits. Deleting a failing test hides the problem and makes a false picture.",
+      "optionNotes": {
+        "2": "This is hiding a failure. If a test is really not needed, say so openly and record why."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "The dashboard says `Tests written this year: +300`. What is this kind of number called, and what is wrong with it?",
+      "options": [
+        "A vanity metric. It looks good but decides nothing. More tests can also mean more noise.",
+        "A quality metric. It proves the product is better.",
+        "A coverage metric. It shows lines that ran.",
+        "A duration metric. It shows speed."
+      ],
+      "answer": [0],
+      "explanation": "The count of tests written says nothing about what the tests check, whether they can fail, or whether they find bugs.",
+      "optionNotes": {
+        "1": "A bigger test count does not prove better quality.",
+        "2": "Coverage is a different number.",
+        "3": "Duration is measured in minutes, not in tests written."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which summary is best for a manager who does not read code?",
+      "options": [
+        "\"98% pass rate, 91% coverage, status green.\"",
+        "\"Payment fails for all users (8 tests), so the release is not safe. 25 tests are unreliable and 60 did not run. Fix expected Wednesday.\"",
+        "\"Lots of tests are red but it is probably fine.\"",
+        "\"The Playwright suite has 412 tests across 31 spec files.\""
+      ],
+      "answer": [1],
+      "explanation": "It names the risk in plain words, says what is unreliable and unknown, and gives a next step. It hides nothing.",
+      "optionNotes": {
+        "0": "It uses numbers without saying what they hide.",
+        "2": "It is vague and guesses.",
+        "3": "It describes the suite, not the risk to the product."
+      }
+    }
+  ]
+}

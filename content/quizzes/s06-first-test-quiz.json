@@ -1,0 +1,103 @@
+{
+  "id": "s06-first-test-quiz",
+  "lessonId": "s06-first-test",
+  "title": "Check yourself: your first test",
+  "skills": [
+    "pw-setup"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this line do?\n\n```js\nawait page.goto('/shop.html');\n```",
+      "options": [
+        "Opens the shop page, using the base address from the config",
+        "Checks that the shop page exists",
+        "Closes the page",
+        "Clicks the shop link"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`goto` means \"go to this address\". With a `baseURL` set, a short path such as `/shop.html` is enough."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test runs `page.getByRole('button', { name: 'Login' }).click()` without `await`. What can happen?",
+      "options": [
+        "Nothing. `await` is optional",
+        "The next line may run before the click is done, so the test can fail at random",
+        "The browser closes",
+        "The click happens twice"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Every Playwright action returns a promise, which is a result that arrives later. `await` makes the test wait for it."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What is the difference between `test` and `expect`?",
+      "options": [
+        "`test` defines one test. `expect` checks a result inside it",
+        "`test` checks a result. `expect` defines one test",
+        "They are the same thing",
+        "`expect` opens a page"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "You write `test('name', async ({ page }) => { ... })` to make a test. Inside it you use `expect(...)` to make a check."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does `test.describe('cart page', ...)` do?",
+      "options": [
+        "Runs the tests twice",
+        "Groups tests under one title, which shows in the report",
+        "Describes the code to the browser",
+        "Skips the tests"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A group has no effect on how a test runs. It makes the report easier to read."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In `async ({ page }) => { ... }`, what is `page`?",
+      "options": [
+        "A fixture: a ready-made helper that Playwright creates for each test",
+        "A file on disk",
+        "A type of test",
+        "The HTML of the page"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A fixture is something Playwright sets up before the test and cleans up after. `page` is a fresh browser tab. `expect` and `test` you import, but `page` is given to you."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A test fails with `Expected string: \"Online Shop\" / Received string: \"Shop\"`. What do you do?",
+      "options": [
+        "Change the page title in the app",
+        "Check the requirement. If the page is right, fix the expected text in the test",
+        "Delete the test",
+        "Add a long wait"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The message shows the expected and the real value. First decide who is right. Here the page is right, so the test needs the fix.",
+      "optionNotes": {
+        "3": "A wait does not change a wrong expected value."
+      }
+    }
+  ]
+}

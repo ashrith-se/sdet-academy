@@ -1,0 +1,26 @@
+{
+  "id": "s13-environments-secrets-quick",
+  "title": "Quick win: a base URL with a safe default",
+  "kind": "guided",
+  "lessonId": "s13-environments-secrets",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish `getBaseUrl`. It reads the web address from an environment variable.\n\nAn environment variable is a named value that lives outside your code. Your computer, or the build server, sets it before the tests run. Example: `BASE_URL=https://staging.example.test`.\n\nIf nobody sets `BASE_URL`, the tests should use a safe default. Our default is the practice app on this computer: `http://127.0.0.1:4320`.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `getBaseUrl`.\n2. Replace `'TODO'` with the default address.\n3. Press Run.\n\n**When it works you will see:** a set `BASE_URL` wins. A missing or empty one gives the default.\n\nStuck? Hints are free.",
+  "skills": [
+    "config-environments"
+  ],
+  "hints": [
+    "Change only the text after `||`. Keep `env.BASE_URL` before it.",
+    "The default is the practice app on your own computer: port 4320.",
+    "`return env.BASE_URL || 'http://127.0.0.1:4320';`"
+  ],
+  "learnerFile": {
+    "js": "config.js",
+    "ts": "config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

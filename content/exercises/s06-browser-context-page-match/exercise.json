@@ -1,0 +1,26 @@
+{
+  "id": "s06-browser-context-page-match",
+  "title": "Quick win: match the three words",
+  "kind": "guided",
+  "lessonId": "s06-browser-context-page",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** match the words browser, context and page to what they mean.\n\n1. Read the three letters in the file.\n2. The browser is already done. Fill in `context` and `page`.\n\n**When it works you will see:** the check says each word matches its meaning.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "A context is like a fresh browser profile. Think of cookies and storage that belong to it.",
+    "A page is one tab.",
+    "Write `context: 'B'` and `page: 'C'`."
+  ],
+  "learnerFile": {
+    "js": "three-words.js",
+    "ts": "three-words.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

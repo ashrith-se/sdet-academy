@@ -1,0 +1,28 @@
+{
+  "id": "s17-library-services-events-debug",
+  "title": "Debug mission: the listener that heard nothing",
+  "kind": "debug",
+  "lessonId": "s17-library-services",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** A script should list every failed response on the report page. The report server is broken on purpose and answers with status 500. The script says everything is fine and returns an empty list.\n\n**Goal:** make the script hear the failed response.\n\nA listener only hears events that happen **after** you add it.\n\n**Steps**\n1. Run the starter and read the failing message.\n2. Find the listener marked `YOUR TURN`. It sits near the end.\n3. Move it up, so it is added before the click.\n\n**When it works you will see:** two green checks. On the healthy report the list is empty. On a broken report it holds the 500 response.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-library",
+    "network-monitoring"
+  ],
+  "hints": [
+    "The response comes while the script waits. The listener is added after the waiting is over.",
+    "Cut the three lines of `page.on('response', ...)` and paste them above the line that clicks.",
+    "Put them right after `const page = await browser.newPage();`.",
+    "The order is: newPage, page.on(...), goto, click, waitFor, return."
+  ],
+  "learnerFile": {
+    "js": "watcher.js",
+    "ts": "watcher.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "node"
+}

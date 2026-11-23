@@ -1,0 +1,19 @@
+{
+  "id": "s09-browser-context-page-two-contexts",
+  "title": "Quick win: two browsers that never meet",
+  "kind": "guided",
+  "lessonId": "s09-browser-context-page",
+  "languages": ["js", "ts"],
+  "instructions": "The test opens two **contexts**. Context A accepts cookies. Context B only looks at the page.\n\n**Goal:** say how many cookies context B holds.\n\n1. Read the test from top to bottom.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Change the number so it matches what context B really holds.\n4. Press Run.\n\n**When it works you will see:** one test passes. It takes about 20 seconds because a real browser starts.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state"],
+  "hints": [
+    "Look at the line `expect(cookiesB.length).toBe(1);`. It is the only line to change.",
+    "Context B never clicked `Accept cookies`. So the cookie was not stored in context B.",
+    "A context is private. Context A's cookie is not visible in context B.",
+    "Change the line to `expect(cookiesB.length).toBe(0);`."
+  ],
+  "learnerFile": { "js": "contexts.spec.js", "ts": "contexts.spec.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

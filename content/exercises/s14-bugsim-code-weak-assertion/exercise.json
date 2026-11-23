@@ -1,0 +1,30 @@
+{
+  "id": "s14-bugsim-code-weak-assertion",
+  "title": "Debug mission: the check that cannot fail",
+  "kind": "debug",
+  "lessonId": "s14-bugsim-code",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** A robot searches the shop for `mug`. It always says \"all good\", even when the shop ignores the search word and returns every product. Why can the check never fail?\n\n**Goal:** make the check fail when the search is broken.\n\nA correct search for `mug` returns at least one product, and every product name contains `mug`.\n\n**Steps**\n1. Read the check in the starter. Ask: could this ever be false?\n2. Find the line marked `YOUR TURN`.\n3. Change the condition so it needs at least one name and every name must contain `mug`.\n\n**When it works you will see:** the robot passes on the healthy shop. The academy then runs it on a shop that ignores the search word. The robot must fail there.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis",
+    "debugging-trace"
+  ],
+  "hints": [
+    "A list always has a length of 0 or more. So `names.length >= 0` is always true.",
+    "You need two things: the list is not empty, and every name includes `mug`.",
+    "Use `names.length > 0` and `names.every((name) => name.includes('mug'))`.",
+    "const searchWorks = names.length > 0 && names.every((name) => name.includes('mug'));"
+  ],
+  "learnerFile": {
+    "js": "search.js",
+    "ts": "search.ts"
+  },
+  "mutants": [
+    "shop-search-ignored"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

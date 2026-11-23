@@ -1,0 +1,93 @@
+{
+  "id": "s14-bugsim-setup-quiz",
+  "lessonId": "s14-bugsim-setup",
+  "title": "Check yourself: Bug Simulator part 2",
+  "skills": ["flaky-diagnosis", "debugging-trace"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A report normally takes 800 ms. Which timeout is the best choice?",
+      "options": ["200 ms", "3000 ms", "3 600 000 ms (one hour)", "0 ms"],
+      "answer": [1],
+      "explanation": "3000 ms is a few times the normal time, so a normal run passes. A broken run still stops in a few seconds. 200 ms fails on normal runs. One hour hides problems and wastes time.",
+      "optionNotes": {
+        "0": "This is shorter than the normal time. The test would fail every time.",
+        "2": "A broken test would run for an hour before it reports a failure.",
+        "3": "No time at all. Nothing could finish."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A fixture creates a cart. Tests add items to it. Which scope is best?",
+      "options": [
+        "worker, because it is faster",
+        "test, because each test must start with its own empty cart",
+        "Either. The scope does not change the data.",
+        "Neither. Fixtures cannot create data."
+      ],
+      "answer": [1],
+      "explanation": "Data that tests change must be new for every test. Otherwise the items from test 1 are still in the cart in test 2.",
+      "optionNotes": {
+        "0": "Faster, but the second test sees the first test's items.",
+        "2": "The scope decides how long the data lives, so it does change the result.",
+        "3": "Creating test data is a normal job for a fixture."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A suite passes with `--workers=1` and fails with `--workers=4`. What is the most likely cause?",
+      "options": [
+        "Tests share data and disturb each other when they run at the same time.",
+        "The browser is broken.",
+        "The monitor is too small.",
+        "Playwright does not support four workers."
+      ],
+      "answer": [0],
+      "explanation": "One worker runs one test at a time, so shared data cannot collide. Four workers run tests at the same time and expose the problem.",
+      "optionNotes": {
+        "1": "A broken browser would fail with one worker too.",
+        "2": "Screen size is not related to the number of workers.",
+        "3": "Playwright runs many workers by default."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A robot adds an item to the cart and gets status 404. What does that most likely mean?",
+      "options": [
+        "The address (endpoint) is wrong or does not exist.",
+        "The password is wrong.",
+        "The body has a wrong field name.",
+        "The server is fast."
+      ],
+      "answer": [0],
+      "explanation": "404 means not found: the server does not know that address. A wrong body usually gives 400. A wrong login gives 401.",
+      "optionNotes": {
+        "1": "A wrong login gives 401.",
+        "2": "A wrong body usually gives 400.",
+        "3": "Speed is not shown by a status code."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Match the clue to the defect: tests pass alone, fail in parallel, and the failing test changes from run to run.",
+      "options": [
+        "Wrong API endpoint",
+        "Shared data in parallel",
+        "Wrong timeout",
+        "Missing await"
+      ],
+      "answer": [1],
+      "explanation": "A different failing test each time, only when tests run together, is the pattern of tests that share and change the same data.",
+      "optionNotes": {
+        "0": "A wrong address fails every time, even alone.",
+        "2": "A wrong timeout depends on speed, not on how many tests run together.",
+        "3": "A missing await can be flaky, but running alone would not usually fix it."
+      }
+    }
+  ]
+}

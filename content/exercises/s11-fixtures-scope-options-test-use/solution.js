@@ -1,0 +1,30 @@
+import { test as base, expect } from '@playwright/test';
+
+const test = base.extend({
+  // Options: values a group of tests can change with test.use(...)
+  userEmail: ['user@example.test', { option: true }],
+  userPassword: ['Password123!', { option: true }],
+  // A fixture that signs in with the options, and gives the test the user data.
+  me: async ({ request, userEmail, userPassword }, use) => {
+    await request.post('/api/login', { data: { email: userEmail, password: userPassword } });
+    const res = await request.get('/api/me');
+    await use(await res.json());
+  },
+});
+
+test.describe('a normal user', () => {
+  test('is a user and cannot open the admin list', async ({ me, request }) => {
+    expect(me.role).toBe('user');
+    const res = await request.get('/api/admin/users');
+    expect(res.status()).toBe(403);
+  });
+});
+
+test.describe('an admin', () => {
+  test.use({ userEmail: 'admin@example.test', userPassword: 'Admin123!' });
+  test('is an admin and can open the admin list', async ({ me, request }) => {
+    expect(me.role).toBe('admin');
+    const res = await request.get('/api/admin/users');
+    expect(res.status()).toBe(200);
+  });
+});

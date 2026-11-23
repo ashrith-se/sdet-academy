@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-drag-scroll-evaluate-quickwin",
+  "title": "Quick win: name the drag, scroll and window methods",
+  "kind": "guided",
+  "lessonId": "s07-actions-drag-scroll-evaluate",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** match each job to the Playwright word that does it.\n\n**Steps**\n1. Open `move-names`. Each answer is one word from Playwright.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Change the word to the method that makes the browser window smaller or bigger. Press Run.\n\n**When it works you will see:** all four checks are green. This is a thinking check. It does not open a browser.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Look at `changeWindowSize`. The size of the page area is called the viewport.",
+    "The method starts with `set`, then the word for the page area, then `Size`.",
+    "The word is `setViewportSize`. Full call: `page.setViewportSize({ width: 800, height: 400 })`."
+  ],
+  "learnerFile": {
+    "js": "move-names.js",
+    "ts": "move-names.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "node"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s07-assertions-core-debug",
+  "title": "Debug mission: the green test that misses a bug",
+  "kind": "debug",
+  "lessonId": "s07-assertions-core",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** This test checks that a wrong password shows an error. It is green on the healthy app. But the academy also runs it on a broken copy of the page. That copy shows the **wrong error text**. Your test is still green there, so it does not count as validated.\n\n**Steps**\n1. Run the test. It passes. That is the problem.\n2. Read the last line. What does it prove? Would it still pass if the message said \"Banana\"?\n3. Make the check stronger. The healthy page says exactly `Invalid email or password`.\n\n**When it works you will see:** the test passes on the healthy page and fails on the broken copy. The result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Look at the last line. `toBeVisible()` only says that some alert is on the page.",
+    "Check what the alert says: use the assertion that compares text.",
+    "`await expect(page.getByRole('alert')).toHaveText('Invalid email or password');`"
+  ],
+  "learnerFile": {
+    "js": "wrong-password.spec.js",
+    "ts": "wrong-password.spec.ts"
+  },
+  "mutants": [
+    "login-wrong-error-text"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

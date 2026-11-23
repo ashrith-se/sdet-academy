@@ -1,0 +1,80 @@
+{
+  "id": "s14-console-network-diagnostics-quiz",
+  "lessonId": "s14-console-network-diagnostics",
+  "title": "Check yourself: console, requests and attachments",
+  "skills": ["debugging-trace", "network-monitoring"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "The page prints `console.error('Report request failed')`. Your test checks that the table is visible and has no console listener. What happens?",
+      "options": [
+        "Playwright fails the test automatically.",
+        "The test can still pass. Playwright does not fail on console errors by itself.",
+        "The test is skipped.",
+        "The browser closes."
+      ],
+      "answer": [1],
+      "explanation": "Playwright only fails a test when a check fails or code throws. A console error is only a message until you listen to it and check the list.",
+      "optionNotes": {
+        "0": "No test fails by itself because of a console message.",
+        "2": "Messages do not skip tests.",
+        "3": "The browser stays open."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The server answers with status 500. Which event reports this?",
+      "options": [
+        "page.on('requestfailed')",
+        "page.on('response'), where you check the status",
+        "page.on('close')",
+        "page.on('load')"
+      ],
+      "answer": [1],
+      "explanation": "The server did answer, so it is a response with status 500. The requestfailed event is for requests that got no answer at all.",
+      "optionNotes": {
+        "0": "A 500 is an answer. requestfailed is for no answer, such as a refused connection.",
+        "2": "close happens when the page closes.",
+        "3": "load happens when the page finishes loading. It does not carry request statuses."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What is testInfo.attach used for?",
+      "options": [
+        "To add text or a file to the result of one test, so the report shows it.",
+        "To make the test run faster.",
+        "To open the Inspector.",
+        "To retry the test."
+      ],
+      "answer": [0],
+      "explanation": "An attachment is evidence stored with one test result. It appears in reports such as the HTML reporter.",
+      "optionNotes": {
+        "1": "Attachments do not change speed.",
+        "2": "The Inspector is opened with --debug or page.pause().",
+        "3": "Retries are set with retries in the config."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Where must you register `page.on('response', ...)` to catch the report request?",
+      "options": [
+        "After the click that loads the report.",
+        "Before the click that loads the report.",
+        "After the test has finished.",
+        "It does not matter."
+      ],
+      "answer": [1],
+      "explanation": "A listener only hears events that happen after it was added. Add it before the action that starts the request.",
+      "optionNotes": {
+        "0": "The response may already be done and you miss it.",
+        "2": "The test is over. Nothing is listening.",
+        "3": "Order matters for events."
+      }
+    }
+  ]
+}

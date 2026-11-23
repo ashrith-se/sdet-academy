@@ -1,0 +1,26 @@
+{
+  "id": "s13-database-sql-quick",
+  "title": "Quick win: your first WHERE",
+  "kind": "guided",
+  "lessonId": "s13-database-sql",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write a query that lists the names of all admin users, in A to Z order.\n\nA database is an organised store of tables. A table has columns and rows, like a spreadsheet. SQL is the language you use to ask a database questions.\n\nHere is the table `users`:\n\n| id | name | email | role |\n|---|---|---|---|\n| 1 | Ada Lovelace | ada@example.test | user |\n| 2 | Grace Hopper | grace@example.test | admin |\n\n`SELECT name FROM users WHERE role = 'user'` gives only the names of rows where `role` is `user`.\n\n**Steps**\n1. Find `// 👉 YOUR TURN`.\n2. Replace `TODO` with the role you want.\n3. Press Run. The test makes a small database in memory and runs your query.\n\n**When it works you will see:** only admin names, sorted A to Z.\n\nStuck? Hints are free.",
+  "skills": [
+    "database-sql"
+  ],
+  "hints": [
+    "Change only the word `TODO` inside the quotes of the `WHERE` part.",
+    "The `role` column holds either `user` or `admin`. You want the admins.",
+    "`SELECT name FROM users WHERE role = 'admin' ORDER BY name`"
+  ],
+  "learnerFile": {
+    "js": "queries.js",
+    "ts": "queries.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

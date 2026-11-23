@@ -1,0 +1,28 @@
+{
+  "id": "s14-console-network-diagnostics-requests-debug",
+  "title": "Debug mission: the failed request nobody counted",
+  "kind": "debug",
+  "lessonId": "s14-console-network-diagnostics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** A helper should list every request that failed. A teammate ran it on a list with a missing image (status 404) and a failing report (status 500). The helper returned an empty list.\n\n**Goal:** fix the helper so it lists every request with an error status.\n\nAn HTTP status of 400 or more is an error. `404` means not found. `500` means a server error. Statuses 200 to 399 are fine, including `304` (not changed) and `302` (redirect).\n\n**Steps**\n1. Run the starter and read the failing messages.\n2. Find the line marked `YOUR TURN`.\n3. Fix the number test so 404 and 500 are included, and 200 to 399 are not.\n\n**When it works you will see:** three green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-monitoring",
+    "debugging-trace"
+  ],
+  "hints": [
+    "The filter keeps entries with `status > 500`. Is 500 greater than 500?",
+    "404 is also an error. The first error status is 400.",
+    "You need a comparison that includes 400 itself.",
+    ".filter((entry) => entry.status >= 400)"
+  ],
+  "learnerFile": {
+    "js": "requests.js",
+    "ts": "requests.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

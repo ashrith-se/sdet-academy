@@ -1,0 +1,30 @@
+{
+  "id": "s14-inspector-codegen-recording-debug",
+  "title": "Debug mission: the recorded test that cannot fail",
+  "kind": "debug",
+  "lessonId": "s14-inspector-codegen",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** A teammate recorded this login test with codegen. It is green. Then the app changed so that the welcome message never appears after login. The test stayed green. Why?\n\n**Goal:** make the test fail when the welcome message is missing.\n\n**Steps**\n1. Read the recorded test. It performs every action.\n2. Find what it does not do after the click on Login.\n3. Add one check on the `status` area. The page should say `Welcome, user@example.test`.\n\n**When it works you will see:** the test passes on the healthy app. The academy then runs it on a broken copy of the app. The test must fail there. That makes it validated.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace",
+    "locators"
+  ],
+  "hints": [
+    "Codegen records what you DID. It does not know what you wanted to CHECK.",
+    "After the click, the test ends. Nothing looks at the page.",
+    "Use a web-first check on the element with role `status`.",
+    "await expect(page.getByRole('status')).toHaveText('Welcome, user@example.test');"
+  ],
+  "learnerFile": {
+    "js": "recorded-login.spec.js",
+    "ts": "recorded-login.spec.ts"
+  },
+  "mutants": [
+    "login-no-success-message"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

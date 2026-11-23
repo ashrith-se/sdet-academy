@@ -1,0 +1,27 @@
+{
+  "id": "s12-framework-review-boss",
+  "title": "Mini boss: choose a fix and say why",
+  "kind": "challenge",
+  "lessonId": "s12-framework-review",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** review four problems in a flawed framework. For each one, pick the best fix and the best reason.\n\nIn an interview you do not only say what you would do. You also say why, and what it costs. This exercise practises the first two parts.\n\n**d1.** All pages extend a `BasePage` with 40 helper methods. Most pages use only three.\n- choices: `keep-base-page`, `split-into-parts`, `merge-into-one-class`\n- reasons: `small-parts` (small parts are easy to reuse and test), `fewer-files` (fewer files to open), `looks-tidy` (it looks tidy)\n\n**d2.** A test has `await page.waitForTimeout(3000)` in 20 places.\n- choices: `longer-waits`, `waits-in-more-places`, `web-first-assertion`\n- reasons: `waits-for-state` (it waits for the page, not a guessed time), `always-faster` (it is always faster), `less-typing` (less typing)\n\n**d3.** A page object method `placeOrder()` also contains `expect(total).toBe(19.98)`.\n- choices: `keep-the-check`, `move-check-to-test`, `delete-the-check`\n- reasons: `intent-in-test` (the test shows what is expected), `page-knows-all` (the page should know everything), `no-reason` (no reason)\n\n**d4.** The password is typed in `config.ts` and the file is committed.\n- choices: `rename-the-file`, `environment-variable`, `hide-it-in-a-comment`\n- reasons: `secrets-outside-code` (secrets stay out of the repository), `harder-to-find` (people may not find it), `shorter-code` (shorter code)\n\n**Steps**\n1. Find `// 👉 YOUR TURN`.\n2. Replace each `'TODO'`.\n3. Press Run.\n\n**When it works you will see:** the test \"every decision has a good choice and reason\" is green.",
+  "skills": [
+    "pom-framework",
+    "interview-communication"
+  ],
+  "hints": [
+    "Each decision needs two words: a `choice` and a `reason`. All of them come from the lists in the instructions.",
+    "d1: split the big class into small parts. d2: use a web-first assertion. d3: move the check into the test. d4: use an environment variable.",
+    "d1 reason `small-parts`. d2 reason `waits-for-state`. d3 reason `intent-in-test`. d4 reason `secrets-outside-code`."
+  ],
+  "learnerFile": {
+    "js": "decisions.js",
+    "ts": "decisions.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

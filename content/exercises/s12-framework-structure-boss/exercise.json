@@ -1,0 +1,30 @@
+{
+  "id": "s12-framework-structure-boss",
+  "title": "Mini boss: wire a test context from three parts",
+  "kind": "challenge",
+  "lessonId": "s12-framework-structure",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish `createContext`. It builds a logger and an API helper and gives them to the test.\n\nA test context is a small bag of ready-made tools for one test. Playwright fixtures do the same job in a real framework.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `createContext`.\n2. `baseUrl` comes from `env.BASE_URL`. If it is missing, use `http://127.0.0.1:4320`.\n3. The logger prefix is `shop-tests`.\n4. The API helper gets `baseUrl` and the logger.\n5. Press Run.\n\n**When it works you will see:** a test logs in on the real practice app. The log lines show the email, but never the password.\n\nThe academy also runs your context against broken copies of the shop.",
+  "skills": [
+    "pom-framework",
+    "config-environments"
+  ],
+  "hints": [
+    "Three lines need a real value. Each line has the word `TODO` in it.",
+    "The base URL comes from `env.BASE_URL`. If it is not set, use `http://127.0.0.1:4320`.",
+    "`const baseUrl = env.BASE_URL ?? 'http://127.0.0.1:4320';` then `createLogger('shop-tests', write)` then `new ShopApi(baseUrl, logger)`."
+  ],
+  "learnerFile": {
+    "js": "context.js",
+    "ts": "context.ts"
+  },
+  "mutants": [
+    "cart-count-wrong",
+    "login-accepts-any-password"
+  ],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

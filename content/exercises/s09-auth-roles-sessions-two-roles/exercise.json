@@ -1,0 +1,28 @@
+{
+  "id": "s09-auth-roles-sessions-two-roles",
+  "title": "Quick win: admin and user side by side",
+  "kind": "guided",
+  "lessonId": "s09-auth-roles-sessions",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A **role** says what a person may do. An admin may see the list of users. A normal user may not. The test opens the admin page as both people at the same time.\n\n**Goal:** write what the normal user sees on the admin page.\n\n1. Read the helper `openAs`. It logs a person in with the API.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Think about the message a normal user sees. It is a short alert. You can also read `admin.js` in the practice app.\n4. Replace `'TODO'` with the exact alert text.\n5. Press Run.\n\n**When it works you will see:** one test passes. This takes about 20 seconds.\n\nStuck? The hints are free.",
+  "skills": [
+    "contexts-auth-state",
+    "security-test-data"
+  ],
+  "hints": [
+    "Only the text `'TODO'` changes.",
+    "The alert is a short sentence. It starts with `Access denied`.",
+    "The full text is: Access denied: admins only",
+    "`await expect(user.page.getByRole('alert')).toHaveText('Access denied: admins only');`"
+  ],
+  "learnerFile": {
+    "js": "roles.spec.js",
+    "ts": "roles.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

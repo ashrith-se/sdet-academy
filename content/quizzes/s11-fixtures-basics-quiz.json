@@ -1,0 +1,99 @@
+{
+  "id": "s11-fixtures-basics-quiz",
+  "lessonId": "s11-fixtures-basics",
+  "title": "Check yourself: fixtures, extend and teardown",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which built-in fixture sends web requests to the app without opening a browser page?",
+      "options": [
+        "`page`",
+        "`request`",
+        "`context`",
+        "`browserName`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`request` is a helper for web requests such as `request.get('/api/products')`. `page` is a browser page. `context` is a browser profile. `browserName` is only the browser's name.",
+      "optionNotes": {
+        "2": "A context holds cookies and pages. It does not send plain web requests as its main job."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does this test print, in order?\n\n```js\nconst test = base.extend({\n  tool: async ({}, use) => {\n    console.log('A');\n    await use('hammer');\n    console.log('C');\n  },\n});\n\ntest('uses the tool', async ({ tool }) => {\n  console.log('B');\n});\n```",
+      "options": [
+        "A C B",
+        "B A C",
+        "A B C",
+        "B only"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The setup (A) runs first. `use` starts the test (B). When the test ends, the teardown (C) runs.",
+      "optionNotes": {
+        "0": "The code after `use` waits until the test is finished."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test fails halfway through. The fixture has cleanup code after `await use(...)`. What happens to that cleanup code?",
+      "options": [
+        "It still runs. Teardown happens even when the test fails.",
+        "It does not run, because the test failed.",
+        "It runs only when you add `retries`.",
+        "It runs before the test starts."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Playwright always runs the teardown of a fixture, so cleanup does not depend on the test passing. This is one reason to prefer fixtures over cleanup lines at the end of a test.",
+      "optionNotes": {
+        "1": "A cleanup line at the end of a test would be skipped. A fixture teardown is not."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You have ten tests. Only two need a signed-in session. What is the best design?",
+      "options": [
+        "Sign in inside `beforeEach` for all ten tests.",
+        "Copy the sign-in lines into the two tests.",
+        "Sign in once and share one variable for all ten tests.",
+        "Make a `session` fixture. The two tests ask for it by name."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A fixture is built only for tests that ask for it. The sign-in and its cleanup are written once. The other eight tests stay fast and clean.",
+      "optionNotes": {
+        "0": "This signs in eight times for nothing."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which statements about fixtures are true? Select all that apply.",
+      "options": [
+        "A fixture is made only when a test asks for it by name.",
+        "A fixture can give a value to the test with `use`.",
+        "A fixture must be written inside `beforeAll`.",
+        "Setup and cleanup can sit side by side in one fixture."
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Fixtures are made on request, they hand over values, and they keep setup and teardown together. They are not written inside hooks."
+    }
+  ]
+}

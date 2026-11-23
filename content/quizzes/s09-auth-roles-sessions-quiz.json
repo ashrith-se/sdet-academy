@@ -1,0 +1,74 @@
+{
+  "id": "s09-auth-roles-sessions-quiz",
+  "lessonId": "s09-auth-roles-sessions",
+  "title": "Check yourself: roles, sessions, logout and MFA",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A normal user calls `GET /api/admin/users` with a valid token. Which status is correct for a well-built app?",
+      "options": ["200", "401", "403", "404"],
+      "answer": [2],
+      "explanation": "403 means the server knows who you are and you are not allowed. 401 means it does not know who you are.",
+      "optionNotes": {
+        "1": "401 is for a missing or unknown login. This user is logged in."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You must test an admin and a normal user acting at the same time. What do you need?",
+      "options": ["One context, and log in again between steps", "Two contexts, one for each person", "Two browsers installed on different computers", "Two tests that use the same cookie file"],
+      "answer": [1],
+      "explanation": "Each context has its own cookie jar. So two people can be signed in together without touching each other.",
+      "optionNotes": {
+        "3": "One state file holds one login. Sharing it would make both people the same user."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A robot logs out and then checks only that the logout call answered 200. The app has a bug: the old token still works. What does the robot report?",
+      "options": ["Red, because the bug is found", "Green, because it never looked at the old token", "An error", "It depends on the browser"],
+      "answer": [1],
+      "explanation": "The robot checked the wrong thing. A good logout test asks the server again, with the OLD token, and expects 401.",
+      "optionNotes": {
+        "0": "The robot would need to look at the result of the second request to find the bug."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "How can a test simulate an expired session in a browser without waiting hours?",
+      "options": ["Wait until the cookie dies", "Remove the session cookie with `context.clearCookies()` and reload", "Restart the computer", "Change the system clock of the host"],
+      "answer": [1],
+      "explanation": "An expired session is a request without a valid cookie. Removing the cookie gives the same situation at once. Never change the host's clock for a test.",
+      "optionNotes": {
+        "3": "This can break many other programs. Tests must not change the machine."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are safe ways to test an app that uses MFA (multi-factor authentication, a second proof such as a code)? Select all that apply.",
+      "options": ["Use a test environment where MFA is off for a special test user", "Use a test account with a known secret and make the code with a test helper", "Turn MFA off in production so tests can run", "Replace the SMS or email service with a fake that shows the code to the test"],
+      "answer": [0, 1, 3],
+      "explanation": "Test environments can relax MFA safely: switch it off for test users, use a known test secret, or fake the message service. Never weaken MFA in production.",
+      "optionNotes": {
+        "2": "Turning off MFA in production removes real protection. Test in a safe environment."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Your suite keeps `user.json` and `admin.json` state files. What is the best way to use them?",
+      "options": ["Give each context the state file of the role it needs", "Merge both files into one", "Log in as admin in every test", "Commit both files so the team can share them"],
+      "answer": [0],
+      "explanation": "One state file per role keeps roles separate. State files are secrets, so they are never committed.",
+      "optionNotes": {
+        "3": "Never commit state files. They hold session cookies."
+      }
+    }
+  ]
+}

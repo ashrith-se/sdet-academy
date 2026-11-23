@@ -1,0 +1,85 @@
+{
+  "id": "s12-framework-review-quiz",
+  "lessonId": "s12-framework-review",
+  "title": "Check yourself: framework review",
+  "skills": ["pom-framework", "interview-communication"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A review finds `await page.waitForTimeout(3000)` in 20 tests. Which comment is the best?",
+      "options": [
+        "This is bad code.",
+        "A fixed wait is a guess. Can we wait for the cart badge to change instead?",
+        "Use 5000 instead.",
+        "Rewrite everything."
+      ],
+      "answer": [1],
+      "explanation": "A good comment is specific, kind and gives a reason. It also offers a better way.",
+      "optionNotes": {
+        "0": "It gives no reason and no help.",
+        "2": "A longer guess is still a guess."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Old code: `if (qty >= 10) return 5;`. A refactor writes `if (qty > 10) return 5;`. Which input shows the difference?",
+      "options": ["qty = 3", "qty = 10", "qty = 50", "qty = 0"],
+      "answer": [1],
+      "explanation": "Exactly 10 is the edge. The old code gives 5 and the new code does not. Always test the edges.",
+      "optionNotes": {
+        "2": "Both versions give 5 for 50. The difference is only at the edge."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Where should `expect(total).toBe(19.98)` be?",
+      "options": [
+        "Inside the page object method `placeOrder()`",
+        "In the test, next to the line that calls `placeOrder()`",
+        "In the config file",
+        "In the README"
+      ],
+      "answer": [1],
+      "explanation": "The expected value is the intent of the test. It should be visible there. The page object shows how to click.",
+      "optionNotes": {
+        "0": "Then the rule is hidden inside a helper, and another test cannot expect a different total."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "An interviewer asks why you used composition. Which answer is the strongest?",
+      "options": [
+        "It is best practice.",
+        "I read it somewhere.",
+        "Pages hold only the parts they need, so a change in one part does not break every page. The cost is a few more files.",
+        "Inheritance is always wrong."
+      ],
+      "answer": [2],
+      "explanation": "A strong answer gives a decision, a reason and a cost.",
+      "optionNotes": {
+        "0": "That is not a reason.",
+        "3": "\"Always\" is rarely true. A small base class can be fine."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which steps belong to a safe refactor? Choose all that apply.",
+      "options": [
+        "Have tests that cover the code first",
+        "Change many things at once to save time",
+        "Run the tests after each small change",
+        "Undo the last step when a test turns red"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "Small steps and frequent tests show you which change broke what.",
+      "optionNotes": {
+        "1": "A big change makes a failure hard to trace."
+      }
+    }
+  ]
+}

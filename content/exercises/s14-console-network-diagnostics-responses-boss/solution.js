@@ -1,0 +1,18 @@
+import { test, expect } from '@playwright/test';
+test('the report page makes no failed requests', async ({ page }, testInfo) => {
+  const badResponses = [];
+  page.on('response', (response) => {
+    if (response.status() >= 400) {
+      badResponses.push(`${response.status()} ${response.url()}`);
+    }
+  });
+  await page.goto('/report.html');
+  await page.getByRole('button', { name: 'Load report' }).click();
+  await expect(page.getByRole('table', { name: 'Sales table' }).or(page.getByRole('alert').filter({ hasText: 'Could not load' }))).toBeVisible();
+  // Add the list to the test result, so it shows in the report.
+  await testInfo.attach('bad-responses', {
+    body: JSON.stringify(badResponses, null, 2),
+    contentType: 'application/json',
+  });
+  expect(badResponses, 'Some requests failed').toEqual([]);
+});

@@ -1,0 +1,103 @@
+{
+  "id": "s07-strictness-dynamic-quiz",
+  "lessonId": "s07-strictness-dynamic",
+  "title": "Check yourself: strictness and dynamic elements",
+  "skills": [
+    "locators"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is strict mode in Playwright?",
+      "options": [
+        "A locator used for an action must match exactly one element, or Playwright stops with an error",
+        "A mode that runs tests faster",
+        "A mode that skips slow tests",
+        "A TypeScript setting"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "If a locator matches two or more elements, Playwright does not guess which one you mean. It reports an error and lists the matches."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test fails with `strict mode violation: getByRole('button', { name: 'Add' }) resolved to 12 elements`. What is the best fix?",
+      "options": [
+        "Add `.first()` without thinking",
+        "Narrow the locator, for example to one row, so it matches one element",
+        "Add a long wait",
+        "Run the test again"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The error is useful. It says your locator is too wide. Narrow it so it describes one element.",
+      "optionNotes": {
+        "0": "`.first()` hides the problem and may click the wrong button."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You write `const row = page.getByRole('row', { name: 'Mug' });`. Then the table is rebuilt after a search. Is `row` still good to use?",
+      "options": [
+        "No, it is now stale and you must make it again",
+        "Yes. A locator is a recipe for finding the element, and it looks again each time you use it",
+        "Only in Firefox",
+        "Only if you call `row.refresh()`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A locator does not hold on to one element. It finds a fresh element on every action. This is called re-evaluation."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which line reads a count that can be wrong if the table is still loading?",
+      "options": [
+        "`await expect(rows).toHaveCount(6)`",
+        "`const n = await rows.count();` and then using `n` at once",
+        "Both are the same",
+        "Neither"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`count()` is a one-time read. The `toHaveCount` check retries until it matches or time runs out."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "The page has two paragraphs with the text \"Total\". Which approach is best?",
+      "options": [
+        "`getByText('Total').first()`",
+        "Find the section that holds the one you mean, then look for the text inside it",
+        "Try random numbers with `nth`",
+        "Delete one paragraph"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Scope the locator to a stable parent, such as a named table, list or region."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A list item was added at the top of a list in the app. Which locator breaks?",
+      "options": [
+        "`getByRole('listitem').nth(0)` if you wanted the old first item",
+        "`getByRole('listitem').filter({ hasText: 'Mug' })`",
+        "`getByTestId('card-5')`",
+        "`getByRole('row', { name: 'Mug' })`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Position changes when the order changes. Text, role, name and test id keep pointing at the same thing."
+    }
+  ]
+}

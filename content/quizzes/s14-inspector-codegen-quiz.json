@@ -1,0 +1,78 @@
+{
+  "id": "s14-inspector-codegen-quiz",
+  "lessonId": "s14-inspector-codegen",
+  "title": "Check yourself: Inspector and codegen",
+  "skills": ["debugging-trace"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You commit a test that still has `await page.pause();` in it. What happens in the build pipeline?",
+      "options": [
+        "The test skips that line.",
+        "The test stops and waits. Nobody presses Resume, so it ends with a timeout.",
+        "The Inspector opens on the server and fixes the test.",
+        "The test passes faster."
+      ],
+      "answer": [1],
+      "explanation": "page.pause() is for you, sitting at your computer. A pipeline has no person to resume the run, so the test waits until the time limit ends.",
+      "optionNotes": {
+        "0": "The line is not skipped. It is run, and it stops the test.",
+        "2": "The Inspector cannot fix anything by itself.",
+        "3": "Waiting makes the test slower, not faster."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "prompt": "Which are real limits of a codegen recording? (Select all that apply.)",
+      "options": [
+        "It does not know what you want to check.",
+        "It names the test \"test\".",
+        "It cannot click buttons.",
+        "It writes test data inside the code."
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Codegen records your actions. It adds no checks by itself, uses a generic name, and writes data in the code. It can click buttons very well.",
+      "optionNotes": {
+        "2": "Clicking is the thing that codegen does best."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A locator finds no element and you do not know why. Which tool lets you click on the real page and see a suggested locator?",
+      "options": [
+        "console.log",
+        "The Inspector, with Pick locator",
+        "The JSON reporter",
+        "A longer timeout"
+      ],
+      "answer": [1],
+      "explanation": "Pick locator in the Inspector (and in codegen) shows the locator for the element that you click, and counts how many elements match.",
+      "optionNotes": {
+        "0": "A log line cannot look at the page for you.",
+        "2": "A reporter writes results after the run. It does not help you build a locator.",
+        "3": "Waiting longer does not fix a locator that points to nothing."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Your recorded test is green, but a teammate says it would not catch a broken welcome message. What is the best fix?",
+      "options": [
+        "Add a check, such as expect(...).toHaveText(...), after the last action.",
+        "Record it again.",
+        "Add await page.pause() at the end.",
+        "Delete the test."
+      ],
+      "answer": [0],
+      "explanation": "A test needs at least one check about the result. Without it, the test only proves that the clicks did not crash.",
+      "optionNotes": {
+        "1": "A new recording has the same limit.",
+        "2": "Pausing is not a check.",
+        "3": "The test is useful once it has a check."
+      }
+    }
+  ]
+}

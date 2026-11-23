@@ -1,0 +1,29 @@
+{
+  "id": "s14-console-network-diagnostics-console-quickwin",
+  "title": "Quick win: catch the hidden console error",
+  "kind": "guided",
+  "lessonId": "s14-console-network-diagnostics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make the test fail when the report page prints an error in the browser console.\n\nOn the practice report page, the button `Load report` asks the server for data. If the server fails, the page shows a message and also prints an error in the console. A test that only looks at the table can miss it.\n\n**Steps**\n1. Read the starter. It saves console messages in a list called `errors`.\n2. Find the line marked `YOUR TURN`. It keeps the wrong type of message.\n3. Change it so only messages of type `error` are kept.\n\n**When it works you will see:** the test passes on the healthy app. The academy then runs it on a broken copy where the report server fails. The test must fail there. That makes it validated.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace"
+  ],
+  "hints": [
+    "`message.type()` returns the kind of message, such as `log`, `warning` or `error`.",
+    "The starter keeps messages of kind `warning`. The page prints an `error`.",
+    "Change one word inside the quote marks.",
+    "if (message.type() === 'error') errors.push(message.text());"
+  ],
+  "learnerFile": {
+    "js": "console-errors.spec.js",
+    "ts": "console-errors.spec.ts"
+  },
+  "mutants": [
+    "report-api-500"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

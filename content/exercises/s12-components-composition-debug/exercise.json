@@ -1,0 +1,26 @@
+{
+  "id": "s12-components-composition-debug",
+  "title": "Debug mission: the cart badge reads the wrong page",
+  "kind": "debug",
+  "lessonId": "s12-components-composition",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** find why a second `ShopPage` reads the cart count of the first page, and fix it.\n\n**The mystery:** the test makes two pages. Page A gets two products. Page B gets one product. Page B says its cart has 2 items.\n\n**Steps**\n1. Press Run and read the message.\n2. Read the code from top to bottom. Which part is shared by every `ShopPage`?\n3. Fix it near the line marked `// 👉 YOUR TURN`.\n\n**When it works you will see:** all tests are green. Each page reports its own count.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "The first test works. The second test shows the number from the first page. Something is remembered between tests.",
+    "Look at the variable above the class. It is created once and never replaced.",
+    "Delete the shared `badge` variable. Create `this.badge = new CartBadge(page)` inside the constructor."
+  ],
+  "learnerFile": {
+    "js": "shop-page.js",
+    "ts": "shop-page.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

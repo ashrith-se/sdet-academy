@@ -1,0 +1,27 @@
+{
+  "id": "s10-global-setup-testinfo-ci-command",
+  "title": "Mini boss: the command for machine 2 of 3",
+  "kind": "challenge",
+  "lessonId": "s10-global-setup-testinfo",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write the words of one command for a build server.\n\nThe test suite is split over 3 machines. This is **sharding**. You write the command for machine number 2.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Add these words to the list, each as its own text:\n   - run only tests that match `@smoke`: `--grep=@smoke`\n   - machine 2 of 3: `--shard=2/3`\n   - 2 workers: `--workers=2`\n   - 1 retry: `--retries=1`\n   - the short reporter named `line`: `--reporter=line`\n3. Press **Run**.\n\n**When it works you will see:** 6 checks pass. The academy only reads your list. It does not run it.\n\nStuck? Hints are free.",
+  "skills": [
+    "parallel-sharding",
+    "config-environments"
+  ],
+  "hints": [
+    "Each flag is one word in quotes, with a comma after it.",
+    "The shard flag is written `--shard=current/total`. The count starts at 1.",
+    "Write: `['npx', 'playwright', 'test', '--project=chromium', '--grep=@smoke', '--shard=2/3', '--workers=2', '--retries=1', '--reporter=line']`"
+  ],
+  "learnerFile": {
+    "js": "ci-command.js",
+    "ts": "ci-command.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

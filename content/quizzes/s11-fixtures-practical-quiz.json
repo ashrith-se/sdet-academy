@@ -1,0 +1,97 @@
+{
+  "id": "s11-fixtures-practical-quiz",
+  "lessonId": "s11-fixtures-practical",
+  "title": "Check yourself: practical fixtures",
+  "skills": [
+    "fixtures-hooks",
+    "parallel-sharding"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Sixty tests each sign in through the login form. The team wants faster tests. What is the best change?",
+      "options": [
+        "Add `retries: 3` so slow sign-ins pass.",
+        "Remove the sign-in from all the tests.",
+        "Sign in with the API in a fixture, and give the browser the session cookie. Keep one or two tests for the real login form.",
+        "Run all the tests on one worker."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "An API sign-in is fast. A fixture gives each test a signed-in page. The real form is still tested, but only where it is the point of the test.",
+      "optionNotes": {
+        "1": "The tests need to be signed in. Move the sign-in into a fixture and keep it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which fixture design is the clearest?",
+      "options": [
+        "`placedOrder`: one fixture that turns the cart into an order and gives the order to the test.",
+        "`setupEverything`: one fixture that signs in, makes data, opens pages and checks the page.",
+        "A fixture used by only one test, split across three files.",
+        "A fixture that signs in again, even though `authHeaders` already did."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A good fixture has one job and a name that says the result. It sets things up, and the test does the checks. Do not hide checks in a fixture. Reuse another fixture instead of repeating its work."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You want to run the suite with `fullyParallel: true`. What must be true about your tests?",
+      "options": [
+        "They must all use the same user and the same cart.",
+        "They must run in a fixed order.",
+        "They must share variables.",
+        "Each test makes its own data and finds its own data, for example by `id`."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Tests that run at the same time must not depend on each other. Fixtures that make fresh data for each test make that easy.",
+      "optionNotes": {
+        "0": "Shared state is what breaks parallel runs."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A cart fixture signs in by itself, and the test reads the cart with the headers from `authHeaders`. The test sees an empty cart. Why?",
+      "options": [
+        "The cart API is broken.",
+        "The two sign-ins made two sessions, and each session has its own cart.",
+        "The fixture ran after the test.",
+        "Fixtures cannot add items to a cart."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Every sign-in makes a new session, and the cart belongs to a session. The fixture should ask for `authHeaders` and reuse the same session."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which rules help you avoid too much abstraction? Select all that apply.",
+      "options": [
+        "Make a fixture only when two or more tests need it.",
+        "Put all checks inside fixtures, so tests are short.",
+        "Give each fixture one job and a name that says its result.",
+        "Keep fixtures short enough to read in one screen."
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Small fixtures with clear names help readers. Checks belong in the test, where the reader looks for them.",
+      "optionNotes": {
+        "1": "Hidden checks make a test hard to understand. Keep the checks visible in the test."
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "s14-bugsim-setup-wrong-timeout",
+  "title": "Quick win: a timeout that fits",
+  "kind": "guided",
+  "lessonId": "s14-bugsim-setup",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** choose a timeout that is long enough for a slow report, but not absurdly long.\n\nA report takes about 800 milliseconds to load. The test waits only 200 milliseconds. It fails every time, and the error says `Gave up waiting`. A **timeout** is the longest time a test waits before it gives up.\n\nA good timeout is a little longer than the normal time, for example 3 to 5 times. A timeout of one hour hides real problems and makes a broken test run for an hour.\n\n**Steps**\n1. Find the line marked `YOUR TURN`.\n2. Set `TIMEOUT_MS` to a number between 2000 and 8000.\n3. Press Run.\n\n**When it works you will see:** two green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "The report needs about 800 ms. The test waits 200 ms.",
+    "Try 3 to 5 times the normal time. That is between 2400 and 4000.",
+    "Write the number in milliseconds. 1 second is 1000.",
+    "export const TIMEOUT_MS = 4000;"
+  ],
+  "learnerFile": {
+    "js": "timeout.js",
+    "ts": "timeout.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

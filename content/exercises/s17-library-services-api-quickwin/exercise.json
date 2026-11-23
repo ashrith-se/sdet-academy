@@ -1,0 +1,27 @@
+{
+  "id": "s17-library-services-api-quickwin",
+  "title": "Quick win: count products without a browser",
+  "kind": "guided",
+  "lessonId": "s17-library-services",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** use Playwright as an HTTP client and return how many products the shop has.\n\nPlaywright can send requests without starting a browser. That is the **API request context**. It is fast. The products API sends only 10 products on each page. But the answer also has a field called `total` with the number of all products.\n\n**Steps**\n1. Find the line marked `YOUR TURN`. It returns the length of the first page, which is 10.\n2. Return the `total` field instead.\n3. Press Run.\n\n**When it works you will see:** two green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-library"
+  ],
+  "hints": [
+    "`body.items` holds only the first page. Its length is 10.",
+    "The same object has another field for the number of all products.",
+    "The field is named `total`.",
+    "return body.total;"
+  ],
+  "learnerFile": {
+    "js": "apicount.js",
+    "ts": "apicount.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "node"
+}

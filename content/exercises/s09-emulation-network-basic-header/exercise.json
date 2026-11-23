@@ -1,0 +1,19 @@
+{
+  "id": "s09-emulation-network-basic-header",
+  "title": "Debug mission: the header the server cannot read",
+  "kind": "debug",
+  "lessonId": "s09-emulation-network",
+  "languages": ["js", "ts"],
+  "instructions": "**HTTP authentication** (Basic) is the old, simple login: the browser sends `Authorization: Basic <text>` where the text is `username:password` in **base64**. Playwright does this for you when you set `httpCredentials`. This exercise builds the header by hand so you see what Playwright sends.\n\nThe function below produces a header that the server rejects.\n\n**Goal:** make `basicAuthHeader('tester', 'secret')` return `Basic dGVzdGVyOnNlY3JldA==`.\n\n1. Press Run and read the first error. It shows what you got and what was expected.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Fix the encoding name.\n4. Press Run again.\n\n**When it works you will see:** four tests pass in about one second.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "hints": [
+    "Only the word inside `toString('...')` changes.",
+    "The comment at the top says the text is written in base64.",
+    "`hex` and `base64` are two different ways to write bytes as text. Use the one named in the comment.",
+    "`const encoded = Buffer.from(pair).toString('base64');`"
+  ],
+  "learnerFile": { "js": "basic-auth.js", "ts": "basic-auth.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

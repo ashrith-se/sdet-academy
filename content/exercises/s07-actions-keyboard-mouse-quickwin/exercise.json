@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-keyboard-mouse-quickwin",
+  "title": "Quick win: name the input method",
+  "kind": "guided",
+  "lessonId": "s07-actions-keyboard-mouse",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** match each job to the Playwright word that does it.\n\n**Steps**\n1. Open `input-names`. Each answer is one word from Playwright.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Change the word to the option that holds the Shift key during a click. Press Run.\n\n**When it works you will see:** all four checks are green. This is a thinking check. It does not open a browser.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Look at `holdShiftDuringClick`. Keys such as Shift, Control and Alt are called modifier keys.",
+    "The option of `click` is named after the keys it holds. It is written in the plural.",
+    "The word is `modifiers`. Full call: `click({ modifiers: ['Shift'] })`."
+  ],
+  "learnerFile": {
+    "js": "input-names.js",
+    "ts": "input-names.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "node"
+}

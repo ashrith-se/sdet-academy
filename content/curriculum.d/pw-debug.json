@@ -1,0 +1,346 @@
+{
+  "lessons": [
+    {
+      "id": "s14-failure-reading",
+      "title": "Reading a failed test: message, Expected, Received and stack",
+      "topic": "s14-failure-reading",
+      "stage": 14,
+      "legacyLevel": 14,
+      "section": "debugging-reliability",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s02-stack-traces",
+        "locators-login",
+        "s07-sync-autowaiting"
+      ],
+      "skills": [
+        "debugging-trace"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s14-failure-reading-quickwin",
+        "s14-failure-reading-stack-debug",
+        "s14-failure-reading-boss"
+      ],
+      "quizId": "s14-failure-reading-quiz"
+    },
+    {
+      "id": "s14-logging-breakpoints",
+      "title": "Finding the cause: logging, breakpoints and browser tools",
+      "topic": "s14-failure-reading",
+      "stage": 14,
+      "legacyLevel": 14,
+      "section": "debugging-reliability",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s14-failure-reading"
+      ],
+      "skills": [
+        "debugging-trace"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s14-logging-breakpoints-log-label",
+        "s14-logging-breakpoints-log-debug",
+        "s14-logging-breakpoints-boss"
+      ],
+      "quizId": "s14-logging-breakpoints-quiz"
+    },
+    {
+      "id": "s14-inspector-codegen",
+      "title": "Playwright Inspector and codegen",
+      "topic": "s14-inspector-trace-viewer",
+      "stage": 14,
+      "legacyLevel": 14,
+      "section": "debugging-reliability",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s14-logging-breakpoints"
+      ],
+      "skills": [
+        "debugging-trace"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s14-inspector-codegen-commands",
+        "s14-inspector-codegen-recording-debug",
+        "s14-inspector-codegen-limits-boss"
+      ],
+      "quizId": "s14-inspector-codegen-quiz"
+    },
+    {
+      "id": "s14-trace-screenshots",
+      "title": "Trace Viewer, screenshots and video",
+      "topic": "s14-inspector-trace-viewer",
+      "stage": 14,
+      "legacyLevel": 14,
+      "section": "debugging-reliability",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s14-inspector-codegen"
+      ],
+      "skills": [
+        "debugging-trace"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s14-trace-screenshots-config",
+        "s14-trace-screenshots-read-debug",
+        "s14-trace-screenshots-slow-boss"
+      ],
+      "quizId": "s14-trace-screenshots-quiz"
+    },
+    {
+      "id": "s14-console-network-diagnostics",
+      "title": "Console messages, page errors and failed requests",
+      "topic": "s14-console-network-diagnostics",
+      "stage": 14,
+      "legacyLevel": 14,
+      "section": "debugging-reliability",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s14-trace-screenshots"
+      ],
+      "skills": [
+        "debugging-trace",
+        "network-monitoring"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s14-console-network-diagnostics-console-quickwin",
+        "s14-console-network-diagnostics-requests-debug",
+        "s14-console-network-diagnostics-responses-boss"
+      ],
+      "quizId": "s14-console-network-diagnostics-quiz"
+    },
+    {
+      "id": "s14-flaky-diagnosis",
+      "title": "Flaky tests: reproduce, classify and triage",
+      "topic": "s14-flaky-diagnosis",
+      "stage": 14,
+      "legacyLevel": 14,
+      "section": "debugging-reliability",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s14-console-network-diagnostics"
+      ],
+      "skills": [
+        "flaky-diagnosis",
+        "debugging-trace"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s14-flaky-diagnosis-classify",
+        "s14-flaky-diagnosis-retry-debug",
+        "s14-flaky-diagnosis-triage-boss"
+      ],
+      "quizId": "s14-flaky-diagnosis-quiz"
+    },
+    {
+      "id": "s14-bugsim-code",
+      "title": "Bug Simulator 1: await, locator, assertion and sleep",
+      "topic": "s14-flaky-diagnosis",
+      "stage": 14,
+      "legacyLevel": 14,
+      "section": "debugging-reliability",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s14-flaky-diagnosis",
+        "s02-async-await"
+      ],
+      "skills": [
+        "flaky-diagnosis",
+        "debugging-trace"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s14-bugsim-code-missing-await",
+        "s14-bugsim-code-incorrect-locator",
+        "s14-bugsim-code-weak-assertion",
+        "s14-bugsim-code-fixed-sleep"
+      ],
+      "quizId": "s14-bugsim-code-quiz"
+    },
+    {
+      "id": "s14-bugsim-setup",
+      "title": "Bug Simulator 2: timeout, fixture scope, shared data and API",
+      "topic": "s14-flaky-diagnosis",
+      "stage": 14,
+      "legacyLevel": 14,
+      "section": "debugging-reliability",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s14-bugsim-code"
+      ],
+      "skills": [
+        "flaky-diagnosis",
+        "debugging-trace"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s14-bugsim-setup-wrong-timeout",
+        "s14-bugsim-setup-fixture-scope",
+        "s14-bugsim-setup-shared-data",
+        "s14-bugsim-setup-wrong-api"
+      ],
+      "quizId": "s14-bugsim-setup-quiz"
+    },
+    {
+      "id": "s15-reporters",
+      "title": "Reporters and result files",
+      "topic": "s15-reporters",
+      "stage": 15,
+      "legacyLevel": 14,
+      "section": "cicd-reporting",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s14-flaky-diagnosis",
+        "s10-config-projects"
+      ],
+      "skills": [
+        "reporting"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s15-reporters-config-quickwin",
+        "s15-reporters-read-json-debug",
+        "s15-reporters-junit-boss"
+      ],
+      "quizId": "s15-reporters-quiz"
+    },
+    {
+      "id": "s15-quality-metrics",
+      "title": "Quality metrics and honest reporting",
+      "topic": "s15-quality-metrics",
+      "stage": 15,
+      "legacyLevel": 20,
+      "section": "cicd-reporting",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s15-reporters"
+      ],
+      "skills": [
+        "reporting",
+        "interview-communication"
+      ],
+      "minutes": 15,
+      "depth": "content",
+      "exerciseIds": [],
+      "quizId": "s15-quality-metrics-quiz"
+    },
+    {
+      "id": "s17-library-first-script",
+      "title": "Playwright Library: your first standalone script",
+      "topic": "s17-library-standalone",
+      "stage": 17,
+      "legacyLevel": 23,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "locators-login",
+        "s02-async-await",
+        "s09-browser-context-page"
+      ],
+      "skills": [
+        "pw-library"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s17-library-first-script-title",
+        "s17-library-first-script-leak-debug",
+        "s17-library-first-script-login-boss"
+      ],
+      "quizId": "s17-library-first-script-quiz"
+    },
+    {
+      "id": "s17-library-services",
+      "title": "Playwright Library: API calls, events and tools",
+      "topic": "s17-library-standalone",
+      "stage": 17,
+      "legacyLevel": 23,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s17-library-first-script"
+      ],
+      "skills": [
+        "pw-library"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s17-library-services-api-quickwin",
+        "s17-library-services-events-debug",
+        "s17-library-services-cli-boss"
+      ],
+      "quizId": "s17-library-services-quiz"
+    },
+    {
+      "id": "s17-adjacent-tools-ai",
+      "title": "Adjacent tools and AI concepts",
+      "topic": "s17-adjacent-tools-ai",
+      "stage": 17,
+      "legacyLevel": 23,
+      "section": "playwright-academy",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s17-library-services"
+      ],
+      "skills": [
+        "pw-library",
+        "performance-awareness"
+      ],
+      "minutes": 15,
+      "depth": "content",
+      "exerciseIds": [],
+      "quizId": "s17-adjacent-tools-ai-quiz"
+    }
+  ]
+}

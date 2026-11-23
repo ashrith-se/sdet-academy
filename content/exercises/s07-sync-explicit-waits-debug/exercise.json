@@ -1,0 +1,26 @@
+{
+  "id": "s07-sync-explicit-waits-debug",
+  "title": "Debug mission: the address that is checked too early",
+  "kind": "debug",
+  "lessonId": "s07-sync-explicit-waits",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The test logs in, opens the account page and presses **Log out**. The page then moves to the login page. The test fails with a message that the address does not contain `/login.html`. In the report screenshot, the login page is clearly there.\n\n**Steps**\n1. Read the last line. When does it look at the address? Has the page moved yet?\n2. Replace it with a check that **waits** for the address.\n3. Press Run.\n\n**When it works you will see:** the test passes. The result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "The last line reads the address one time, right after the click. Logging out takes a moment: a request, then a move to the new page.",
+    "Use a web-first check on the page itself: it looks again and again. The page assertion for an address is `toHaveURL`.",
+    "`await expect(page).toHaveURL(/login\\.html/);` (or `await page.waitForURL('**/login.html');`)"
+  ],
+  "learnerFile": {
+    "js": "logout-race.spec.js",
+    "ts": "logout-race.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

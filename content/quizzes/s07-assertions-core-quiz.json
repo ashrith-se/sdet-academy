@@ -1,0 +1,90 @@
+{
+  "id": "s07-assertions-core-quiz",
+  "lessonId": "s07-assertions-core",
+  "title": "Check yourself: assertions",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which assertion is the STRONGEST check that a login worked?",
+      "options": [
+        "await expect(page.getByRole('status')).toBeVisible();",
+        "await expect(page.getByRole('status')).toHaveText('Welcome, user@example.test');",
+        "await expect(page).toBeTruthy();",
+        "expect(true).toBe(true);"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The text check proves who logged in. `toBeVisible` only proves that something is there. The last two checks can never fail.",
+      "optionNotes": {
+        "0": "This passes even if the message says the wrong thing."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You want to check that a page address ends with `/shop.html`. Which line fits best?",
+      "options": [
+        "await expect(page).toHaveURL(/shop\\.html$/);",
+        "await expect(page).toHaveTitle(/shop/);",
+        "await expect(page.locator('url')).toBeVisible();",
+        "await expect(page.url).toBe('shop');"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`toHaveURL` is a page assertion. It checks the address and retries until it matches."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You call `const res = await request.get('/api/products');`. Which line checks that the reply is a success (status 200 to 299)?",
+      "options": [
+        "await expect(res).toBeOK();",
+        "await expect(res).toBeVisible();",
+        "expect(res).toHaveText('ok');",
+        "await expect(res).toHaveURL('/api/products');"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`toBeOK()` is a response assertion. It passes for status 200 to 299."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A test checks only `expect(await rows.count()).toBeGreaterThan(0)` after a search for `book`. What is the main weakness?",
+      "options": [
+        "It is too slow",
+        "It passes even if the search returns all 24 products",
+        "It cannot count rows",
+        "It needs a second assertion for the URL"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A weak check says \"something is there\". A strong check says exactly how many, or exactly what. Exactly 3 would catch a search that is ignored."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which assertions prove that an element is NOT on the page any more? Select all that apply.",
+      "options": [
+        "await expect(locator).toHaveCount(0);",
+        "await expect(locator).toBeHidden();",
+        "await expect(locator).toBeVisible();",
+        "await expect(locator).not.toBeVisible();"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "`toHaveCount(0)` says no element matches. `toBeHidden` and `not.toBeVisible` also pass when the element is missing or invisible."
+    }
+  ]
+}

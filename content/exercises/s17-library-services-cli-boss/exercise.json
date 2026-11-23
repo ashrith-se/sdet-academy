@@ -1,0 +1,27 @@
+{
+  "id": "s17-library-services-cli-boss",
+  "title": "Mini boss: a page-check tool with an exit code",
+  "kind": "challenge",
+  "lessonId": "s17-library-services",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a small command-line tool that checks pages and reports success or failure with an exit code.\n\nCommand-line tools tell the computer how they ended with an **exit code**. `0` means everything is fine. Any other number, usually `1`, means something failed. Build servers read this number.\n\nThe starter has a reusable function `checkPage` and a function `main`. `main` prints one line for each page. The last line of `main` always returns `0`. That is the bug.\n\n**Steps**\n1. Find the line marked `YOUR TURN`.\n2. Return `0` when every page is `ok`, and `1` when at least one page is not `ok`.\n3. Press Run.\n\n**When it works you will see:** three green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-library"
+  ],
+  "hints": [
+    "`results` is a list of objects. Each has an `ok` field.",
+    "A list has the helper `every`: it is true when all items pass a test.",
+    "Use a question mark expression: `condition ? 0 : 1`.",
+    "return results.every((r) => r.ok) ? 0 : 1;"
+  ],
+  "learnerFile": {
+    "js": "pagecheck.js",
+    "ts": "pagecheck.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 300000,
+  "mode": "node"
+}

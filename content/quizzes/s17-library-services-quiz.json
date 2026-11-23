@@ -1,0 +1,91 @@
+{
+  "id": "s17-library-services-quiz",
+  "lessonId": "s17-library-services",
+  "title": "Check yourself: library services and tools",
+  "skills": ["pw-library"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is special about `request.newContext()`?",
+      "options": [
+        "It starts a browser window.",
+        "It makes an HTTP client that sends requests without a browser.",
+        "It records a trace.",
+        "It runs tests in parallel."
+      ],
+      "answer": [1],
+      "explanation": "An API request context only sends requests and reads answers. It starts no browser, so it is fast.",
+      "optionNotes": {
+        "0": "No browser is started.",
+        "2": "Traces are a Test Runner and context option.",
+        "3": "Parallel runs belong to the Test Runner."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Where should `page.on('response', ...)` be added to catch a response that the click causes?",
+      "options": [
+        "Before the click",
+        "After the click",
+        "After the page is closed",
+        "Anywhere. Order does not matter."
+      ],
+      "answer": [0],
+      "explanation": "A listener only hears events that happen after it was added. Add it before the action that causes the response.",
+      "optionNotes": {
+        "1": "A fast response could already be over.",
+        "2": "Nothing is listening after the page is closed.",
+        "3": "Order matters for events."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A command-line tool checks three pages. One page is missing. What should the exit code be?",
+      "options": ["0", "1", "It does not have an exit code.", "404"],
+      "answer": [1],
+      "explanation": "0 means success. A non-zero number means failure. 1 is the usual choice for a general failure. A build server reads this number.",
+      "optionNotes": {
+        "0": "0 would tell the build server that everything is fine.",
+        "2": "Every program ends with an exit code.",
+        "3": "404 is an HTTP status, not a normal exit code for a tool."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which job is the best fit for a Library script?",
+      "options": [
+        "Prove that checkout works before every release, with a report for managers",
+        "Open 30 pages and save a screenshot of each one",
+        "Run 500 checks in parallel with retries",
+        "Find flaky tests with --repeat-each"
+      ],
+      "answer": [1],
+      "explanation": "Taking screenshots in a loop needs a browser and a loop, not a test framework. The other jobs need reports, retries or test options, which belong to the Test Runner.",
+      "optionNotes": {
+        "0": "This needs checks and a report. Use the Test Runner.",
+        "2": "Parallel runs and retries are Test Runner features.",
+        "3": "--repeat-each is a Test Runner option."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "A script and a test suite open the same login page. Which statements are true? (Select all that apply.)",
+      "options": [
+        "The suite gives you checks, a report and retries without extra code.",
+        "The script needs you to write the cleanup and the failure rules yourself.",
+        "A script that never fails is a good replacement for a test.",
+        "The script has more control and less weight."
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "A suite brings many features. A script gives control and little weight but needs your own checks and cleanup. A script that cannot fail proves nothing, so it does not replace a test.",
+      "optionNotes": {
+        "2": "A check that cannot fail protects nothing."
+      }
+    }
+  ]
+}

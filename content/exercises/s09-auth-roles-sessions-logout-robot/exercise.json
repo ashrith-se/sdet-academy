@@ -1,0 +1,19 @@
+{
+  "id": "s09-auth-roles-sessions-logout-robot",
+  "title": "Debug mission: the robot that is always green",
+  "kind": "debug",
+  "lessonId": "s09-auth-roles-sessions",
+  "languages": ["js", "ts"],
+  "instructions": "A test robot checks that **logout** really ends a session. It reports green. But a teammate planted a defect in the app: logout does nothing. The robot is still green. A test that cannot fail is useless.\n\n**Goal:** make the robot go red when logout is broken.\n\n1. Read the robot. It logs in, logs out, and then asks `/api/me` with the OLD token.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. The robot ignores what `/api/me` answered. Make `passed` use it too.\n4. Press Run.\n\n**When it works you will see:** four tests pass. The academy also runs the robot against the broken copy of the app (planted defect `logout-keeps-session`) and the robot must fail there.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "security-test-data"],
+  "hints": [
+    "Only the line `const passed = out.ok;` changes.",
+    "After a good logout, the old token must be refused. The status for \"refused\" is 401.",
+    "You need both facts: the logout call worked AND the old token is refused. Join them with `&&`.",
+    "`const passed = out.ok && after.status === 401;`"
+  ],
+  "learnerFile": { "js": "logout-check.js", "ts": "logout-check.ts" },
+  "mutants": ["logout-keeps-session"],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

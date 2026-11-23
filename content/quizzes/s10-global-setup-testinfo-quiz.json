@@ -1,0 +1,96 @@
+{
+  "id": "s10-global-setup-testinfo-quiz",
+  "lessonId": "s10-global-setup-testinfo",
+  "title": "Check yourself: sharding, global setup, TestInfo and exit codes",
+  "skills": [
+    "parallel-sharding",
+    "config-environments"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A build has 4 machines. Which flag does machine 3 use?",
+      "options": [
+        "`--workers=3/4`",
+        "`--shard=3/4`",
+        "`--project=3`",
+        "`--machine=3`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`--shard=current/total` runs one part of the suite. Machine 3 of 4 uses `--shard=3/4`. Workers belong to one machine. `--machine` does not exist.",
+      "optionNotes": {
+        "0": "Workers are processes on one machine. The `current/total` form is for shards."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which `globalSetup` setting is correct?",
+      "options": [
+        "`globalSetup: async () => { await startDatabase(); }`",
+        "`globalSetup: startDatabase`",
+        "`globalSetup: './global-setup.js'`",
+        "`globalSetup: true`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The config holds the path of a file, as text. That file exports the function that Playwright runs once before all tests.",
+      "optionNotes": {
+        "0": "The function itself is not allowed here. Put it in a file."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test fails on its first attempt. Which `testInfo` value is 0 on that first attempt and 1 on the next?",
+      "options": [
+        "`testInfo.retry`",
+        "`testInfo.workerIndex`",
+        "`testInfo.title`",
+        "`testInfo.tags`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`testInfo.retry` counts the attempts. The first run is 0, the first retry is 1. `workerIndex` names the worker. `title` and `tags` do not change between attempts."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "All tests pass, but one was flaky and passed on its retry. What is the exit code?",
+      "options": [
+        "1, because something failed once.",
+        "2, because it was flaky.",
+        "It depends on the reporter you chose.",
+        "0, because the run finished with all tests passing. The flaky test is only listed in the report."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A flaky test passed in the end, so the run is green. That is why you must read the flaky list and fix those tests. The exit code alone will not tell you.",
+      "optionNotes": {
+        "2": "The reporter changes how results look. It does not change the exit code."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which jobs are good for a global setup? Select all that apply.",
+      "options": [
+        "Create one test user that every test reads.",
+        "Delete old files from a previous run.",
+        "Log in inside each test, because each test needs its own page.",
+        "Type into a form field before one specific test."
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "Global setup runs once for the whole run. Use it for work that every test shares. Work that belongs to one test, or needs a page, belongs in that test, a hook or a fixture."
+    }
+  ]
+}

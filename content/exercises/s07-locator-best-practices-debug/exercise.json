@@ -1,0 +1,28 @@
+{
+  "id": "s07-locator-best-practices-debug",
+  "title": "Debug mission: three alerts, one locator",
+  "kind": "debug",
+  "lessonId": "s07-locator-best-practices",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** an empty sign-up form shows three error messages. The test fails with a strict mode error. Fix it.\n\n1. Press Run and read the error. How many elements did `getByRole('alert')` match?\n2. Keep the test honest: it must still check the text `Name is required`.\n3. Narrow the locator so it matches only the alert about the name. Do not use `.first()`.\n\n**When it works you will see:** 1 passed. A form that skips validation would fail.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "The page has three alerts: name, email and terms.",
+    "Use `filter({ hasText: ... })` to keep only the alert that has the text you want.",
+    "Write `page.getByRole('alert').filter({ hasText: 'Name is required' })`."
+  ],
+  "learnerFile": {
+    "js": "signup-errors.spec.js",
+    "ts": "signup-errors.spec.ts"
+  },
+  "mutants": [
+    "signup-no-validation"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

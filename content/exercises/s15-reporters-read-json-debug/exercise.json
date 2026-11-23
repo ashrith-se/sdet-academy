@@ -1,0 +1,27 @@
+{
+  "id": "s15-reporters-read-json-debug",
+  "title": "Debug mission: the summary that hides timeouts",
+  "kind": "debug",
+  "lessonId": "s15-reporters",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** A helper reads a JSON report and counts passed, failed, flaky and skipped tests. In last night's report one test **timed out** and it was counted as passed. The summary looked healthy.\n\nThe JSON reporter writes a status for each try of a test. The statuses are `passed`, `failed`, `timedOut`, `skipped` and `interrupted`. A timeout is a failure too.\n\n**Goal:** make the helper count timeouts as failures.\n\n**Steps**\n1. Run the starter and read the failing message.\n2. Find the line marked `YOUR TURN`.\n3. Add the missing status to the list of bad states.\n\n**When it works you will see:** two green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "reporting"
+  ],
+  "hints": [
+    "The list `BAD_STATES` has only one word. Playwright has another word for a test that ran out of time.",
+    "The word is written exactly as in the JSON: `timedOut` with a capital O.",
+    "Keep `'failed'` and add the second word.",
+    "export const BAD_STATES = ['failed', 'timedOut'];"
+  ],
+  "learnerFile": {
+    "js": "summary.js",
+    "ts": "summary.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

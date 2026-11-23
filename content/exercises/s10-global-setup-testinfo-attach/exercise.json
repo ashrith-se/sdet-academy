@@ -1,0 +1,29 @@
+{
+  "id": "s10-global-setup-testinfo-attach",
+  "title": "Quick win: add a note to the report with TestInfo",
+  "kind": "guided",
+  "lessonId": "s10-global-setup-testinfo",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** attach the welcome text to the test report.\n\nEvery test can receive a second value, `testInfo`. It describes the test that is running: its title, the attempt number, and a place to attach files and notes. An **attachment** is extra data saved with the test result.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Write one line that attaches the text in `welcome`. Name it `welcome-text`. Use the shape shown in the comment.\n3. Press **Run**.\n\n**When it works you will see:** 1 test passes. The test reads `testInfo` and checks the attachment name, the title and the attempt number.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks",
+    "parallel-sharding"
+  ],
+  "hints": [
+    "The call is `testInfo.attach(name, options)`. It needs `await`, because saving takes a moment.",
+    "The options hold the content and its type: `{ body: welcome, contentType: 'text/plain' }`.",
+    "Write: `await testInfo.attach('welcome-text', { body: welcome, contentType: 'text/plain' });`"
+  ],
+  "learnerFile": {
+    "js": "attach-note.spec.js",
+    "ts": "attach-note.spec.ts"
+  },
+  "mutants": [
+    "login-no-success-message"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

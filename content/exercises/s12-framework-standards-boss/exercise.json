@@ -1,0 +1,27 @@
+{
+  "id": "s12-framework-standards-boss",
+  "title": "Mini boss: a three-rule project checker",
+  "kind": "challenge",
+  "lessonId": "s12-framework-standards",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish `reviewProject`. It reads a list of file paths and reports problems.\n\nReal teams use lint rules and code review to enforce standards. Here you write three tiny rules yourself.\n\n**The rules**\n1. A path that starts with `tests/` must end with `.spec.ts`. Problem text: `<path>: test files must end with .spec.ts`\n2. A file named `.env` must not be in the project. Problem text: `<path>: secret file must not be committed`\n3. A path that starts with `pages/` must end with `Page.ts`. Problem text: `<path>: page objects must end with Page.ts`\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in the loop.\n2. Write one `if` line for each rule.\n3. Press Run.\n\n**When it works you will see:** a clean project gives an empty list. A messy project gives one text per problem. The file `.env.example` is allowed.",
+  "skills": [
+    "pom-framework",
+    "config-environments"
+  ],
+  "hints": [
+    "You write three `if` lines inside the loop. Each one adds a text to `problems` with `problems.push(...)`.",
+    "Rule 1 starts with `path.startsWith('tests/') && !path.endsWith('.spec.ts')`.",
+    "Rule 2: `path === '.env' || path.endsWith('/.env')`. Rule 3: `path.startsWith('pages/') && !path.endsWith('Page.ts')`."
+  ],
+  "learnerFile": {
+    "js": "review.js",
+    "ts": "review.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

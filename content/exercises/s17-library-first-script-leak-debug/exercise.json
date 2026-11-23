@@ -1,0 +1,27 @@
+{
+  "id": "s17-library-first-script-leak-debug",
+  "title": "Debug mission: the browser that never closes",
+  "kind": "debug",
+  "lessonId": "s17-library-first-script",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** A script reads the main heading of a page. When the page does not exist, the script throws an error, as it should. But a browser window stays open after every error. After 50 runs the computer is slow.\n\n**Goal:** make sure the browser closes even when an error happens.\n\nA `finally` block runs whether the code inside `try` worked or failed. That makes it the right place for clean up.\n\n**Steps**\n1. Run the starter and read the failing message.\n2. Find the empty `finally` block marked `YOUR TURN`.\n3. Close the browser there.\n\n**When it works you will see:** three green checks. The browser is closed after a good run and after an error.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-library"
+  ],
+  "hints": [
+    "The `finally` block is empty. Nothing closes the browser.",
+    "Closing a browser is something you wait for, so it needs `await`.",
+    "The browser variable is named `browser`.",
+    "await browser.close();"
+  ],
+  "learnerFile": {
+    "js": "readheading.js",
+    "ts": "readheading.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "node"
+}

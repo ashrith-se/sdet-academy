@@ -1,0 +1,108 @@
+{
+  "id": "s06-browser-context-page-quiz",
+  "lessonId": "s06-browser-context-page",
+  "title": "Check yourself: browser, context, page",
+  "skills": [
+    "pw-setup"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which list goes from biggest to smallest?",
+      "options": [
+        "page, context, browser",
+        "browser, context, page",
+        "context, browser, page",
+        "browser, page, context"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A browser holds contexts. A context holds pages (tabs)."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Test A logs in. Test B, in the same file, needs a logged-in user. What is the safest design?",
+      "options": [
+        "Make B depend on A running first",
+        "Make B log in for itself, for example with a helper or a `beforeEach` hook",
+        "Run both tests in one huge test",
+        "Skip B"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Tests must work alone and in any order. A helper or `beforeEach` gives each test its own login.",
+      "optionNotes": {
+        "0": "Order-dependent tests break when one fails, or when tests run in parallel."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why does Playwright give each test a new context instead of a new browser?",
+      "options": [
+        "A new context is much faster to create and still keeps tests apart",
+        "Browsers cannot be closed",
+        "Contexts are bigger",
+        "It is a rule of the HTML standard"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Starting a browser takes seconds. A context takes milliseconds, and it has its own cookies and storage."
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which fixtures can a test receive in `async ({ ... }) => { }`? Choose all that apply.",
+      "options": [
+        "`page`",
+        "`context`",
+        "`browser`",
+        "`banana`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "These are built-in fixtures. `page` is the one you will use most.",
+      "optionNotes": {
+        "3": "There is no built-in fixture with this name."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A test saves `theme=dark` to localStorage. The next test opens the same page. What does it see?",
+      "options": [
+        "dark, because the browser remembers",
+        "Nothing. It has a new context, so the storage is empty",
+        "A crash",
+        "dark, but only in Firefox"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Storage belongs to the context, and the next test has a new one."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What does the test below do with the second page?\n\n```js\nconst second = await context.newPage();\n```",
+      "options": [
+        "Opens a new tab in the same context, which shares cookies with the first tab",
+        "Opens a new browser program",
+        "Closes the first page",
+        "Creates a new test"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Pages in one context share cookies and storage, like tabs in one browser window."
+    }
+  ]
+}

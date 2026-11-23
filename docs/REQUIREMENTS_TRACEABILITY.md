@@ -113,18 +113,18 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | 3 | TypeScript (9 topics, independent track) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 16 lessons |
 | 4 | HTML/CSS/DOM/browser (7) | 2 | Implemented and verified (Phase 2; awaiting user browser review): 13 lessons (browser-architecture topic is text plus quiz) |
 | 5 | Testing, test design, defects, Git (8) + Shop Inspector mini-project | 2 | Implemented and verified (Phase 2; awaiting user browser review): 16 lessons (quality-awareness is content depth) |
-| 6 | Playwright fundamentals/setup (4) | 3 | Not implemented |
-| 7 | Locators, actions, assertions, sync (7) | 3 | Partial: `locators-login` lesson built (hands-on) |
+| 6 | Playwright fundamentals/setup (4) | 3 | Implemented and verified by real-runner runs (Phase 3; awaiting user browser review): 7 lessons (what-is is content depth; install and CLI are taught with scenarios, never a real shell) |
+| 7 | Locators, actions, assertions, sync (7) | 3 | Implemented and verified by real-runner runs (Phase 3; awaiting user browser review): `locators-login` plus 13 lessons; file-chooser events, expect.poll and toPass are text only |
 | 8 | Interactive Elements Lab (12) | 4 | Not implemented |
-| 9 | Contexts, auth, state (5) | 3 | Not implemented |
-| 10 | Runner, config, execution (3) | 3 | Not implemented |
-| 11 | Fixtures (2) | 3 | Not implemented |
-| 12 | POM and framework (4) + e-commerce UI project (Phase 6) | 3 (project 6) | Not implemented |
-| 13 | Test data, environments, database/SQL (4) | 3 | Not implemented |
-| 14 | Debugging, diagnostics, flaky (4) | 3 | Not implemented |
-| 15 | Reporting and metrics (2) | 3 | Not implemented |
+| 9 | Contexts, auth, state (5) | 3 | Implemented and verified by real-runner runs (Phase 3; awaiting user browser review): 7 lessons; setup projects taught with a config-object exercise (the runner cannot run a multi-project config); MFA, HTTPS and cross-browser are text and quiz only |
+| 10 | Runner, config, execution (3) | 3 | Implemented and verified by real-runner runs (Phase 3; awaiting user browser review) (author-run; lead re-run listed in TEST_STATUS): 5 lessons; config, projects, sharding and parallel workers are config-object or command-word exercises, not applied |
+| 11 | Fixtures (2) | 3 | Implemented and verified by real-runner runs (Phase 3; awaiting user browser review) (author-run; lead re-run listed in TEST_STATUS): 3 lessons |
+| 12 | POM and framework (4) + e-commerce UI project (Phase 6) | 3 (project 6) | Implemented and verified by real-runner runs (Phase 3; awaiting user browser review): 5 lessons; one learner file per exercise, so the full small framework and the rubric-assessed review are NOT built (Phase 6 project) |
+| 13 | Test data, environments, database/SQL (4) | 3 | Implemented and verified by real-runner runs (Phase 3; awaiting user browser review): 5 lessons; SQL uses an in-memory node:sqlite database; CSV from disk not read |
+| 14 | Debugging, diagnostics, flaky (4) | 3 | Implemented and verified by real-runner runs (Phase 3; awaiting user browser review) (author-run; lead re-run listed in TEST_STATUS): 8 lessons incl. 8-defect catalogue; Inspector and Trace Viewer taught from text and real command output (they run on the learner machine) |
+| 15 | Reporting and metrics (2) | 3 | Implemented (reporters hands-on; metrics is content depth) |
 | 16 | CI/CD and YAML (4) | 6 | Not implemented |
-| 17 | Playwright Library and adjacent tools (2) | 3 | Not implemented. **Conflict resolved:** the previous traceability said Phase 6, BUILD_PLAN said Phase 3; Phase 3 is used |
+| 17 | Playwright Library and adjacent tools (2) | 3 | Implemented (library hands-on; adjacent tools and AI concepts content depth). **Conflict resolved:** the previous traceability said Phase 6, BUILD_PLAN said Phase 3; Phase 3 is used |
 | 18 | API Testing Academy (7) | 4 | Not implemented |
 | 19 | Network Mocking Lab (6) | 4 | Not implemented |
 | 20 | Test strategy, enterprise standards, E2E strategy (3) | 6 | Not implemented |

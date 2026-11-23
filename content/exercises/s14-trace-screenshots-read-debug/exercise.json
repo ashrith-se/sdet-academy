@@ -1,0 +1,28 @@
+{
+  "id": "s14-trace-screenshots-read-debug",
+  "title": "Debug mission: read the trace, not the rumour",
+  "kind": "debug",
+  "lessonId": "s14-trace-screenshots",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** A teammate says: \"The test failed because the Load report button was not found.\" The trace tells a different story. Read it.\n\nThe starter holds three excerpts of a real trace. They come from a failed run of a test on the practice report page. The commands `npx playwright trace actions`, `console` and `requests` printed them. Some columns were removed to make them shorter.\n\n**Goal:** answer three questions using the trace.\n\n**Steps**\n1. Read the three excerpts in the starter.\n2. Fix the three answers marked `YOUR TURN`.\n3. Press Run.\n\n**When it works you will see:** three green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace",
+    "network-monitoring"
+  ],
+  "hints": [
+    "The failed step has a cross mark at the end of its line. Count its number in the left column.",
+    "The request list shows the status of the last request, named `report`.",
+    "The console excerpt shows an error line with the same number.",
+    "failedStep: 10, reportStatus: 500, cause: 'server-error'."
+  ],
+  "learnerFile": {
+    "js": "diagnose.js",
+    "ts": "diagnose.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

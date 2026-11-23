@@ -1,0 +1,26 @@
+{
+  "id": "s07-actions-keyboard-mouse-debug",
+  "title": "Debug mission: the tooltip that vanishes",
+  "kind": "debug",
+  "lessonId": "s07-actions-keyboard-mouse",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The helper `readTip(page)` should do two things. It reads the tooltip of the **Hover over me** button. It also clicks the **Type here** box and types `moving on`. The run waits for the tooltip and then stops with a timeout. But when you hover with your own mouse, the tooltip shows.\n\n**Steps**\n1. Read the lines in the order they run.\n2. Think about where the mouse is after each line.\n3. Fix the helper so it still does both jobs. Press Run.\n\n**When it works you will see:** the tooltip text `Secret tip: use getByRole` and the text `moving on` in the box.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "The tooltip shows only while the mouse is over the button. Which line moves the mouse somewhere else?",
+    "Clicking the box moves the mouse to the box, so the tooltip hides. Read the tooltip text before that line.",
+    "Move the `click()` and `fill(...)` lines below the `innerText()` line. Keep all three lines."
+  ],
+  "learnerFile": {
+    "js": "read-tip.js",
+    "ts": "read-tip.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

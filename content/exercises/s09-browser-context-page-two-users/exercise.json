@@ -1,0 +1,19 @@
+{
+  "id": "s09-browser-context-page-two-users",
+  "title": "Mini boss: a user and a guest side by side",
+  "kind": "challenge",
+  "lessonId": "s09-browser-context-page",
+  "languages": ["js", "ts"],
+  "instructions": "Two contexts run at the same time. One is for a signed-in user. One is for a guest.\n\n**Goal:** log the user in without using the login page, so only the user context is signed in.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Replace `// TODO: log in here` with one `request.post` line. The comment above it shows the code.\n3. Press Run.\n\n**When it works you will see:** the user page says `Signed in as user@example.test` and the guest page says `You are not signed in`.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state"],
+  "hints": [
+    "Only one line is missing. It goes where the comment says `TODO: log in here`.",
+    "`userContext.request` sends HTTP calls. The cookie that comes back is kept by that context.",
+    "Shape: `await userContext.request.post('/api/login', { data: { email, password } });`",
+    "Use `user@example.test` and `Password123!`. Copy the line from the comment."
+  ],
+  "learnerFile": { "js": "two-users.spec.js", "ts": "two-users.spec.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

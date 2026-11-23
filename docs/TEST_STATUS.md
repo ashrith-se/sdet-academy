@@ -59,3 +59,16 @@ Not re-run after the wording passes: the full 649-test behavioural suite for Sta
 
 ## Commands
 `npm run typecheck` · `npm test` · `npm run lint` · `npm run build` · `npx playwright test -c tests/practice-app/playwright.config.ts` (practice app specs; created by the practice-app agent)
+
+## Phase 3 (2026-11-23, executed by the lead unless noted)
+| What | Result |
+|---|---|
+| `tests/practice-app/practice-app.test.ts` after the practice-app growth (cookie session, roles, admin, orders, signup, report, 6 new mutants) | 18 passed |
+| pw-framework (Stages 12-13): `exercises.test.ts -t "(s12-\|s13-)"`, real runner, 30 exercises JS and TS | **120 passed / 120**, 716 s |
+| pw-state (Stage 9): `-t "s09-"`, 21 exercises JS and TS | **84 passed / 84**, 777 s |
+| pw-setup (Stage 6 and locator lessons): 30 exercises JS and TS | **120 passed / 120**, 1016 s |
+| Regression: Phase 1-2 exercises that call the practice app (login, me, shop), run against the changed app | **74 passed / 74**, 413 s |
+| Guards: lessons, quizzes, prerequisites, readability (empty baseline), inventory, outline | 6 files, **901 passed** (after regenerating `docs/MASTER_CURRICULUM.md`) |
+| Rest of the unit suite excluding the exercise run and e2e | 23 files, **1087 passed** |
+| `npm run typecheck`, `npm run lint` | no errors |
+| pw-actions, pw-config, pw-debug re-run by the lead: `-t "(s07-actions|s07-assertions|s07-sync|s10-|s11-|s14-|s15-|s17-)"`, 88 exercises JS and TS | **351 passed / 352**, 3056 s. The one failure was a real defect: the starter of `s07-sync-explicit-waits-debug` [js] passed on a fast machine because the page moved before the test read the address. Fixed by slowing the logout request by 500 ms in starter and solution; the 4 tests of that exercise then passed (1 run) |

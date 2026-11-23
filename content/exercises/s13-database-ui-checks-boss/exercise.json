@@ -1,0 +1,29 @@
+{
+  "id": "s13-database-ui-checks-boss",
+  "title": "Mini boss: check what the shop saved against what the page shows",
+  "kind": "challenge",
+  "lessonId": "s13-database-ui-checks",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write the query that finds the newest order of a user in a database.\n\nThe practice shop does not give you its own database. So the hidden test copies each new order into a small database of its own. That database plays the part of \"what the app stored\". Then your query reads it, and the test compares it with what the **orders page** shows (`GET /api/orders`).\n\nThis is UI versus database validation. If the two disagree, there is a bug in one of them.\n\n**Steps**\n1. Find `// 👉 YOUR TURN`.\n2. Fix the two `TODO` parts of the query: the `ON` link and the `WHERE` filter.\n3. Press Run.\n\n**When it works you will see:** the total saved in the database equals the total the orders page shows.\n\nThe academy also runs your query against a broken shop that shows a wrong total. The comparison must catch it.",
+  "skills": [
+    "database-sql",
+    "test-data-management"
+  ],
+  "hints": [
+    "Two places have `TODO`. The first says how an order links to its user. The second filters by the email you pass in.",
+    "The link is `orders.user_id = users.id`. The filter uses a `?` mark, because the email is a value.",
+    "`JOIN users ON orders.user_id = users.id` and `WHERE users.email = ?`"
+  ],
+  "learnerFile": {
+    "js": "verify.js",
+    "ts": "verify.ts"
+  },
+  "mutants": [
+    "orders-wrong-total"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "s11-fixtures-basics-use-debug",
+  "title": "Debug mission: the fixture that never hands over",
+  "kind": "debug",
+  "lessonId": "s11-fixtures-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make the custom fixture `loginPage` work.\n\nThis file makes its own fixture. It opens the login page for each test. When you press **Run**, both tests fail before any step runs. The error names the fixture.\n\n**Steps**\n1. Press **Run** and read the first lines of the error.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Fix the fixture so the tests get their page.\n4. Press **Run** again.\n\n**When it works you will see:** 2 tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "A fixture does its setup, then hands a value to the test with `use`. Something is missing.",
+    "The word is `use`. It is a function, so it needs `await` and brackets.",
+    "Add this line under the comment: `await use(page);`"
+  ],
+  "learnerFile": {
+    "js": "login-fixture.spec.js",
+    "ts": "login-fixture.spec.ts"
+  },
+  "mutants": [
+    "login-no-success-message",
+    "login-wrong-error-text"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

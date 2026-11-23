@@ -1,0 +1,95 @@
+{
+  "id": "s07-actions-click-fill-quiz",
+  "lessonId": "s07-actions-click-fill",
+  "title": "Check yourself: click, fill and press",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You write `await page.getByRole('button', { name: 'Double-click me' }).click();` and the counter stays at 0. Why?",
+      "options": [
+        "A normal click is not a double-click. The page only counts double-clicks.",
+        "The button is hidden.",
+        "Playwright cannot find buttons by role.",
+        "The counter needs a page reload."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The page listens for a double-click event. `click()` sends one press only. Use `dblclick()` to send two quick presses.",
+      "optionNotes": {
+        "2": "getByRole works for buttons. The page was found fine."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which line makes a right-click on `button`?",
+      "options": [
+        "await button.rightclick();",
+        "await button.click({ button: 'right' });",
+        "await button.click('right');",
+        "await button.contextmenu();"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Playwright has no `rightclick` method. You pass an option to `click`: `{ button: 'right' }`."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The box already holds the text `old`. You run `await box.fill('new');`. What does the box hold?",
+      "options": [
+        "oldnew",
+        "new",
+        "old",
+        "Nothing, fill only works on empty boxes"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`fill` first clears the box and then puts in the new text. So the box holds `new`.",
+      "optionNotes": {
+        "0": "`pressSequentially` types key by key and would add to the end. `fill` replaces."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You want to test a page that reacts to each key press (for example a search box that suggests words as you type). Which call is the better fit?",
+      "options": [
+        "box.fill('cat')",
+        "box.pressSequentially('cat')",
+        "box.clear()",
+        "box.dblclick()"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`fill` sets the whole value at once. `pressSequentially` types one key after another, so key events fire for each letter."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these are real Playwright calls on a locator? Select all that apply.",
+      "options": [
+        "click()",
+        "dblclick()",
+        "clear()",
+        "press('Enter')",
+        "rightclick()"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "`rightclick()` does not exist. Use `click({ button: 'right' })`."
+    }
+  ]
+}

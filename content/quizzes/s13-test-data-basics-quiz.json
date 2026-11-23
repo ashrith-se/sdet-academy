@@ -1,0 +1,90 @@
+{
+  "id": "s13-test-data-basics-quiz",
+  "lessonId": "s13-test-data-basics",
+  "title": "Check yourself: test data",
+  "skills": ["test-data-management"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which is the best email for a test that signs up a NEW user?",
+      "options": [
+        "`maria.smith@gmail.com` (a real colleague)",
+        "`test@example.test`, the same in every test",
+        "`maria-42@example.test`, built with a counter",
+        "`admin@example.test`"
+      ],
+      "answer": [2],
+      "explanation": "It is made up, it uses the reserved test domain, and it is different each time. A real address puts private data in the code. The same address in every test causes collisions.",
+      "optionNotes": {
+        "1": "Fine for a read-only check. For sign-ups it collides.",
+        "3": "That is an existing admin user, not a new one."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Test B only passes if test A ran first and left a user behind. What is the problem?",
+      "options": [
+        "Missing isolation: tests depend on each other",
+        "Too much generated data",
+        "The test names are wrong",
+        "Nothing, this is normal"
+      ],
+      "answer": [0],
+      "explanation": "Each test must create what it needs. If order matters, one failure causes many, and parallel runs break.",
+      "optionNotes": {
+        "3": "It is common, but it is a weakness that causes flaky runs."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does `makeUser({ plan: 'pro' })` return, if the defaults are `{ name: 'Test', plan: 'free', terms: true }`?",
+      "options": [
+        "`{ plan: 'pro' }` only",
+        "`{ name: 'Test', plan: 'pro', terms: true }`",
+        "`{ name: 'Test', plan: 'free', terms: true }`",
+        "An error, because plan is already set"
+      ],
+      "answer": [1],
+      "explanation": "The overrides are copied on top of the defaults. Only `plan` changes.",
+      "optionNotes": {
+        "0": "The defaults are kept as well.",
+        "2": "The override wins over the default."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why is `Date.now()` alone not enough to make unique emails in a fast loop?",
+      "options": [
+        "It returns a random number",
+        "Two calls in the same millisecond return the same number",
+        "It only works in the browser",
+        "It returns text, not a number"
+      ],
+      "answer": [1],
+      "explanation": "The time has a resolution of one millisecond. A fast loop can ask twice in that time. Add a counter.",
+      "optionNotes": {
+        "0": "It is not random. It is the current time."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are good habits for test data? Choose all that apply.",
+      "options": [
+        "Use made-up data only",
+        "Copy real customer records into tests to be realistic",
+        "Let each test create the data it needs",
+        "Clean up after the test"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "Synthetic data protects privacy. Own data and cleanup give isolation.",
+      "optionNotes": {
+        "1": "Never. Real records are private and must not be in tests or logs."
+      }
+    }
+  ]
+}

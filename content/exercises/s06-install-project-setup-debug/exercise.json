@@ -1,0 +1,28 @@
+{
+  "id": "s06-install-project-setup-debug",
+  "title": "Debug mission: the browser that is not there",
+  "kind": "debug",
+  "lessonId": "s06-install-project-setup",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** a teammate ran their first test and saw an error. Their guess about the cause is wrong. Fix the report.\n\nThe teammate saw this message:\n\n```text\nError: browserType.launch: Executable doesn't exist at\n  C:\\Users\\sam\\AppData\\Local\\ms-playwright\\chromium-1243\\chrome-win\\chrome.exe\nLooks like Playwright Test or Playwright was just installed or updated.\nPlease run the following command to download new browsers:\n    npx playwright install\n```\n\n1. Read the message. Which thing is missing?\n2. In the file, change `cause` to the real cause.\n3. Change `nextStep` to the safe next step. Remember: downloading browsers needs approval first.\n\n**When it works you will see:** both checks say you named the real cause and a safe next step.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup",
+    "config-environments"
+  ],
+  "hints": [
+    "The two lines marked YOUR TURN are the only ones to change. Pick from the lists above them.",
+    "The message says an Executable does not exist. An executable is a program, here the browser.",
+    "The cause is `CAUSES.browserMissing`. The test code and Node are fine.",
+    "Use `CAUSES.browserMissing` and `NEXT_STEPS.askThenInstall`."
+  ],
+  "learnerFile": {
+    "js": "first-run-report.js",
+    "ts": "first-run-report.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

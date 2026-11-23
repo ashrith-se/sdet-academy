@@ -1,0 +1,118 @@
+{
+  "id": "s07-chaining-filtering-quiz",
+  "lessonId": "s07-chaining-filtering",
+  "title": "Check yourself: chaining, filtering and positions",
+  "skills": [
+    "locators"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this locator find?\n\n```js\npage.getByRole('row', { name: 'Locator Cookbook' }).getByRole('button')\n```",
+      "options": [
+        "Every button on the page",
+        "The buttons inside the row for Locator Cookbook",
+        "The row itself",
+        "Nothing, because chaining is not allowed"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Each step searches inside the result of the step before. This is called chaining."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does `filter({ hasText: 'Mug' })` do to a group of rows?",
+      "options": [
+        "It keeps only the rows that contain the text Mug",
+        "It removes the text Mug",
+        "It clicks the rows",
+        "It sorts the rows"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`filter` narrows a locator. `hasText` keeps only the elements that contain that text."
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which filter keeps the rows that contain an Add button for one product?",
+      "options": [
+        "`filter({ has: page.getByRole('button', { name: 'Add Locator Cookbook to cart' }) })`",
+        "`filter({ hasText: page.getByRole('button') })`",
+        "`filter({ nth: 1 })`",
+        "`filter({ count: 1 })`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`has` takes a locator. It keeps the elements that contain a match for it. `hasText` takes text. `hasNot` and `hasNotText` do the opposite."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does `or` do here?\n\n```js\npage.getByRole('button', { name: 'Login' }).or(page.getByRole('button', { name: 'Sign in' }))\n```",
+      "options": [
+        "Matches both kinds of button, so it can match more than one element",
+        "Clicks Login and then Sign in",
+        "Picks the faster button",
+        "Fails the test"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`or` makes a locator that matches either. `and` makes one that must match both. Be careful: a locator that matches two elements causes a strict error when you act on it."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A test uses `page.getByRole('button', { name: 'Add' }).nth(3)`. A new product is added at the top of the table. What happens?",
+      "options": [
+        "Nothing changes",
+        "The test now clicks a different product, and it may still pass for the wrong reason",
+        "The test fails with a syntax error",
+        "Playwright fixes it"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Positions depend on the order of things. When the order changes, you click something else. A name or a test id is steadier."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Which is the better way to check there are 6 table rows?",
+      "options": [
+        "`expect(await page.locator('#rows tr').count()).toBe(6)`",
+        "`await expect(page.locator('#rows tr')).toHaveCount(6)`",
+        "Both are the same",
+        "Neither works"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`count()` reads the number once, right now. The `toHaveCount` check keeps trying until the number is right or the time ends.",
+      "optionNotes": {
+        "0": "This reads the number once. If the table is still loading, the number is wrong and the test fails at random."
+      }
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "When is `.first()` a fair choice?",
+      "options": [
+        "When any one of several matches is fine, and you know that on purpose",
+        "Whenever a strict mode error appears",
+        "Never",
+        "Always before `click`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Using `.first()` to silence an error can click the wrong thing. Use it only when you truly do not care which match you get."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "s06-first-test-debug",
+  "title": "Debug mission: one test is red",
+  "kind": "debug",
+  "lessonId": "s06-first-test",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** two tests ran. One passed and one failed. Find out why, and make both green.\n\n1. Press Run and read the error text. Look for the lines that say `Expected` and `Received`.\n2. Find which line of the test has the wrong value.\n3. Fix that one line and run again.\n\n**When it works you will see:** 2 passed, exit code 0.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "Look at the failing test name in the output. Then find the `Expected` and `Received` lines.",
+    "The test expects one title, and the page has another. The page is correct. The test is wrong.",
+    "The real title of the shop page is the one word `Shop`.",
+    "Change `toHaveTitle('Online Shop')` to `toHaveTitle('Shop')`."
+  ],
+  "learnerFile": {
+    "js": "shop-title.spec.js",
+    "ts": "shop-title.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

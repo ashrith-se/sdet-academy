@@ -1,0 +1,28 @@
+{
+  "id": "s07-chaining-filtering-debug",
+  "title": "Debug mission: the wrong product in the cart",
+  "kind": "debug",
+  "lessonId": "s07-chaining-filtering",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** the test wants to add `Flaky Test Plush`, but the cart holds a different product. Find out why and fix it.\n\n1. Press Run. Read the `Received` text. Which product is in the cart?\n2. Look at the line that picks the button by its position.\n3. Replace the position with a locator that finds the row of `Flaky Test Plush`.\n\n**When it works you will see:** 1 passed, exit code 0.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "The position `nth(1)` counts from 0, so it is the SECOND Add button. That belongs to a different product.",
+    "A position breaks when the order changes. A name does not.",
+    "Use `page.getByRole('row', { name: 'Flaky Test Plush' })` and look for the Add button inside it."
+  ],
+  "learnerFile": {
+    "js": "position.spec.js",
+    "ts": "position.spec.ts"
+  },
+  "mutants": [
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

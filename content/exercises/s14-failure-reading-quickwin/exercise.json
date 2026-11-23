@@ -1,0 +1,27 @@
+{
+  "id": "s14-failure-reading-quickwin",
+  "title": "Quick win: read the Expected and Received lines",
+  "kind": "guided",
+  "lessonId": "s14-failure-reading",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** read a real failure message and copy two values from it.\n\nThe starter shows a failure that came from a real Playwright run on the practice app. A login test checked the error message.\n\n**Steps**\n1. Read the message in the starter. Find the line that starts with `Expected:` and the line that starts with `Received:`.\n2. Copy the text after `Expected:` into `expected`. Copy the text after `Received:` into `received`.\n3. Leave out the quote marks. Press Run.\n\n**When it works you will see:** two green checks. The checker only passes when both texts match the message exactly.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace"
+  ],
+  "hints": [
+    "Look for the line `Expected:`. The words inside the quote marks are the text the test wanted.",
+    "`Received:` is what the page really showed. It is the second text in the message.",
+    "The two answers are different. If they are the same, you copied one line twice.",
+    "expected is the text on the Expected line (`Invalid email or password`). received is the text on the Received line (`Something went wrong`)."
+  ],
+  "learnerFile": {
+    "js": "answers.js",
+    "ts": "answers.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

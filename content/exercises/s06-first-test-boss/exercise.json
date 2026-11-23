@@ -1,0 +1,27 @@
+{
+  "id": "s06-first-test-boss",
+  "title": "Mini boss: read a test file like a map",
+  "kind": "challenge",
+  "lessonId": "s06-first-test",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** read the outline of a test file and answer four questions about it.\n\n1. Read the outline in the comments of the file.\n2. Fix the four values in `answers`.\n3. For the third test, list the titles from the outside group to the test name.\n\n**When it works you will see:** all four answers match the outline.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "Count the lines that start with `test(`. Do not count the `test.describe` lines.",
+    "A `test.describe` line starts a group. Count those for `groupCount`.",
+    "The third test is inside two groups. Write the outer group first, then the inner group, then the test name.",
+    "Each test gets its own new `page`, so nothing carries over from one test to the next. The last answer is false."
+  ],
+  "learnerFile": {
+    "js": "test-reader.js",
+    "ts": "test-reader.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

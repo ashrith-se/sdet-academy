@@ -1,0 +1,19 @@
+{
+  "id": "s09-emulation-permissions-berlin",
+  "title": "Quick win: a visitor from Berlin",
+  "kind": "guided",
+  "lessonId": "s09-emulation-permissions",
+  "languages": ["js", "ts"],
+  "instructions": "**Emulation** means the test pretends the browser is somewhere else. You set the language (`locale`), the clock zone (`timezoneId`) and the colour scheme (`colorScheme`) when you make a context.\n\nA date such as 23:30 UTC on 31 January is already 1 February in Berlin. A page that shows dates must show `1.2.2026` for a German visitor. That is why testers set the time zone and the locale.\n\n**Goal:** finish the settings for a visitor in Berlin.\n\n1. Read the three settings. Two are done.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace `TODO` with the IANA name of the time zone: `Europe/Berlin`.\n4. Press Run.\n\n**When it works you will see:** one test passes. A hidden test opens a real browser with your settings.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "a11y-compat"],
+  "hints": [
+    "Only the word `TODO` changes.",
+    "A time zone name has two parts, separated by a slash: the region, then the city.",
+    "The region is `Europe` and the city is `Berlin`.",
+    "`timezoneId: 'Europe/Berlin',`"
+  ],
+  "learnerFile": { "js": "context-options.js", "ts": "context-options.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

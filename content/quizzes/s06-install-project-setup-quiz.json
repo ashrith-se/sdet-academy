@@ -1,0 +1,102 @@
+{
+  "id": "s06-install-project-setup-quiz",
+  "lessonId": "s06-install-project-setup",
+  "title": "Check yourself: install and project files",
+  "skills": [
+    "pw-setup",
+    "config-environments"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A package.json says `\"@playwright/test\": \"^1.60.0\"`. What does the `^` sign allow?",
+      "options": [
+        "Only version 1.60.0",
+        "A newer version later, such as 1.63.0 (same major number)",
+        "Any version, even 2.0.0",
+        "Nothing. It is just a comment"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The `^` sign means \"this version or a newer one with the same first number\". A new install can then pick 1.63.0. This project pins the exact version with no `^`, so everyone gets the same one.",
+      "optionNotes": {
+        "0": "That is what you get with no `^` sign (an exact pin).",
+        "2": "A new first number (2.0.0) is a big change, so `^` does not allow it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You run `npx playwright --version` and see `Version 1.63.0`. The cached browsers on your machine are for version 1.63.0. What is the safest thing to do?",
+      "options": [
+        "Run `npx playwright install` to be sure",
+        "Do nothing. The browsers already match, so tests can run",
+        "Delete the cache and download again",
+        "Upgrade Playwright to the newest version"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Each Playwright version needs the browser builds made for it. They match here, so nothing is missing. Downloading or upgrading would add risk and needs approval.",
+      "optionNotes": {
+        "0": "This downloads files. It is not needed when the versions already match.",
+        "3": "A new Playwright version asks for new browsers, which you would then have to download."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Where do your test files normally go in a new Playwright project?",
+      "options": [
+        "In `playwright-report/`",
+        "In a folder named `tests/`, as set by `testDir` in the config",
+        "Inside `node_modules/`",
+        "In `package.json`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The config names the test folder with `testDir`. The starter project uses `tests/`. Playwright looks there for files whose names end in `.spec` or `.test`."
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which of these are made by a run and usually kept out of Git? Choose all that apply.",
+      "options": [
+        "`test-results/`",
+        "`playwright-report/`",
+        "`playwright.config.ts`",
+        "`node_modules/`"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Results, reports and installed packages are made on your machine and can be rebuilt. The config file is part of the project, so you keep it in Git.",
+      "optionNotes": {
+        "2": "This file holds your settings. Teammates need it, so it stays in Git."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A managed computer does not allow you to install things freely. You need Playwright browsers. What is the right move?",
+      "options": [
+        "Run the install command and hope it works",
+        "Ask for approval first, then run the install command",
+        "Copy browsers from a friend's USB stick",
+        "Skip browsers and test in your head"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Downloading programs is a change to the machine, so ask first. Never try to bypass a control. The academy also never downloads browsers by itself.",
+      "optionNotes": {
+        "2": "Files from an unknown source can be unsafe, and it may break organization rules."
+      }
+    }
+  ]
+}

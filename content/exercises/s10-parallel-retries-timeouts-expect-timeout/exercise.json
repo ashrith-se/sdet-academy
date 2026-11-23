@@ -1,0 +1,30 @@
+{
+  "id": "s10-parallel-retries-timeouts-expect-timeout",
+  "title": "Quick win: give the report enough time, and not too much",
+  "kind": "guided",
+  "lessonId": "s10-parallel-retries-timeouts",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix one time limit so the report test passes, and a slow report is still caught.\n\nThe report page needs about 1.2 seconds to load. This test only waits 500 milliseconds for the table. So it fails on a healthy page. An **expect timeout** is how long one `expect` keeps trying.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change `timeout: 500` to `timeout: 3000`.\n3. Press **Run**.\n\n**When it works you will see:** 1 test passes. The academy also runs a broken copy with a 6-second report. Your test must fail there. If you choose a number such as 10000, the slow copy passes. That is why not too much time.\n\nStuck? Hints are free.",
+  "skills": [
+    "parallel-sharding",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "Only one number changes. It is on the `toBeVisible` line.",
+    "3 seconds is 3000 milliseconds. It is more than 1.2 seconds, and less than 6 seconds.",
+    "Write: `toBeVisible({ timeout: 3000 })`"
+  ],
+  "learnerFile": {
+    "js": "report-wait.spec.js",
+    "ts": "report-wait.spec.ts"
+  },
+  "mutants": [
+    "report-slow",
+    "report-api-500"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

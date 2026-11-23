@@ -1,0 +1,27 @@
+{
+  "id": "s13-database-ui-checks-quick",
+  "title": "Quick win: undo a test with ROLLBACK",
+  "kind": "guided",
+  "lessonId": "s13-database-ui-checks",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish `withRollback`. It lets a test change the database and then leaves no trace.\n\nA transaction is a group of changes that succeed or fail together. `BEGIN` starts one. `COMMIT` keeps the changes. `ROLLBACK` throws them away.\n\nTest isolation means one test leaves nothing behind that could change the next test. A rollback is a cheap way to do it.\n\n**Steps**\n1. Find `// 👉 YOUR TURN`.\n2. Replace `TODO` with the SQL command that undoes the changes.\n3. Press Run.\n\n**When it works you will see:** the test adds a user, sees two users inside the work, and sees one user after it. This also works when the work throws an error.\n\nStuck? Hints are free.",
+  "skills": [
+    "database-sql",
+    "test-data-management"
+  ],
+  "hints": [
+    "The `TODO` is a SQL command that cancels every change since `BEGIN`.",
+    "`COMMIT` keeps the changes. The opposite command undoes them.",
+    "`db.exec('ROLLBACK');`"
+  ],
+  "learnerFile": {
+    "js": "transactions.js",
+    "ts": "transactions.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

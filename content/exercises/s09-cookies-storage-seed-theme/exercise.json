@@ -1,0 +1,19 @@
+{
+  "id": "s09-cookies-storage-seed-theme",
+  "title": "Quick win: seed a theme without clicking",
+  "kind": "guided",
+  "lessonId": "s09-cookies-storage",
+  "languages": ["js", "ts"],
+  "instructions": "The account page remembers the theme in `localStorage` under the key `theme`. A test can write that value itself. This is called **seeding** the state.\n\n**Goal:** seed the theme `dark`, reload, and see the page use it.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change `'light'` to `'dark'`.\n3. Press Run.\n\n**When it works you will see:** one test passes. The Theme select shows `Dark`.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state"],
+  "hints": [
+    "Only one word changes, on the `localStorage.setItem` line.",
+    "`localStorage.setItem('theme', 'light')` saves the value `light`. The test expects `dark`.",
+    "The value is the second text in `setItem`. Write `'dark'` there.",
+    "The line becomes `await page.evaluate(() => localStorage.setItem('theme', 'dark'));`"
+  ],
+  "learnerFile": { "js": "seed.spec.js", "ts": "seed.spec.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

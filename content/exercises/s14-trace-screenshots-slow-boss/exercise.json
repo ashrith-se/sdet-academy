@@ -1,0 +1,28 @@
+{
+  "id": "s14-trace-screenshots-slow-boss",
+  "title": "Mini boss: same message, different cause",
+  "kind": "challenge",
+  "lessonId": "s14-trace-screenshots",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** read a second real trace. The error message is the same as before. The cause is not.\n\nBoth runs ended with `expect(...).toBeVisible() failed ... element(s) not found`. Only the other evidence can tell them apart: the console, the requests and the page snapshot.\n\n**Steps**\n1. Read the evidence in the starter.\n2. Choose the `cause` and the best `nextStep` from the lists.\n3. Press Run.\n\n**When it works you will see:** two green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "debugging-trace",
+    "network-monitoring"
+  ],
+  "hints": [
+    "Is there a console error this time? Does the report request have a status?",
+    "A request with no status was still waiting when the test ended. The snapshot shows the spinner (progressbar named Loading).",
+    "The page was not broken. It was slow. Should you give the check more time without knowing how slow it is?",
+    "cause: 'slow-response', nextStep: 'measure-response-time'."
+  ],
+  "learnerFile": {
+    "js": "slowcase.js",
+    "ts": "slowcase.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

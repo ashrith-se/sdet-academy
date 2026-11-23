@@ -1,0 +1,27 @@
+{
+  "id": "s06-browser-context-page-boss",
+  "title": "Mini boss: predict what each test sees",
+  "kind": "challenge",
+  "lessonId": "s06-browser-context-page",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** answer four true or false questions about isolation. Isolation means tests do not affect each other.\n\nThe facts:\n- Test 1 logs in and saves `dark` in localStorage.\n- Test 2 is a new test. It opens `/account.html` and has no login steps.\n- In test 3, the test opens a second tab with `context.newPage()`.\n\n1. Read each question in the file.\n2. Change a value to `true` or `false`.\n\n**When it works you will see:** all four answers are right.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "A new test gets a new context. A new context has no cookies and no storage.",
+    "Two tabs in the same context share cookies and localStorage. That is the point of a context.",
+    "The browser program is started once for many tests. Only the context is new for each test.",
+    "Answers in order: false, true, false, false."
+  ],
+  "learnerFile": {
+    "js": "isolation.js",
+    "ts": "isolation.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

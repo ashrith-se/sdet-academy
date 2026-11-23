@@ -1,0 +1,27 @@
+{
+  "id": "s10-parallel-retries-timeouts-ci-config",
+  "title": "Mini boss: one config, two places to run",
+  "kind": "challenge",
+  "lessonId": "s10-parallel-retries-timeouts",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make the config behave differently on a build server than on your own computer.\n\nA build server (CI means \"continuous integration\") sets an environment value named `CI`. The file reads it into `isCI`. You choose three settings with the pattern `isCI ? valueOnCI : valueOnYourComputer`.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. `retries`: 2 on CI, 0 on your computer. Retries run a failed test again. Zero locally means you see every failure.\n3. `workers`: 2 on CI, and `undefined` on your computer. A worker is one process that runs tests. `undefined` means \"use Playwright's default\".\n4. `forbidOnly`: `true` on CI, `false` on your computer. It makes a left-over `test.only` fail the build.\n5. Press **Run**.\n\n**When it works you will see:** 5 checks pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "parallel-sharding",
+    "config-environments"
+  ],
+  "hints": [
+    "Three lines change. Each one uses `isCI ? ... : ...`.",
+    "`forbidOnly` can simply be `isCI`, because `isCI` is already true or false.",
+    "Write: `retries: isCI ? 2 : 0,` then `workers: isCI ? 2 : undefined,` then `forbidOnly: isCI,`"
+  ],
+  "learnerFile": {
+    "js": "ci-config.js",
+    "ts": "ci-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

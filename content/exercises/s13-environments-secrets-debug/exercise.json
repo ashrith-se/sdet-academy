@@ -1,0 +1,27 @@
+{
+  "id": "s13-environments-secrets-debug",
+  "title": "Debug mission: the password in the log",
+  "kind": "debug",
+  "lessonId": "s13-environments-secrets",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** stop `describeConfig` from printing the password.\n\nA secret is a value that gives access, such as a password or a key. Never type it in code and never print it in a log. Logs are shared, saved and sent to other tools.\n\n**The mystery:** a teammate added a log line so everybody can see which settings a test run uses. The line also shows the password.\n\n**Steps**\n1. Press Run and read the failure message.\n2. Read `describeConfig`.\n3. Fix it near `// 👉 YOUR TURN`. The base URL and the user may stay visible. Show `***` in place of the password.\n\n**When it works you will see:** all tests are green. The text still shows where and who, but not the secret.\n\nStuck? Hints are free.",
+  "skills": [
+    "config-environments",
+    "security-test-data"
+  ],
+  "hints": [
+    "Read the text that `describeConfig` returns. Which part should never be printed?",
+    "A log is read by many people and stored for a long time. A secret must not be in it.",
+    "Print `password=***` instead of the real value."
+  ],
+  "learnerFile": {
+    "js": "describe-config.js",
+    "ts": "describe-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

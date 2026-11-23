@@ -1,0 +1,28 @@
+{
+  "id": "s07-css-xpath-locators-guided",
+  "title": "Quick win: search the shop with CSS and XPath",
+  "kind": "guided",
+  "lessonId": "s07-css-xpath-locators",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish one test that uses CSS locators and one XPath locator on the shop page.\n\n1. Read the two CSS lines. They find the search box by its id and the Search button by tag and attributes.\n2. Find the line marked YOUR TURN. Replace `TODO` so the XPath finds the paragraph whose id is `count`.\n3. Press Run.\n\n**When it works you will see:** 1 passed. The paragraph says `1 products found` after you search for Mug.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "An XPath that finds a tag by an attribute looks like `//tag[@attribute=\"value\"]`.",
+    "The tag is `p`. The attribute is `id`. The value is `count`.",
+    "Write `xpath=//p[@id=\"count\"]`."
+  ],
+  "learnerFile": {
+    "js": "css-search.spec.js",
+    "ts": "css-search.spec.ts"
+  },
+  "mutants": [
+    "shop-search-ignored"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

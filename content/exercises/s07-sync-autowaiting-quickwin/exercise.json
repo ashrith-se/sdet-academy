@@ -1,0 +1,26 @@
+{
+  "id": "s07-sync-autowaiting-quickwin",
+  "title": "Quick win: name the fixed pause",
+  "kind": "guided",
+  "lessonId": "s07-sync-autowaiting",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** match each need to the right word or number.\n\n**Steps**\n1. Open `wait-names`. Each answer is a word or a number.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Write the name of the method that pauses a test for a fixed time. It is the method you should avoid. Press Run.\n\n**When it works you will see:** all four checks are green. This is a thinking check. It does not open a browser.\n\nStuck? Hints are free.",
+  "skills": [
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Look at `fixedPauseMethod`. The method belongs to `page`. Its name says \"wait\" and \"timeout\".",
+    "It starts with `waitFor` and ends with the word for a time limit.",
+    "The word is `waitForTimeout`. Example: `await page.waitForTimeout(500)`."
+  ],
+  "learnerFile": {
+    "js": "wait-names.js",
+    "ts": "wait-names.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "node"
+}

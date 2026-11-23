@@ -1,0 +1,27 @@
+{
+  "id": "s14-flaky-diagnosis-classify",
+  "title": "Quick win: product, test or environment?",
+  "kind": "guided",
+  "lessonId": "s14-flaky-diagnosis",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** sort five failure stories into three groups.\n\n- `product`: the application is wrong.\n- `test`: the test code is wrong.\n- `environment`: the machine, network or tools around the test are wrong.\n\n**Steps**\n1. Read the five stories in the starter.\n2. Replace each empty text with `product`, `test` or `environment`.\n3. Press Run.\n\n**When it works you will see:** five green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "Ask: if I ran the same test on a healthy machine, would the application still be wrong?",
+    "Story 2 and story 5 are mistakes in how the tests are written.",
+    "Story 3 is about the build machine, not about the app or the test.",
+    "1: product, 2: test, 3: environment, 4: product, 5: test."
+  ],
+  "learnerFile": {
+    "js": "classify.js",
+    "ts": "classify.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "s15-reporters-config-quickwin",
+  "title": "Quick win: set up four reporters",
+  "kind": "guided",
+  "lessonId": "s15-reporters",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish the `reporter` setting so a run writes a JSON file, a JUnit XML file and an HTML report that does not open by itself.\n\nThis is the `reporter` part of `playwright.config`. It is a list. Each item has the reporter name and, sometimes, a small object of options.\n\n**Steps**\n1. Find the two lines marked `YOUR TURN`.\n2. Make the JUnit file name end in `.xml`.\n3. Make the HTML report open `never`.\n4. Press Run.\n\n**When it works you will see:** four green checks. The check reads your list. It does not run Playwright, so run the real command on your own computer later.\n\nStuck? Hints are free.",
+  "skills": [
+    "reporting"
+  ],
+  "hints": [
+    "The junit option `outputFile` is a file name. XML files end in `.xml`.",
+    "The html option `open` has three values: `'always'`, `'never'` and `'on-failure'`.",
+    "Use `'never'` so a pipeline does not wait for a browser to open.",
+    "['junit', { outputFile: 'results/junit.xml' }] and ['html', { open: 'never' }]"
+  ],
+  "learnerFile": {
+    "js": "reporters.js",
+    "ts": "reporters.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

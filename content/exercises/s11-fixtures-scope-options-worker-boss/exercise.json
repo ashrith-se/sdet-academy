@@ -1,0 +1,26 @@
+{
+  "id": "s11-fixtures-scope-options-worker-boss",
+  "title": "Mini boss: make a fixture run once per worker",
+  "kind": "challenge",
+  "lessonId": "s11-fixtures-scope-options",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make the fixture `workerLabel` run its setup once, and share the result between tests.\n\nThe counter `setups` counts how many times the setup code runs. Right now it runs for every test. The second test sees `label-2`, and it fails. A **worker fixture** is built once for all the tests in one worker. The shape is an array: `[ the function, { scope: 'worker' } ]`.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Wrap the function and add `{ scope: 'worker' }`, as the shape shows.\n3. (TypeScript only) Move `workerLabel` into the second type: `base.extend<{}, { workerLabel: string }>`. The first type is for test fixtures. The second is for worker fixtures.\n4. Press **Run**.\n\n**When it works you will see:** 2 tests pass. Both tests see `label-1`, and `setups` is 1.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "The fixture now is `workerLabel: async ({}, use) => { ... },`. It must become an array with two items.",
+    "Shape: `workerLabel: [async ({}, use) => { ... }, { scope: 'worker' }],`",
+    "Do not forget the closing `]` after `{ scope: 'worker' }`, and keep the comma after it."
+  ],
+  "learnerFile": {
+    "js": "worker-fixture.spec.js",
+    "ts": "worker-fixture.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

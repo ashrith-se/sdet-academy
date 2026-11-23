@@ -1,0 +1,19 @@
+{
+  "id": "s09-auth-ui-api-login-bearer",
+  "title": "Debug mission: the token the server ignores",
+  "kind": "debug",
+  "lessonId": "s09-auth-ui-api-login",
+  "languages": ["js", "ts"],
+  "instructions": "`getMe` sends a good token. The server still answers `401`. The token is not the problem. The way it is sent is.\n\n**Goal:** make `getMe` return the user details.\n\n1. Press Run and read the error. It says `The server said 401`.\n2. Look at the line marked `// 👉 YOUR TURN`.\n3. Fix the value of the `Authorization` header.\n4. Press Run again.\n\n**When it works you will see:** three tests pass.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state"],
+  "hints": [
+    "Status 401 means the server does not know who you are. Look at the `Authorization` header.",
+    "A token must come after the word `Bearer` and one space.",
+    "In JavaScript you can join them with a template: `Bearer ${token}` inside backticks.",
+    "Write it as: headers: { Authorization: 'Bearer ' + token }"
+  ],
+  "learnerFile": { "js": "me.js", "ts": "me.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

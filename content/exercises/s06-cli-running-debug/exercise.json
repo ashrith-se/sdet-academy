@@ -1,0 +1,26 @@
+{
+  "id": "s06-cli-running-debug",
+  "title": "Debug mission: the option that does not exist",
+  "kind": "debug",
+  "lessonId": "s06-cli-running",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** a teammate typed a command and got an error. Fix the command.\n\nThey typed `npx playwright test --headless tests/login.spec.js` and saw:\n\n```text\nerror: unknown option '--headless'\n(Did you mean --headed?)\n```\n\n1. Read the error. Playwright does not know the option `--headless`.\n2. Remember: tests already run without a visible browser. That is called headless, and it is the default.\n3. Fix the command so it still runs only the login file, with no visible browser.\n\n**When it works you will see:** the check says the command has no unknown option and still runs the login file.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "You do not need any option to get headless runs. It is already the default.",
+    "Delete the word `--headless`. Keep the file name.",
+    "The fixed command is `npx playwright test tests/login.spec.js`."
+  ],
+  "learnerFile": {
+    "js": "broken-command.js",
+    "ts": "broken-command.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

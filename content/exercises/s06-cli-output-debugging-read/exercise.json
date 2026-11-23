@@ -1,0 +1,26 @@
+{
+  "id": "s06-cli-output-debugging-read",
+  "title": "Quick win: read a run report",
+  "kind": "guided",
+  "lessonId": "s06-cli-output-debugging",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** read the output of a test run and answer three questions.\n\n1. Read the output in the comments of the file.\n2. Fill in `failedFile`, the file of the failed test.\n3. Fill in `passedCount`, how many tests passed.\n4. Fill in `exitCode`. Remember: a run with a failure does not end with 0.\n\n**When it works you will see:** all three answers match the output.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "Find the line that starts with a cross mark. The file name is in that line.",
+    "The line near the bottom says how many passed.",
+    "`exitCode` is 0 when everything passed. Any failed test makes it 1."
+  ],
+  "learnerFile": {
+    "js": "run-report.js",
+    "ts": "run-report.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

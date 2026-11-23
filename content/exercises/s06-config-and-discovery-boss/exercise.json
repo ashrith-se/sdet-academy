@@ -1,0 +1,28 @@
+{
+  "id": "s06-config-and-discovery-boss",
+  "title": "Mini boss: which files will Playwright run?",
+  "kind": "challenge",
+  "lessonId": "s06-config-and-discovery",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** predict which files Playwright runs, using the default rule and one ignore pattern.\n\nThe default rule: a file is a test file when its name ends with `.spec` or `.test` plus a script ending (`js`, `ts`, `mjs` and so on). The config also says `testIgnore: ['**/old/**']`. That skips anything inside a folder named `old`.\n\n1. Read the list of files in the starter.\n2. Write the names Playwright will run inside `willRun`.\n3. Copy each name exactly as it appears in the list.\n\n**When it works you will see:** the check lists exactly the files you chose. No extra files and none missing.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup",
+    "config-environments"
+  ],
+  "hints": [
+    "Test one file at a time. Does its name end with `.spec.` or `.test.` and then a script ending?",
+    "`notes.txt` and `README.md` do not end in a script ending. `login-steps.js` has no `.spec` or `.test`.",
+    "The file inside `old/` is ignored, even though its name looks right.",
+    "Three files are left: login.spec.js, cart.test.ts and checkout.spec.mjs."
+  ],
+  "learnerFile": {
+    "js": "discovery.js",
+    "ts": "discovery.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

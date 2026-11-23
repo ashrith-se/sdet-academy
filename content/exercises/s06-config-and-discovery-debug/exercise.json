@@ -1,0 +1,28 @@
+{
+  "id": "s06-config-and-discovery-debug",
+  "title": "Debug mission: the tests nobody runs",
+  "kind": "debug",
+  "lessonId": "s06-config-and-discovery",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** a config finds no tests. Fix it so two real test files are found.\n\nThe teammate ran `npx playwright test` and saw:\n\n```text\nError: No tests found\n```\n\nThe project has `tests/login.spec.js` and `tests/cart.spec.js`. Both are good files.\n\n1. Read the `testMatch` line in the config. It is a pattern for file names.\n2. Find why it does not match `login.spec.js`.\n3. Fix the pattern, or remove the line to use the default.\n\n**When it works you will see:** both spec files match your config.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup",
+    "config-environments"
+  ],
+  "hints": [
+    "Compare the end of the pattern with the end of the file name `login.spec.js`.",
+    "The pattern asks for names ending in `.tests.js`, but the files end in `.spec.js`.",
+    "The simplest fix is to delete the `testMatch` line. The default already finds `.spec` and `.test` files.",
+    "Or write `testMatch: '**/*.spec.js',`."
+  ],
+  "learnerFile": {
+    "js": "playwright.config.js",
+    "ts": "playwright.config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

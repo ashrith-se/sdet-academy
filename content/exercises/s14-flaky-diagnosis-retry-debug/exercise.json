@@ -1,0 +1,27 @@
+{
+  "id": "s14-flaky-diagnosis-retry-debug",
+  "title": "Debug mission: a green test that should be yellow",
+  "kind": "debug",
+  "lessonId": "s14-flaky-diagnosis",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The team report shows 100 percent green. But some tests only passed on their second try. A helper decides the verdict of a test from its list of tries. It calls a \"failed, then passed\" test plain `passed`.\n\nPlaywright has a word for a test that fails first and passes on a retry: **flaky**.\n\n**Goal:** make the helper say `flaky` for those tests.\n\n**Steps**\n1. Run the starter and read the failing messages.\n2. Find the line marked `YOUR TURN`.\n3. Change the verdict for a test that failed first and then passed.\n\n**When it works you will see:** five green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "Look for the constant named `VERDICT_AFTER_RETRY`.",
+    "It is used only when an earlier try failed and the last try passed.",
+    "The word for this case is not `passed`.",
+    "const VERDICT_AFTER_RETRY = 'flaky';"
+  ],
+  "learnerFile": {
+    "js": "verdict.js",
+    "ts": "verdict.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

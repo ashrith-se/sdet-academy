@@ -1,0 +1,145 @@
+{
+  "id": "s06-what-is-playwright-quiz",
+  "lessonId": "s06-what-is-playwright",
+  "title": "Check yourself: what Playwright is",
+  "skills": [
+    "pw-setup"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A teammate says: \"I need a tool that opens a real browser, clicks buttons and checks the page, with no manual steps.\" Which tool type fits?",
+      "options": [
+        "A unit test library",
+        "A browser automation tool such as Playwright",
+        "A database",
+        "A code editor"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Browser automation tools control a real browser from code. Playwright is one of them."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Your tests click a button right after the page loads. Sometimes the button is not ready yet and the test fails. Which Playwright feature helps most?",
+      "options": [
+        "Auto-waiting: it waits until the button is ready before it clicks",
+        "Taking a screenshot",
+        "Using a bigger monitor",
+        "Running the test twice"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Playwright checks that an element is visible and ready before it acts. This removes many random failures.",
+      "optionNotes": {
+        "3": "Running twice may hide the problem. Auto-waiting fixes the cause."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which choice is the test runner with `test`, `expect`, fixtures, reports and a config file?",
+      "options": [
+        "The `playwright` package (the library)",
+        "`@playwright/test` (Playwright Test)",
+        "The browser",
+        "Node.js itself"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Playwright Test is the full runner. The plain library only gives you the browser control, so you must bring your own runner.",
+      "optionNotes": {
+        "0": "The library lets you launch and control browsers, but it has no runner or config by itself."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A team needs to test on Chromium, Firefox and WebKit with one test file. What do they set?",
+      "options": [
+        "Three copies of every test",
+        "Three `projects` in the config, one per browser",
+        "Three computers",
+        "Nothing. It is impossible"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "One test file can run in many browsers. A project in the config names the browser to use."
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which statements about Playwright are true? Choose all that apply.",
+      "options": [
+        "It controls browsers from outside, so one test can use several pages or tabs",
+        "It supports JavaScript, TypeScript, Python, Java and .NET",
+        "It only works with Chromium",
+        "It can run tests in parallel"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Playwright drives Chromium, Firefox and WebKit. This academy uses the JavaScript and TypeScript version.",
+      "optionNotes": {
+        "2": "Playwright supports three browser engines: Chromium, Firefox and WebKit."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A manager asks: \"Why not Selenium?\" Which answer is fair and accurate?",
+      "options": [
+        "Selenium never works",
+        "Both tools can do the job. Selenium has a long history and many languages. Playwright adds built-in auto-waiting, a runner and a trace viewer, so many teams find setup shorter",
+        "Playwright is always faster in every situation",
+        "Selenium cannot use a browser"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A fair comparison names real strengths on both sides. Say what each tool does well, then say what matters for your project.",
+      "optionNotes": {
+        "0": "Selenium is widely used. An answer that attacks it is not accurate.",
+        "2": "Words like \"always\" are a warning sign. Speed depends on the project."
+      }
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "What is a browser \"channel\" in Playwright?",
+      "options": [
+        "A TV channel",
+        "A way to use an installed browser such as Google Chrome or Microsoft Edge instead of the one Playwright downloads",
+        "A type of locator",
+        "A way to send messages"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The default is the Chromium build that Playwright downloads. A channel such as `chrome` or `msedge` uses a branded browser that is already installed."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "Your team writes a Python back end and wants the same browser tests as the JavaScript front-end team. What is true?",
+      "options": [
+        "They must switch to JavaScript",
+        "Playwright also has Python, Java and .NET versions, so the team can choose",
+        "Playwright cannot be used with Python",
+        "They must use Selenium"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The same ideas work in each language. This academy teaches the JavaScript and TypeScript version."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "s09-emulation-permissions-phone",
+  "title": "Mini boss: the dark-mode phone",
+  "kind": "challenge",
+  "lessonId": "s09-emulation-permissions",
+  "languages": ["js", "ts"],
+  "instructions": "A **device** in Playwright is a ready-made bundle of settings: screen size, touch, and the browser text. You spread it into the context settings with `...devices['Name']`.\n\n**Goal:** make a context that looks like a Pixel 7 phone with dark mode.\n\n1. Read the file. It starts as a desktop with light mode.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Change `'Desktop Chrome'` to `'Pixel 7'`.\n4. Change `colorScheme` from `'light'` to `'dark'`.\n5. Press Run.\n\n**When it works you will see:** one test passes. A hidden test opens the shop page in a real browser with your settings and checks width, touch and colour scheme.\n\nStuck? The hints are free.",
+  "skills": ["contexts-auth-state", "a11y-compat"],
+  "hints": [
+    "Two words change. Both are in quotes.",
+    "`devices['Name']` picks a device by its name. The name must be written exactly.",
+    "The device is `Pixel 7`, with a capital P and a space before the 7.",
+    "`...devices['Pixel 7'],` and `colorScheme: 'dark',`"
+  ],
+  "learnerFile": { "js": "phone-options.js", "ts": "phone-options.ts" },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

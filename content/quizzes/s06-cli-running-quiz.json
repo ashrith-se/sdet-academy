@@ -1,0 +1,106 @@
+{
+  "id": "s06-cli-running-quiz",
+  "lessonId": "s06-cli-running",
+  "title": "Check yourself: running tests from the command line",
+  "skills": [
+    "pw-setup"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which command runs every test in the project?",
+      "options": [
+        "`npx playwright test`",
+        "`npx playwright run`",
+        "`npm install`",
+        "`npx playwright install`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`npx playwright test` finds all test files and runs them. `install` downloads browsers instead."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You change only the cart test and want fast feedback. Which command is best?",
+      "options": [
+        "`npx playwright test tests/cart.spec.js`",
+        "`npx playwright test --list`",
+        "`npx playwright install`",
+        "`npx playwright show-report`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Naming the file runs only that file. This is faster than running everything.",
+      "optionNotes": {
+        "1": "The list option shows test names. It does not run them."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does `npx playwright test -g \"login\"` do?",
+      "options": [
+        "Runs only tests with \"login\" in the title",
+        "Runs only files named login",
+        "Logs you in",
+        "Prints the Playwright version"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`-g` is short for `--grep`. It filters by the full title, which includes the group name.",
+      "optionNotes": {
+        "1": "A file name is given as a plain argument. `-g` looks at titles."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which command shows the browser window while the test runs?",
+      "options": [
+        "`npx playwright test --headed`",
+        "`npx playwright test --headless`",
+        "`npx playwright test --show`",
+        "`npx playwright test --visible`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Headless is the default. `--headed` turns the window on. The other three options do not exist."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "The config has projects named `chromium` and `firefox`. How do you run only Firefox?",
+      "options": [
+        "`npx playwright test --project=firefox`",
+        "`npx playwright firefox`",
+        "`npx playwright test --firefox`",
+        "You must edit the config each time"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A project is a named setup in the config. The option `--project` chooses one of them."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "What does a project in the config usually hold?",
+      "options": [
+        "A browser and its settings, such as the screen size",
+        "One test file",
+        "The test results",
+        "A password"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Each project has a name and its own settings. One run can then repeat every test in several browsers."
+    }
+  ]
+}

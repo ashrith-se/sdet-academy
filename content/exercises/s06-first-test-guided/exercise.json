@@ -1,0 +1,26 @@
+{
+  "id": "s06-first-test-guided",
+  "title": "Quick win: write the heading check in your first test",
+  "kind": "guided",
+  "lessonId": "s06-first-test",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a first test with two small tests inside one `test.describe` group.\n\n1. Read the file. Most of it is done.\n2. Find the line marked YOUR TURN. The heading on the home page says `Practice App`.\n3. Replace `TODO` with that name. Then press Run.\n\n**When it works you will see:** the run passes, with 2 tests passed. The result panel shows a real exit code of 0.\n\nStuck? Hints are free.",
+  "skills": [
+    "pw-setup"
+  ],
+  "hints": [
+    "Only one word changes. It is inside `getByRole('heading', { name: ... })`.",
+    "The heading name is the text you can read at the top of the page.",
+    "Write `{ name: 'Practice App' }`."
+  ],
+  "learnerFile": {
+    "js": "first.spec.js",
+    "ts": "first.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}
