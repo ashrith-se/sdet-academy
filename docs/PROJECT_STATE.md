@@ -1,8 +1,9 @@
 # Project State
 
-_Last updated: 2026-11-27, Phase 4 BUILT and verified; waiting for the user's review and approval._
+_Last updated: 2026-11-27, Phase 4 built and TENTATIVELY APPROVED by the user; Phase 5 not started (user: later)._
 
-## PHASE 4 BUILT (2026-11-27), WAITING FOR USER REVIEW
+## PHASE 4 BUILT (2026-11-27), TENTATIVELY APPROVED BY THE USER
+**User decision (2026-11-27): Phase 4 tentatively approved; Phase 5 (Skill Mastery Tracker) will be done later. Do NOT start Phase 5 until the user says so. Fix any Phase 4 review feedback first (open items below).**
 - **Delivered:** 27 lessons, 81 exercises, 27 quizzes (JS and TS). Totals now **175 lessons, 600 exercises, 174 quizzes**. Stage 8 Interactive Elements Lab: 13 lessons (12 topics; dialogs split in 2). Stage 18 API Testing Academy: 7. Stage 19 Network Mocking Lab: 7 (WebSocket/service worker/CORS split in 2). All hands-on.
 - **Practice app grew first:** `src/practice-app/labs/{elements-a,elements-b,api-lab,network-lab}.ts` (LabModule interface), 22 lab pages, REST API under /api/v1 (tickets), network scenario pages, WebSocket and SSE, 46 new mutants (57 in total). Contracts: `docs/LAB_CONTRACT_{ELEMENTS_A,ELEMENTS_B,API,NETWORK}.md`. Lab index: /lab.html.
 - **Verified:** see TEST_STATUS (Phase 4): 318/318 new exercise checks on a quiet machine, guards 1059, unit suite green after fixing one stale count, e2e green after fixing one test that expected an unbuilt section. Also fixed a Phase 3 regression found by the re-run: `s04-cookies-storage-inspect` (login now sets a cookie).
