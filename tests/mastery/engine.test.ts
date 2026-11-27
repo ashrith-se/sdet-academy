@@ -136,3 +136,32 @@ describe('computeMastery', () => {
     expect(JSON.stringify(ev)).toBe(snap);
   });
 });
+
+describe('computeMastery explanation fields (Phase 5)', () => {
+  it('gives raw evidence and a next step for every state', () => {
+    const none = st([]);
+    expect(none.evidence).toMatchObject({ viewed: false, attempts: 0, validatedPasses: 0, quizBestPct: null });
+    expect(none.next).toContain('open a lesson');
+    const learning = st([view('l-loc', 'js')]);
+    expect(learning.evidence?.viewed).toBe(true);
+    expect(learning.next).toContain('run an exercise');
+    expect(st([att('g1', 'js')]).next).toContain('validated challenge');
+    expect(st([att('c1', 'js')]).next).toContain('debug');
+    expect(st([att('c1', 'js', { hints: 1 }), att('d1', 'js')]).next).toContain('without hints');
+    expect(st([att('c1', 'js'), att('d1', 'js')]).next).toContain('quiz');
+    expect(st([att('c1', 'js'), att('d1', 'js'), quiz(90)]).next).toContain('Nothing more needed');
+  });
+  it('counts attempts and keeps JS and TS evidence apart', () => {
+    const ev = [att('c1', 'js'), att('g1', 'js'), att('g1', 'ts')];
+    expect(st(ev, 'locators', 'js').evidence).toMatchObject({ attempts: 2, validatedPasses: 2, challengePassed: true });
+    expect(st(ev, 'locators', 'ts').evidence).toMatchObject({ attempts: 1, challengePassed: false });
+  });
+  it('sets stale separately from the manual flag', () => {
+    const old = st([att('g1', 'js', { at: '2026-01-01T00:00:00Z' })]);
+    expect(old.stale).toBe(true);
+    expect(old.revisionFlag).toBe(true);
+    const manual = st([att('g1', 'js')], 'locators', 'js', [{ skillId: 'locators', language: 'js' }]);
+    expect(manual.stale).toBe(false);
+    expect(manual.revisionFlag).toBe(true);
+  });
+});

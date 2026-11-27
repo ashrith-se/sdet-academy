@@ -46,6 +46,8 @@ export function computeMastery(input: MasteryInput, config: Partial<MasteryConfi
     let challengePass = false;
     let challengeHintFree = false;
     let debugPass = false;
+    let attempts = 0;
+    let validatedPasses = 0;
     let last: string | null = null;
 
     for (const ev of input.events) {
@@ -58,8 +60,10 @@ export function computeMastery(input: MasteryInput, config: Partial<MasteryConfi
         const ex = exercises.get(a.exerciseId);
         if (!ex || !ex.skills.includes(skill.id) || !langMatches(a.language)) continue;
         anyAttempt = true;
+        attempts++;
         if (last === null || ev.at > last) last = ev.at;
         if (a.validated && a.status === 'passed') {
+          validatedPasses++;
           if (ex.kind === 'challenge') {
             challengePass = true;
             if (a.hintsUsed === 0) challengeHintFree = true;
@@ -105,6 +109,26 @@ export function computeMastery(input: MasteryInput, config: Partial<MasteryConfi
     if (stale) reason += ` Revision suggested: last practised more than ${cfg.staleDays} days ago.`;
     if (manualFlag) reason += ' Flagged for revision by you.';
 
-    return { skillId: skill.id, language: lang, state, reason, lastPracticedAt: last, revisionFlag: manualFlag || stale };
+    // What is still missing for the next state (plain words, no "objective competence" claim).
+    const needs: string[] = [];
+    if (state === 'not-started') needs.push('open a lesson for this skill');
+    if (state === 'not-started' || state === 'learning') needs.push('run an exercise for this skill');
+    if (!challengePass && state !== 'not-started') needs.push('pass a validated challenge exercise');
+    if (challengePass && !debugPass) needs.push('pass a validated debug exercise');
+    if (challengePass && cfg.advancedNeedsHintFreeChallenge && !challengeHintFree) needs.push('pass a challenge without hints');
+    if (advancedOk && !quizOk) needs.push(`score ${cfg.quizMasteryPct}% or more on the quiz`);
+    const next = state === 'mastered' ? 'Nothing more needed. Practise again from time to time to stay fresh.' : `To move up: ${needs.join(', then ')}.`;
+
+    return {
+      skillId: skill.id,
+      language: lang,
+      state,
+      reason,
+      lastPracticedAt: last,
+      revisionFlag: manualFlag || stale,
+      stale,
+      next,
+      evidence: { viewed, quizBestPct: quizBest, attempts, validatedPasses, challengePassed: challengePass, challengeHintFree, debugPassed: debugPass },
+    };
   });
 }

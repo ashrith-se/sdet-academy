@@ -1,5 +1,11 @@
 # Project State
 
+## PHASE 5 BUILT (2026-11-27), awaiting the user review
+**User decision (2026-11-27): finish the whole BUILD first (Phase 5, then rest of Phase 6 incl. Stage 16 CI/CD, then Phase 7); heavy testing after. Phase 4 text-only subtopics stay as documented (no extra work).**
+- **Delivered:** Skill Mastery Tracker: 7 views (Readiness, JS vs TS, UI matrix, API and network, Framework/debug/projects, Interview, Revision queue), per-skill "Why this state?" box (evidence, next step, disclaimer), stale flag, "no lesson yet" labels, link to export/import in Settings. Engine adds evidence, next, stale fields (schemas.ts SkillStatus, all optional).
+- **Verified:** mastery engine tests (3 new), tests/mastery+persistence 42/42, web+engagement 108/108, typecheck, lint, build clean. No browser check done yet.
+- **Next:** Phase 6 remainder starting with Stage 16 CI/CD (4 topics, no lessons yet), then Stages 20-23, projects, banking/insurance APIs; then Phase 7.
+
 _Last updated: 2026-11-27, Phase 4 built and TENTATIVELY APPROVED by the user; Phase 5 not started (user: later)._
 
 ## PHASE 4 BUILT (2026-11-27), TENTATIVELY APPROVED BY THE USER

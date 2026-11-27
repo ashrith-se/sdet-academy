@@ -152,6 +152,19 @@ export const SkillStatus = z.object({
   reason: z.string(), // human-readable explanation of why this state
   lastPracticedAt: z.string().nullable(),
   revisionFlag: z.boolean(),
+  stale: z.boolean().optional(), // true when last practice is older than the stale limit (Phase 5)
+  next: z.string().optional(), // what evidence is still needed for the next state (Phase 5)
+  evidence: z
+    .object({
+      viewed: z.boolean(),
+      quizBestPct: z.number().nullable(),
+      attempts: z.number().int(),
+      validatedPasses: z.number().int(),
+      challengePassed: z.boolean(),
+      challengeHintFree: z.boolean(),
+      debugPassed: z.boolean(),
+    })
+    .optional(), // Phase 5: the raw facts behind the state, for the explanation panel
 });
 export type SkillStatus = z.infer<typeof SkillStatus>;
 

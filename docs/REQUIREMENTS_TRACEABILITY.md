@@ -98,9 +98,9 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | G2 | JS and TS evidence kept separate | Implemented and verified (engine) | keyed by (skill, language) |
 | G3 | 37 listed skills + one per UI category | Implemented but not verified | the full registry (50 entries incl. 5 added by the audit: database-sql, pw-library, enterprise-standards, test-data-management, visual-regression-i18n) in `content/inventory/skills.json` now feeds the mastery engine (per-language skills expand to JS and TS entries; aliases get none). Old 11-skill file removed. Views/thresholds still Phase 5 |
 | G4 | Evidence stored per skill (attempts, challenge, debug, assessment, project, last practice, notes) | Implemented but not verified | partial in store; assessment/project evidence not yet produced |
-| G5 | Tracker views: readiness, JS vs TS, UI matrix, API/network, framework/debug/project, interview, revision, stale | Partial | basic page; full views Phase 5 |
-| G6 | Explain score calculation; no "objective competence" claim | Not implemented | Phase 5 |
-| G7 | Revision flags, stale suggestions, fresh-challenge re-tests, no automatic erase | Partial | revision flags in engine; fresh re-test content later |
+| G5 | Tracker views: readiness, JS vs TS, UI matrix, API/network, framework/debug/project, interview, revision, stale | Implemented (Phase 5), browser check pending | 7 tabs on /mastery; stale skills shown in the revision queue |
+| G6 | Explain score calculation; no "objective competence" claim | Implemented (Phase 5), verified by engine tests | "Why this state?" box per skill: raw evidence, next step, plain disclaimer |
+| G7 | Revision flags, stale suggestions, fresh-challenge re-tests, no automatic erase | Mostly implemented (Phase 5) | revision queue + stale flag; fresh re-test content comes with later phases |
 | G8 | Export/backup, versioned migrations | Implemented but not verified | see D11 |
 | G9 | Graduation evidence (MB §9.1, 12 items) | Not implemented | tracked in `assessments.json`: phases 2-7 |
 
