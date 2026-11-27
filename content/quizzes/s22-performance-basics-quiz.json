@@ -1,0 +1,112 @@
+{
+  "id": "s22-performance-basics-quiz",
+  "lessonId": "s22-performance-basics",
+  "title": "Check yourself: performance basics",
+  "skills": ["performance-awareness"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A team wants to know whether the shop stays fast when 2,000 people visit at the same time. Which kind of test answers this?",
+      "options": [
+        "A functional test",
+        "A load test",
+        "A spelling check",
+        "A single manual click-through"
+      ],
+      "answer": [1],
+      "explanation": "A load test checks behaviour when many users use the system at once. A functional test checks that one action gives the right result.",
+      "optionNotes": {
+        "0": "A functional test passes even if the shop breaks under a crowd.",
+        "3": "One person clicking cannot show how the shop behaves with 2,000 people."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A colleague says: \"I will run 500 Playwright tests in parallel on my laptop. That is our load test.\" What is the main problem?",
+      "options": [
+        "Playwright cannot click buttons",
+        "Real browsers are heavy, so the laptop becomes the limit and the numbers do not describe the shop",
+        "Load tests must always be written in Python",
+        "There is no problem. This is the best load test"
+      ],
+      "answer": [1],
+      "explanation": "Each browser uses a lot of memory and processor time. The laptop slows down before the shop does. A load tool such as k6 or JMeter sends requests without a browser page, so it can create much more load.",
+      "optionNotes": {
+        "0": "Playwright clicks buttons very well. It is just the wrong tool for a crowd.",
+        "2": "k6 uses JavaScript, and JMeter uses a visual screen. No language is required."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Read this made-up Network list.\n\n```\nGET /index.html      200    120 ms\nGET /app.js          200    340 ms\nGET /api/products    200   2300 ms\nGET /logo.png        200     60 ms\n```\n\nWhich statement is correct?",
+      "options": [
+        "All four requests are equally slow",
+        "The products request is the slowest at 2.3 seconds. Repeat the check before you report it as a trend",
+        "The logo request is the problem",
+        "A status of 200 means the page is fast"
+      ],
+      "answer": [1],
+      "explanation": "2300 ms is 2.3 seconds, and it is far more than the others. One reading can be a one-off, so repeat it. Then report the request with evidence.",
+      "optionNotes": {
+        "0": "The times are 120, 340, 2300 and 60 ms. They are not equal.",
+        "2": "The logo takes only 60 ms.",
+        "3": "The status shows success. It says nothing about speed."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You are about to tap Buy. An advert loads above it. The page jumps down and you tap the wrong button. Which Web Vital measures this?",
+      "options": [
+        "LCP, Largest Contentful Paint",
+        "CLS, Cumulative Layout Shift",
+        "INP, Interaction to Next Paint",
+        "None of them"
+      ],
+      "answer": [1],
+      "explanation": "CLS measures how much the page jumps while it loads. LCP is how soon the main content shows. INP is how fast the page reacts after you click.",
+      "optionNotes": {
+        "0": "LCP is about when the biggest content appears, not about jumping.",
+        "2": "INP is about the delay after you click. Here the problem is the page moving."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Your Playwright test records that one page took 1.8 seconds on your laptop. What can you honestly say?",
+      "options": [
+        "The shop can handle 1,000 users",
+        "One visit on my machine took 1.8 seconds. This is one observation, not proof about a crowd",
+        "The shop is always 1.8 seconds",
+        "The shop is slow"
+      ],
+      "answer": [1],
+      "explanation": "Playwright measures one visit. The result depends on your machine and network. It tells you nothing about many users.",
+      "optionNotes": {
+        "0": "One visit cannot show how 1,000 users behave.",
+        "2": "Times change from visit to visit.",
+        "3": "Whether 1.8 seconds is slow depends on the target. One number alone does not decide."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "A manager asks you to run a k6 script with 500 virtual users against the live shop, right now, \"just to see\". Nobody has given written permission. Which answers are correct? Select all that apply.",
+      "options": [
+        "Do not run it. It can slow or stop the live shop for real customers",
+        "Ask the owner for written permission and an agreed test environment first",
+        "Run it, because the manager asked",
+        "Run it at night so nobody notices"
+      ],
+      "answer": [0, 1],
+      "explanation": "A load test can harm a live system. It needs written permission and a test environment that the owner agreed to. A spoken request is not enough, and hiding it makes it worse.",
+      "optionNotes": {
+        "2": "A manager's spoken request is not written permission from the system owner.",
+        "3": "Hiding the test does not make it safe, and customers may still be affected."
+      }
+    }
+  ]
+}

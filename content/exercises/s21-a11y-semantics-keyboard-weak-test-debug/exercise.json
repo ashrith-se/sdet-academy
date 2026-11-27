@@ -1,0 +1,18 @@
+{
+  "id": "s21-a11y-semantics-keyboard-weak-test-debug",
+  "title": "Debug mission: the test that cannot see the bug",
+  "kind": "debug",
+  "lessonId": "s21-a11y-semantics-keyboard",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** make a weak test fail on two broken copies of the page, and still pass on the good page.\n\n**The mystery:** this test passes on the good sign up page. It also passes on two broken copies. In copy one, the labels are missing. In copy two, the `Create account` button is a plain `div`. A keyboard user cannot use that button. A test that passes on a broken page is a bad test.\n\n**Steps**\n1. Read the two marked places. Ask: what does a real person use to find a box? What does a screen reader call a button?\n2. Fix the marked lines so the test finds the boxes by label and the button by its role and name.\n3. Press Run.\n\n**When it works you will see:** the test passes on the good page, and the result shows **validated** because it fails on both broken copies.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat"],
+  "hints": [
+    "A CSS id such as `#email` works even when the label is gone. `getByText('Create account')` matches a `div` too. Both let the bug through.",
+    "Use `getByLabel('Full name')` for the boxes. Use `getByRole('button', { name: 'Create account' })` for the button.",
+    "Replace the three `locator('#...')` lines with `getByLabel('Full name')`, `getByLabel('Email address')` and `getByLabel('Password')`. Then replace `getByText('Create account')` with `getByRole('button', { name: 'Create account' })`."
+  ],
+  "learnerFile": { "js": "signup.spec.js", "ts": "signup.spec.ts" },
+  "mutants": ["q-a11y-no-label", "q-a11y-div-button"],
+  "timeoutMs": 300000,
+  "mode": "playwright"
+}

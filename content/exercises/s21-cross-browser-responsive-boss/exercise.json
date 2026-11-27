@@ -1,0 +1,18 @@
+{
+  "id": "s21-cross-browser-responsive-boss",
+  "title": "Boss: one test file, two screen sizes",
+  "kind": "challenge",
+  "lessonId": "s21-cross-browser-responsive",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** finish a test file that checks the Responsive lab page on a phone and on a desktop.\n\nThe page has two planted defects. On a phone, the Menu button can be missing. On a phone, the table can push the page wider than the screen, so it scrolls sideways. Your tests must pass on the healthy page and fail on both broken pages.\n\n**Steps**\n1. Read the file. The phone test already checks the menu.\n2. Find the two lines marked `// 👉 YOUR TURN`.\n3. Add a check that the phone page does not scroll sideways. A helper called `fitsWidth` is ready.\n4. Add a check that the desktop shows the Products link.\n5. Press **Run**.\n\n**When it works you will see:** 2 tests pass, and the result shows **validated**. That means your tests also failed on both broken copies of the page.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "hints": [
+    "Both checks use `expect`. The helper returns true or false, so compare it with `toBe(true)`.",
+    "Phone: `expect(await fitsWidth(page)).toBe(true);` Desktop: `await expect(page.getByRole('link', { name: 'Products' })).toBeVisible();`",
+    "Add a message as the second argument of `expect` so a failure explains itself: `expect(await fitsWidth(page), 'The page must not scroll sideways on a phone.').toBe(true);`"
+  ],
+  "learnerFile": { "js": "responsive.spec.js", "ts": "responsive.spec.ts" },
+  "mutants": ["q-resp-menu-missing-mobile", "q-resp-overflow"],
+  "timeoutMs": 200000,
+  "mode": "playwright"
+}

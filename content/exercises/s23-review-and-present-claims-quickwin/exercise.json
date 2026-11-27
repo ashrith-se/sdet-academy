@@ -1,0 +1,19 @@
+{
+  "id": "s23-review-and-present-claims-quickwin",
+  "title": "Quick win: claims you can prove",
+  "kind": "guided",
+  "lessonId": "s23-review-and-present",
+  "languages": ["js"],
+  "instructions": "**Goal:** fix a short status note for a manager. Every number in a note must come from real data. A known gap is an area you did NOT test. A good note names its gaps.\n\nThe starter has the real numbers in `metrics`. The note has three claims and a list of known gaps. Three things are wrong.\n\n**Steps**\n1. Open `claims.js` and find `YOUR TURN`.\n2. The claim about run time shows 24 minutes. Change it to the real number in `metrics`.\n3. The claim about flaky tests shows 0 percent. Change it to the real number.\n4. `knownGaps` lists `checkout`, but checkout is tested. Replace it with an area from `metrics.uncoveredAreas`.\n5. Press Run.\n\n**When it works you will see:** three green checks.\n\nStuck? Hints are free.",
+  "skills": ["interview-communication"],
+  "hints": [
+    "Each claim has a `metric` name. Look up the same name in `metrics` and copy the number.",
+    "`runMinutes` is 42 and `flakyRatePercent` is 5.",
+    "`uncoveredAreas` holds the names of the areas without tests. Use one of them in `knownGaps`.",
+    "Use `knownGaps: ['profile']`. You may list both areas."
+  ],
+  "learnerFile": { "js": "claims.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

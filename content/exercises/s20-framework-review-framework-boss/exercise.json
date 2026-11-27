@@ -1,0 +1,19 @@
+{
+  "id": "s20-framework-review-framework-boss",
+  "title": "Boss challenge: review a test framework and prove the gains",
+  "kind": "challenge",
+  "lessonId": "s20-framework-review",
+  "languages": ["js"],
+  "instructions": "**Goal:** review a supplied test framework. Report the real problems, in order of risk, and say how you will measure each improvement.\n\nThe starter has the object `framework`. It holds the config lines, facts about the tests, the quarantine list and the measured numbers. It also has `problemIds`, a menu of problem names. One name on the menu is NOT a problem here. Do not report it.\n\nEdit `answer.findings`. Each finding is an object:\n- `problemId`: a name from the menu\n- `evidence`: a value copied from `framework` (a config line, a test name or a function name)\n- `fix`: what you will change\n- `measure`: `{ baseline, target, unit }`. `baseline` must be the number in `framework.measures`. `target` is the number you want and it must be better than the baseline.\n\nRules:\n- Report at least five different real problems.\n- Order the findings from the highest score to the lowest. The scores are in `framework.riskScores`. Equal scores may be in any order.\n\nThe academy checks the structure and the facts. It cannot judge how well you write. Ask a teammate to read it too.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["enterprise-standards", "pom-framework"],
+  "hints": [
+    "Go through the menu one name at a time. For each name, find a real fact in `framework` that proves it, or decide that it does not apply.",
+    "A finding looks like `{ problemId: 'single-worker', evidence: 'workers: 1', fix: 'Run four workers', measure: { baseline: 42, target: 12, unit: 'minutes per run' } }`.",
+    "Sort by the score in `framework.riskScores`: the biggest first. Look up each problem before you write the list.",
+    "The decoy is `retries-in-ci`. Retries of 2 in CI is a normal setting. The problem is when retries hide flaky tests, and no fact here shows that."
+  ],
+  "learnerFile": { "js": "review.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

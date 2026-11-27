@@ -1,0 +1,18 @@
+{
+  "id": "s21-visual-regression-options",
+  "title": "Quick win: how many pixels may differ?",
+  "kind": "guided",
+  "lessonId": "s21-visual-regression",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** change one number in the screenshot settings of a Playwright config.\n\nA **screenshot check** compares a new picture of the page with a saved picture, called the **baseline**. The setting `maxDiffPixels` says how many pixels may be different before the check fails. A **pixel** is one tiny dot of the picture.\n\nThis config allows 0 different pixels. One tiny difference in how the computer draws text would fail every test.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change `maxDiffPixels: 0` to `maxDiffPixels: 50`.\n3. Press **Run**.\n\n**When it works you will see:** 4 checks pass.\n\nThe academy does not run `toHaveScreenshot` for you here. It reads the config object you export. The real baseline workflow runs on your own computer.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "hints": [
+    "One number changes. It is on the line under the `// 👉 YOUR TURN` comment.",
+    "The setting is `maxDiffPixels`. Its value is a whole number of pixels.",
+    "Write: `maxDiffPixels: 50,`"
+  ],
+  "learnerFile": { "js": "my-config.js", "ts": "my-config.ts" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

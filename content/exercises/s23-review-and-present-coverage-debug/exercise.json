@@ -1,0 +1,19 @@
+{
+  "id": "s23-review-and-present-coverage-debug",
+  "title": "Debug mission: the coverage report that hides gaps",
+  "kind": "debug",
+  "lessonId": "s23-review-and-present",
+  "languages": ["js"],
+  "instructions": "**The mystery.** A team shares a coverage summary with the product owner. The summary says 100 percent. But two tests were skipped, and one area has no passing test at all. The owner makes a release decision from this number.\n\nEach test result is `'passed'`, `'failed'` or `'skipped'`.\n\nThe rules:\n- **Coverage percent** is the share of tests that PASSED. A skipped test did not prove anything.\n- **Known gaps** are the areas that have no passed test.\n\n**Goal:** make `coveragePercent` and `knownGaps` follow the rules.\n\n**Steps**\n1. Read both functions.\n2. Fix the line that decides which tests count as covered.\n3. Fix the line that picks the gap areas.\n4. Press Run.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["interview-communication"],
+  "hints": [
+    "In `coveragePercent` the filter says `result !== 'failed'`. That counts skipped tests as covered.",
+    "Count only results that are exactly `'passed'`.",
+    "In `knownGaps` the filter keeps areas that DO have a passed test. You want the opposite.",
+    "Keep an area when `!area.results.includes('passed')`."
+  ],
+  "learnerFile": { "js": "summary.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

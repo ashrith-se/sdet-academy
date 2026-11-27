@@ -1,0 +1,19 @@
+{
+  "id": "s20-standards-governance-naming-quickwin",
+  "title": "Quick win: names your team can read",
+  "kind": "guided",
+  "lessonId": "s20-standards-governance",
+  "languages": ["js"],
+  "instructions": "**Goal:** follow the team naming rules. A naming rule is a written agreement. Everyone names things the same way, so files are easy to find.\n\nThe team rules are:\n- A test file name uses lowercase words joined with dashes and ends with `.spec.js`. Example: `checkout-pay-card.spec.js`.\n- A test name starts with the area, then a colon, then a sentence about what the user does and sees. Example: `checkout: pays with a valid card and sees the order number`. The areas are `checkout`, `login`, `search` and `cart`.\n\n**Steps**\n1. Open `names.js` and find `YOUR TURN`.\n2. Write a good file name for a test about searching for a product.\n3. Write a good test name in the same style, with at least four words after the colon.\n4. Press Run.\n\n**When it works you will see:** two green checks.\n\nStuck? Hints are free.",
+  "skills": ["enterprise-standards"],
+  "hints": [
+    "The file name must be all lowercase. Spaces and capital letters are not allowed. Use dashes between words.",
+    "The file name needs the ending `.spec.js`. Example shape: `search-finds-product.spec.js`.",
+    "The test name starts with `search: ` (the area and a colon). Then write what the user does and sees.",
+    "For example: `search: types a word and sees only matching products`."
+  ],
+  "learnerFile": { "js": "names.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

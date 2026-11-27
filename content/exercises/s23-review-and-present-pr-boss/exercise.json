@@ -1,0 +1,19 @@
+{
+  "id": "s23-review-and-present-pr-boss",
+  "title": "Boss challenge: review a pull request and explain a trade-off",
+  "kind": "challenge",
+  "lessonId": "s23-review-and-present",
+  "languages": ["js"],
+  "instructions": "**Goal:** review a supplied pull request (a PR is a proposed change) and explain one design trade-off.\n\nThe starter has the object `pr`. It lists six changes, `C1` to `C6`. Each has a file and a short description of the code. Five changes have a problem. One change is good. Edit the object `answer`.\n\n**Part 1: `review`**\n- `comments`: a list of `{ changeId, kind, problem, suggestion }`. `kind` is `blocking` (must be fixed before merge), `suggestion` (nice to fix) or `praise` (something good). Comment on at least four of the five problem changes.\n- A hard-coded password and a test with no assertion must be `blocking`.\n- Do not mark the good change as `blocking`.\n- `problem` and `suggestion` must be different texts.\n- `decision`: `approve`, `request-changes` or `comment`. Choose the decision that fits your comments.\n- `mustFix`: the list of `changeId` values of your blocking comments.\n\n**Part 2: `tradeoff`**\nThe PR adds a page object. Write `{ choice, benefit, cost, whenNotToUse }`. Each text has at least four words, and the three texts are different.\n\nThe academy checks the structure and the facts. It cannot judge how well you write. Ask a teammate to read it too.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["interview-communication"],
+  "hints": [
+    "Read each change description. Ask: does it hide a failure, leak a secret, repeat itself or hide its meaning?",
+    "The problems are in C1 (a fixed sleep), C2 (a typed password), C3 (a test with no assertion), C4 (the same selector five times) and C6 (an unclear test name). C5 is the good change.",
+    "Blocking: C2 and C3 at least. A sleep and a copied selector can be a suggestion. Then `decision` is `request-changes` and `mustFix` lists the blocking ids.",
+    "A trade-off has both sides. Benefit: one place to change when the page changes. Cost: one more layer to learn and keep. When not to use it: a tiny script with one test."
+  ],
+  "learnerFile": { "js": "review.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

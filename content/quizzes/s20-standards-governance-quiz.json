@@ -1,0 +1,91 @@
+{
+  "id": "s20-standards-governance-quiz",
+  "lessonId": "s20-standards-governance",
+  "title": "Check yourself: team standards",
+  "skills": ["enterprise-standards"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which test file name follows the team rule (lowercase words, dashes, ends in `.spec.js`)?",
+      "options": [
+        "Checkout Pay.spec.js",
+        "checkout_pay.js",
+        "checkout-pay-card.spec.js",
+        "CheckoutPayCard.spec.js"
+      ],
+      "answer": [2],
+      "explanation": "Lowercase words joined with dashes, ending in `.spec.js`. The same shape everywhere makes files easy to find and easy to match in search.",
+      "optionNotes": {
+        "0": "It has a space and capital letters.",
+        "1": "It uses an underscore and misses `.spec`."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The folder `tests/payments` is not in the owners file. A payment test fails every few days. What is the main risk?",
+      "options": [
+        "The test will run faster",
+        "Nobody feels responsible, so the failure waits for weeks",
+        "The lint tool will stop",
+        "The tests will use more memory"
+      ],
+      "answer": [1],
+      "explanation": "Without an owner nobody reviews changes or fixes flaky tests in that folder. Ownership turns \"somebody should\" into \"this person will\".",
+      "optionNotes": {
+        "0": "Ownership does not change speed.",
+        "2": "Lint does not depend on owners."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A gate function returns `testsPassed || lintClean || hasReviewer`. A PR has failing tests but clean lint. What happens?",
+      "options": [
+        "The gate blocks the merge",
+        "The gate lets the merge through, because one true value is enough with OR",
+        "The code throws an error",
+        "The gate asks for a review"
+      ],
+      "answer": [1],
+      "explanation": "With OR, one true value makes the whole result true. A gate needs AND (`&&`) so that every rule must pass.",
+      "optionNotes": {
+        "0": "That is the behaviour you want, but OR does not give it."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which items are acceptable for dependency and secret management? Select all that apply.",
+      "options": [
+        "A lockfile saved in the repository",
+        "The version `latest` for the test library",
+        "`^9.0.0` for a lint package, with a lockfile that fixes the exact version",
+        "A token typed into the config file, if the repository is private"
+      ],
+      "answer": [0, 2],
+      "explanation": "A lockfile gives everyone the same versions, and a range is safe when the lockfile fixes the exact version. `latest` changes without warning. A secret in a file stays in git history, even in a private repository.",
+      "optionNotes": {
+        "1": "Today's `latest` is not tomorrow's `latest`, so a green run can turn red with no code change.",
+        "3": "Private repositories are copied and shared. Keep secrets in a secret store."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A new colleague needs 3 hours to run the first test. Which fix is best, and how do you prove it worked?",
+      "options": [
+        "Tell them to ask more questions. Prove it with a feeling.",
+        "Add a \"How to run\" section to the README. Measure the minutes to first run for the next new person.",
+        "Remove the README. Prove it by counting files.",
+        "Hire more testers. Prove it with the team size."
+      ],
+      "answer": [1],
+      "explanation": "A README with steps removes the guessing. The measure is the minutes to the first passing run, with a target such as 30.",
+      "optionNotes": {
+        "0": "A feeling is not a measure."
+      }
+    }
+  ]
+}

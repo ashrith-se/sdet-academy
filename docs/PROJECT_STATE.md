@@ -1,5 +1,13 @@
 # Project State
 
+## STAGES 20-23 BUILT (2026-11-28, Phase 6 part 2)
+- **Delivered:** 16 lessons, 39 exercises, 16 quizzes. Totals now **199 lessons, 648 exercises, 198 quizzes**. Stage 20: 5 lessons (4 hands-on, 1 content). Stage 21: accessibility 2, compatibility/i18n/visual 3 (all hands-on, JS+TS), security 2 (content). Stage 22: 2 (content). Stage 23: 2 hands-on.
+- **Practice app grew first:** Quality lab (`src/practice-app/labs/quality-lab.ts`, contract `docs/LAB_CONTRACT_QUALITY.md`): a11y-form, i18n, responsive, visual pages with 12 new mutants (69 in total).
+- **Rubric-style tasks are checklist-scored, not judged:** planted problem ids, numbers, ordering and evidence in structured objects. The lessons say the academy cannot judge writing quality.
+- **Verified:** exercises by their authors through the real runner (Stage 20/23 36/36; a11y 24/24; compat 36/36); content guards 1208/1208; practice-app 169/169; web, engagement, mastery, persistence 150/150; readability 0 debt; typecheck, lint clean. Full unit, e2e and a lead re-run of the new Playwright exercises NOT done (testing comes after the build).
+- **Honest limits:** only Chromium runs; real toHaveScreenshot baselines, axe, k6 and Docker are taught, not run. s22 and security lessons have no exercises (content depth).
+- **Still to build:** banking and insurance API projects, e-commerce framework project and capstone (rest of Phase 6), then Phase 7 (Interview Centre, Knowledge Library, final assessments).
+
 ## STAGE 16 CI/CD AND YAML BUILT (2026-11-28, Phase 6 part 1)
 - **Delivered:** 8 lessons, 11 exercises (JS and TS), 8 quizzes. 5 hands-on (yaml-basics, gha-workflow-basics, gha-practical-outcome, gha-scale-matrix-shard, gha-flaky-secrets), 3 content (ci-concepts, other-ci-docker-linux, docker-linux-essentials). YAML is checked by parsing with the `yaml` package (new devDependency). No real pipeline runs; lessons say so.
 - **Verified:** 52/52 Stage 16 exercise checks via the real runner; content guards 1112/1112; readability 0 debt; typecheck, lint clean. Full unit and e2e suites NOT re-run (user: test after the whole build).

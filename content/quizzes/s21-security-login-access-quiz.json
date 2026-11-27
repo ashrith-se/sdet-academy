@@ -1,0 +1,111 @@
+{
+  "id": "s21-security-login-access-quiz",
+  "lessonId": "s21-security-login-access",
+  "title": "Check yourself: login, access and sessions",
+  "skills": ["security-test-data"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A tester finds the staging site of their own organization. They think its login page looks weak. Nobody asked them to check it. What should they do?",
+      "options": [
+        "Try a few passwords. It is their own organization, so it is fine",
+        "Not test it, and ask the owner for written permission that names what may be tested",
+        "Test it only at night, so nobody notices",
+        "Ask a friend to test it for them"
+      ],
+      "answer": [1],
+      "explanation": "Never test a system without written permission. Being an employee is not permission. Even a small check can lock accounts, send alerts or break the law.",
+      "optionNotes": {
+        "0": "Your own organization is still not permission. Ask the owner and get it in writing.",
+        "2": "Hiding the test makes it worse. Permission must be open and written.",
+        "3": "Asking someone else to do it does not remove the problem."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Read this made-up transcript.\n\n```\nGET /api/orders/102      (logged in as user-a)\n\nHTTP/1.1 200 OK\n{ \"id\": 102, \"owner\": \"user-b@example.test\", \"total\": 40 }\n```\n\nOrder 102 belongs to user-b. What is the problem?",
+      "options": [
+        "Authentication is missing: the site does not know who user-a is",
+        "Authorisation is missing: the site knows user-a but did not check that the order is theirs",
+        "Input validation is missing: the number 102 is too big",
+        "Nothing. A 200 status always means success"
+      ],
+      "answer": [1],
+      "explanation": "The site knew who asked, because user-a was logged in. It did not check what user-a may see. A good reply is 403 or 404.",
+      "optionNotes": {
+        "0": "The request was logged in as user-a, so the site did know who asked.",
+        "2": "102 is a normal order number. The problem is who may read it.",
+        "3": "A 200 here means the site gave away another person's data. That is the problem."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which of these made-up login behaviours are weak? Select all that apply.",
+      "options": [
+        "The address is /login?user=amy&password=abc123",
+        "A wrong login says: \"No account exists for amy@example.test.\"",
+        "A wrong login says: \"Wrong email or password.\"",
+        "The site accepts the password `a`"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "A password in an address can be saved in history and logs. A message that names the account helps a stranger learn which emails exist. A one-letter password is easy to guess. The generic message is the safer one.",
+      "optionNotes": {
+        "2": "This message is the safer choice. It says the same thing for every wrong try."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A shop page stops you from typing a negative quantity. A tester sends this request without using the page.\n\n```\nPOST /api/cart   { \"productId\": 3, \"qty\": -5 }\n\nHTTP/1.1 200 OK\n{ \"total\": -50 }\n```\n\nWhat does this show?",
+      "options": [
+        "The page check is enough, so there is no problem",
+        "The server does not validate input. It should refuse the request, for example with a 400",
+        "The cart works correctly because it returned 200",
+        "The product number is wrong"
+      ],
+      "answer": [1],
+      "explanation": "A check in the page can be skipped. The server must check every input itself. A negative quantity should get a 400 and a clear message.",
+      "optionNotes": {
+        "0": "A request can be sent without the page, so the page check does not protect the server.",
+        "2": "A negative total is a wrong result. The 200 status hides the problem."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Read this made-up reply after login.\n\n```\nHTTP/1.1 200 OK\nSet-Cookie: session=abc123-synthetic; Path=/\n```\n\nWhich flags are missing from the cookie? Select all that apply.",
+      "options": [
+        "HttpOnly",
+        "Secure",
+        "SameSite",
+        "Path"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "The cookie has only `Path=/`. It has no HttpOnly, Secure or SameSite flag. These three flags protect a session cookie.",
+      "optionNotes": {
+        "3": "`Path=/` is already in the cookie. It is not a protection flag."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "While testing a practice app you were given, you find a page that shows another user's data. What is the best next step?",
+      "options": [
+        "Keep reading other users' data to see how much is there",
+        "Write down the steps, keep the evidence, and tell the owner or the security specialist",
+        "Post it on a public chat so people know",
+        "Ignore it. Security is not a tester's job"
+      ],
+      "answer": [1],
+      "explanation": "Testers notice and report. Do not dig deeper on your own. Clear steps and evidence help the right person fix it quickly.",
+      "optionNotes": {
+        "0": "Reading more data goes beyond your permission and spreads the harm.",
+        "2": "A public post tells everyone about a weak point before it is fixed.",
+        "3": "You may not be the expert, but you must still report what you see."
+      }
+    }
+  ]
+}

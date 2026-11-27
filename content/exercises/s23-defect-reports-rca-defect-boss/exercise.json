@@ -1,0 +1,19 @@
+{
+  "id": "s23-defect-reports-rca-defect-boss",
+  "title": "Boss challenge: write the defect report from a failed run",
+  "kind": "challenge",
+  "lessonId": "s23-defect-reports-rca",
+  "languages": ["js"],
+  "instructions": "**Goal:** write a complete defect report from a supplied failed test run.\n\nThe starter has the object `run`. It holds what the test did, what it got, the environment, the evidence files and the log lines. Edit the object `report`.\n\nThe report needs:\n- `title`: 20 to 100 characters\n- `severity`: one of `critical`, `major`, `minor`, `trivial`. The failure is in the payment flow, so it is `critical` or `major`.\n- `steps`: at least three different steps\n- `expectedStatus` and `actualStatus`: the numbers from the run\n- `environment`: `{ browser, browserVersion, os, appVersion }`, copied exactly from the run\n- `evidence`: at least two file names, each one from `run.files`\n- `rca`: `{ symptom, symptomLogId, cause, causeLogId }`. The symptom and the cause are different texts. The log ids point to the line where the failure was seen and the line where it started.\n\nThe academy checks the structure and the facts. It cannot judge how well you write. Ask a teammate to read it too.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["interview-communication"],
+  "hints": [
+    "Copy the numbers and the environment values from `run`. Do not guess them.",
+    "Evidence is a list of file names, such as `['trace-checkout.zip', 'run.log']`. Use names that exist in `run.files`.",
+    "Read the log from the bottom to the top. L6 and L5 show the failure. Which earlier line explains it?",
+    "The database line L4 is the start of the problem. Set `causeLogId` to `'L4'` and the symptom log to `'L5'` or `'L6'`."
+  ],
+  "learnerFile": { "js": "defect.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "s23-defect-reports-rca-rca-debug",
+  "title": "Debug mission: the root cause that is only a symptom",
+  "kind": "debug",
+  "lessonId": "s23-defect-reports-rca",
+  "languages": ["js"],
+  "instructions": "**The mystery.** A test failed. A teammate wrote a root-cause note. It only repeats the failure. The developer asks: \"But WHY did the total change?\"\n\nA **symptom** is what you see go wrong. A **root cause** is the first thing that went wrong. It is the reason for the symptom.\n\nThe starter shows a log. Each line has an id, like `L1`.\n\n**Goal:** write a note where the symptom and the cause are different, point to the right log lines, and ask \"why?\" three times.\n\n**Steps**\n1. Read the log in `rca.js`. Find the line where the test saw the wrong total. That is the symptom line.\n2. Find the earlier line where the real problem happened. That is the cause line.\n3. Write a `cause` text that is different from `symptom`. Set `causeLogId` to the cause line.\n4. Fix `whys`: three different answers, each one going deeper.\n5. Press Run.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["interview-communication"],
+  "hints": [
+    "The test saw 80.00 instead of 90.00 in line L6. That is the symptom. The starter already has `symptomLogId: 'L6'`.",
+    "Read lines L2 to L5 again. The promo code was applied once at L2 and then again at L4. Nothing stopped the second one.",
+    "Set `causeLogId` to `'L4'`. Write a `cause` like: the second use of SAVE10 was accepted.",
+    "For `whys`: why was the total 80? A second discount was applied. Why? The server did not check for a used code. Why? The rule was never written or tested."
+  ],
+  "learnerFile": { "js": "rca.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

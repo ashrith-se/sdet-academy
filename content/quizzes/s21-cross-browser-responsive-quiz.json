@@ -1,0 +1,105 @@
+{
+  "id": "s21-cross-browser-responsive-quiz",
+  "lessonId": "s21-cross-browser-responsive",
+  "title": "Check yourself: browsers, screen sizes and devices",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Your team has limited time. Which plan is the most sensible?",
+      "options": [
+        "Run every test on every browser, every time",
+        "Run all tests on Chromium. Run the most important tests on Firefox and WebKit too",
+        "Run all tests on Firefox only, because it is different",
+        "Run no tests on other browsers, because they all look the same"
+      ],
+      "answer": [1],
+      "explanation": "Most users use Chromium-based browsers, so it gets the full suite. The important flows, such as login and checkout, run on the other engines to catch engine differences. This keeps run time small.",
+      "optionNotes": {
+        "0": "This is thorough, but three browsers take about three times as long. Most teams cannot afford it for every test.",
+        "3": "Browsers do not look the same. Each engine can draw and behave a little differently."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test checks for the Menu button of the phone layout. It fails with \"element not found\". The page is correct. What is the most likely cause?",
+      "options": [
+        "The test used the default screen of 1280 by 720, so the page showed the desktop layout",
+        "The Menu button only works in Firefox",
+        "Playwright cannot find buttons by role",
+        "The phone layout needs a real phone"
+      ],
+      "answer": [0],
+      "explanation": "The page hides the Menu button at 768 pixels and wider. A new test browser is 1280 wide, so it sees the desktop layout. Set a narrow viewport first.",
+      "optionNotes": {
+        "3": "A real phone is not needed to test the layout. A narrow viewport is enough for the layout. A real phone is for bugs that only a real device has."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which test setting makes the page area 375 pixels wide?",
+      "options": [
+        "test.use({ locale: 'de-DE' })",
+        "test.use({ viewport: { width: 375, height: 700 } })",
+        "test.use({ hasTouch: true })",
+        "test.use({ timezoneId: 'Europe/Berlin' })"
+      ],
+      "answer": [1],
+      "explanation": "`viewport` sets the size of the visible page area. `locale` sets the language, `hasTouch` adds a touch screen and `timezoneId` sets the clock zone. None of those change the width.",
+      "optionNotes": {
+        "2": "A touch screen does not change the width. A phone needs both a narrow viewport and touch."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which statements about device emulation are true? Choose all that apply.",
+      "options": [
+        "A device such as Pixel 7 bundles a viewport, touch, isMobile and a browser text",
+        "Emulation finds every bug that a real iPhone has",
+        "isMobile is not supported in Firefox",
+        "You can add locale and timezoneId next to a device"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "A device is a bundle of settings, and you can add more settings next to it. `isMobile` does not work in Firefox. Emulation is a desktop browser that pretends. It cannot find bugs that only a real device has.",
+      "optionNotes": {
+        "1": "Emulation is fast and useful for layout. It is still a desktop browser in a costume. Real devices find real device bugs."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A test for the phone layout has no check for sideways scroll. The table is 700 pixels wide on a 375 pixel phone. What happens?",
+      "options": [
+        "The menu checks fail, so the problem is found",
+        "The test can still pass, because it never checks the page width",
+        "Playwright always reports sideways scroll by itself",
+        "The test fails because Chromium cannot show wide tables"
+      ],
+      "answer": [1],
+      "explanation": "A test only finds what it checks. The menu can be fine while the table pushes the page wider than the screen. Add a check that `scrollWidth` is not larger than `clientWidth`.",
+      "optionNotes": {
+        "2": "Playwright does not look for sideways scroll unless your test asks for it."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "You press Run in the academy on a config with a webkit project. What really happens?",
+      "options": [
+        "The academy starts Safari and runs your test in it",
+        "The academy runs your test in Firefox",
+        "The academy reads your config object and checks the settings. Browser tests run in Chromium only",
+        "The academy downloads WebKit first"
+      ],
+      "answer": [2],
+      "explanation": "The academy has only Chromium installed. Config exercises check the object you write. On your own computer, `npx playwright install` adds the other browsers and the matrix runs for real.",
+      "optionNotes": {
+        "3": "The academy never downloads browsers. It uses the Chromium that is already installed."
+      }
+    }
+  ]
+}

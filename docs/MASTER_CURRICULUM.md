@@ -4,7 +4,7 @@ _Generated from `content/inventory/*.json` by `npm run curriculum:doc`. Do not e
 
 This is the curriculum baseline. Every topic required by the Master Brief (MB), the Expansion (EX) and the Execution Prompt (EP) is listed here with its build phase. A topic is only "done" when a lesson attached to it exists at the stated depth; the **Built** column reflects the real lessons in `content/curriculum.json`.
 
-**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 114. Topics not yet built: 9.
+**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 122. Topics not yet built: 1.
 
 ## Phase map
 
@@ -1013,21 +1013,21 @@ Section: `testing-foundations` · Build phase: 6 · Source: EX §24
 
 ### s20-test-strategy: Test strategy, test doubles and automation ROI
 
-- Phase 6 · target depth: hands-on · tracks: shared · original levels: 19, 20 · Built: not built
+- Phase 6 · target depth: hands-on · tracks: shared · original levels: 19, 20 · Built: s20-test-pyramid-doubles (hands-on), s20-risk-strategy-roi (hands-on)
 - Skills: risk-test-strategy · Sources: EX §24
 - Subtopics: Unit, component, integration, contract and end-to-end boundaries; API test strategy and service dependencies; Test doubles: mock, stub, fake; What to mock versus test against a real local service; Data and state management; Risk-based coverage and test selection; Test maintenance cost and automation ROI; Code review and readable tests
 - Practice and assessment: Write a risk-based test strategy for a supplied app; rubric assessed
 
 ### s20-enterprise-standards: Enterprise automation standards
 
-- Phase 6 · target depth: hands-on · tracks: shared · original levels: 20 · Built: not built
+- Phase 6 · target depth: hands-on · tracks: shared · original levels: 20 · Built: s20-standards-governance (hands-on), s20-framework-review (hands-on)
 - Skills: enterprise-standards, pom-framework · Sources: MB L20
 - Subtopics: Governance and standards; Naming conventions; Code review; Reusability and maintainability; Framework scalability; Ownership and support; Quality gates; Flaky-test quarantine and remediation; Execution optimisation; Reporting and metrics; Documentation and onboarding; Version and dependency management; Secrets management; Observability; Failure triage and root-cause analysis; Practical outcome: review a framework and propose measurable improvements
 - Practice and assessment: Review a supplied framework and propose improvements with measures
 
 ### s20-e2e-strategy: End-to-end strategy and multi-user workflows
 
-- Phase 6 · target depth: content · tracks: shared · original levels: 19 · Built: not built
+- Phase 6 · target depth: content · tracks: shared · original levels: 19 · Built: s20-e2e-strategy (content)
 - Skills: risk-test-strategy · Sources: MB L19
 - Subtopics: End-to-end strategy; Multi-user workflows; Network resilience; Choosing what E2E should cover
 - Practice and assessment: Scenario design tasks
@@ -1039,21 +1039,21 @@ Section: `testing-foundations` · Build phase: 6 · Source: EX §25
 
 ### s21-accessibility: Accessibility testing
 
-- Phase 6 · target depth: hands-on · tracks: both · original levels: 19 · Built: not built
+- Phase 6 · target depth: hands-on · tracks: both · original levels: 19 · Built: s21-a11y-semantics-keyboard (hands-on), s21-a11y-wcag-tooling (hands-on)
 - Skills: a11y-compat · Sources: EX §25, MB L19
 - Subtopics: Semantic HTML, accessible roles and names, keyboard navigation; WCAG concepts; Basic accessibility testing with Playwright semantics and keyboard tests; Approved local tooling (axe only if approved)
 - Practice and assessment: Keyboard and role/name tests against an accessible and an inaccessible page variant
 
 ### s21-compatibility-i18n-visual: Cross-browser, responsive, i18n and visual regression
 
-- Phase 6 · target depth: hands-on · tracks: both · original levels: 19 · Built: not built
+- Phase 6 · target depth: hands-on · tracks: both · original levels: 19 · Built: s21-cross-browser-responsive (hands-on), s21-i18n-testing (hands-on), s21-visual-regression (hands-on)
 - Skills: a11y-compat, visual-regression-i18n · Sources: EX §25, MB L19
 - Subtopics: Cross-browser test strategy; Browser/viewport compatibility and responsive behaviour; Device emulation; Internationalisation and localisation testing; Visual regression testing (toHaveScreenshot): setup, baselines, platform variance, masking; Practical outcome: cross-browser and accessibility-aware suite
 - Practice and assessment: Cross-browser project run; visual baseline workflow in an isolated workspace
 
 ### s21-security-awareness: Security awareness for testers
 
-- Phase 6 · target depth: content · tracks: shared · original levels: 19 · Built: not built
+- Phase 6 · target depth: content · tracks: shared · original levels: 19 · Built: s21-security-login-access (content), s21-security-data-secrets (content)
 - Skills: security-test-data · Sources: EX §25, MB L19
 - Subtopics: Authentication, authorisation, input validation, session handling; Sensitive-data exposure; Safe secrets and synthetic data; Never test a system without permission; Security testing concepts
 - Practice and assessment: Spot-the-vulnerability scenarios on synthetic data
@@ -1065,7 +1065,7 @@ Section: `testing-foundations` · Build phase: 6 · Source: EX §26
 
 ### s22-performance-reliability: Performance and reliability awareness
 
-- Phase 6 · target depth: content · tracks: shared · original levels: 19 · Built: not built
+- Phase 6 · target depth: content · tracks: shared · original levels: 19 · Built: s22-performance-basics (content), s22-timing-reliability (content)
 - Skills: performance-awareness · Sources: EX §26, MB L19
 - Subtopics: Functional automation versus load/performance testing; Why Playwright UI tests are not load-testing tools (use k6 or JMeter); Basic performance observations and Web Vitals concepts; Response-time assertions only with justified thresholds in stable environments; Load/stress concepts; k6/JMeter awareness; Reliability, resilience, graceful degradation
 - Practice and assessment: Measure and critique timing assertions; scenario questions
@@ -1077,7 +1077,7 @@ Section: `testing-foundations` · Build phase: 6 · Source: EX §27
 
 ### s23-professional-communication: Professional communication
 
-- Phase 6 · target depth: hands-on · tracks: shared · original levels: 20, 24 · Built: not built
+- Phase 6 · target depth: hands-on · tracks: shared · original levels: 20, 24 · Built: s23-defect-reports-rca (hands-on), s23-review-and-present (hands-on)
 - Skills: interview-communication · Sources: EX §27
 - Subtopics: Clear defect report: environment, steps, expected/actual, evidence; Root cause versus symptom; Code review and automation PR review; Explain framework architecture and trade-offs; Communicate coverage, risks and known gaps; Collaborate with developers, product owners and QA; Present test strategy and automation ROI
 - Practice and assessment: Written communication tasks scored against rubrics (not keywords)

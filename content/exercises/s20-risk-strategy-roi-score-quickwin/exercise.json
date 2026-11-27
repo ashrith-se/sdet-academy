@@ -1,0 +1,19 @@
+{
+  "id": "s20-risk-strategy-roi-score-quickwin",
+  "title": "Quick win: score a risk",
+  "kind": "guided",
+  "lessonId": "s20-risk-strategy-roi",
+  "languages": ["js"],
+  "instructions": "**Goal:** fix the risk score. A risk score tells you which area to test first.\n\nThe rule is: score = likelihood x impact. Likelihood is how likely a defect is (1 to 5). Impact is how bad it is for users (1 to 5). Checkout with likelihood 4 and impact 5 scores 20.\n\nThe starter adds the two numbers instead. That gives wrong orders. For example, 5 + 1 and 3 + 3 both give 6, so two different risks look the same.\n\n**Steps**\n1. Open `risk.js` and find `YOUR TURN`.\n2. Change the plus sign to a times sign.\n3. Press Run.\n\n**When it works you will see:** two green checks.\n\nStuck? Hints are free.",
+  "skills": ["risk-test-strategy"],
+  "hints": [
+    "Find the line `return risk.likelihood + risk.impact;`.",
+    "Times in JavaScript is the star sign: `*`.",
+    "Replace `+` with `*` on that line.",
+    "The line should read `return risk.likelihood * risk.impact;`."
+  ],
+  "learnerFile": { "js": "risk.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

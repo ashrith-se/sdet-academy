@@ -1,0 +1,18 @@
+{
+  "id": "s21-i18n-testing-intl-price",
+  "title": "Quick win: write a price the German way",
+  "kind": "guided",
+  "lessonId": "s21-i18n-testing",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** change two values so a price and a date are written the German way.\n\n`Intl.NumberFormat` is a tool built into JavaScript. It writes a number in the style of one language. For example, 1234.5 is `$1,234.50` in the United States and `1.234,50 €` in Germany.\n\n**Steps**\n1. Find the lines marked `// 👉 YOUR TURN`.\n2. Change `'en-US'` to `'de-DE'`. This is the **locale**: the language and region.\n3. Change `'USD'` to `'EUR'`. This is the currency code.\n4. Press **Run**.\n\n**When it works you will see:** 4 checks pass. A price reads `1.234,50 €` and a date reads `5. März 2026`.\n\nTests use this tool to build the text they expect. They do not type it by hand.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "hints": [
+    "Two words change. Both are in quotes, on the lines under the `// 👉 YOUR TURN` comment.",
+    "A locale is a language, a dash and a region: `de-DE` is German in Germany. The currency code for the euro is `EUR`.",
+    "Write: `export const locale = 'de-DE';` and `export const currency = 'EUR';`"
+  ],
+  "learnerFile": { "js": "format.js", "ts": "format.ts" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

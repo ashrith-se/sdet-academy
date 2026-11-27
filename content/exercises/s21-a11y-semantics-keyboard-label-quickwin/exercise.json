@@ -1,0 +1,18 @@
+{
+  "id": "s21-a11y-semantics-keyboard-label-quickwin",
+  "title": "Quick win: find the box by its label",
+  "kind": "guided",
+  "lessonId": "s21-a11y-semantics-keyboard",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** change three lines so the test finds each box by its label.\n\n**Steps**\n1. Open the test. It fills the sign up form, but it finds three boxes by their placeholder. A placeholder is the grey hint inside a box.\n2. Where the comment says `// 👉 YOUR TURN`, change `getByPlaceholder` to `getByLabel`. Keep the text in the brackets the same.\n3. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. Validated means the test also fails on a broken copy of the page. In that copy the labels are missing. A test that uses placeholders cannot see this bug.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat"],
+  "hints": [
+    "Change the word `getByPlaceholder` to `getByLabel` on three lines: Full name, Email address and Password.",
+    "The shape is `await page.getByLabel('Full name').fill('Sam Test');`. The text in the brackets is the label text.",
+    "Use `getByLabel('Full name')`, `getByLabel('Email address')` and `getByLabel('Password')`, each followed by `.fill(...)` with the value that is already there."
+  ],
+  "learnerFile": { "js": "label.spec.js", "ts": "label.spec.ts" },
+  "mutants": ["q-a11y-no-label"],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

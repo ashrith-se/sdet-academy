@@ -1,0 +1,18 @@
+{
+  "id": "s21-a11y-wcag-tooling-fix-table",
+  "title": "Quick win: write the fix for a missing alt",
+  "kind": "guided",
+  "lessonId": "s21-a11y-wcag-tooling",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** fill in one empty value in a table of fixes.\n\n**What this is:** a tool such as axe reports a rule name for each problem. The rule `image-alt` means an image has no alternate text. A developer fixes it by adding an `alt` attribute. This table keeps one fix for each rule name.\n\n**Steps**\n1. Open the code. The fix for `'image-alt'` is an empty string.\n2. Where the comment says `// 👉 YOUR TURN`, write `alt=\"organization logo\"` between the single quotes. Look at the lines below it for the shape.\n3. Press Run.\n\n**When it works you will see:** the tests pass and the result shows **validated**. `applyFix('<img src=\"logo.svg\">', 'image-alt')` now returns a tag with an `alt`.\n\nThis exercise runs plain code. It does not run axe.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat"],
+  "hints": [
+    "Change only the value after `'image-alt':`. It must not be empty.",
+    "Look at the line below it. It has the shape `aria-label=\"Email address\"`. Yours is an `alt` attribute.",
+    "Write `'image-alt': 'alt=\"organization logo\"',`."
+  ],
+  "learnerFile": { "js": "fixes.js", "ts": "fixes.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,113 @@
+{
+  "id": "s22-timing-reliability-quiz",
+  "lessonId": "s22-timing-reliability",
+  "title": "Check yourself: timing checks and reliability",
+  "skills": ["performance-awareness"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which timing limit is best justified?",
+      "options": [
+        "\"Must be under 1 second.\" Nobody knows why",
+        "\"Search p95 under 800 ms.\" It comes from the written requirement and was checked 30 times in the agreed test environment",
+        "\"Must be under 50 ms.\" It feels nice",
+        "\"Must be under 10 seconds.\" It was set after the test turned red, to make it green"
+      ],
+      "answer": [1],
+      "explanation": "A justified limit has a reason: a requirement or many measurements in a stable place. A number with no reason, or a number changed only to turn a test green, hides the real question.",
+      "optionNotes": {
+        "0": "A limit with no reason fails on slow machines and becomes flaky.",
+        "2": "A feeling is not a reason.",
+        "3": "Changing a limit to make a test green skips the real question."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Ten made-up response times in ms:\n\n```\n100  110  120  130  140  150  160  170  180  2000\n```\n\nWhat is the median?",
+      "options": [
+        "326 ms",
+        "145 ms",
+        "2000 ms",
+        "100 ms"
+      ],
+      "answer": [1],
+      "explanation": "The middle two values are 140 and 150. Their middle is 145 ms. The 326 ms figure is the average, and one huge reading pulls it up.",
+      "optionNotes": {
+        "0": "326 ms is the average (3260 divided by 10), not the median.",
+        "2": "2000 ms is the largest value. It is close to the p95 in this small list.",
+        "3": "100 ms is the smallest value."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Read this made-up check.\n\n```\nconst t0 = Date.now();\nawait page.goto('/shop');\nexpect(Date.now() - t0).toBeLessThan(1000);\n```\n\nWhat is weak about it? Select all that apply.",
+      "options": [
+        "It uses only one reading",
+        "The 1000 ms limit has no stated reason",
+        "It can fail on a slow machine and become flaky",
+        "It uses the word expect"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "One reading on one machine with an unexplained limit is a flaky check. Using `expect` is fine.",
+      "optionNotes": {
+        "3": "`expect` is the normal way to write an assertion. It is not the problem."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A team wants to find out what happens when 10 times the expected users arrive, and where the system breaks first. Which test is this?",
+      "options": [
+        "A smoke test",
+        "A load test with the expected number of users",
+        "A stress test",
+        "A spelling test"
+      ],
+      "answer": [2],
+      "explanation": "A stress test goes beyond the expected number to find how and where the system breaks. A load test uses the expected number.",
+      "optionNotes": {
+        "0": "A smoke test is a small set of key checks. It is not about crowds.",
+        "1": "The load test uses the expected crowd. This team wants far more than that."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In a test environment, the recommendation service is switched off. The shop page now shows: \"Suggestions are not available now.\" Checkout still works. What is this called?",
+      "options": [
+        "A stress test",
+        "Graceful degradation",
+        "A memory leak",
+        "A defect that must block the release"
+      ],
+      "answer": [1],
+      "explanation": "The shop lost one small feature, but the main flow still works and the user sees a clear message. That is graceful degradation.",
+      "optionNotes": {
+        "0": "A stress test adds extra users. Here a service was switched off.",
+        "2": "A memory leak is memory that is never given back. It is a different problem.",
+        "3": "This behaviour is the wanted result, not a defect."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A system has a median response time of 150 ms and a p95 of 4,000 ms. Which statement is the best?",
+      "options": [
+        "It is healthy because the median is low",
+        "Most requests are fast, but about 1 in 20 is very slow, so look into the slow ones",
+        "It is broken for everyone",
+        "The numbers cannot be compared"
+      ],
+      "answer": [1],
+      "explanation": "The median shows the typical request. The p95 shows the slow tail. A low median with a high p95 means most users are fine and some wait a long time.",
+      "optionNotes": {
+        "0": "The median hides the slow tail. Always read p95 too.",
+        "2": "Most requests are fast, so it is not broken for everyone.",
+        "3": "Median and p95 are compared often. The gap is useful information."
+      }
+    }
+  ]
+}

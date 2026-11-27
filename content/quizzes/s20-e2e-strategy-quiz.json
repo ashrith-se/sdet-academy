@@ -1,0 +1,108 @@
+{
+  "id": "s20-e2e-strategy-quiz",
+  "lessonId": "s20-e2e-strategy",
+  "title": "Check yourself: end-to-end strategy",
+  "skills": ["risk-test-strategy"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What can an end-to-end test prove that a unit test cannot?",
+      "options": [
+        "That one function adds numbers correctly",
+        "That the browser, the API and the database are connected and work together",
+        "That the code style is correct",
+        "That every error message has the right words"
+      ],
+      "answer": [1],
+      "explanation": "E2E proves the connection between the parts. Rules and messages are cheaper to prove at lower levels.",
+      "optionNotes": {
+        "0": "A unit test does that in a few milliseconds.",
+        "3": "Test each message at the component or API level."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "prompt": "Which journeys deserve an end-to-end test? Select all that apply.",
+      "options": [
+        "Pay for an order with a valid card",
+        "Sign up and log in for the first time",
+        "Check that every one of the 40 form error messages has the right text",
+        "Check that the footer colour is blue"
+      ],
+      "answer": [0, 1],
+      "explanation": "Paying and signing up earn their place: money, many users and many parts. Messages are rules for the API or component level. A colour is a small detail that changes often.",
+      "optionNotes": {
+        "2": "Test messages with fast lower-level tests.",
+        "3": "Low impact and it changes often. Leave it out, or use a visual check later."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test has a shopper and an admin. The admin step uses `waitForTimeout(3000)` and fails when the server is slow. What is the best change?",
+      "options": [
+        "Raise the pause to 30 seconds",
+        "Make the admin context wait until the new order appears in the list",
+        "Use one context for both users",
+        "Remove the admin step"
+      ],
+      "answer": [1],
+      "explanation": "Wait for the real event, not for time. The test then waits as long as needed and no longer than needed.",
+      "optionNotes": {
+        "0": "A long pause makes every run slow and can still be too short.",
+        "2": "Both users would share cookies, so you would not test two separate users."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You plan a network resilience scenario for checkout. The order request returns status 500. What should the test check?",
+      "options": [
+        "That the page crashes",
+        "That the user sees a clear error message and the cart is still full",
+        "That the server restarts",
+        "That the response is fast"
+      ],
+      "answer": [1],
+      "explanation": "Resilience is about the user. The app should tell the user what happened and not lose the cart, so the user can try again.",
+      "optionNotes": {
+        "0": "A crash is a failure, not the goal."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Scenario design. A team has 60 E2E tests. Forty of them check one login form with different bad inputs. The suite takes 90 minutes. What do you propose?",
+      "options": [
+        "Keep all 60 and buy faster computers",
+        "Move the 40 input rules to API or component tests, and keep one or two login journeys in E2E",
+        "Delete all login tests",
+        "Run the 40 tests one after another to avoid conflicts"
+      ],
+      "answer": [1],
+      "explanation": "The rules about bad inputs do not need the whole system. Fast lower-level tests prove them. A few E2E journeys prove the parts are connected. Write the change as a plan with times: for example, 90 minutes down to about 30.",
+      "optionNotes": {
+        "0": "It costs money and keeps the slow design.",
+        "2": "Login is high risk. Keep a journey."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "Scenario design. Two parallel tests both use the shared admin account and both ship \"the first order in the list\". They fail at random. What is the root cause?",
+      "options": [
+        "The network is slow",
+        "Both tests change shared state: they can pick the same order",
+        "The browser is old",
+        "Playwright has a bug"
+      ],
+      "answer": [1],
+      "explanation": "The tests share a changing thing. Each test should create its own order and ship that one by its own id.",
+      "optionNotes": {
+        "0": "Slowness may make it worse, but the root cause is shared state."
+      }
+    }
+  ]
+}

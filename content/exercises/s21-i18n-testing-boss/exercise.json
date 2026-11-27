@@ -1,0 +1,18 @@
+{
+  "id": "s21-i18n-testing-boss",
+  "title": "Boss: three languages, three planted defects",
+  "kind": "challenge",
+  "lessonId": "s21-i18n-testing",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** finish a test file that checks the Internationalisation lab page in English (`en`), German (`de`) and Arabic (`ar`).\n\nThe page has three planted defects. The German button can stay in English. The Arabic page can miss its right-to-left direction. The date can be written the same way in every language. Your tests must pass on the healthy page and fail on all three broken pages.\n\n**Steps**\n1. Read the file. The language list and the `lang` check are done.\n2. Find the three places marked `// 👉 YOUR TURN`.\n3. Add the `dir` check, the button text check, and the German date check.\n4. Press **Run**.\n\n**When it works you will see:** 4 tests pass, and the result shows **validated**.\n\nDo not type Arabic text or Arabic digits into your test. Use the patterns and `Intl` that the lesson shows.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "hints": [
+    "All three checks use `await expect(locator).toHaveAttribute(...)` or `toHaveText(...)`.",
+    "Direction: `await expect(html).toHaveAttribute('dir', p.dir);` Button: `await expect(page.getByTestId('add-to-cart')).toHaveText(p.button);`",
+    "Date: `const expected = new Intl.DateTimeFormat('de', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date('2026-03-05T00:00:00Z'));` then `await expect(page.getByTestId('release-date')).toHaveText(expected);`"
+  ],
+  "learnerFile": { "js": "i18n.spec.js", "ts": "i18n.spec.ts" },
+  "mutants": ["q-i18n-hardcoded-english", "q-i18n-no-rtl", "q-i18n-date-format"],
+  "timeoutMs": 300000,
+  "mode": "playwright"
+}

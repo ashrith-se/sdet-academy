@@ -1,0 +1,19 @@
+{
+  "id": "s20-standards-governance-audit-boss",
+  "title": "Boss challenge: audit a small test repository",
+  "kind": "challenge",
+  "lessonId": "s20-standards-governance",
+  "languages": ["js"],
+  "instructions": "**Goal:** audit a supplied test repository against the team standards. Write findings that point to real facts in the data.\n\nThe starter has the object `repo`. It describes package versions, tracked files, folders and owners, the README and the merge rules. It also has `problemIds`, a menu of problem names. One name on the menu is NOT a real problem in this repo. Do not report it.\n\nEdit `answer.findings`. Each finding is an object:\n- `problemId`: a name from the menu\n- `evidence`: a value copied from `repo`, such as a version text, a file name or a folder name\n- `fix`: what you will change, in a few words\n- `measure`: `{ baseline, target, unit }`. `baseline` is the number from `repo.measures` for this problem. `target` is the number you want. It must be better than the baseline. `unit` says what is counted.\n\nReport at least five different real problems.\n\nThe academy checks the structure and the facts. It cannot judge how well you write. Ask a teammate to read it too.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["enterprise-standards"],
+  "hints": [
+    "Read `repo` slowly. Ask for each menu name: can I find a real fact in the data that shows it?",
+    "One finding looks like `{ problemId: 'floating-version', evidence: 'latest', fix: 'Pin exact versions', measure: { baseline: 2, target: 0, unit: 'unpinned packages' } }`. The baseline comes from `repo.measures`.",
+    "Look at the dependencies, the tracked files (is there a `.env`?), the folders without an owner, the file names that break the rules, the README and `requiredApprovals`.",
+    "The menu name that is NOT a problem is the caret range with a lockfile. A lockfile fixes the exact version, so that one is fine."
+  ],
+  "learnerFile": { "js": "audit.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

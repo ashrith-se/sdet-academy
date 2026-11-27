@@ -1,0 +1,19 @@
+{
+  "id": "s20-standards-governance-gate-debug",
+  "title": "Debug mission: the quality gate that lets everything in",
+  "kind": "debug",
+  "lessonId": "s20-standards-governance",
+  "languages": ["js"],
+  "instructions": "**The mystery.** A quality gate is a check that must pass before code is merged. This team has a gate function `canMerge`. Last week a change with failing lint checks was merged. This week a change was merged with only its own author as reviewer.\n\nThe rules are:\n- all tests passed\n- lint is clean\n- at least one approval from a person who is NOT the author\n- no secret found in the change\n\n**Goal:** `canMerge` returns `true` only when ALL four rules are met.\n\n**Steps**\n1. Read `canMerge`. Find how the rules are joined together.\n2. Find how approvals are counted.\n3. Fix both and press Run.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["enterprise-standards"],
+  "hints": [
+    "In JavaScript `||` means OR (one true is enough). `&&` means AND (all must be true).",
+    "The checks are joined with `||`. Change them to `&&`.",
+    "The approvals list may contain the author. Count only approvals where the name is not `pr.author`.",
+    "Use `pr.approvals.filter((name) => name !== pr.author).length`, and require that it is at least 1."
+  ],
+  "learnerFile": { "js": "gate.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

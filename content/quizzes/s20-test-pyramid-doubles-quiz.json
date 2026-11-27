@@ -1,0 +1,92 @@
+{
+  "id": "s20-test-pyramid-doubles-quiz",
+  "lessonId": "s20-test-pyramid-doubles",
+  "title": "Check yourself: levels and test doubles",
+  "skills": ["risk-test-strategy"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You want to check that the function `addTax(100, 0.2)` returns 120. Which level is the best choice?",
+      "options": [
+        "End-to-end, through the browser",
+        "Unit test of the function",
+        "Contract test",
+        "Integration test with the database"
+      ],
+      "answer": [1],
+      "explanation": "The function is small and has no outside parts. A unit test is fast and a failure points to one place. The other levels are slower and break for more reasons.",
+      "optionNotes": {
+        "0": "It would work, but it takes seconds and needs the whole system for a one-line rule.",
+        "2": "A contract test checks the shape of a message between services, not a calculation."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The orders API calls a card gateway owned by another organization. Each real call costs money. What is the best test plan for the rule \"an empty cart cannot be paid\"?",
+      "options": [
+        "An API test with the gateway replaced by a stub",
+        "An end-to-end test that pays with a real card",
+        "No test, because the gateway handles it",
+        "A unit test of the gateway"
+      ],
+      "answer": [0],
+      "explanation": "The rule belongs to your orders API, so test it at the API. The gateway costs money and is not yours, so use a stub for it.",
+      "optionNotes": {
+        "1": "Slow, it costs money, and it checks far more than the one rule.",
+        "3": "You do not own the gateway, so you cannot unit test it."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test needs to prove that the shop sent exactly one confirmation email, to the right address. Which double fits best?",
+      "options": [
+        "A stub that always returns ok",
+        "A fake database",
+        "A mock mailer that records each call",
+        "No double: send a real email"
+      ],
+      "answer": [2],
+      "explanation": "A mock records how it was used. The test can then check the number of calls and the address. A stub only gives answers. It cannot tell you what was sent.",
+      "optionNotes": {
+        "0": "A stub would pass even if no email was sent.",
+        "3": "A real email is slow, may reach a real person, and is hard to check."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Select every part that should usually run for REAL in your API tests.",
+      "options": [
+        "Your own orders API on localhost",
+        "A paid card gateway from another organization",
+        "Your own test database that starts in a second",
+        "A third-party weather widget"
+      ],
+      "answer": [0, 2],
+      "explanation": "Your own fast local parts give honest results, so run them for real. Parts that belong to another organization, cost money or are slow get a double.",
+      "optionNotes": {
+        "1": "It costs money and another organization controls it. Use a double.",
+        "3": "It is outside your control and not part of your rules. Use a double."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A team replaced the card gateway with a stub that always says \"ok\". The real gateway changed its reply and now returns `status` instead of `ok`. All tests are green, and checkout is broken in production. What was missing?",
+      "options": [
+        "More end-to-end tests with the stub",
+        "A contract test that checks the real gateway still has the shape the stub copies",
+        "A faster stub",
+        "Fewer unit tests"
+      ],
+      "answer": [1],
+      "explanation": "A double is only as true as the thing it copies. A contract test checks the real shape, so the stub cannot silently drift away from it.",
+      "optionNotes": {
+        "0": "They would use the same stub, so they would stay green."
+      }
+    }
+  ]
+}

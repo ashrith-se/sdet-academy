@@ -1,0 +1,18 @@
+{
+  "id": "s21-a11y-wcag-tooling-basic-checks-boss",
+  "title": "Mini boss: three basic accessibility checks",
+  "kind": "challenge",
+  "lessonId": "s21-a11y-wcag-tooling",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** write three short checks that catch real accessibility bugs.\n\n**Steps**\n1. Open the test. The landmark checks and the Tab check are done for you.\n2. At `// 👉 YOUR TURN 1`, check that the logo has the attribute `alt` with the text `Academy logo`.\n3. At `// 👉 YOUR TURN 2`, check that the button `submit` has the accessible name `Create account`.\n4. At `// 👉 YOUR TURN 3`, check that the `Password` box has the accessible description `At least 8 characters`. The second test builds a tiny page for this.\n5. Press Run.\n\n**When it works you will see:** both tests pass and the result shows **validated**. Your checks must also fail on two broken copies of the page. In one copy, the logo has no `alt`. In the other copy, the button is a plain `div`.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat"],
+  "hints": [
+    "Each marked place needs one `await expect(...)` line. Use `toHaveAttribute`, `toHaveAccessibleName` and `toHaveAccessibleDescription`.",
+    "The shape is `await expect(locator).toHaveAttribute('alt', 'Academy logo');`. The first test already has `page` and `submit`.",
+    "Write `await expect(page.getByTestId('logo')).toHaveAttribute('alt', 'Academy logo');`, then `await expect(submit).toHaveAccessibleName('Create account');`, then `await expect(page.getByLabel('Password')).toHaveAccessibleDescription('At least 8 characters');`."
+  ],
+  "learnerFile": { "js": "basics.spec.js", "ts": "basics.spec.ts" },
+  "mutants": ["q-a11y-no-alt", "q-a11y-div-button"],
+  "timeoutMs": 300000,
+  "mode": "playwright"
+}

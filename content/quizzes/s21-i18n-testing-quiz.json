@@ -1,0 +1,106 @@
+{
+  "id": "s21-i18n-testing-quiz",
+  "lessonId": "s21-i18n-testing",
+  "title": "Check yourself: languages, formats and right-to-left",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is the difference between internationalisation (i18n) and localisation (l10n)?",
+      "options": [
+        "They mean the same thing",
+        "i18n prepares the product for many languages. l10n adds one language or region",
+        "i18n is only about dates. l10n is only about prices",
+        "i18n is for testers. l10n is for developers"
+      ],
+      "answer": [1],
+      "explanation": "Internationalisation builds the product so text and formats can change, for example no fixed text in the code. Localisation does the work for one place: the words, dates and prices of that place.",
+      "optionNotes": {
+        "0": "They are two steps. The first makes the second possible."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test checks the Arabic price with the exact text `1,234.50 EGP`. It fails on the healthy page. What is the best fix?",
+      "options": [
+        "Type the Arabic digits and marks into the test by hand",
+        "Build the expected text with Intl.NumberFormat for 'ar-EG', or match a pattern",
+        "Delete the price check",
+        "Change the page to show English digits"
+      ],
+      "answer": [1],
+      "explanation": "The Arabic price uses Arabic digits and hidden direction marks. Typing it by hand is easy to get wrong. `Intl.NumberFormat` writes the right text, and a pattern checks only the part that matters.",
+      "optionNotes": {
+        "0": "The hidden marks are invisible. A hand-typed copy will often miss them.",
+        "2": "Removing a check hides a risk. It does not fix the test.",
+        "3": "The page is correct. The test expected English digits by mistake."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which test is hard-coded in English?",
+      "options": [
+        "`await page.goto('/lab/i18n.html?lang=de'); await page.getByRole('button', { name: 'Add to cart' }).click();`",
+        "A loop over a table of languages, each row with its own button text",
+        "A test that builds the expected date with Intl.DateTimeFormat",
+        "A test that checks the `dir` attribute for each language"
+      ],
+      "answer": [0],
+      "explanation": "On the German page the button says `In den Warenkorb`. A test that looks for `Add to cart` is tied to English. It fails on the healthy German page, or worse, it passes only because the page is wrong.",
+      "optionNotes": {
+        "1": "This is the plan the lesson recommends. Each language gets its own expected text."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which expected values would be correct for the healthy German page at ?lang=de? Choose all that apply.",
+      "options": [
+        "html lang is 'de'",
+        "html dir is 'rtl'",
+        "The date is written with a month name, like 5. März 2026",
+        "The price is written like 1.234,50 €"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "German has `lang=\"de\"` and is written left to right (`dir=\"ltr\"`). The date has the day first and the month name in German. The price uses a dot for thousands, a comma for cents and the euro sign.",
+      "optionNotes": {
+        "1": "`rtl` is for Arabic and Hebrew. German is written from left to right."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "The Arabic page has no `dir` attribute on the html tag. Which check catches it?",
+      "options": [
+        "await expect(page.locator('html')).toHaveAttribute('lang', 'ar')",
+        "await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')",
+        "await expect(page.locator('html')).toBeVisible()",
+        "await expect(page).toHaveTitle(/lab/i)"
+      ],
+      "answer": [1],
+      "explanation": "Only a check on `dir` fails when `dir` is missing. The `lang` check passes because `lang` is still there. A visible html tag and a title say nothing about direction.",
+      "optionNotes": {
+        "0": "This passes on the broken page. The language is right, only the direction is missing."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A date on screen reads `03/05/2026`. What is the problem for a test?",
+      "options": [
+        "Nothing. Every country reads it the same way",
+        "It can mean 5 March or 3 May, so the test cannot know which one is correct",
+        "The slash is not allowed in HTML",
+        "Dates must always be written in English"
+      ],
+      "answer": [1],
+      "explanation": "A date with only numbers is unclear across regions. In the United States it is 5 March. In the United Kingdom it is 3 May. A date with a month name is clear, and `Intl.DateTimeFormat` can write it for a given locale.",
+      "optionNotes": {
+        "0": "The order of day and month changes between regions. That is the problem."
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "s20-framework-review-metrics-debug",
+  "title": "Debug mission: the dashboard that lies",
+  "kind": "debug",
+  "lessonId": "s20-framework-review",
+  "languages": ["js"],
+  "instructions": "**The mystery.** A dashboard shows two numbers for each test run. Nobody trusts them.\n\n- The pass rate looks too low. Tests that failed once and then passed on retry count as failures.\n- The flaky rate looks too high. Tests that failed on every attempt are counted as flaky.\n\nDefinitions for this team:\n- A test **passed** when its LAST attempt passed.\n- A test is **flaky** when its first attempt failed and its last attempt passed.\n- A test that failed on its last attempt is a real failure, not flaky.\n\nEach test has a list of attempts like `['failed', 'passed']`.\n\n**Goal:** make `passRate` and `flakyRate` follow the definitions. Both return a number from 0 to 100, rounded to a whole number.\n\n**Steps**\n1. Read the two functions.\n2. Fix the two filter lines.\n3. Press Run.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["enterprise-standards", "reporting"],
+  "hints": [
+    "`passRate` looks at the FIRST attempt (`attempts[0]`). The definition says the LAST attempt.",
+    "The last attempt is `attempts[attempts.length - 1]`, or `attempts.at(-1)`.",
+    "`flakyRate` counts a test when ANY attempt failed. It must be: first attempt failed AND last attempt passed.",
+    "The flaky filter is `t.attempts[0] === 'failed' && t.attempts.at(-1) === 'passed'`."
+  ],
+  "learnerFile": { "js": "metrics.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,61 @@
+{
+  "lessons": [
+    {
+      "id": "s21-cross-browser-responsive",
+      "title": "Cross-browser strategy, screen sizes and device emulation",
+      "topic": "s21-compatibility-i18n-visual",
+      "stage": 21,
+      "legacyLevel": 19,
+      "section": "testing-foundations",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s09-emulation-permissions", "s10-config-projects"],
+      "skills": ["a11y-compat", "visual-regression-i18n"],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s21-cross-browser-responsive-matrix",
+        "s21-cross-browser-responsive-phone-menu-debug",
+        "s21-cross-browser-responsive-boss"
+      ],
+      "quizId": "s21-cross-browser-responsive-quiz"
+    },
+    {
+      "id": "s21-i18n-testing",
+      "title": "Internationalisation testing: languages, formats and right-to-left",
+      "topic": "s21-compatibility-i18n-visual",
+      "stage": 21,
+      "legacyLevel": 19,
+      "section": "testing-foundations",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s21-cross-browser-responsive"],
+      "skills": ["a11y-compat", "visual-regression-i18n"],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s21-i18n-testing-intl-price",
+        "s21-i18n-testing-date-debug",
+        "s21-i18n-testing-boss"
+      ],
+      "quizId": "s21-i18n-testing-quiz"
+    },
+    {
+      "id": "s21-visual-regression",
+      "title": "Visual regression: screenshots, masks, baselines and a suite plan",
+      "topic": "s21-compatibility-i18n-visual",
+      "stage": 21,
+      "legacyLevel": 19,
+      "section": "testing-foundations",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s21-i18n-testing"],
+      "skills": ["a11y-compat", "visual-regression-i18n"],
+      "minutes": 28,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s21-visual-regression-options",
+        "s21-visual-regression-mask-debug",
+        "s21-visual-regression-boss"
+      ],
+      "quizId": "s21-visual-regression-quiz"
+    }
+  ]
+}

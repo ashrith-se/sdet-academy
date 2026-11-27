@@ -1,0 +1,20 @@
+{
+  "lessons": [
+    {
+      "id": "s21-a11y-semantics-keyboard", "title": "Accessibility: semantics, labels and the keyboard", "topic": "s21-accessibility",
+      "stage": 21, "legacyLevel": 19, "section": "testing-foundations",
+      "languages": ["js", "ts"], "prerequisites": ["s04-accessibility-roles-names", "s08-forms-inputs"], "skills": ["a11y-compat"],
+      "minutes": 25, "depth": "hands-on",
+      "exerciseIds": ["s21-a11y-semantics-keyboard-label-quickwin", "s21-a11y-semantics-keyboard-weak-test-debug", "s21-a11y-semantics-keyboard-dialog-boss"],
+      "quizId": "s21-a11y-semantics-keyboard-quiz"
+    },
+    {
+      "id": "s21-a11y-wcag-tooling", "title": "Accessibility: WCAG, automation limits and basic checks", "topic": "s21-accessibility",
+      "stage": 21, "legacyLevel": 19, "section": "testing-foundations",
+      "languages": ["js", "ts"], "prerequisites": ["s21-a11y-semantics-keyboard"], "skills": ["a11y-compat"],
+      "minutes": 25, "depth": "hands-on",
+      "exerciseIds": ["s21-a11y-wcag-tooling-fix-table", "s21-a11y-wcag-tooling-axe-count-debug", "s21-a11y-wcag-tooling-basic-checks-boss"],
+      "quizId": "s21-a11y-wcag-tooling-quiz"
+    }
+  ]
+}

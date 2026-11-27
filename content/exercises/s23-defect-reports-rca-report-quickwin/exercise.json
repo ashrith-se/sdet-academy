@@ -1,0 +1,19 @@
+{
+  "id": "s23-defect-reports-rca-report-quickwin",
+  "title": "Quick win: fix a defect report so a developer can use it",
+  "kind": "guided",
+  "lessonId": "s23-defect-reports-rca",
+  "languages": ["js"],
+  "instructions": "**Goal:** fix two problems in a defect report. A defect report is a short note that tells a developer about a bug.\n\nThe bug: after the promo code `SAVE10` is used twice, the cart total is wrong. It should show 90.00 and it shows 80.00.\n\nTwo things are wrong in the report:\n1. The `severity` is `'very bad'`. Severity is how serious the bug is. Use one of `critical`, `major`, `minor`, `trivial`. A wrong money total is serious, so use `major` or `critical`.\n2. The `actual` result is the same as the `expected` result. A report must say what really happened.\n\n**Steps**\n1. Open `report.js` and find `YOUR TURN`.\n2. Fix `severity` and `actual`.\n3. Press Run.\n\n**When it works you will see:** three green checks.\n\nStuck? Hints are free.",
+  "skills": ["interview-communication"],
+  "hints": [
+    "Find the line `severity: 'very bad'`. The list of allowed words is in the comment above it.",
+    "A cart that charges the wrong amount costs users money. Choose `'major'`.",
+    "`expected` says what should happen: `Total is 90.00`. `actual` must say what DID happen.",
+    "Write `actual: 'Total is 80.00'`."
+  ],
+  "learnerFile": { "js": "report.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,88 @@
+{
+  "lessons": [
+    {
+      "id": "s20-test-pyramid-doubles",
+      "title": "Test levels, API strategy and test doubles",
+      "topic": "s20-test-strategy",
+      "stage": 20, "legacyLevel": 20, "section": "testing-foundations",
+      "languages": ["js"],
+      "prerequisites": ["s05-test-levels", "s19-mock-scenarios"],
+      "skills": ["risk-test-strategy"],
+      "minutes": 20, "depth": "hands-on",
+      "exerciseIds": ["s20-test-pyramid-doubles-stub-quickwin", "s20-test-pyramid-doubles-fake-debug", "s20-test-pyramid-doubles-boss"],
+      "quizId": "s20-test-pyramid-doubles-quiz"
+    },
+    {
+      "id": "s20-risk-strategy-roi",
+      "title": "Risk, test data, cost and return on automation",
+      "topic": "s20-test-strategy",
+      "stage": 20, "legacyLevel": 20, "section": "testing-foundations",
+      "languages": ["js"],
+      "prerequisites": ["s20-test-pyramid-doubles", "s13-test-data-basics", "s05-explore-risk-pairwise"],
+      "skills": ["risk-test-strategy"],
+      "minutes": 20, "depth": "hands-on",
+      "exerciseIds": ["s20-risk-strategy-roi-score-quickwin", "s20-risk-strategy-roi-selection-debug", "s20-risk-strategy-roi-strategy-boss"],
+      "quizId": "s20-risk-strategy-roi-quiz"
+    },
+    {
+      "id": "s20-standards-governance",
+      "title": "Team standards: names, reviews, gates, owners and secrets",
+      "topic": "s20-enterprise-standards",
+      "stage": 20, "legacyLevel": 20, "section": "testing-foundations",
+      "languages": ["js"],
+      "prerequisites": ["s12-framework-standards", "s13-environments-secrets"],
+      "skills": ["enterprise-standards", "pom-framework"],
+      "minutes": 20, "depth": "hands-on",
+      "exerciseIds": ["s20-standards-governance-naming-quickwin", "s20-standards-governance-gate-debug", "s20-standards-governance-audit-boss"],
+      "quizId": "s20-standards-governance-quiz"
+    },
+    {
+      "id": "s20-framework-review",
+      "title": "Review a framework: flaky tests, speed, metrics and triage",
+      "topic": "s20-enterprise-standards",
+      "stage": 20, "legacyLevel": 20, "section": "testing-foundations",
+      "languages": ["js"],
+      "prerequisites": ["s20-standards-governance", "s14-flaky-diagnosis", "s15-quality-metrics", "s12-framework-review"],
+      "skills": ["enterprise-standards", "pom-framework"],
+      "minutes": 20, "depth": "hands-on",
+      "exerciseIds": ["s20-framework-review-quarantine-quickwin", "s20-framework-review-metrics-debug", "s20-framework-review-framework-boss"],
+      "quizId": "s20-framework-review-quiz"
+    },
+    {
+      "id": "s20-e2e-strategy",
+      "title": "End-to-end strategy: what to cover and what to leave out",
+      "topic": "s20-e2e-strategy",
+      "stage": 20, "legacyLevel": 19, "section": "testing-foundations",
+      "languages": ["js"],
+      "prerequisites": ["s20-risk-strategy-roi"],
+      "skills": ["risk-test-strategy"],
+      "minutes": 15, "depth": "content",
+      "exerciseIds": [],
+      "quizId": "s20-e2e-strategy-quiz"
+    },
+    {
+      "id": "s23-defect-reports-rca",
+      "title": "Defect reports and root cause",
+      "topic": "s23-professional-communication",
+      "stage": 23, "legacyLevel": 24, "section": "testing-foundations",
+      "languages": ["js"],
+      "prerequisites": ["s05-defect-reports", "s14-failure-reading"],
+      "skills": ["interview-communication"],
+      "minutes": 20, "depth": "hands-on",
+      "exerciseIds": ["s23-defect-reports-rca-report-quickwin", "s23-defect-reports-rca-rca-debug", "s23-defect-reports-rca-defect-boss"],
+      "quizId": "s23-defect-reports-rca-quiz"
+    },
+    {
+      "id": "s23-review-and-present",
+      "title": "Code review, coverage talks and presenting your strategy",
+      "topic": "s23-professional-communication",
+      "stage": 23, "legacyLevel": 24, "section": "testing-foundations",
+      "languages": ["js"],
+      "prerequisites": ["s23-defect-reports-rca", "s20-framework-review"],
+      "skills": ["interview-communication"],
+      "minutes": 20, "depth": "hands-on",
+      "exerciseIds": ["s23-review-and-present-claims-quickwin", "s23-review-and-present-coverage-debug", "s23-review-and-present-pr-boss"],
+      "quizId": "s23-review-and-present-quiz"
+    }
+  ]
+}

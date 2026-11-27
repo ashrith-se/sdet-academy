@@ -1,0 +1,18 @@
+{
+  "id": "s21-a11y-wcag-tooling-axe-count-debug",
+  "title": "Debug mission: the report that counts the wrong thing",
+  "kind": "debug",
+  "lessonId": "s21-a11y-wcag-tooling",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery:** a team reads an accessibility result and says: \"Only 3 problems.\" A developer opens the page and finds 4 broken elements. One rule, `label`, hit two boxes.\n\n**What you have:** a sample result in the same shape that the axe tool gives. The academy does not run axe. The sample is plain data. A result has a list called `violations`. Each violation is one broken rule. Each rule has a list of `nodes`. Each node is one broken element on the page.\n\n**Steps**\n1. Run the test. Read the message.\n2. Find the marked line in `countBrokenElements`.\n3. Fix it so it counts elements, not rules.\n4. Press Run.\n\n**When it works you will see:** the tests pass and the result shows **validated**. `summary(sample)` says `4 broken elements in 3 rules`.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat"],
+  "hints": [
+    "The loop goes through the rules. Each time, it adds the same number. Which number should it add?",
+    "Each rule has `violation.nodes`. That is a list of broken elements. A list has a `length`.",
+    "Change `total += 1;` to `total += violation.nodes.length;`."
+  ],
+  "learnerFile": { "js": "report.js", "ts": "report.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

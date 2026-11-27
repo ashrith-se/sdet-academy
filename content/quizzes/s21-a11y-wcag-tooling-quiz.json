@@ -1,0 +1,108 @@
+{
+  "id": "s21-a11y-wcag-tooling-quiz",
+  "lessonId": "s21-a11y-wcag-tooling",
+  "title": "Check yourself: WCAG and tooling",
+  "skills": ["a11y-compat"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A page has an image with no alt text. Which WCAG idea does it break first?",
+      "options": [
+        "Operable",
+        "Perceivable",
+        "Understandable",
+        "Robust"
+      ],
+      "answer": [1],
+      "explanation": "Perceivable means the user can see, hear or read the content. A blind user cannot perceive an image without alt text.",
+      "optionNotes": {
+        "0": "Operable is about using the page, for example with a keyboard.",
+        "3": "Robust is about working with assistive tools. It is a close idea, but the main problem here is the missing text for the image."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "An automatic tool reports 0 problems. What is the best next step?",
+      "options": [
+        "Ship it. The page is accessible",
+        "Add manual checks: keyboard only, a screen reader and zoom",
+        "Delete the tool",
+        "Run the same tool again"
+      ],
+      "answer": [1],
+      "explanation": "Tools find only part of the problems, about a third to a half by common estimates. A person must check the keyboard flow, the meaning of alt text and how the page sounds.",
+      "optionNotes": {
+        "0": "Zero findings means the tool found nothing it knows how to find.",
+        "3": "The same tool gives the same answer."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A password box has `aria-describedby=\"pw-hint\"` and the hint text is `At least 8 characters`. Which assertion checks the hint?",
+      "options": [
+        "`toHaveAccessibleName('At least 8 characters')`",
+        "`toHaveAccessibleDescription('At least 8 characters')`",
+        "`toHaveText('At least 8 characters')` on the box",
+        "`toBeFocused()`"
+      ],
+      "answer": [1],
+      "explanation": "The text linked with `aria-describedby` is the accessible description. The name of the box is its label, `Password`.",
+      "optionNotes": {
+        "0": "The name comes from the label. Here it is `Password`.",
+        "2": "An input box has no text content. The hint is a different element."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "An axe-style result has one violation with `id: 'label'` and three entries in `nodes`. What does that mean?",
+      "options": [
+        "Three rules failed",
+        "One rule failed, and it hit three elements",
+        "Three rules passed",
+        "The tool is unsure about three elements"
+      ],
+      "answer": [1],
+      "explanation": "Each entry in `violations` is one failed rule. Each entry in its `nodes` is one broken element. So one rule hit three elements.",
+      "optionNotes": {
+        "3": "That is the `incomplete` list, not `violations`."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these can an automatic tool usually find? Select all that apply.",
+      "options": [
+        "A box with no label",
+        "An image with no `alt` attribute",
+        "Alt text that says only `image`, which means nothing",
+        "A dialog that does not return focus"
+      ],
+      "answer": [0, 1],
+      "explanation": "A missing label and a missing `alt` are facts in the HTML, so a tool can find them. Meaning and keyboard flow need a person or a keyboard test.",
+      "optionNotes": {
+        "2": "The attribute exists, so the rule passes. Only a person can judge if the words help.",
+        "3": "Focus return happens while the page runs. You test it with a keyboard test."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "The academy lesson shows an axe result but does not run axe. Why?",
+      "options": [
+        "axe does not work in a browser",
+        "axe is not installed, and a new tool needs approval first",
+        "Playwright cannot check accessibility",
+        "axe only works on Mac"
+      ],
+      "answer": [1],
+      "explanation": "On a organization device you only install approved tools. So the academy teaches how to read an axe result and gives you Playwright checks that need no extra tool.",
+      "optionNotes": {
+        "2": "Playwright can check roles, names, descriptions and focus. That is what the Boss does."
+      }
+    }
+  ]
+}

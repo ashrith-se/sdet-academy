@@ -1,0 +1,19 @@
+{
+  "id": "s20-test-pyramid-doubles-boss",
+  "title": "Boss challenge: three doubles and five decisions",
+  "kind": "challenge",
+  "lessonId": "s20-test-pyramid-doubles",
+  "languages": ["js"],
+  "instructions": "**Goal:** test the order function `placeOrder` without any real service. Build three test doubles. Then decide what to double and what to run for real.\n\n**Part 1: build the doubles in `doubles.js`**\n- `makeFakeStock(initial)`: a fake. It keeps state. `reserve(sku, qty)` returns `true` and lowers the stock when there is enough. Otherwise it returns `false` and changes nothing. `left(sku)` returns what remains. `initial` looks like `{ mug: 5 }`. Do not change that object.\n- `makeStubPayment(ok)`: a stub. `charge(amount)` always resolves to `{ ok }`, whatever the amount.\n- `makeMockMailer()`: a mock. `send(to, subject)` records each call as `{ to, subject }` in a list called `calls`.\n\n**Part 2: fill in `decisions`**\nFor each part, write `'double'` or `'real'`. Use this rule. A part that is outside your control, costs money, or is slow gets a double. Your own fast local part runs for real.\n\nThe academy checks behaviour and facts. It cannot judge how well you write. Ask a teammate to read your choices too.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["risk-test-strategy"],
+  "hints": [
+    "Start with the mock. `send(to, subject)` pushes `{ to, subject }` into the same `calls` list that the object exposes.",
+    "The fake needs its own copy of the stock: `const stock = { ...initial };`. Then `reserve` checks `stock[sku] >= qty` before it subtracts.",
+    "The stub is `{ charge: async () => ({ ok }) }`. It ignores the amount.",
+    "For decisions: the card gateway, the email service and the weather widget belong to other companies, so use `'double'`. Your own orders API and your own test database are local and fast, so use `'real'`."
+  ],
+  "learnerFile": { "js": "doubles.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

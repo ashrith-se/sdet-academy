@@ -1,0 +1,87 @@
+{
+  "id": "s20-risk-strategy-roi-quiz",
+  "lessonId": "s20-risk-strategy-roi",
+  "title": "Check yourself: risk, data and return",
+  "skills": ["risk-test-strategy"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Test B passes alone but fails when it runs after test A. Both use the same cart. What is the best fix?",
+      "options": [
+        "Always run A before B",
+        "Give each test its own cart that it creates and removes",
+        "Add a 5 second pause at the start of B",
+        "Delete test B"
+      ],
+      "answer": [1],
+      "explanation": "The tests share a changing thing. Each test must make its own data so the order does not matter.",
+      "optionNotes": {
+        "0": "This hides the problem. The tests still depend on each other, and parallel runs will break.",
+        "2": "A pause does not remove the shared state."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Area X has likelihood 5 and impact 1. Area Y has likelihood 3 and impact 3. Which gets tested first, and why?",
+      "options": [
+        "X, because its likelihood is the highest number",
+        "Y, because 3 x 3 = 9 is higher than 5 x 1 = 5",
+        "Both are equal, because 5 + 1 = 3 + 3",
+        "X, because it was listed first"
+      ],
+      "answer": [1],
+      "explanation": "The score is likelihood times impact. Y scores 9 and X scores 5. Adding the numbers would give a false tie.",
+      "optionNotes": {
+        "0": "A defect that is likely but harmless matters less than one that is likely and costly.",
+        "2": "The rule is times, not plus."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A manual check takes 30 minutes. Automated, it needs 0 minutes of attention. It runs 10 times a month. Building it takes 20 hours. Maintenance takes 1 hour a month. How many whole months until it pays back?",
+      "options": ["4 months", "5 months", "20 months", "It never pays back"],
+      "answer": [1],
+      "explanation": "Hours saved per month = 30 x 10 / 60 = 5. Net per month = 5 - 1 = 4. Break-even = 20 / 4 = 5 months.",
+      "optionNotes": {
+        "0": "You may have forgotten that maintenance takes 1 hour each month. Net is 4 hours, and 20 / 4 is 5.",
+        "2": "20 is the build time in hours, not months. Divide it by the net hours saved per month."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which test name is the most useful in a failure report?",
+      "options": [
+        "test1",
+        "checkout works",
+        "checkout: pays with a valid card and sees the order number",
+        "should do the thing"
+      ],
+      "answer": [2],
+      "explanation": "The name says the area, the action and the result. When it fails, the reader knows what broke without opening the code.",
+      "optionNotes": {
+        "1": "It names the area but not the action or the result."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You have a 40 minute budget. The next test in your list takes 15 minutes, and only 10 minutes are left. A 6 minute test with lower risk is next. What do you do?",
+      "options": [
+        "Stop. The budget cannot fit the next test.",
+        "Skip the 15 minute test, run the 6 minute test, and write the skipped area as a known gap",
+        "Run the 15 minute test and go over the budget",
+        "Run the 6 minute test and do not tell anyone about the skipped one"
+      ],
+      "answer": [1],
+      "explanation": "Use the time you have, and be honest about what you left out. A named gap lets people decide. A hidden gap is a surprise.",
+      "optionNotes": {
+        "0": "Stopping wastes 10 minutes you could use.",
+        "3": "Not telling anyone hides the risk."
+      }
+    }
+  ]
+}

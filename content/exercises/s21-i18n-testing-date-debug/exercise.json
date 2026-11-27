@@ -1,0 +1,18 @@
+{
+  "id": "s21-i18n-testing-date-debug",
+  "title": "Debug mission: the date that is only right in English",
+  "kind": "debug",
+  "lessonId": "s21-i18n-testing",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery:** this test checks the release date on the Internationalisation lab page, in English and in German. The English check passes. The German check fails. A teammate says: \"The German page is broken.\" Is it?\n\n**Steps**\n1. Press **Run** and read the failure for the `de` test. Compare the two dates in the message.\n2. Decide which one is wrong: the page or the test.\n3. Find the line marked `// 👉 YOUR TURN` and change one word.\n4. Press **Run** again.\n\n**When it works you will see:** 2 tests pass, and the result shows **validated**. The academy also runs your test on a copy of the page that writes the date the same way in every language. Your test must fail there.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "hints": [
+    "Read the line that builds `expected`. It always says `'en'`, even when the loop opens the German page.",
+    "The loop gives you a variable called `lang`. It is `'en'` first and `'de'` second.",
+    "Change `'en'` to `lang` (without quotes) in `new Intl.DateTimeFormat(...)`."
+  ],
+  "learnerFile": { "js": "i18n-dates.spec.js", "ts": "i18n-dates.spec.ts" },
+  "mutants": ["q-i18n-date-format"],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

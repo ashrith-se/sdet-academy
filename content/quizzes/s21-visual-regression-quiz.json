@@ -1,0 +1,105 @@
+{
+  "id": "s21-visual-regression-quiz",
+  "lessonId": "s21-visual-regression",
+  "title": "Check yourself: visual regression",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You write `await expect(page).toHaveScreenshot('home.png')` and run the test for the first time. No baseline file exists. What happens?",
+      "options": [
+        "The test passes and nothing is saved",
+        "The test fails, and Playwright saves a new baseline for you to review",
+        "The test passes and saves a baseline",
+        "Playwright downloads a baseline from the internet"
+      ],
+      "answer": [1],
+      "explanation": "With the default setting, a missing baseline is created and the first run is reported as failed. A test must not pass when it compared nothing. You look at the new picture, commit it, and the next run compares.",
+      "optionNotes": {
+        "2": "It saves the baseline, but the first run is still reported as failed."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Your visual tests pass on your Mac. On the Linux CI server they all fail, but the page looks fine. What is the most likely reason?",
+      "options": [
+        "The baselines came from another operating system. Fonts and edges are drawn differently",
+        "Linux cannot run Chromium",
+        "toHaveScreenshot only works on a Mac",
+        "The tests are too slow on Linux"
+      ],
+      "answer": [0],
+      "explanation": "Pictures depend on the operating system and the browser build. Create and commit baselines on the system that compares them. Never compare across systems.",
+      "optionNotes": {
+        "1": "Chromium runs on Linux. The pictures just do not match pixel for pixel."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A page shows a clock that changes every second. The screenshot test fails about half the time. What is the best fix?",
+      "options": [
+        "Raise maxDiffPixels to 100000",
+        "Run the test again until it passes",
+        "Mask the clock with mask: [page.getByTestId('clock')]",
+        "Delete the screenshot test"
+      ],
+      "answer": [2],
+      "explanation": "A mask paints over the part that changes by itself. The rest of the page is still compared. A high pixel limit would also hide real bugs, and a re-run only hides the flakiness.",
+      "optionNotes": {
+        "0": "100000 allowed pixels would let a moved logo pass. It hides the problem."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "A team plans their suite. Which ideas are good? Choose all that apply.",
+      "options": [
+        "Run the most important functional tests on Chromium, Firefox and WebKit",
+        "Run visual tests on one browser and one platform, with committed baselines",
+        "Run --update-snapshots after every red run to make the run green",
+        "Include a phone-size project for the responsive checks"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "A small important set on every engine, a phone project and a small set of visual tests on one stable setup is a balanced plan. Updating baselines blindly throws away the check.",
+      "optionNotes": {
+        "2": "Update baselines only when you looked at the diff and the change was on purpose."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A test takes two pictures of the same unchanged page. It masks the live counter in the first picture only. What is the result?",
+      "options": [
+        "The pictures are always equal",
+        "The pictures differ, because the counter is covered in one picture and visible in the other",
+        "The test fails with a syntax error",
+        "The mask is ignored"
+      ],
+      "answer": [1],
+      "explanation": "A mask must be in both pictures. Covered in one and visible in the other, the same area looks different. Use the same options for the baseline and the new picture.",
+      "optionNotes": {
+        "3": "Playwright does apply the mask. That is why the two pictures differ."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A designer changes the main colour on purpose. Your visual test now fails. What do you do?",
+      "options": [
+        "Raise maxDiffPixels until it passes",
+        "Look at the diff, confirm the change is wanted, run with --update-snapshots, and commit the new baseline in the code review",
+        "Delete the baseline and say nothing",
+        "Turn off visual tests for the project"
+      ],
+      "answer": [1],
+      "explanation": "This is the safe path. The test did its job: it showed a change. You decide the change is on purpose, update the baseline, and let a reviewer see the new picture.",
+      "optionNotes": {
+        "0": "This would hide the next real colour bug as well.",
+        "2": "A baseline change must be visible in the review. Silent changes defeat the purpose."
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "s21-cross-browser-responsive-matrix",
+  "title": "Quick win: the Safari project",
+  "kind": "guided",
+  "lessonId": "s21-cross-browser-responsive",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** fix one project in a browser matrix.\n\nA **browser matrix** is a list of browsers. Playwright runs the same tests once for each one. Each entry in the list is a **project**. The three engines are Chromium (Chrome and Edge), Firefox and WebKit (Safari).\n\nThis config has a project named `webkit`. It copies the settings of Chrome by mistake. So it would not test Safari at all.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change `'Desktop Chrome'` to `'Desktop Safari'`.\n3. Press **Run**.\n\n**When it works you will see:** 4 checks pass.\n\nThe academy only has Chromium installed. So this exercise checks your config object. It does not start Firefox or WebKit.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "hints": [
+    "Only one word changes. It is on the line under the `// 👉 YOUR TURN` comment.",
+    "The device names are written exactly: `Desktop Chrome`, `Desktop Firefox`, `Desktop Safari`.",
+    "Write: `{ name: 'webkit', use: { ...devices['Desktop Safari'] } },`"
+  ],
+  "learnerFile": { "js": "my-config.js", "ts": "my-config.ts" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "s20-risk-strategy-roi-strategy-boss",
+  "title": "Boss challenge: a 40-minute risk-based test plan",
+  "kind": "challenge",
+  "lessonId": "s20-risk-strategy-roi",
+  "languages": ["js"],
+  "instructions": "**Goal:** write a small test strategy for the practice shop. You have 40 minutes of test time. You also need to show that the automation pays back.\n\nThe starter lists the shop areas with their likelihood and impact. It also lists the candidate tests with their level and their time in minutes. Edit the object `answer`.\n\n**Fill in three parts**\n1. `selected`: the test ids you will run. Rules: the total time is at most 40 minutes. Every area with a risk score of 12 or more has at least one test. The top-scoring area has tests at two different levels. End-to-end tests (level `e2e`) take at most 60 percent of the total time.\n2. `knownGaps`: one entry `{ areaId, reason }` for every area that has no selected test. Give a short reason. List only areas that are really uncovered.\n3. `roi.breakEvenMonths`: after how many whole months does the automation pay back? Use the numbers in `roiInputs`. Hours saved per month = (manual minutes - automated minutes) x runs per month / 60. Net hours per month = hours saved - maintenance hours. Months = build hours / net hours, rounded up.\n\nThe academy checks the structure and the facts. It cannot judge how well you write. Ask a teammate to read it too.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["risk-test-strategy"],
+  "hints": [
+    "First write the score of each area: likelihood x impact. Checkout is 20, login is 15, search and cart are 12.",
+    "Start with the cheapest test of each area with a score of 12 or more. Then add a second level for checkout. Keep adding until you are near 40 minutes, but not over.",
+    "A set that works: t-checkout-api, t-checkout-ui, t-login-api, t-login-ui, t-search-api, t-cart-unit, t-orders-api. Add up the minutes yourself to check.",
+    "Gaps are the areas with no selected test. For ROI: (45 - 3) x 20 / 60 = 14 hours saved. 14 - 4 = 10 net hours. 40 / 10 = 4 months."
+  ],
+  "learnerFile": { "js": "strategy.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

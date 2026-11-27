@@ -156,8 +156,8 @@ describe('phase 3 additions', () => {
     }
   });
   it('every mutant id is documented', () => {
-    // 11 core defects + 12 (elements A) + 10 (elements B) + 14 (API) + 10 (network) from the lab modules
-    expect(Object.keys(MUTANTS)).toHaveLength(11 + 12 + 10 + 14 + 10);
+    // 11 core defects + 12 (elements A) + 10 (elements B) + 14 (API) + 10 (network) + 12 (quality) from the lab modules
+    expect(Object.keys(MUTANTS)).toHaveLength(11 + 12 + 10 + 14 + 10 + 12);
     expect(Object.keys(MUTANTS).filter((id) => /^(lab|api|net)-/.test(id))).toHaveLength(46);
     expect(activeMutants({ headers: { 'x-mutant': 'report-slow' } }).has('report-slow')).toBe(true);
   });

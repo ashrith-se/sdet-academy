@@ -1,0 +1,18 @@
+{
+  "id": "s21-visual-regression-mask-debug",
+  "title": "Debug mission: the picture that never matches",
+  "kind": "debug",
+  "lessonId": "s21-visual-regression",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery:** this test takes two pictures of the Visual lab page with a pause between them. Nothing on the page was changed. But the test says the pictures are different. It would also be flaky in a real project.\n\n**Steps**\n1. Press **Run** and read the failure message.\n2. Look at the page in the lesson picture. Find the part that changes by itself.\n3. Find the line marked `// 👉 YOUR TURN`. Hide that part in both pictures with `mask`.\n4. Press **Run** again.\n\n**When it works you will see:** 1 test passes, and the result shows **validated**.\n\n**Honest note:** the academy cannot keep a baseline file between runs. So this test takes two pictures in one run and compares them. The idea is the same as `toHaveScreenshot`.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "hints": [
+    "The counter has the test id `dynamic-region`. The variable `region` already points to it.",
+    "`mask` takes a list of locators: `mask: [region]`. Put it next to `animations` in the braces.",
+    "Write both lines: `await page.screenshot({ animations: 'disabled', mask: [region] });` (for `first` and for `second`)."
+  ],
+  "learnerFile": { "js": "visual.spec.js", "ts": "visual.spec.ts" },
+  "mutants": [],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

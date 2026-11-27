@@ -1,0 +1,89 @@
+{
+  "id": "s20-framework-review-quiz",
+  "lessonId": "s20-framework-review",
+  "title": "Check yourself: framework review",
+  "skills": ["enterprise-standards"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A flaky test was moved to quarantine six weeks ago. It has no owner and no date. What is the best next step?",
+      "options": [
+        "Leave it. Quarantine means it is fixed.",
+        "Name an owner, add a ticket and a review date, and decide to fix it or delete it",
+        "Remove it from the run so nobody sees it",
+        "Add retries until it passes"
+      ],
+      "answer": [1],
+      "explanation": "Quarantine is a short stop, not a home. Without an owner and a date it is forgotten. Decide to fix or delete.",
+      "optionNotes": {
+        "2": "A hidden test teaches you nothing. It should still run so you see when it recovers.",
+        "3": "Retries hide the flakiness. They do not fix the cause."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "multi",
+      "prompt": "Which changes make a run faster without making it less honest? Select all that apply.",
+      "options": [
+        "Replace `waitForTimeout(5000)` with an assertion that waits for the real condition",
+        "Log in once and reuse the saved state",
+        "Delete the slowest tests",
+        "Run tests in parallel with several workers"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "These remove waiting or repeat work, and every check stays. Deleting the slowest tests removes protection, so it only looks like a gain.",
+      "optionNotes": {
+        "2": "A faster run that proves less is not an improvement. Fix or split the slow test instead."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Test T has the attempts `failed, failed, failed`. Test U has `failed, passed`. Which statement is correct?",
+      "options": [
+        "Both are flaky",
+        "T is flaky and U is a real failure",
+        "U is flaky and T is a real failure",
+        "Neither counts in the pass rate"
+      ],
+      "answer": [2],
+      "explanation": "U failed first and passed on the last attempt, so it is flaky. T never passed, so it is a real failure. Mixing them hides real bugs inside the flaky number.",
+      "optionNotes": {
+        "0": "T never passed on any attempt, so it is not flaky."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A nightly run fails. The log says the login page returned status 503 for ten minutes. Other tests passed after that. How do you triage it?",
+      "options": [
+        "Product bug in login",
+        "Test bug: fix the selector",
+        "Environment problem: re-run and track the outage",
+        "Data problem: delete all users"
+      ],
+      "answer": [2],
+      "explanation": "A temporary 503 that disappears points to the environment. Re-run, and track how often it happens so you can raise it with the owners.",
+      "optionNotes": {
+        "0": "The page worked later. A product bug would stay."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which review finding is written best?",
+      "options": [
+        "Improve test stability",
+        "Tests sleep. Evidence: waitForTimeout appears 14 times. Fix: wait for conditions. Measure: 14 to 0 sleep calls.",
+        "The framework is bad",
+        "Run faster"
+      ],
+      "answer": [1],
+      "explanation": "It has evidence from the data, a fix, and a measure with a baseline and a target. Anyone can check it later.",
+      "optionNotes": {
+        "0": "There is no evidence, fix or number."
+      }
+    }
+  ]
+}

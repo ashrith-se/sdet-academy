@@ -1,0 +1,19 @@
+{
+  "id": "s20-test-pyramid-doubles-stub-quickwin",
+  "title": "Quick win: a stub that always says 20 percent",
+  "kind": "guided",
+  "lessonId": "s20-test-pyramid-doubles",
+  "languages": ["js"],
+  "instructions": "**Goal:** make a stub. A stub is a small helper that always gives the same answer, so a test does not call a real service.\n\nThe shop adds tax to a price. It asks a tax service for the rate. In a test you do not want the real service. You want a rate you control.\n\n**Steps**\n1. Open `doubles.js` and find the line `YOUR TURN`.\n2. Change the stub so it always returns `0.2` (20 percent).\n3. Press Run.\n\n**When it works you will see:** two green checks. A price of 100 gives a total of 120.\n\nStuck? Hints are free.",
+  "skills": ["risk-test-strategy"],
+  "hints": [
+    "Look at `makeStubRate`. It returns a small function. That function returns `0` now.",
+    "A stub has no logic. It returns one fixed value every time.",
+    "Change the `0` to `0.2`.",
+    "The line should read `return () => 0.2;`."
+  ],
+  "learnerFile": { "js": "doubles.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

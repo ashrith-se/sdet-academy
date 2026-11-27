@@ -11,7 +11,7 @@ export interface LabContext {
 }
 
 export interface LabModule {
-  /** Planted bugs this lab owns: id -> one-line description. Ids must start with `lab-`, `api-` or `net-`. */
+  /** Planted bugs this lab owns: id -> one-line description. Ids must start with `lab-`, `api-`, `net-` or `q-`. */
   mutants: Record<string, string>;
   register(app: Express, ctx: LabContext): void;
 }
@@ -20,6 +20,7 @@ import { elementsA } from './elements-a.js';
 import { elementsB } from './elements-b.js';
 import { apiLab } from './api-lab.js';
 import { networkLab } from './network-lab.js';
+import { qualityLab } from './quality-lab.js';
 
-export const LABS: LabModule[] = [elementsA, elementsB, apiLab, networkLab];
+export const LABS: LabModule[] = [elementsA, elementsB, apiLab, networkLab, qualityLab];
 export const LAB_MUTANTS: Record<string, string> = Object.assign({}, ...LABS.map((l) => l.mutants));

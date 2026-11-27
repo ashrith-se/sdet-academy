@@ -1,0 +1,19 @@
+{
+  "id": "s20-test-pyramid-doubles-fake-debug",
+  "title": "Debug mission: the fake cart that remembers too much",
+  "kind": "debug",
+  "lessonId": "s20-test-pyramid-doubles",
+  "languages": ["js"],
+  "instructions": "**The mystery.** A team made a fake cart for their tests. A fake is a simple working copy of a real part. This one keeps items in memory.\n\nTwo strange things happen.\n\n1. Test A adds one item. Test B starts with a new cart, but it already holds that item.\n2. A test adds the same product twice (1 and then 2). The cart shows a quantity of 2, not 3.\n\n**Goal:** every fake cart starts empty, and adding the same product again adds to its quantity.\n\n**Steps**\n1. Find where the list of items is created. Think about who can see it.\n2. Find the line that updates the quantity of a product that is already in the cart.\n3. Fix both and press Run.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["risk-test-strategy"],
+  "hints": [
+    "The first problem: `items` is created outside `makeFakeCart`. Every cart shares that one list.",
+    "Move the line `const items = [];` inside `makeFakeCart`, above the `return`.",
+    "The second problem is in `add`. When the product is found, the code writes `found.qty = qty`. That replaces the old number.",
+    "Change it to `found.qty += qty;` so the new quantity is added to the old one."
+  ],
+  "learnerFile": { "js": "cart.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

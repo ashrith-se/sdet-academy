@@ -1,0 +1,18 @@
+{
+  "id": "s21-visual-regression-boss",
+  "title": "Boss: catch the moved logo and the wrong colour",
+  "kind": "challenge",
+  "lessonId": "s21-visual-regression",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** finish a visual test. It must pass on the healthy Visual lab page and fail when the logo moves or a colour changes.\n\nThe academy plants two visual defects. In one the logo is 24 pixels further right. In the other the card borders and titles are red instead of blue. A picture comparison catches both.\n\nThe helper `takeBaseline` makes the baseline picture for you. Your job is the picture of the page under test.\n\n**Steps**\n1. Read the file.\n2. Find the lines marked `// 👉 YOUR TURN`.\n3. Take the current picture with `page.screenshot`. Turn animations off and mask the dynamic region, like the baseline does.\n4. Press **Run**.\n\n**When it works you will see:** 1 test passes, and the result shows **validated**. That means the test failed on both broken copies.\n\n**Honest note:** the real `toHaveScreenshot` saves the baseline as a file and works on your own computer. The academy cannot keep files between runs, so this test makes its baseline inside the run.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "hints": [
+    "`page.screenshot` takes an object of options. The baseline helper shows two options you need.",
+    "The options are `animations: 'disabled'` and `mask: [page.getByTestId('dynamic-region')]`.",
+    "Write: `const current = await page.screenshot({ animations: 'disabled', mask: [page.getByTestId('dynamic-region')] });`"
+  ],
+  "learnerFile": { "js": "visual-boss.spec.js", "ts": "visual-boss.spec.ts" },
+  "mutants": ["q-visual-shifted-logo", "q-visual-color-change"],
+  "timeoutMs": 200000,
+  "mode": "playwright"
+}

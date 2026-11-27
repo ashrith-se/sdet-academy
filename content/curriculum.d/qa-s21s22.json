@@ -1,0 +1,28 @@
+{
+  "lessons": [
+    {
+      "id": "s21-security-login-access", "title": "Security awareness: permission, login, access and sessions", "topic": "s21-security-awareness",
+      "stage": 21, "legacyLevel": 19, "section": "testing-foundations",
+      "languages": ["js"], "prerequisites": ["s04-auth-basics", "s04-cookies-storage", "s18-api-auth-authz"], "skills": ["security-test-data"],
+      "minutes": 18, "depth": "content", "exerciseIds": [], "quizId": "s21-security-login-access-quiz"
+    },
+    {
+      "id": "s21-security-data-secrets", "title": "Security awareness: leaks, secrets and safe reporting", "topic": "s21-security-awareness",
+      "stage": 21, "legacyLevel": 19, "section": "testing-foundations",
+      "languages": ["js"], "prerequisites": ["s21-security-login-access", "s13-environments-secrets"], "skills": ["security-test-data"],
+      "minutes": 18, "depth": "content", "exerciseIds": [], "quizId": "s21-security-data-secrets-quiz"
+    },
+    {
+      "id": "s22-performance-basics", "title": "Performance awareness: load tests, k6 and Web Vitals", "topic": "s22-performance-reliability",
+      "stage": 22, "legacyLevel": 19, "section": "testing-foundations",
+      "languages": ["js"], "prerequisites": ["s10-parallel-retries-timeouts", "s04-http-requests"], "skills": ["performance-awareness"],
+      "minutes": 17, "depth": "content", "exerciseIds": [], "quizId": "s22-performance-basics-quiz"
+    },
+    {
+      "id": "s22-timing-reliability", "title": "Timing assertions, load and stress, and reliability", "topic": "s22-performance-reliability",
+      "stage": 22, "legacyLevel": 19, "section": "testing-foundations",
+      "languages": ["js"], "prerequisites": ["s22-performance-basics", "s07-assertions-retry-soft"], "skills": ["performance-awareness"],
+      "minutes": 19, "depth": "content", "exerciseIds": [], "quizId": "s22-timing-reliability-quiz"
+    }
+  ]
+}

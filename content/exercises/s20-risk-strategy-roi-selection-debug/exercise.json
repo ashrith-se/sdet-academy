@@ -1,0 +1,19 @@
+{
+  "id": "s20-risk-strategy-roi-selection-debug",
+  "title": "Debug mission: the test picker that picks the wrong tests",
+  "kind": "debug",
+  "lessonId": "s20-risk-strategy-roi",
+  "languages": ["js"],
+  "instructions": "**The mystery.** A team has 30 minutes before a release. Their helper `pickTests` should choose the tests with the highest risk that fit in the time. It picks a test for the unimportant profile photo and skips the payment test.\n\nThe tests are listed with `risk` (a number) and `minutes` (how long the test takes).\n\n**Goal:** pick the highest-risk tests first. Skip a test that does not fit, but keep looking at the shorter ones after it.\n\n**Steps**\n1. Read `pickTests`. Find the line that sorts the tests.\n2. Find what happens when a test does not fit in the time left.\n3. Fix both and press Run.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["risk-test-strategy"],
+  "hints": [
+    "Sorting with `a.risk - b.risk` puts the SMALLEST risk first. You want the biggest first.",
+    "Swap the two sides: `b.risk - a.risk`.",
+    "The second problem is the word `break`. It stops the whole loop at the first test that does not fit.",
+    "Use `continue` instead. It skips only that test and keeps looking at the next ones."
+  ],
+  "learnerFile": { "js": "picker.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

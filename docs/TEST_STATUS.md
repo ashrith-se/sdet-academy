@@ -88,3 +88,6 @@ Not re-run in Phase 4: exercises of Stages 7 and 9-17 (Phase 4 only added routes
 
 ## Stage 16 CI/CD and YAML (Phase 6, first part), built 2026-11-28
 Real runs: 52/52 Stage 16 exercise checks through the real runner (`-t "s16-"`, 11 exercises; JS and TS); tests/content guards 1112/1112; readability 0 debt; typecheck and lint clean. Not run: full unit suite, e2e (user asked for testing after the full build). Playwright is not used by these exercises: the YAML is parsed with the `yaml` package (new devDependency, v2.9.1).
+
+## Stages 20-23 (Phase 6 part 2), built 2026-11-28
+Real runs by authors through the real runner: s20/s23 36/36, a11y 24/24, compat 36/36. Lead runs: tests/content guards 1208/1208, practice-app 169/169, web+engagement+mastery+persistence 150/150, readability 0 debt, typecheck and lint clean. Not run: full unit suite, e2e, lead re-run of the Playwright-mode exercises.

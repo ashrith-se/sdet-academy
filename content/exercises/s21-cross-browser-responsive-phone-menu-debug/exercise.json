@@ -1,0 +1,18 @@
+{
+  "id": "s21-cross-browser-responsive-phone-menu-debug",
+  "title": "Debug mission: the Menu button that is not there",
+  "kind": "debug",
+  "lessonId": "s21-cross-browser-responsive",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery:** this test checks the phone menu on the Responsive lab page. It fails with a message like `A phone user should see the Menu button`. But the page does have a Menu button on a phone. So why does the test not see it?\n\n**Steps**\n1. Press **Run** and read the failure message.\n2. Think about the size of the screen the test uses. A new test browser is 1280 pixels wide by default.\n3. Find the line marked `// 👉 YOUR TURN` and add one line there that makes the screen phone size.\n4. Press **Run** again.\n\n**When it works you will see:** 1 test passes, and the result shows **validated**. The academy also runs your test on a copy of the page where the Menu button is missing on phones. Your test must fail there.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "hints": [
+    "The page changes its layout at 768 pixels wide. The test needs a width below that.",
+    "Use `test.use({ viewport: { width: ..., height: ... } });` at the top level of the file.",
+    "Write: `test.use({ viewport: { width: 375, height: 700 } });`"
+  ],
+  "learnerFile": { "js": "phone-menu.spec.js", "ts": "phone-menu.spec.ts" },
+  "mutants": ["q-resp-menu-missing-mobile"],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

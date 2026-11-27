@@ -1,0 +1,18 @@
+{
+  "id": "s21-a11y-semantics-keyboard-dialog-boss",
+  "title": "Mini boss: the dialog and the Tab key",
+  "kind": "challenge",
+  "lessonId": "s21-a11y-semantics-keyboard",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** finish a keyboard-only test of the Help dialog and of the Tab order. No mouse.\n\n**What a good dialog does:** it opens with Enter. Focus moves inside it. Tab stays inside it. Escape closes it. Focus goes back to the button that opened it.\n\n**Steps**\n1. Test one is almost done. At the first `// 👉 YOUR TURN`, press `Escape`. Then check that the dialog is hidden. Then check that the `Open help` button has focus.\n2. In test two, add three more stops to the list: `Full name`, `Email address` and `Password`. Find each one by its label.\n3. Press Run.\n\n**When it works you will see:** both tests pass and the result shows **validated**. Your tests must also fail on two broken copies. In one copy, Escape does nothing and focus is lost after Close. In the other copy, the Tab order is wrong.\n\nStuck? Hints are free.",
+  "skills": ["a11y-compat"],
+  "hints": [
+    "Test one needs three lines at the marked place: press a key, check the dialog, check the opener.",
+    "`await page.keyboard.press('Escape');` then `await expect(dialog).toBeHidden();` then `await expect(opener).toBeFocused();`. The variables `dialog` and `opener` already exist.",
+    "For test two, add `page.getByLabel('Full name'),`, `page.getByLabel('Email address'),` and `page.getByLabel('Password'),` inside the list."
+  ],
+  "learnerFile": { "js": "dialog.spec.js", "ts": "dialog.spec.ts" },
+  "mutants": ["q-a11y-focus-trap-broken", "q-a11y-tab-order"],
+  "timeoutMs": 300000,
+  "mode": "playwright"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "s20-framework-review-quarantine-quickwin",
+  "title": "Quick win: a quarantine entry with an owner",
+  "kind": "guided",
+  "lessonId": "s20-framework-review",
+  "languages": ["js"],
+  "instructions": "**Goal:** write a good quarantine entry. A flaky test is a test that sometimes passes and sometimes fails with no code change. Quarantine means the test moves to a side list. It no longer blocks the team, but it must not be forgotten.\n\nA good entry has:\n- an `owner`: one person from the team (`ana`, `bo` or `chen`)\n- a `ticket` like `QA-123`\n- a short `reason` of at least three words\n- `reviewInDays`: a whole number from 1 to 14, so the entry has an end date\n- `blocksMerge: false` (it must not block other people)\n- `stillRuns: true` (it still runs, so we can see if it recovers)\n\n**Steps**\n1. Open `quarantine.js` and find `YOUR TURN`.\n2. Fix every value that breaks the list above.\n3. Press Run.\n\n**When it works you will see:** two green checks.\n\nStuck? Hints are free.",
+  "skills": ["enterprise-standards"],
+  "hints": [
+    "An entry with no owner is forgotten. Write one name from the team in `owner`.",
+    "The ticket must look like `QA-` and a number. `TBD` is not a ticket.",
+    "A quarantined test still runs but does not block merges. Set `blocksMerge` to false and `stillRuns` to true.",
+    "Example: reason `waits for the search list too early`, reviewInDays 7."
+  ],
+  "learnerFile": { "js": "quarantine.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}
