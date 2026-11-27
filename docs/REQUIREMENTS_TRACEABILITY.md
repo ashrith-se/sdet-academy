@@ -141,7 +141,7 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | 4 | Stages 0, 4 | Not implemented |
 | 5 | Stage 6 | Not implemented |
 | 6 | Stage 7 (+ tables in Stage 8) | Partial: 1 lesson |
-| 7 | Stage 7 and Stage 8 | Built (Phase 3 and 4); Stage 8 12 topics, 14 lessons hands-on |
+| 7 | Stage 7 and Stage 8 | Built (Phase 3 and 4); Stage 8 12 topics, 13 lessons hands-on |
 | 8 | Stage 7 | Not implemented |
 | 9 | Stages 8, 9 | Not implemented |
 | 10 | Stage 9 (+ API auth in Stage 18) | Not implemented |
@@ -228,7 +228,7 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | O4 | Beginner-first exercises in Getting Started (no programs from a blank page) | Implemented and verified | 100 exercises through the real runner (200 checks); judged by user review |
 
 ## P. Phase 4 (Interactive Elements Lab, API Testing Academy, Network Mocking Lab), built 2026-11-27
-**Built:** 27 lessons, 81 exercises, 27 quizzes (JS and TS; s18-http-api-foundations is JS only because it is a shared topic). Stage 8: 14 lessons for 12 topics (dialogs split in 2). Stage 18: 7. Stage 19: 7 (WebSocket/service-worker/CORS split in 2). The practice app gained 46 planted defects (12 + 10 elements, 14 API, 10 network; 57 mutants in total) and the contracts `docs/LAB_CONTRACT_*.md`.
+**Built:** 27 lessons, 81 exercises, 27 quizzes (JS and TS; s18-http-api-foundations is JS only because it is a shared topic). Stage 8: 13 lessons for 12 topics (dialogs split in 2). Stage 18: 7. Stage 19: 7 (WebSocket/service-worker/CORS split in 2). The practice app gained 46 planted defects (12 + 10 elements, 14 API, 10 network; 57 mutants in total) and the contracts `docs/LAB_CONTRACT_*.md`.
 **Honest depth notes (nothing is silently dropped):**
 - **DESCOPE FOR USER APPROVAL:** s18-api-projects: banking and insurance API projects have no local API. The lesson says so, marks them "coming later" and gives a test-ideas plan only. The tickets API serves as the CRM-style CRUD project. Needs the user's decision (build in Phase 6 projects, or accept).
 - Cross-origin frames are text only (the lab has one origin). Canvas pixels and screenshot comparison are text only; touch is simulated by Playwright.
