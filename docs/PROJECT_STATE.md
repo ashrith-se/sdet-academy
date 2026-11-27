@@ -8,6 +8,8 @@ _Last updated: 2026-11-27, Phase 4 BUILT and verified; waiting for the user's re
 - **Verified:** see TEST_STATUS (Phase 4): 318/318 new exercise checks on a quiet machine, guards 1059, unit suite green after fixing one stale count, e2e green after fixing one test that expected an unbuilt section. Also fixed a Phase 3 regression found by the re-run: `s04-cookies-storage-inspect` (login now sets a cookie).
 - **Decision needed from the user:** banking and insurance API projects in `s18-api-projects` have no local API; the lesson says "coming later" and gives a test plan only. Accept, or build them in Phase 6 (see traceability section P).
 - **Honest limits:** see REQUIREMENTS_TRACEABILITY section P (cross-origin frames, canvas pixels, several widget and mocking sub-ideas are text and quiz only). Playwright runs take 20-60 s; the runner's 45 s tsc limit can give false "tsc timed out" results when the machine is loaded (validate on a quiet machine).
+- **Open user feedback (2026-11-27):** the user said there are "a lot of mermaid diagrams". No Mermaid is used: lessons use plain ASCII `diagram` fences (33 in Phase 4, 22 in Stage 7). Offered to reduce them to flows only; waiting for the user's answer before changing anything.
+- **Running app:** `npm start` was started for the review (PID 32208 at the time; stop by exact PID only; check `netstat -ano | grep 4310`).
 - **Next:** the user reviews in the browser (`npm start`, http://127.0.0.1:4310). Phase 5 (Skill Mastery Tracker) starts only on explicit approval. No new features before then.
 
 ## Previous phase status
