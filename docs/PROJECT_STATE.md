@@ -1,5 +1,11 @@
 # Project State
 
+## STAGE 16 CI/CD AND YAML BUILT (2026-11-28, Phase 6 part 1)
+- **Delivered:** 8 lessons, 11 exercises (JS and TS), 8 quizzes. 5 hands-on (yaml-basics, gha-workflow-basics, gha-practical-outcome, gha-scale-matrix-shard, gha-flaky-secrets), 3 content (ci-concepts, other-ci-docker-linux, docker-linux-essentials). YAML is checked by parsing with the `yaml` package (new devDependency). No real pipeline runs; lessons say so.
+- **Verified:** 52/52 Stage 16 exercise checks via the real runner; content guards 1112/1112; readability 0 debt; typecheck, lint clean. Full unit and e2e suites NOT re-run (user: test after the whole build).
+- **Fixed on integration:** a backtick glitch in 8 exercise texts; added a debug mission to gha-practical-outcome (guard needs one).
+- **Next (rest of Phase 6):** Stages 20-23 (strategy, accessibility/compat/i18n/security, performance, communication), banking and insurance API projects, e-commerce framework project; then Phase 7.
+
 ## PHASE 5 BUILT (2026-11-27), awaiting the user review
 **User decision (2026-11-27): finish the whole BUILD first (Phase 5, then rest of Phase 6 incl. Stage 16 CI/CD, then Phase 7); heavy testing after. Phase 4 text-only subtopics stay as documented (no extra work).**
 - **Delivered:** Skill Mastery Tracker: 7 views (Readiness, JS vs TS, UI matrix, API and network, Framework/debug/projects, Interview, Revision queue), per-skill "Why this state?" box (evidence, next step, disclaimer), stale flag, "no lesson yet" labels, link to export/import in Settings. Engine adds evidence, next, stale fields (schemas.ts SkillStatus, all optional).
