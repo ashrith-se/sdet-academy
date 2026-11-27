@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tables and grids lab</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-b.css"><link rel="stylesheet" href="/lab-tables.css"></head>
+<body>
+<main>
+<p class="back"><a href="/lab.html">Back to labs</a></p>
+<h1>Tables and grids</h1>
+<p>Practise finding rows, sorting, filtering, paging and row buttons.</p>
+
+<section class="lab-section" aria-labelledby="h-people">
+<h2 id="h-people">People table</h2>
+<div class="toolbar">
+<div><label for="filter">Filter people</label><br><input id="filter" type="search" autocomplete="off"></div>
+<button type="button" id="clear-filter" class="btn">Clear filter</button>
+<button type="button" id="reload" class="btn">Reload rows</button>
+<button type="button" id="delete-selected" class="btn">Delete selected</button>
+</div>
+<p id="people-status" role="status" data-testid="people-status">Loading people...</p>
+<p data-testid="selected-count" id="selected-count">0 selected</p>
+<table data-testid="people-table" aria-label="People">
+<caption>People (5 per page)</caption>
+<thead><tr>
+<th scope="col"><input type="checkbox" id="select-all" aria-label="Select all rows"></th>
+<th scope="col" aria-sort="none"><button type="button" class="btn sort" data-field="name">Name</button></th>
+<th scope="col">Email</th>
+<th scope="col" aria-sort="none"><button type="button" class="btn sort" data-field="city">City</button></th>
+<th scope="col">Role</th>
+<th scope="col" aria-sort="none"><button type="button" class="btn sort" data-field="age">Age</button></th>
+<th scope="col">Actions</th>
+</tr></thead>
+<tbody id="people-body"></tbody>
+</table>
+<p id="empty-state" data-testid="empty-state" hidden>No people match your filter.</p>
+<nav aria-label="Table pages" class="row">
+<button type="button" class="btn" id="prev-page">Previous page</button>
+<span id="page-info" data-testid="page-info">Page 1 of 1</span>
+<button type="button" class="btn" id="next-page">Next page</button>
+</nav>
+</section>
+
+<section class="lab-section" aria-labelledby="h-grid">
+<h2 id="h-grid">Product grid (made from divs)</h2>
+<div role="grid" aria-label="Product grid" id="product-grid">
+<div role="row"><div role="columnheader">Product</div><div role="columnheader">Price</div><div role="columnheader">Stock</div></div>
+<div role="row"><div role="gridcell" tabindex="0">Keyboard</div><div role="gridcell" tabindex="0">$40</div><div role="gridcell" tabindex="0">12</div></div>
+<div role="row"><div role="gridcell" tabindex="0">Mouse</div><div role="gridcell" tabindex="0">$20</div><div role="gridcell" tabindex="0">0</div></div>
+<div role="row"><div role="gridcell" tabindex="0">Monitor</div><div role="gridcell" tabindex="0">$180</div><div role="gridcell" tabindex="0">3</div></div>
+</div>
+<p data-testid="grid-status" id="grid-status">No cell selected.</p>
+</section>
+
+<section class="lab-section" aria-labelledby="h-virtual">
+<h2 id="h-virtual">Long list (virtualised)</h2>
+<p>This list has 1000 items. The page only draws the items you can see.</p>
+<div id="virtual-list" role="list" aria-label="Long list" tabindex="0"><div id="virtual-inner"></div></div>
+<p data-testid="virtual-count" id="virtual-count"></p>
+</section>
+</main>
+<script src="/lab-b-common.js"></script>
+<script src="/lab-tables.js"></script>
+</body>
+</html>

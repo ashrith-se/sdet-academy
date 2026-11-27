@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Files lab</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-a.css"></head>
+<body>
+<main>
+<h1>File upload, download and drag and drop</h1>
+<p class="lab-nav"><a href="/lab.html">Back to labs</a></p>
+
+<section aria-labelledby="h-up"><h2 id="h-up">Upload files</h2>
+<p>Allowed types: .txt, .csv and .png. The size limit is 20 KB for each file.</p>
+<div class="row"><label for="single-file">Choose one file</label><input id="single-file" type="file" accept=".txt,.csv,.png"></div>
+<ul data-testid="single-list" aria-label="Accepted single file"></ul>
+<p class="error" role="alert" data-testid="single-error"></p>
+<div class="row"><label for="multi-file">Choose several files</label><input id="multi-file" type="file" multiple></div>
+<ul data-testid="multi-list" aria-label="Accepted files"></ul>
+<p class="error" role="alert" data-testid="multi-error"></p>
+</section>
+
+<section aria-labelledby="h-down"><h2 id="h-down">Download files</h2>
+<p><a href="/api/lab/download/report.csv" download="report.csv" id="download-link">Download report (CSV)</a></p>
+<p><button type="button" class="btn" id="make-notes">Create and download notes</button></p>
+<p class="result" role="status" data-testid="download-result">No download started</p>
+</section>
+
+<section aria-labelledby="h-drop"><h2 id="h-drop">Drag and drop</h2>
+<div class="drop" role="group" aria-label="File drop zone" data-testid="drop-zone" id="drop-zone">Drop files here</div>
+<p class="result" role="status" data-testid="drop-result">Dropped: nothing yet</p>
+</section>
+</main>
+<script src="/lab-a-common.js"></script>
+<script src="/lab-files.js"></script>
+</body>
+</html>

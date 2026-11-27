@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Products</title><link rel="stylesheet" href="/style.css"><style>[hidden]{display:none !important}</style></head>
+<body>
+<main>
+<p><a href="/lab.html">Back to labs</a></p>
+<h1>Products</h1>
+<div class="toolbar">
+<div><label for="search-input">Search products</label><br><input id="search-input" data-testid="search-input" type="search"></div>
+<button id="search-button" data-testid="search-button" class="btn" type="button">Search</button>
+</div>
+<div id="status" data-testid="loading" role="status" hidden>Loading...</div>
+<div id="error-area" hidden>
+<div id="error-banner" data-testid="error-banner" role="alert"></div>
+<button id="retry-button" data-testid="retry-button" class="btn" type="button">Retry</button>
+</div>
+<p id="empty-state" data-testid="empty-state" hidden>No products found</p>
+<ul id="product-list" data-testid="product-list" class="cards" hidden></ul>
+<div id="pager" hidden>
+<button id="prev-button" data-testid="prev-button" class="btn" type="button">Previous</button>
+<span id="page-indicator" data-testid="page-indicator"></span>
+<button id="next-button" data-testid="next-button" class="btn" type="button">Next</button>
+</div>
+<p><small>Add ?source=flaky to the address to load data from an endpoint that fails twice first.</small></p>
+</main>
+<script src="/net-common.js"></script>
+<script src="/net-products.js"></script>
+</body>
+</html>

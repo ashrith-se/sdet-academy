@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rich text and drag and drop lab</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-b.css"><link rel="stylesheet" href="/lab-rich-drag.css"></head>
+<body>
+<main>
+<p class="back"><a href="/lab.html">Back to labs</a></p>
+<h1>Rich text and drag and drop</h1>
+
+<section class="lab-section" aria-labelledby="h-rich">
+<h2 id="h-rich">Rich text editor</h2>
+<div class="row" role="toolbar" aria-label="Text formatting">
+<button type="button" class="btn" id="bold-btn">Bold</button>
+<button type="button" class="btn" id="italic-btn">Italic</button>
+<button type="button" class="btn" id="clear-btn">Clear text</button>
+<button type="button" class="btn" id="html-btn">Show HTML</button>
+</div>
+<div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note editor" data-placeholder="Type your note here"></div>
+<p data-testid="char-count" id="char-count">Characters: 0</p>
+<pre data-testid="html-output" id="html-output" hidden></pre>
+</section>
+
+<section class="lab-section" aria-labelledby="h-sort">
+<h2 id="h-sort">Sortable list (HTML5 drag and drop)</h2>
+<p>Drag a task and drop it on another task. The dragged task takes the place of the one you drop on.</p>
+<ul id="task-list" aria-label="Task order" class="dnd">
+<li draggable="true">Write tests</li>
+<li draggable="true">Run tests</li>
+<li draggable="true">Fix bugs</li>
+<li draggable="true">Ship it</li>
+</ul>
+<p data-testid="order-text" id="order-text">Order: Write tests, Run tests, Fix bugs, Ship it</p>
+</section>
+
+<section class="lab-section" aria-labelledby="h-slider">
+<h2 id="h-slider">Drag slider (mouse events)</h2>
+<p>Press on the round knob, move the mouse, then let go.</p>
+<div id="track" class="track"><div id="knob" class="knob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div>
+<p data-testid="volume-text" id="volume-text">Volume: 50</p>
+</section>
+
+<section class="lab-section" aria-labelledby="h-kan">
+<h2 id="h-kan">Two-column board</h2>
+<p>Drag a card into the other column.</p>
+<div class="kanban">
+<section aria-label="To do" id="col-todo" class="col"><h3 id="col-todo-h">To do (2)</h3>
+<ul class="dnd">
+<li draggable="true">Write login test</li>
+<li draggable="true">Review report</li>
+</ul></section>
+<section aria-label="Done" id="col-done" class="col"><h3 id="col-done-h">Done (1)</h3>
+<ul class="dnd">
+<li draggable="true">Set up project</li>
+</ul></section>
+</div>
+<p data-testid="kanban-status" id="kanban-status">No card moved yet.</p>
+</section>
+</main>
+<script src="/lab-b-common.js"></script>
+<script src="/lab-rich-drag.js"></script>
+</body>
+</html>

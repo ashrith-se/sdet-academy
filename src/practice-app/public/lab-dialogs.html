@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dialogs lab</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-a.css"></head>
+<body>
+<main>
+<h1>Dialogs, modals and tabs</h1>
+<p class="lab-nav"><a href="/lab.html">Back to labs</a></p>
+
+<section aria-labelledby="h-js"><h2 id="h-js">Browser dialogs</h2>
+<p>These open a dialog made by the browser. Playwright closes them for you unless you handle the dialog event.</p>
+<button type="button" class="btn" id="alert-btn">Show alert</button>
+<button type="button" class="btn" id="confirm-btn">Delete report.txt</button>
+<button type="button" class="btn" id="prompt-btn">Ask my name</button>
+<p>File: <span data-testid="file-state">report.txt exists</span></p>
+<p class="result" role="status" data-testid="dialog-result">No dialog used yet</p>
+</section>
+
+<section aria-labelledby="h-modal"><h2 id="h-modal">Page modal with overlay</h2>
+<button type="button" class="btn" id="open-modal">Open settings modal</button>
+<p class="result" role="status" data-testid="modal-result">Settings not saved</p>
+<div class="overlay" id="overlay" data-testid="overlay" hidden>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<h3 id="modal-title">Settings</h3>
+<form id="modal-form" novalidate>
+<div class="row"><label for="modal-email">Email for updates</label><input id="modal-email" type="text" autocomplete="off"></div>
+<p class="error" role="alert" id="modal-error"></p>
+<button type="submit" class="btn btn-primary">Save settings</button>
+<button type="button" class="btn" id="modal-cancel">Cancel</button>
+</form>
+</div></div>
+</section>
+
+<section aria-labelledby="h-native"><h2 id="h-native">Native dialog element</h2>
+<button type="button" class="btn" id="open-native">Open help dialog</button>
+<dialog id="native-dialog" aria-labelledby="native-title"><h3 id="native-title">Help</h3><p>Press Close to leave this dialog.</p><button type="button" class="btn" id="close-native">Close</button></dialog>
+<p class="result" role="status" data-testid="native-result">Help dialog closed</p>
+</section>
+
+<section aria-labelledby="h-pop"><h2 id="h-pop">Popups and new tabs</h2>
+<p>This is the main page. Its heading is Dialogs, modals and tabs.</p>
+<button type="button" class="btn" id="open-popup">Open popup window</button>
+<a href="/lab-popup.html?from=link" target="_blank" id="new-tab-link">Open in new tab</a>
+</section>
+</main>
+<script src="/lab-a-common.js"></script>
+<script src="/lab-dialogs.js"></script>
+</body>
+</html>

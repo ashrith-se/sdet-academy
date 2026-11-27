@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Support tickets</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main>
+<h1>Support tickets</h1>
+<p><a href="/lab.html">Back to labs</a></p>
+<p data-testid="who">Checking who you are...</p>
+<section aria-labelledby="h-new">
+<h2 id="h-new">Create a ticket</h2>
+<form id="ticket-form" class="form" data-testid="ticket-form" novalidate>
+<div><label for="title">Title</label><input id="title" name="title" type="text" autocomplete="off"></div>
+<div><label for="priority">Priority</label>
+<select id="priority" name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+<div><button type="submit" class="btn btn-primary">Create ticket</button></div>
+</form>
+<div id="message"></div>
+</section>
+<section aria-labelledby="h-list">
+<h2 id="h-list">Your tickets</h2>
+<p><button type="button" class="btn" id="refresh">Refresh list</button></p>
+<p data-testid="ticket-count" role="status" id="count"></p>
+<table data-testid="ticket-list">
+<caption>Tickets</caption>
+<thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Priority</th><th scope="col">Actions</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</section>
+</main>
+<script src="/lab-api-tickets.js"></script>
+</body>
+</html>

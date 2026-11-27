@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Live updates</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main>
+<p><a href="/lab.html">Back to labs</a></p>
+<h1>Live updates</h1>
+<section aria-labelledby="h-ws"><h2 id="h-ws">WebSocket</h2>
+<p>Status: <span id="ws-status" data-testid="ws-status" role="status">Connecting...</span></p>
+<label for="ws-input">Message</label>
+<input id="ws-input" data-testid="ws-input">
+<button id="ws-send" data-testid="ws-send" class="btn" type="button">Send</button>
+<button id="ws-ticker" data-testid="ws-ticker" class="btn" type="button">Start ticker</button>
+<ul id="ws-messages" data-testid="ws-messages"></ul>
+</section>
+<section aria-labelledby="h-sse"><h2 id="h-sse">Server-Sent Events</h2>
+<button id="sse-start" data-testid="sse-start" class="btn" type="button">Start live events</button>
+<p>Status: <span id="sse-status" data-testid="sse-status" role="status">Not started</span></p>
+<ul id="sse-messages" data-testid="sse-messages"></ul>
+</section>
+</main>
+<script src="/net-realtime.js"></script>
+</body>
+</html>

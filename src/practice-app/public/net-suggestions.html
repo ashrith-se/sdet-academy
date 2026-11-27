@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Search suggestions</title><link rel="stylesheet" href="/style.css"><style>[hidden]{display:none !important}</style></head>
+<body>
+<main>
+<p><a href="/lab.html">Back to labs</a></p>
+<h1>Search suggestions</h1>
+<label for="suggest-input">Search</label><br>
+<input id="suggest-input" data-testid="suggest-input" type="search" autocomplete="off">
+<ul id="suggest-list" data-testid="suggest-list" hidden></ul>
+<p id="suggest-empty" data-testid="suggest-empty" hidden>No suggestions</p>
+<div id="suggest-error" data-testid="suggest-error" role="alert" hidden>Could not load suggestions</div>
+<p id="suggest-picked" data-testid="suggest-picked" role="status"></p>
+</main>
+<script src="/net-common.js"></script>
+<script src="/net-suggestions.js"></script>
+</body>
+</html>

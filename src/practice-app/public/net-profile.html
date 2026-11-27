@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Profile and cache</title><link rel="stylesheet" href="/style.css"><style>[hidden]{display:none !important}</style></head>
+<body>
+<main>
+<p><a href="/lab.html">Back to labs</a></p>
+<h1>Profile and cache</h1>
+<section aria-labelledby="h-profile"><h2 id="h-profile">Profile</h2>
+<img id="avatar" data-testid="avatar" src="/api/lab/net/avatar.svg" alt="Profile picture" width="96" height="96">
+<p id="avatar-fallback" data-testid="avatar-fallback" hidden>Avatar failed to load</p>
+<p id="profile-loading" data-testid="profile-loading" role="status">Loading...</p>
+<div id="profile" hidden>
+<p>Name: <span data-testid="profile-name" id="profile-name"></span></p>
+<p>Email: <span data-testid="profile-email" id="profile-email"></span></p>
+<p>Plan: <span data-testid="profile-plan" id="profile-plan"></span></p>
+</div>
+<div id="profile-error" data-testid="profile-error" role="alert" hidden>Could not load profile</div>
+<p id="analytics-status" data-testid="analytics-status"></p>
+</section>
+<section aria-labelledby="h-cache"><h2 id="h-cache">Cache check</h2>
+<button id="cache-button" data-testid="cache-button" class="btn" type="button">Fetch cached data</button>
+<button id="cache-revalidate-button" data-testid="cache-revalidate-button" class="btn" type="button">Fetch with revalidation</button>
+<p id="cache-result" data-testid="cache-result" role="status"></p>
+<button id="cache-stats-button" data-testid="cache-stats-button" class="btn" type="button">Show server counter</button>
+<p id="cache-stats" data-testid="cache-stats" role="status"></p>
+</section>
+</main>
+<script src="/net-profile.js"></script>
+</body>
+</html>

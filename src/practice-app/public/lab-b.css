@@ -1,0 +1,11 @@
+.back { margin: 0 0 1rem; }
+.lab-section { background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 1rem; margin: 1.25rem 0; }
+.lab-section h2 { margin-top: 0; font-size: 1.15rem; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin: .5rem 0; }
+[hidden] { display: none !important; }
+button[aria-pressed=true], button[aria-selected=true] { background: #dbeafe; border-color: #1f6feb; }
+.muted { color: #57606a; }
+.toast { position: fixed; bottom: 1rem; right: 1rem; background: #1c2430; color: #fff; padding: .6rem 1rem; border-radius: 6px; }
+.menu { list-style: none; margin: 0; padding: .25rem; background: #fff; border: 1px solid #9aa5b1; border-radius: 4px; min-width: 9rem; }
+.menu [role=menuitem] { display: block; width: 100%; text-align: left; border: 0; background: none; cursor: pointer; padding: .35rem .5rem; }
+.menu [role=menuitem]:focus, .menu [role=menuitem]:hover { background: #dbeafe; }

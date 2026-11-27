@@ -7,6 +7,7 @@ import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { MUTANTS, activeMutants } from './mutants.js';
 import { PRODUCTS } from './products.js';
+import { LABS } from './labs/index.js';
 
 const USERS: Record<string, { password: string; role: 'user' | 'admin' }> = {
   'user@example.test': { password: 'Password123!', role: 'user' },
@@ -80,10 +81,12 @@ export async function startPracticeApp(
     res.json(MUTANTS);
   });
 
+  const resets: Array<() => void> = [];
   app.post('/__reset', (_req, res) => {
     tokens = new Map();
     carts = new Map();
     orders = [];
+    for (const fn of resets) fn();
     res.json({ ok: true });
   });
 
@@ -213,6 +216,14 @@ export async function startPracticeApp(
     carts.delete(token);
     res.status(201).json(order);
   });
+
+  for (const lab of LABS) lab.register(app, {
+    mutants: activeMutants,
+    identify: (req) => {
+      const token = /^Bearer (.+)$/.exec(req.headers.authorization ?? '')?.[1] ?? sessionCookie(req);
+      const email = token ? tokens.get(token) : undefined;
+      return email ? { email, role: USERS[email]?.role ?? 'user' } : undefined;
+    }, onReset: (fn) => resets.push(fn) });
 
   app.use(express.static(publicDir, { extensions: ['html'], index: 'index.html' }));
   app.use((_req, res) => {

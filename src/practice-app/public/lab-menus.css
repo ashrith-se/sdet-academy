@@ -1,0 +1,15 @@
+.bar { list-style: none; display: flex; gap: .5rem; margin: 0; padding: 0; }
+.has-sub { position: relative; }
+.menu.sub { position: absolute; top: 100%; left: 0; z-index: 5; }
+.menu.sub2 { position: absolute; top: 0; left: 100%; z-index: 6; }
+.menu.ctx { position: fixed; z-index: 10; }
+#context-area { border: 2px dashed #9aa5b1; padding: 1.5rem 2rem; background: #fff; }
+.tip-wrap { position: relative; }
+[role=tooltip] { position: absolute; left: 0; top: 110%; background: #1c2430; color: #fff; padding: .3rem .5rem; border-radius: 4px; white-space: nowrap; z-index: 5; }
+.crumbs { list-style: none; display: flex; gap: .5rem; padding: 0; }
+.crumbs li + li::before { content: "/"; margin-right: .5rem; color: #57606a; }
+.bar-outer { height: 14px; background: #d0d7de; border-radius: 7px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: #1f6feb; }
+.slide { background: #fff; border: 1px solid #d0d7de; padding: 1rem; }
+.steps { display: flex; gap: 1.5rem; padding-left: 1.2rem; }
+.steps li[aria-current=step] { font-weight: bold; }

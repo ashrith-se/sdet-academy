@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Frames lab</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-a.css"></head>
+<body>
+<main>
+<h1>Frames and iframes</h1>
+<p class="lab-nav"><a href="/lab.html">Back to labs</a></p>
+
+<section aria-labelledby="h-main"><h2 id="h-main">Main page</h2>
+<p>This part is the main frame. The boxes below are child frames: pages inside this page.</p>
+<button type="button" class="btn" id="main-btn">Main page button</button>
+<p class="result" role="status" data-testid="main-result">Main button not clicked</p>
+</section>
+
+<section aria-labelledby="h-profile"><h2 id="h-profile">Form inside a frame</h2>
+<iframe title="Profile frame" src="/lab-frame-child.html?who=profile"></iframe>
+</section>
+
+<section aria-labelledby="h-nested"><h2 id="h-nested">Frame inside a frame</h2>
+<iframe title="Outer frame" src="/lab-frame-nested.html?level=outer" style="height: 14rem"></iframe>
+</section>
+
+<section aria-labelledby="h-late"><h2 id="h-late">Frame that appears late</h2>
+<p data-testid="late-note">The late frame is not here yet.</p>
+<div id="late-slot"></div>
+</section>
+
+<section aria-labelledby="h-two"><h2 id="h-two">Two frames, same button</h2>
+<p>Both frames have a button called Send. They are not the same button.</p>
+<iframe title="Frame A" src="/lab-frame-child.html?who=a" style="height: 7rem"></iframe>
+<iframe title="Frame B" src="/lab-frame-child.html?who=b" style="height: 7rem"></iframe>
+<p class="result" role="status" data-testid="message-log">Last message: none</p>
+</section>
+
+<section aria-labelledby="h-cross"><h2 id="h-cross">Frames from other websites</h2>
+<p>All frames on this page come from the same website as the page. A frame from a different website is called cross-origin. The browser stops the page and the frame from reading each other. Playwright can still click inside such frames, but your own page code cannot.</p>
+</section>
+</main>
+<script src="/lab-a-common.js"></script>
+<script src="/lab-frames.js"></script>
+</body>
+</html>

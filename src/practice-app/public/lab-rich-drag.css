@@ -1,0 +1,9 @@
+#editor { min-height: 6rem; border: 1px solid #9aa5b1; background: #fff; padding: .5rem; border-radius: 4px; }
+#editor:empty::before { content: attr(data-placeholder); color: #6e7781; }
+.dnd { list-style: none; padding: 0; margin: .5rem 0; min-height: 2.5rem; }
+.dnd li { background: #fff; border: 1px solid #9aa5b1; border-radius: 4px; padding: .5rem .75rem; margin: .35rem 0; cursor: grab; }
+.track { position: relative; width: 300px; height: 8px; background: #d0d7de; border-radius: 4px; margin: 1.5rem 0; }
+.knob { position: absolute; top: -8px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #1f6feb; cursor: pointer; left: 50%; }
+.kanban { display: flex; gap: 1rem; }
+.col { flex: 1; background: #eef1f4; border: 1px solid #d0d7de; border-radius: 6px; padding: .5rem; min-height: 8rem; }
+.col h3 { margin: 0; }

@@ -1,7 +1,9 @@
 import type { Request } from 'express';
 
 /** Defect ids the practice app can inject. Toggle with cookie `mutant=<id>` or header `x-mutant`. */
-export const MUTANTS: Record<string, string> = {
+import { LAB_MUTANTS } from './labs/index.js';
+
+const CORE_MUTANTS: Record<string, string> = {
   'login-no-success-message': 'Login succeeds but the welcome status message is never shown.',
   'login-accepts-any-password': 'Login accepts any non-empty password for the known user.',
   'login-wrong-error-text': 'Failed login shows the wrong error text.',
@@ -14,6 +16,8 @@ export const MUTANTS: Record<string, string> = {
   'report-slow': 'The report takes 6 seconds to load, longer than the default 5 second check.',
   'report-api-500': 'The report service fails with a 500 error and the page logs a console error.',
 };
+
+export const MUTANTS: Record<string, string> = { ...CORE_MUTANTS, ...LAB_MUTANTS };
 
 function parseCookies(header: string | undefined): Record<string, string> {
   const out: Record<string, string> = {};

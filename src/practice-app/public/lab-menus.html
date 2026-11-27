@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Menus and widgets lab</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-b.css"><link rel="stylesheet" href="/lab-menus.css"></head>
+<body>
+<main>
+<p class="back"><a href="/lab.html">Back to labs</a></p>
+<h1>Menus and widgets</h1>
+<p>Practise menus, tabs, accordions, tooltips, toasts and more.</p>
+<p data-testid="menu-choice" id="menu-choice" aria-live="polite">You have not chosen anything yet.</p>
+
+<section class="lab-section" aria-labelledby="h-nav">
+<h2 id="h-nav">Hover menu with a submenu</h2>
+<p class="muted">Move the mouse over Products. Or press the Down arrow key on it.</p>
+<nav aria-label="Main menu">
+<ul role="menubar" class="bar" id="menubar">
+<li role="none"><button type="button" role="menuitem" class="btn" tabindex="0">Home</button></li>
+<li role="none" class="has-sub top">
+<button type="button" role="menuitem" class="btn" aria-haspopup="true" aria-expanded="false" tabindex="-1">Products</button>
+<ul role="menu" aria-label="Products" class="menu sub" hidden>
+<li role="none"><button type="button" role="menuitem" tabindex="-1">Laptops</button></li>
+<li role="none"><button type="button" role="menuitem" tabindex="-1">Phones</button></li>
+<li role="none" class="has-sub">
+<button type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" tabindex="-1">Accessories</button>
+<ul role="menu" aria-label="Accessories" class="menu sub2" hidden>
+<li role="none"><button type="button" role="menuitem" tabindex="-1">Cables</button></li>
+<li role="none"><button type="button" role="menuitem" tabindex="-1">Chargers</button></li>
+</ul>
+</li>
+</ul>
+</li>
+<li role="none"><button type="button" role="menuitem" class="btn" tabindex="-1">Help</button></li>
+</ul>
+</nav>
+</section>
+
+<section class="lab-section" aria-labelledby="h-click">
+<h2 id="h-click">Click menu and right-click menu</h2>
+<div class="row">
+<div class="has-sub top" id="click-wrap">
+<button type="button" class="btn" id="actions-btn" aria-haspopup="true" aria-expanded="false">Actions</button>
+<ul role="menu" aria-label="Actions menu" class="menu sub" hidden>
+<li role="none"><button type="button" role="menuitem" tabindex="-1">Rename</button></li>
+<li role="none"><button type="button" role="menuitem" tabindex="-1">Duplicate</button></li>
+<li role="none"><button type="button" role="menuitem" tabindex="-1">Archive</button></li>
+</ul>
+</div>
+<div id="context-area" data-testid="context-area" tabindex="0">Right-click this box</div>
+</div>
+<ul role="menu" aria-label="Context menu" class="menu ctx" id="context-menu" hidden>
+<li role="none"><button type="button" role="menuitem" tabindex="-1">Copy</button></li>
+<li role="none"><button type="button" role="menuitem" tabindex="-1">Paste</button></li>
+<li role="none"><button type="button" role="menuitem" tabindex="-1">Delete</button></li>
+</ul>
+</section>
+
+<section class="lab-section" aria-labelledby="h-tabs">
+<h2 id="h-tabs">Tabs</h2>
+<div role="tablist" aria-label="Account sections" id="tablist">
+<button type="button" role="tab" id="tab-profile" aria-selected="true" aria-controls="panel-profile" tabindex="0" class="btn">Profile</button>
+<button type="button" role="tab" id="tab-security" aria-selected="false" aria-controls="panel-security" tabindex="-1" class="btn">Security</button>
+<button type="button" role="tab" id="tab-billing" aria-selected="false" aria-controls="panel-billing" tabindex="-1" class="btn">Billing</button>
+</div>
+<div role="tabpanel" id="panel-profile" aria-labelledby="tab-profile"><p>Profile panel: your name and photo.</p></div>
+<div role="tabpanel" id="panel-security" aria-labelledby="tab-security" hidden><p>Security panel: your password and sign-in checks.</p></div>
+<div role="tabpanel" id="panel-billing" aria-labelledby="tab-billing" hidden><p>Billing panel: your cards and invoices.</p></div>
+</section>
+
+<section class="lab-section" aria-labelledby="h-acc">
+<h2 id="h-acc">Accordion</h2>
+<div id="accordion">
+<h3><button type="button" class="btn acc" aria-expanded="false" aria-controls="acc-1" id="acc-btn-1">What is a locator?</button></h3>
+<div id="acc-1" role="region" aria-labelledby="acc-btn-1" hidden><p>A locator is a way to find one thing on the page.</p></div>
+<h3><button type="button" class="btn acc" aria-expanded="false" aria-controls="acc-2" id="acc-btn-2">What is an assertion?</button></h3>
+<div id="acc-2" role="region" aria-labelledby="acc-btn-2" hidden><p>An assertion checks that something is true.</p></div>
+<h3><button type="button" class="btn acc" aria-expanded="false" aria-controls="acc-3" id="acc-btn-3">What is auto-waiting?</button></h3>
+<div id="acc-3" role="region" aria-labelledby="acc-btn-3" hidden><p>Playwright waits for a page to be ready before it acts.</p></div>
+</div>
+</section>
+
+<section class="lab-section" aria-labelledby="h-wid">
+<h2 id="h-wid">Tooltip, breadcrumbs and pagination</h2>
+<div class="row">
+<span class="tip-wrap"><button type="button" class="btn" id="help-btn" aria-describedby="help-tip">Help</button>
+<span role="tooltip" id="help-tip" hidden>Saves your changes to the list.</span></span>
+</div>
+<nav aria-label="Breadcrumb"><ol class="crumbs">
+<li><a href="#home">Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#shoes" aria-current="page">Shoes</a></li>
+</ol></nav>
+<nav aria-label="Pagination" class="row" id="pager">
+<button type="button" class="btn" id="pg-prev">Previous</button>
+<button type="button" class="btn pg" data-n="1" aria-label="Page 1" aria-current="page">1</button>
+<button type="button" class="btn pg" data-n="2" aria-label="Page 2">2</button>
+<button type="button" class="btn pg" data-n="3" aria-label="Page 3">3</button>
+<button type="button" class="btn" id="pg-next">Next</button>
+</nav>
+<p data-testid="pager-status" id="pager-status">Showing page 1 of 3</p>
+</section>
+
+<section class="lab-section" aria-labelledby="h-toast">
+<h2 id="h-toast">Toast message and progress bar</h2>
+<div class="row">
+<button type="button" class="btn" id="save-btn">Save settings</button>
+<button type="button" class="btn" id="progress-btn">Start progress</button>
+</div>
+<div role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="bar-outer"><div id="bar-fill" class="bar-fill"></div></div>
+<p data-testid="progress-text" id="progress-text">Progress: 0%</p>
+<div role="status" class="toast" id="toast" data-testid="toast" hidden></div>
+</section>
+
+<section class="lab-section" aria-labelledby="h-car">
+<h2 id="h-car">Carousel and stepper</h2>
+<div role="region" aria-roledescription="carousel" aria-label="Photo carousel" id="carousel">
+<div role="group" aria-roledescription="slide" aria-label="1 of 3" class="slide"><p>Slide one: a red fox</p></div>
+<div role="group" aria-roledescription="slide" aria-label="2 of 3" class="slide" hidden><p>Slide two: a green frog</p></div>
+<div role="group" aria-roledescription="slide" aria-label="3 of 3" class="slide" hidden><p>Slide three: a blue whale</p></div>
+<div class="row">
+<button type="button" class="btn" id="car-prev">Previous slide</button>
+<button type="button" class="btn" id="car-next">Next slide</button>
+<span data-testid="carousel-status" id="carousel-status">Slide 1 of 3</span>
+</div>
+</div>
+<ol class="steps" aria-label="Steps" id="steps">
+<li aria-current="step">Details</li><li>Address</li><li>Review</li>
+</ol>
+<div class="row">
+<button type="button" class="btn" id="step-back" disabled>Back</button>
+<button type="button" class="btn" id="step-next">Next step</button>
+<span data-testid="stepper-status" id="stepper-status">Step 1 of 3: Details</span>
+</div>
+</section>
+</main>
+<script src="/lab-b-common.js"></script>
+<script src="/lab-menus.js"></script>
+</body>
+</html>

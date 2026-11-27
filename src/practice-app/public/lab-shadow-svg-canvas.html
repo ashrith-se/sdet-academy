@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shadow DOM, SVG and canvas lab</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-b.css"></head>
+<body>
+<main>
+<p class="back"><a href="/lab.html">Back to labs</a></p>
+<h1>Shadow DOM, SVG and canvas</h1>
+<p>Some parts of a page hide their inside, or draw pictures instead of text.</p>
+
+<section class="lab-section" aria-labelledby="h-shadow">
+<h2 id="h-shadow">Shadow DOM</h2>
+<p>The box below is a custom element. Its inside lives in an open shadow root. Playwright can look inside open shadow roots.</p>
+<contact-card data-testid="contact-card"></contact-card>
+</section>
+
+<section class="lab-section" aria-labelledby="h-svg">
+<h2 id="h-svg">SVG bar chart</h2>
+<p>Each bar is a shape. Click a bar to select it.</p>
+<svg id="sales-chart" width="320" height="190" viewBox="0 0 320 190" role="group" aria-label="Sales by day">
+<title>Sales by day</title>
+<line x1="10" y1="160" x2="310" y2="160" stroke="#57606a"/>
+<rect role="button" tabindex="0" aria-label="Mon: 5 sales" data-day="Mon" data-value="5" x="20" y="85" width="40" height="75" fill="#1f6feb"><title>Mon: 5 sales</title></rect>
+<rect role="button" tabindex="0" aria-label="Tue: 8 sales" data-day="Tue" data-value="8" x="80" y="40" width="40" height="120" fill="#1f6feb"><title>Tue: 8 sales</title></rect>
+<rect role="button" tabindex="0" aria-label="Wed: 3 sales" data-day="Wed" data-value="3" x="140" y="115" width="40" height="45" fill="#1f6feb"><title>Wed: 3 sales</title></rect>
+<rect role="button" tabindex="0" aria-label="Thu: 9 sales" data-day="Thu" data-value="9" x="200" y="25" width="40" height="135" fill="#1f6feb"><title>Thu: 9 sales</title></rect>
+<rect role="button" tabindex="0" aria-label="Fri: 6 sales" data-day="Fri" data-value="6" x="260" y="70" width="40" height="90" fill="#1f6feb"><title>Fri: 6 sales</title></rect>
+<text x="40" y="180" text-anchor="middle" font-size="12">Mon</text>
+<text x="100" y="180" text-anchor="middle" font-size="12">Tue</text>
+<text x="160" y="180" text-anchor="middle" font-size="12">Wed</text>
+<text x="220" y="180" text-anchor="middle" font-size="12">Thu</text>
+<text x="280" y="180" text-anchor="middle" font-size="12">Fri</text>
+</svg>
+<p data-testid="chart-status" id="chart-status">No bar selected.</p>
+</section>
+
+<section class="lab-section" aria-labelledby="h-canvas">
+<h2 id="h-canvas">Canvas</h2>
+<p>A canvas is a picture. Playwright cannot read the shapes inside it. It can only click at a position and check the text the page shows.</p>
+<canvas id="colour-canvas" width="300" height="150" aria-label="Colour canvas with three regions" role="img"></canvas>
+<p data-testid="canvas-status" id="canvas-status">Click the canvas.</p>
+</section>
+</main>
+<script src="/lab-b-common.js"></script>
+<script src="/lab-shadow-svg-canvas.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dynamic content lab</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-b.css"><link rel="stylesheet" href="/lab-dynamic.css"></head>
+<body>
+<main>
+<p class="back"><a href="/lab.html">Back to labs</a></p>
+<h1>Dynamic content</h1>
+
+<header>
+<nav aria-label="Site" class="site-nav">
+<button type="button" class="btn" id="menu-btn" aria-expanded="false" aria-controls="site-links">Menu</button>
+<ul id="site-links">
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+<p data-testid="layout-mode" id="layout-mode">Layout: wide</p>
+</header>
+
+<section class="lab-section" aria-labelledby="h-delay">
+<h2 id="h-delay">Content that takes time</h2>
+<div id="tip" data-testid="daily-tip" aria-busy="true"><div class="skeleton" aria-hidden="true"></div><span class="muted">Loading tip...</span></div>
+<div class="row">
+<button type="button" class="btn" id="report-btn">Load report</button>
+<button type="button" class="btn" id="msg-btn">Show message</button>
+</div>
+<p role="status" id="spinner" data-testid="spinner" hidden><span class="spin" aria-hidden="true"></span> Loading report...</p>
+<article id="report" data-testid="report" hidden><h3>Report ready</h3><p>The report has 42 rows.</p></article>
+<div role="status" class="toast" id="toast" data-testid="toast" hidden></div>
+</section>
+
+<section class="lab-section" aria-labelledby="h-touch">
+<h2 id="h-touch">Touch, tap and keyboard</h2>
+<div id="tap-area" data-testid="tap-area" role="button" tabindex="0" aria-label="Tap area">Tap or click here</div>
+<p data-testid="tap-message" id="tap-message">Nothing tapped yet.</p>
+<p><label for="search">Search</label> <input id="search" type="search"> <span class="muted">Press the / key to jump to the search box.</span></p>
+<p data-testid="shortcut-message" id="shortcut-message"></p>
+</section>
+
+<section class="lab-section" aria-labelledby="h-feed">
+<h2 id="h-feed">Infinite scroll</h2>
+<div id="feed" role="region" aria-label="Feed" tabindex="0">
+<ul id="feed-list" aria-label="Feed items"></ul>
+<p id="feed-loading" data-testid="feed-loading" hidden>Loading more...</p>
+<p id="feed-end" data-testid="feed-end" hidden>No more items</p>
+</div>
+<p data-testid="feed-count" id="feed-count">Showing 0 items</p>
+</section>
+
+<div class="spacer"><p>Keep scrolling down. A section loads below when you reach it.</p></div>
+
+<section id="lazy" aria-label="Lazy section">
+<p data-testid="lazy-placeholder" id="lazy-placeholder">Scroll down to load this section.</p>
+<div id="lazy-content" data-testid="lazy-content" hidden><h2>Lazy section loaded</h2><p>This content was added when you scrolled here.</p></div>
+</section>
+</main>
+<script src="/lab-b-common.js"></script>
+<script src="/lab-dynamic.js"></script>
+</body>
+</html>

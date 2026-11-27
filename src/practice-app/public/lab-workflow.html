@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkout workflow lab</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-b.css"></head>
+<body>
+<main>
+<p class="back"><a href="/lab.html">Back to labs</a></p>
+<h1>Checkout workflow</h1>
+<p>This page uses a popup window. The popup has a frame with a card form. Pay in the popup and the result comes back here.</p>
+<section class="lab-section" aria-labelledby="h-order">
+<h2 id="h-order">Your order</h2>
+<p>Notebook x 2, total $25.00</p>
+<button type="button" class="btn btn-primary" id="open-pay">Open payment window</button>
+<p role="status" data-testid="payment-status" id="payment-status">No payment yet.</p>
+</section>
+</main>
+<script src="/lab-b-common.js"></script>
+<script src="/lab-workflow.js"></script>
+</body>
+</html>

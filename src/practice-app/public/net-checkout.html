@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Checkout</title><link rel="stylesheet" href="/style.css"><style>[hidden]{display:none !important}</style></head>
+<body>
+<main>
+<p><a href="/lab.html">Back to labs</a></p>
+<h1>Checkout</h1>
+<form id="checkout-form" class="form" novalidate>
+<div><label for="name">Your name</label><input id="name" name="name" data-testid="name"></div>
+<div><label for="product">Product</label>
+<select id="product" name="product" data-testid="product">
+<option value="1">Blue Notebook</option><option value="2">Red Notebook</option><option value="3">Black Pen</option><option value="4">Blue Pen</option>
+</select></div>
+<div><label for="quantity">Quantity</label><input id="quantity" name="quantity" data-testid="quantity" type="number" value="1"></div>
+<button id="place-order" data-testid="place-order" class="btn btn-primary" type="submit">Place order</button>
+</form>
+<div id="validation-errors" data-testid="validation-errors" role="alert" hidden></div>
+<div id="checkout-error" data-testid="checkout-error" role="alert" hidden></div>
+<div id="order-confirmation" data-testid="order-confirmation" role="status" hidden>Order confirmed. Order id: <span id="order-id" data-testid="order-id"></span></div>
+</main>
+<script src="/net-common.js"></script>
+<script src="/net-checkout.js"></script>
+</body>
+</html>

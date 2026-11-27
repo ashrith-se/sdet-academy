@@ -1,8 +1,13 @@
 # Project State
 
-_Last updated: 2026-11-23, Phase 3 approved by the user; Phase 4 not started (user: not today)._
+_Last updated: 2026-11-27, Phase 4 IN PROGRESS (started on the user's go-ahead)._
 
-## Current phase
+## PHASE 4 IN PROGRESS (started 2026-11-27)
+**Order of work:** (1) practice app grows first: `src/practice-app/labs/*` (plumbing by lead: LabModule interface, mutants merge, ctx.identify/onReset; four agents build elements-a, elements-b, api-lab, network-lab with contract docs `docs/LAB_CONTRACT_*.md`); (2) 4 content authors (Stage 8 a, Stage 8 b, Stage 18, Stage 19; 2-3 at a time); (3) serial validation with the real runner; (4) docs, curriculum doc, commit, restart app, review milestone.
+**Status:** step 1 running.
+
+## Previous phase status
+
 **Phase 3 is COMPLETE and APPROVED by the user (2026-11-23, after a high-level browser check). Phase 4 (Interactive Elements Lab, API Testing Academy, Network Mocking Lab) has NOT been started; the user said it will not start today. Start it only when the user says to continue.**
 
 ## PHASE 4 KICKOFF (when the user says "start phase 4")

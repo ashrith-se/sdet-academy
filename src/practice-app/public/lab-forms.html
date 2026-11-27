@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Forms lab</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-a.css"></head>
+<body>
+<main>
+<h1>Forms and input controls</h1>
+<p class="lab-nav"><a href="/lab.html">Back to labs</a></p>
+
+<form id="profile-form" novalidate aria-label="Profile form">
+<section aria-labelledby="h-text"><h2 id="h-text">Text fields</h2>
+<div class="row"><label for="full-name">Full name</label><input id="full-name" name="fullName" type="text" required aria-describedby="err-name"><p class="error" role="alert" id="err-name"></p></div>
+<div class="row"><label for="email">Email address</label><input id="email" name="email" type="email" required aria-describedby="err-email"><p class="error" role="alert" id="err-email"></p></div>
+<div class="row"><label for="password">Password</label><input id="password" name="password" type="password" required minlength="8" aria-describedby="err-password"><p class="error" role="alert" id="err-password"></p></div>
+<div class="row"><label for="age">Age (optional)</label><input id="age" name="age" type="number" min="0" max="120" aria-describedby="err-age"><p class="error" role="alert" id="err-age"></p></div>
+<div class="row"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel"></div>
+<div class="row"><label for="nickname">Nickname</label><input id="nickname" name="nickname" type="text" placeholder="For example: Sam"></div>
+<div class="row"><label for="search">Search help topics</label><input id="search" name="search" type="search"></div>
+<div class="row"><label for="message">Message</label><textarea id="message" name="message" rows="3"></textarea></div>
+<div class="row"><label for="account-id">Account ID (cannot change)</label><input id="account-id" type="text" value="ACC-001" disabled></div>
+<div class="row"><label for="username">Username (read only)</label><input id="username" type="text" value="sam_test" readonly></div>
+</section>
+
+<section aria-labelledby="h-choice"><h2 id="h-choice">Choices</h2>
+<fieldset><legend>Interests</legend>
+<label><input type="checkbox" name="interests" value="music"> Music</label><br>
+<label><input type="checkbox" name="interests" value="sports"> Sports</label><br>
+<label><input type="checkbox" name="interests" value="coding"> Coding</label>
+</fieldset>
+<fieldset><legend>Contact preference</legend>
+<label><input type="radio" name="contact" value="email" checked> Email</label><br>
+<label><input type="radio" name="contact" value="phone"> Phone</label><br>
+<label><input type="radio" name="contact" value="none"> No contact</label>
+</fieldset>
+<p><button type="button" class="btn switch" id="notify" role="switch" aria-checked="false">Email notifications</button></p>
+<div class="row"><label for="volume">Volume (0 to 10)</label><input id="volume" name="volume" type="range" min="0" max="10" step="1" value="5"><output for="volume" data-testid="volume-out">5</output></div>
+</section>
+
+<section aria-labelledby="h-more"><h2 id="h-more">Dates, colour and rich text</h2>
+<div class="row"><label for="start-date">Start date</label><input id="start-date" name="startDate" type="date"></div>
+<div class="row"><label for="start-time">Start time</label><input id="start-time" name="startTime" type="time"></div>
+<div class="row"><label for="fav-colour">Favourite colour</label><input id="fav-colour" name="colour" type="color" value="#3366cc"></div>
+<div class="row"><span id="bio-label">Short bio</span><div id="bio" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="bio-label"></div></div>
+</section>
+
+<p><button type="submit" class="btn btn-primary">Submit form</button> <button type="reset" class="btn">Reset form</button></p>
+</form>
+
+<section aria-labelledby="h-result"><h2 id="h-result">Result</h2>
+<div data-testid="form-result" role="status">Nothing submitted yet</div>
+</section>
+</main>
+<script src="/lab-a-common.js"></script>
+<script src="/lab-forms.js"></script>
+</body>
+</html>

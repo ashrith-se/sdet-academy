@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dates lab</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab-a.css"></head>
+<body>
+<main>
+<h1>Calendars and date pickers</h1>
+<p class="lab-nav"><a href="/lab.html">Back to labs</a></p>
+
+<section aria-labelledby="h-native"><h2 id="h-native">Native date inputs</h2>
+<p>The value of a date input is always written as year-month-day, for example 2024-02-29. The box on screen may look different in each browser.</p>
+<div class="row"><label for="birth">Birth date</label><input id="birth" type="date" min="1900-01-01" max="2100-12-31"></div>
+<div class="row"><label for="bill-month">Billing month</label><input id="bill-month" type="month"></div>
+<div class="row"><label for="alarm">Alarm time</label><input id="alarm" type="time"></div>
+<div class="row"><label for="meeting">Meeting date and time</label><input id="meeting" type="datetime-local"></div>
+<p class="result" role="status" data-testid="native-result">Nothing chosen yet</p>
+</section>
+
+<section aria-labelledby="h-cal"><h2 id="h-cal">Custom date picker</h2>
+<p>You can pick dates from 10 January 2024 to 31 December 2026. Some days are closed: 14 February 2024, 25 December 2025 and 1 January 2026.</p>
+<div id="cal-single" role="group" aria-label="Date picker"></div>
+<p class="result" role="status" data-testid="picked-date">Selected date: none</p>
+<p class="result" data-testid="picked-long">Long form: none</p>
+<p class="result" data-testid="days-in-month"></p>
+</section>
+
+<section aria-labelledby="h-range"><h2 id="h-range">Date range picker</h2>
+<p>Click a start day, then an end day. Click again to start a new range.</p>
+<div id="cal-range" role="group" aria-label="Range picker"></div>
+<p><button type="button" class="btn" id="range-clear">Clear range</button></p>
+<p class="result" role="status" data-testid="range-result">Range: none</p>
+</section>
+
+<section aria-labelledby="h-slots"><h2 id="h-slots">Time slots</h2>
+<fieldset><legend>Appointment time</legend>
+<label><input type="radio" name="slot" value="09:00"> 09:00</label><br>
+<label><input type="radio" name="slot" value="09:30"> 09:30</label><br>
+<label><input type="radio" name="slot" value="10:00" disabled> 10:00 (taken)</label><br>
+<label><input type="radio" name="slot" value="10:30"> 10:30</label><br>
+<label><input type="radio" name="slot" value="11:00"> 11:00</label>
+</fieldset>
+<p class="result" role="status" data-testid="slot-result">Slot: none</p>
+<p class="result" role="status" data-testid="booking-result">Booking: choose a date in the date picker and a time slot</p>
+</section>
+</main>
+<script src="/lab-a-common.js"></script>
+<script src="/lab-dates.js"></script>
+</body>
+</html>
