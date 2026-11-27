@@ -1,0 +1,92 @@
+{
+  "id": "s08-forms-inputs-quiz",
+  "lessonId": "s08-forms-inputs",
+  "title": "Check yourself: forms and input controls",
+  "skills": ["ui-forms-inputs"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A box has the label `Full name` and the placeholder `For example: Sam Tester`. Which locator is best?",
+      "options": [
+        "`getByPlaceholder('For example: Sam Tester')`",
+        "`getByLabel('Full name')`",
+        "`locator('input').first()`",
+        "`getByText('Full name')`"
+      ],
+      "answer": [1],
+      "explanation": "The label names the box for every user and does not vanish while you type. It is the best locator for a box.",
+      "optionNotes": {
+        "0": "It works, but a placeholder is only a hint and can change.",
+        "2": "It breaks when the order of the boxes changes.",
+        "3": "This finds the label text, not the box."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which call sets the slider `Volume` to 8?",
+      "options": [
+        "`getByLabel(/Volume/).fill('8')`",
+        "`getByLabel(/Volume/).check()`",
+        "`getByLabel(/Volume/).selectOption('8')`",
+        "`getByLabel(/Volume/).press('8')`"
+      ],
+      "answer": [0],
+      "explanation": "A slider is a range input. Its value is a number, and `fill` sets it.",
+      "optionNotes": {
+        "1": "`check` is for checkboxes, radios and switches.",
+        "2": "`selectOption` is for `select` lists."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You tick Music and Coding, then submit. The result says `Interests: music`. Your test checks only `Form submitted`. What happens?",
+      "options": [
+        "The test fails",
+        "The test passes and the bug is missed",
+        "The page shows an error",
+        "Playwright ticks the box again"
+      ],
+      "answer": [1],
+      "explanation": "The page did submit, so the check is happy. Only a check of the whole `Interests:` line sees the lost interest.",
+      "optionNotes": {
+        "0": "The check never looks at the interests."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You submit an empty form. What is the best way to test the rule `Full name is required`?",
+      "options": [
+        "Fill every field correctly and check the result",
+        "Leave the name empty, submit, and check the alert `Full name is required` and that nothing was submitted",
+        "Check that the name label exists",
+        "Check the placeholder text"
+      ],
+      "answer": [1],
+      "explanation": "You test a rule by breaking it. The page must show the error and must not submit the form.",
+      "optionNotes": {
+        "0": "A valid form never shows the error. It cannot test the rule."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which statements about the two special boxes on the lab are true? Choose all that apply.",
+      "options": [
+        "A disabled box cannot be changed",
+        "A read only box can be read but not edited",
+        "A disabled box is used in the result",
+        "A read only box is hidden from the page"
+      ],
+      "answer": [0, 1],
+      "explanation": "Both boxes cannot be edited. On the lab, neither of them is included in the result.",
+      "optionNotes": {
+        "2": "The lab leaves both boxes out of the result.",
+        "3": "A read only box is visible. You can select its text."
+      }
+    }
+  ]
+}

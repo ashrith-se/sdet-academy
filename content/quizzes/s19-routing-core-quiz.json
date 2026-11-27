@@ -1,0 +1,103 @@
+{
+  "id": "s19-routing-core-quiz",
+  "lessonId": "s19-routing-core",
+  "title": "Check yourself: routing",
+  "skills": [
+    "network-mocking"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You want the real server answer, but with one product name changed. Which route action fits best?",
+      "options": [
+        "`route.fulfill()` with a full fake body",
+        "`route.abort()`",
+        "`route.fetch()`, change the data, then `route.fulfill({ response, json })`",
+        "`page.unroute()`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`route.fetch()` gets the real answer. You change one part and send it on. The rest of the data stays real.",
+      "optionNotes": {
+        "0": "A full fake works, but then the whole body is fake. You lose the real data.",
+        "1": "Abort makes the request fail. The page gets no data at all."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The page asks for `/api/lab/net/products?page=1&q=`. Which glob matches it?",
+      "options": [
+        "`**/api/lab/net/products*`",
+        "`**/api/lab/net/product`",
+        "`**/products?page=2`",
+        "`**/api/lab/net/products`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A glob must match the whole URL, including the query. The `*` at the end matches `?page=1&q=`.",
+      "optionNotes": {
+        "3": "This only matches a URL with no query. The real URL has `?page=1&q=` at the end."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Two routes match the same request. Route A was added first. Route B was added last. Which handler runs first?",
+      "options": [
+        "Both at the same time",
+        "Neither. Playwright shows an error",
+        "Route A",
+        "Route B"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The last added route runs first. Like a pile of plates, you take the top one. It can pass the request on with `route.fallback()`.",
+      "optionNotes": {
+        "2": "This is a common guess. The newest route is checked first."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A test mocks `**/api/**` to return a product list. The planted bug in the page never shows up. Why?",
+      "options": [
+        "Planted bugs only work in Firefox",
+        "The wide glob also caught `/api/flags`, the call that tells the page which bug to use",
+        "`route.fulfill` removes all bugs",
+        "The page ignores mocked answers"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The lab pages read their bug list from `/api/flags`. A glob on `**/api/**` catches it too and gives it the wrong answer. Use a narrow glob such as `**/api/lab/net/**`.",
+      "optionNotes": {
+        "3": "The page cannot see if an answer is a mock or real. That is why mocking works."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these are valid things a route handler can do with the request? Select all that apply.",
+      "options": [
+        "Answer it with `route.fulfill()`",
+        "Send it on with `route.continue()`",
+        "Make it fail with `route.abort()`",
+        "Edit the server code with `route.patch()`"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Fulfill, continue, abort and fetch are the real actions. There is no `route.patch()`, and a route can never change server code.",
+      "optionNotes": {
+        "3": "This method does not exist. A route only handles one request."
+      }
+    }
+  ]
+}

@@ -19,7 +19,7 @@ test('your storage answers match what the real login page does', async ({ page, 
 
   expect(answers?.tokenStore, `The token is really kept in ${store}.`).toBe(store);
   expect(answers?.tokenKey, `The key is really "${key}".`).toBe(key);
-  expect(answers?.cookiesSet, `The browser really holds ${cookies.length} cookie(s) after login: the server sent JSON, not Set-Cookie.`).toBe(cookies.length);
+  expect(answers?.cookiesSet, `The browser really holds ${cookies.length} cookie(s) after login. The server sends the token as JSON and also sets one HttpOnly session cookie.`).toBe(cookies.length);
 
   await page.reload();
   const afterReload = (await inspect(page)).session.length > 0;

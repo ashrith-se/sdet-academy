@@ -1,0 +1,31 @@
+{
+  "id": "s08-popup-iframe-context-workflow-boss",
+  "title": "Boss challenge: two browser contexts, two separate sessions",
+  "kind": "challenge",
+  "lessonId": "s08-popup-iframe-context-workflow",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The task.** A **browser context** is a clean private browser profile with its own cookies. The server remembers a payment per cookie. So a second context must start with no payment.\n\nThe starter pays in the first context. It has a helper `payInPopup` that does the popup and iframe steps. You write the part that opens a second context.\n\n1. Find the block marked `// 👉 YOUR TURN`.\n2. Write four lines: create a new context with `browser.newContext()`, open a page in it with `newPage()`, go to `/lab-workflow.html`, and expect `No payment yet.`\n3. Press Run.\n\n**When it works you will see:** one test passes. Both contexts get the order `ORD-1001`. A planted bug where the popup never tells the main page must fail your test.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-frames-iframes",
+    "ui-dialogs-modals-tabs",
+    "contexts-auth-state"
+  ],
+  "hints": [
+    "A context comes from the `browser` fixture: `const other = await browser.newContext();`.",
+    "A page in that context: `const otherPage = await other.newPage();`.",
+    "The status is `otherPage.getByTestId('payment-status')`. Before paying it reads `No payment yet.`",
+    "`const other = await browser.newContext();` `const otherPage = await other.newPage();` `await otherPage.goto('/lab-workflow.html');` `await expect(otherPage.getByTestId('payment-status')).toHaveText('No payment yet.');`"
+  ],
+  "learnerFile": {
+    "js": "two-contexts.spec.js",
+    "ts": "two-contexts.spec.ts"
+  },
+  "mutants": [
+    "lab-pay-no-confirm"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "s18-api-ui-integration-quiz",
+  "lessonId": "s18-api-ui-integration",
+  "title": "Check yourself: API plus UI",
+  "skills": ["pw-api-testing", "contexts-auth-state"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A UI test checks the delete button of a ticket. What is the best way to get the ticket?",
+      "options": ["Type it into the create form in the same test", "Create it with an API call at the start of the test", "Hope another test made one", "Use the first ticket of the seed data and delete it"],
+      "answer": [1],
+      "explanation": "An API call is fast and exact. If the create form breaks, the delete test still tells the truth about the delete button.",
+      "optionNotes": {
+        "0": "This works but the test now depends on two features. A failure does not say which one broke.",
+        "2": "This makes the test depend on test order.",
+        "3": "Deleting seed data changes it for every later test."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test logs in with `request.post('/api/login', ...)`. It then opens the page in a context made with `browser.newContext()` and no extra options. The page says \"You are not signed in\". Why?",
+      "options": ["The page is broken", "The new browser context has no cookies, so it does not hold the login", "The password is wrong", "Pages never use cookies"],
+      "answer": [1],
+      "explanation": "The login cookie lives in the API context. A plain new browser context starts empty. Copy it with `storageState: await request.storageState()`, or log in with `page.request`.",
+      "optionNotes": {
+        "2": "A wrong password would make the login call fail, and the test would stop before it opened the page."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which of these checks belongs in an API test and not in a UI test?",
+      "options": ["The Create button is visible", "The form shows an error under the title field", "The title has 81 characters and the answer is 422 with `fields.title`", "The new row appears in the table"],
+      "answer": [2],
+      "explanation": "Rules and edge cases are fast and exact in the API. The UI tests show what a user sees: buttons, messages and rows.",
+      "optionNotes": {
+        "1": "The message the user sees is a UI matter. The rule itself is better tested in the API."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "A UI test deletes a ticket in the page. Select every good step.",
+      "options": ["Wait for the message the page shows", "Ask the API for the ticket afterwards and expect 404", "Ask the API in the very next line, right after the click", "Make the ticket with the API before the click"],
+      "answer": [0, 1, 3],
+      "explanation": "Prepare with the API, click, wait for the page to finish, and then check the server. Asking at once may happen before the delete request is done.",
+      "optionNotes": {
+        "2": "The click returns before the server finished. Asking now can see the old data."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You made your own browser context with `browser.newContext(...)`. What must you do at the end?",
+      "options": ["Nothing, the runner always closes it", "Call `context.close()`, ideally in `finally`", "Call `request.dispose()` on it", "Restart the server"],
+      "answer": [1],
+      "explanation": "A context you create is yours to close. Put the close in `finally` so it also runs after a failed check.",
+      "optionNotes": {
+        "0": "The runner closes only the contexts it made, like the `page` fixture."
+      }
+    }
+  ]
+}

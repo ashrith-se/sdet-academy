@@ -1,0 +1,29 @@
+{
+  "id": "s08-advanced-rich-text-drag-bold",
+  "title": "Quick win: make text bold in the editor",
+  "kind": "guided",
+  "lessonId": "s08-advanced-rich-text-drag",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The note editor is a **contenteditable** area. It is a normal page element that the user can type into. The Bold button wraps the selected text in a `<b>` tag.\n\n**Goal:** type `Hello world`, select it, press **Bold** and check that a `<b>` element holds the text.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change `'Italic'` to `'Bold'`.\n3. Press Run.\n\n**When it works you will see:** one test passes. It also fails on a planted bug where Bold does nothing.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-advanced-elements"
+  ],
+  "hints": [
+    "Only one word changes. It is the name of the toolbar button.",
+    "Italic wraps the text in `<i>`. The test looks for `<b>`.",
+    "The toolbar has Bold, Italic, Clear text and Show HTML.",
+    "`await page.getByRole('button', { name: 'Bold', exact: true }).click();`"
+  ],
+  "learnerFile": {
+    "js": "bold.spec.js",
+    "ts": "bold.spec.ts"
+  },
+  "mutants": [
+    "lab-rich-bold-dead"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

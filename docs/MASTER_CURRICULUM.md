@@ -4,7 +4,7 @@ _Generated from `content/inventory/*.json` by `npm run curriculum:doc`. Do not e
 
 This is the curriculum baseline. Every topic required by the Master Brief (MB), the Expansion (EX) and the Execution Prompt (EP) is listed here with its build phase. A topic is only "done" when a lesson attached to it exists at the stated depth; the **Built** column reflects the real lessons in `content/curriculum.json`.
 
-**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 85. Topics not yet built: 38.
+**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 110. Topics not yet built: 13.
 
 ## Phase map
 
@@ -561,84 +561,84 @@ Section: `interactive-elements` · Build phase: 4 · Source: EX §12
 
 ### s08-dropdowns-autocomplete: Dropdowns and autocomplete
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: s08-dropdowns-autocomplete (hands-on)
 - Skills: ui-dropdowns-autocomplete · Sources: EX §12, EP §5
 - Subtopics: Native select: single and multiple; Custom JavaScript dropdown; Searchable dropdown and autocomplete; Async suggestions from a local API; Dependent / cascading dropdowns; Disabled options, placeholders, default values; Select by label, value or index; Verify selected value and option state; Duplicate labels and dynamic options
 - Practice and assessment: 13-step element lesson with live local page, guided exercise, debug task, negative/boundary scenarios and independent challenge
 
 ### s08-calendars-date-pickers: Calendars and date pickers
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: s08-calendars-date-pickers (hands-on)
 - Skills: ui-calendars-date-pickers · Sources: EX §12, EP §5
 - Subtopics: Native date, month and time inputs; Custom date picker and date-range picker; Month/year navigation; select a date in another month/year; Disabled/blackout dates; min/max dates; Date formats and locale; Leap years and month boundaries; Date-time pickers and time slots; Verify the actual selected date, not merely the click
 - Practice and assessment: 13-step element lesson with validators that check the selected value
 
 ### s08-frames-iframes: Frames and iframes
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 9 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 9 · Built: s08-frames-iframes (hands-on)
 - Skills: ui-frames-iframes · Sources: EX §12, MB L9, EP §5
 - Subtopics: Main frame versus child frame; frameLocator; Interact and assert inside frames; Nested iframes; Frame attach/detach and waiting; Cross-origin limitations conceptually; Diagnose incorrect frame targeting
 - Practice and assessment: 13-step element lesson including nested frames and a wrong-frame debug task
 
 ### s08-dialogs-modals-tabs: Dialogs, modals, popups and tabs
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 9 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 9 · Built: s08-dialogs-modals-tabs (hands-on), s08-dialogs-modals-tabs-popups (hands-on)
 - Skills: ui-dialogs-modals-tabs · Sources: EX §12, MB L9, EP §5
 - Subtopics: JavaScript alert, confirm, prompt; Dialog event handling; HTML/custom modals, overlays, validation, confirmation; Popup and new-tab handling; waitForEvent('popup'); Multiple pages and correct-page assertions
 - Practice and assessment: 13-step element lesson; handler-registered-too-late debug task
 
 ### s08-forms-inputs: Forms and input controls
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: s08-forms-inputs (hands-on)
 - Skills: ui-forms-inputs · Sources: EX §12, MB L7, EP §5
 - Subtopics: Text, email, password, number, telephone, textarea, search; Labels and placeholders; Checkbox groups, radio buttons, toggles; Sliders; date, time and colour inputs; Contenteditable; Required/optional, validation and inline errors; Disabled and readonly controls; Submit/reset and keyboard-driven forms
 - Practice and assessment: 13-step element lesson with validation-message assertions
 
 ### s08-file-operations: File upload, download and drag-and-drop
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: s08-file-operations (hands-on)
 - Skills: ui-file-operations · Sources: EX §12, MB L7, EP §5
 - Subtopics: Single and multiple upload; File chooser and input upload; Download event, save path, filename and content verification; Drag and drop; Type and size validation and failure scenarios; Safe cleanup of generated files
 - Practice and assessment: 13-step element lesson; validator reads real downloaded content
 
 ### s08-tables-grids: Tables and grids
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 6, 7 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 6, 7 · Built: s08-tables-grids (hands-on)
 - Skills: ui-tables-grids · Sources: EX §12, MB L6, EP §5
 - Subtopics: Static and dynamic tables; Locate rows by cell content; row-specific actions; Sorting, filtering, pagination; Row selection and bulk actions; Nested tables; empty and loading states; Virtualised lists and grids; Verify data after operations
 - Practice and assessment: 13-step element lesson; wrong-row mutant
 
 ### s08-menus-widgets: Menus and common widgets
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: s08-menus-widgets (hands-on)
 - Skills: ui-menus-widgets · Sources: EX §12, EP §5
 - Subtopics: Navigation and nested menus; Hover and context menus; Tooltips, accordion, tabs, carousel; Expand/collapse, breadcrumbs, pagination; Keyboard navigation
 - Practice and assessment: 13-step element lesson
 
 ### s08-advanced-shadow-svg-canvas: Advanced: Shadow DOM, SVG and canvas
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 9 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 9 · Built: s08-advanced-shadow-svg-canvas (hands-on)
 - Skills: ui-advanced-elements · Sources: EX §12, MB L9, EP §5
 - Subtopics: Shadow DOM; SVG; Canvas limitations and suitable validation strategies (canvas internals are not normal DOM)
 - Practice and assessment: 13-step element lesson; honest statement of canvas limits
 
 ### s08-advanced-rich-text-drag: Advanced: rich-text editors, contenteditable and custom drag-and-drop
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: s08-advanced-rich-text-drag (hands-on)
 - Skills: ui-advanced-elements · Sources: EX §12, EP §5
 - Subtopics: Rich-text editors and contenteditable; Custom drag and drop
 - Practice and assessment: 13-step element lesson
 
 ### s08-advanced-dynamic-content: Advanced: dynamic content, infinite scroll, lazy loading, responsive and touch
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 7, 8 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 7, 8 · Built: s08-advanced-dynamic-content (hands-on)
 - Skills: ui-advanced-elements, actions-assertions-sync · Sources: EX §12, EP §5
 - Subtopics: Infinite scroll and lazy loading; Transient notifications; Loading spinners and skeleton screens; Dynamic/asynchronous content; Responsive/mobile viewports; Keyboard shortcuts and touch interactions where supported
 - Practice and assessment: 13-step element lesson
 
 ### s08-popup-iframe-context-workflow: Workflow: popup, iframe and multiple browser contexts together
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 9 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 9 · Built: s08-popup-iframe-context-workflow (hands-on)
 - Skills: ui-frames-iframes, ui-dialogs-modals-tabs, contexts-auth-state · Sources: MB L9, EX §28
 - Subtopics: Practical outcome of Level 9: a workflow involving a popup, an iframe and multiple contexts
 - Practice and assessment: Integrated challenge; project 2 Interactive Elements application
@@ -912,49 +912,49 @@ Section: `api-testing` · Build phase: 4 · Source: EX §22
 
 ### s18-http-api-foundations: HTTP and API foundations
 
-- Phase 4 · target depth: hands-on · tracks: shared · original levels: 13 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: shared · original levels: 13 · Built: s18-http-api-foundations (hands-on)
 - Skills: api-fundamentals · Sources: EX §22, MB L13
 - Subtopics: What an API is; why frontends call APIs; REST and resource-oriented endpoints; Request/response lifecycle; GET, POST, PUT, PATCH, DELETE; Status codes and families; Headers, path and query parameters, body; JSON objects, arrays, types; Content-Type and Accept; Cookies and tokens; Authentication versus authorisation; Safe methods and idempotency; API documentation and contract basics
 - Practice and assessment: Read and predict responses from the local synthetic API
 
 ### s18-apirequestcontext: Playwright APIRequestContext
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 13 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 13 · Built: s18-apirequestcontext (hands-on)
 - Skills: pw-api-testing · Sources: EX §22, MB L13
 - Subtopics: APIRequestContext and the request fixture; playwright.request.newContext; GET, POST, PUT, PATCH, DELETE; Base URL, path and query parameters; Headers, authentication, JSON bodies; Form and multipart requests where supported; Status, headers, JSON and text bodies; Context disposal and cleanup; Config and reusable API helpers
 - Practice and assessment: Guided API test against the local API, validated against mutated API behaviour
 
 ### s18-api-assertions-validation: API assertions, schemas and negative/boundary tests
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 13 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 13 · Built: s18-api-assertions-validation (hands-on)
 - Skills: pw-api-testing · Sources: EX §22, MB L13
 - Subtopics: Status and response assertions; Required fields, types, values, nested JSON; Arrays, headers, content type; Schema / contract validation; Created resource IDs; Error response validation; Pagination, sorting, filtering; Business rules and relationships; Negative and boundary tests
 - Practice and assessment: Write contract and negative tests that must catch API mutants
 
 ### s18-api-auth-authz: API authentication and authorisation
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 13, 10 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 13, 10 · Built: s18-api-auth-authz (hands-on)
 - Skills: api-auth-test-data, security-test-data · Sources: EX §22, MB L13
 - Subtopics: Basic auth, bearer tokens, API keys, cookies; Token acquisition, reuse and expiry; Invalid tokens; 401 versus 403; Role-based access testing; Synthetic credentials only
 - Practice and assessment: Test 401/403 matrix across roles
 
 ### s18-api-data-workflows: API data, CRUD workflows and cleanup
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 13 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 13 · Built: s18-api-data-workflows (hands-on)
 - Skills: api-auth-test-data, test-data-management · Sources: EX §22, MB L13
 - Subtopics: CRUD workflows; Chain requests using returned IDs; Setup, teardown and cleanup; Unique test data and isolation; Avoid order-dependent tests; Reusable fixtures and environment config; Duplicate-submission scenarios; Upload/download API scenarios where supported; Mocking APIs (cross-reference to Network lab)
 - Practice and assessment: CRUD chain with guaranteed cleanup
 
 ### s18-api-ui-integration: API plus UI integration
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 13 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 13 · Built: s18-api-ui-integration (hands-on)
 - Skills: pw-api-testing, contexts-auth-state · Sources: EX §22, MB L13
 - Subtopics: Create data through the API and verify in the UI; Authenticate through the API and reuse browser state; Verify UI actions through the API; Use API for preconditions and cleanup; Know when the UI journey itself must be tested; Separate UI and API validation responsibilities
 - Practice and assessment: UI/API end-to-end workflow (practical outcome)
 
 ### s18-api-projects: API projects on local synthetic APIs
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 13, 21 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 13, 21 · Built: s18-api-projects (hands-on)
 - Skills: pw-api-testing, integrated-projects · Sources: EX §22, EX §28
 - Subtopics: Registration and login; Product catalogue and search; Cart and order workflow; Banking-style accounts and simulated transfers; CRM CRUD; Insurance-style policy and claim workflow
 - Practice and assessment: Project 4 API testing; banking/CRM/insurance APIs may be depth-marked if time-boxed
@@ -966,42 +966,42 @@ Section: `network-mocking` · Build phase: 4 · Source: EX §23
 
 ### s19-network-foundations: Network foundations in the browser
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: s19-network-foundations (hands-on)
 - Skills: network-monitoring · Sources: EX §23, MB L11
 - Subtopics: API testing versus network mocking: complementary, not interchangeable; Browser request/response lifecycle; Methods, URLs, headers, payloads; Response status and timing; HTTP failure versus network-level failure; Browser Network panel; Request and response events
 - Practice and assessment: Capture and assert real requests with page.on('request'/'response')
 
 ### s19-routing-core: Routing: route, fulfill, continue, abort, fetch
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: s19-routing-core (hands-on)
 - Skills: network-mocking · Sources: EX §23, MB L11, EP §5
 - Subtopics: page.route(); browserContext.route(); Route matching; route.fulfill(); route.continue(); route.abort(); route.fetch(); Modify request/response headers and payloads; Overlapping routes and handler ordering; unroute / remove handlers; Scope a mock so unrelated requests are unaffected; Verified against the installed Playwright version
 - Practice and assessment: Implement each route action; mutant checks that unmocked calls still reach the app
 
 ### s19-mock-scenarios: Mocking scenarios and UI-state verification
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: s19-mock-scenarios (hands-on)
 - Skills: network-mocking · Sources: EX §23, MB L11
 - Subtopics: Successful GET/POST; Empty results and malformed payloads; 400, 401, 403, 404, 409, 429, 500; Slow responses and loading indicators; Intermittent failure and retries; Abort and offline/unavailable service; Authentication and authorisation outcomes; Pagination, search, filtering, feature flags; Dependent API calls; Verify loading, empty, error and retry UI states; Confirm a mocked request did not reach an external service; Avoid over-mocking end-to-end tests
 - Practice and assessment: Test UI under successful, failed and mocked responses (practical outcome)
 
 ### s19-har: HAR record and replay
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: s19-har (hands-on)
 - Skills: network-mocking, security-test-data · Sources: EX §23, MB L11
 - Subtopics: What HAR files are; Record and replay with supported Playwright capabilities; Update versus strict replay; Sanitise sensitive information in HAR files
 - Practice and assessment: Record a HAR from the local app and replay it
 
 ### s19-websocket-sw-cors: WebSockets, service workers, CORS and caching
 
-- Phase 4 · target depth: content · tracks: both · original levels: 11, 19 · Built: not built
+- Phase 4 · target depth: content · tracks: both · original levels: 11, 19 · Built: s19-websocket-service-workers (hands-on), s19-cors-and-caching (hands-on)
 - Skills: network-mocking, network-monitoring · Sources: EX §23, MB L11, MB L19, EP §5
 - Subtopics: WebSocket awareness and the routing/mocking capabilities actually supported by the installed version; Service worker considerations; CORS; Cache considerations; Mocking limitations
 - Practice and assessment: Verify capability claims against the installed version; scenario questions
 
 ### s19-network-lab-apps: Local network lab scenario apps
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: not built
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: s19-network-lab-apps (hands-on)
 - Skills: network-mocking · Sources: EX §23, EX §28
 - Subtopics: Success, empty state, delayed response, spinner, server error, retry, unauthorised, rate limit, malformed data, offline failure, search suggestions, pagination
 - Practice and assessment: Learner implements routes, runs the UI test, validates visible behaviour; Project 5 network mocking

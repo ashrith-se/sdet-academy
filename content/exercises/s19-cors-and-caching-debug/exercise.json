@@ -1,0 +1,27 @@
+{
+  "id": "s19-cors-and-caching-debug",
+  "title": "Debug mission: the call that the server refuses",
+  "kind": "debug",
+  "lessonId": "s19-cors-and-caching",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** This page sends a special header with its call. The browser therefore asks the server for permission first. This first request is called a **preflight**. The test expects `CORS allowed`. The page shows `CORS blocked`.\n\n**Steps**\n1. Read the lesson part about CORS. Which side must say \"yes\" in a preflight?\n2. Look at the address in `page.goto`. The practice page has a switch in its address that makes the server say \"yes\". The switch is called `allow`.\n3. Turn the switch on and keep the other switch. Press Run.\n\n**When it works you will see:** one test passes. The page shows `CORS allowed: the page read the data: Hello across origins`.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-monitoring"
+  ],
+  "hints": [
+    "The server decides. It must send the allow headers, also for the preflight.",
+    "The address has the switch `preflight=1`. You need a second switch: `allow=1`.",
+    "Join two switches in an address with `&`.",
+    "`await page.goto('/net-cors.html?allow=1&preflight=1');`"
+  ],
+  "learnerFile": {
+    "js": "cors-preflight.spec.js",
+    "ts": "cors-preflight.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

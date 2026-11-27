@@ -1,0 +1,28 @@
+{
+  "id": "s08-dialogs-modals-tabs-boss",
+  "title": "Mini boss: the settings modal and its errors",
+  "kind": "challenge",
+  "lessonId": "s08-dialogs-modals-tabs",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a test for the Settings modal that checks the error for an empty email.\n\n**Steps**\n1. The valid save and the native help dialog are done for you.\n2. Where the comment says `// 👉 YOUR TURN`, click `Save settings` with the email empty.\n3. Check that the alert in the modal says `Email is required` and that the modal is still visible.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. Your test must fail on the broken copy that saves an empty email.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-dialogs-modals-tabs"
+  ],
+  "hints": [
+    "The modal is `page.getByRole('dialog', { name: 'Settings' })`. Search inside it for the button and the alert.",
+    "Use `modal.getByRole('alert')` for the error text and `toBeVisible()` for the modal.",
+    "`await modal.getByRole('button', { name: 'Save settings' }).click(); await expect(modal.getByRole('alert')).toHaveText('Email is required'); await expect(modal).toBeVisible();`"
+  ],
+  "learnerFile": {
+    "js": "modal.spec.js",
+    "ts": "modal.spec.ts"
+  },
+  "mutants": [
+    "lab-modal-empty-email-saves"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

@@ -1,0 +1,91 @@
+{
+  "id": "s08-advanced-rich-text-drag-quiz",
+  "lessonId": "s08-advanced-rich-text-drag",
+  "title": "Check yourself: rich text and drag and drop",
+  "skills": ["ui-advanced-elements"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test selects text, clicks Bold, and ends. A bug makes Bold do nothing. What happens?",
+      "options": [
+        "The test fails, because Playwright sees the bug",
+        "The test passes, because the click worked",
+        "The test fails, because the editor is empty",
+        "The test is skipped"
+      ],
+      "answer": [1],
+      "explanation": "A click on a dead button gives no error. The test must check the result, for example that `editor.locator('b')` has the text.",
+      "optionNotes": {
+        "0": "Playwright cannot know what the button should do.",
+        "2": "The editor still has the typed text."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The order is `Write tests, Run tests, Fix bugs, Ship it`. A test drags `Write tests` onto `Run tests`. What is the order text after a healthy drop?",
+      "options": [
+        "`Order: Write tests, Run tests, Fix bugs, Ship it`",
+        "`Order: Run tests, Write tests, Fix bugs, Ship it`",
+        "`Order: Run tests, Fix bugs, Ship it, Write tests`",
+        "`Order: Ship it, Write tests, Run tests, Fix bugs`"
+      ],
+      "answer": [1],
+      "explanation": "Dragging down puts the item after its target. `Write tests` takes the place of `Run tests`, and `Run tests` moves up.",
+      "optionNotes": {
+        "0": "That is the start order. Nothing would have moved.",
+        "2": "That is what the planted bug does: the dropped item lands at the end."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which call types text into a contenteditable editor one key at a time?",
+      "options": [
+        "`page.keyboard.type('Hello')` after clicking the editor",
+        "`page.mouse.type('Hello')`",
+        "`editor.dragTo('Hello')`",
+        "`page.setViewportSize('Hello')`"
+      ],
+      "answer": [0],
+      "explanation": "Click the editor to give it focus. Then the keyboard sends the keys. `fill` also works on contenteditable, but it types plain text at once.",
+      "optionNotes": {
+        "1": "The mouse has no `type` method.",
+        "2": "`dragTo` moves an element. It does not type."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "`dragTo` does not move the Volume slider. Which steps do?",
+      "options": [
+        "`mouse.move` to the knob, `mouse.down`, `mouse.move` with steps, `mouse.up`",
+        "`mouse.up`, then `mouse.down`",
+        "`page.reload()` and try again",
+        "Press `Control+A`"
+      ],
+      "answer": [0],
+      "explanation": "The slider listens to mouse events. A drag is press, move and release, in that order. `steps` makes the move smooth.",
+      "optionNotes": {
+        "1": "The order is wrong. A drag starts with the press."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which checks prove that the card board works after a drag? Choose all that apply.",
+      "options": [
+        "The status text reads `Moved \"Write login test\" to Done.`",
+        "The heading `Done (2)` is visible",
+        "The heading `To do (1)` is visible",
+        "The mouse button was pressed"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "These checks look at the result on the page: the status and both counts. The last option only says an action happened.",
+      "optionNotes": {
+        "3": "That is an action, not a result. A broken board would still receive the press."
+      }
+    }
+  ]
+}

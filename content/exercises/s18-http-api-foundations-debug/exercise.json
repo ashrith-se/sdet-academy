@@ -1,0 +1,19 @@
+{
+  "id": "s18-http-api-foundations-debug",
+  "title": "Debug mission: the ticket that is never created",
+  "kind": "debug",
+  "lessonId": "s18-http-api-foundations",
+  "languages": ["js"],
+  "instructions": "**The mystery.** `createTicket` sends a new ticket to the API. The answer is status `415` and the message `Send the body as application/json`. The ticket is never created. The title is fine and the token is fine.\n\n**Steps**\n1. Read the request. The body is JSON text. Does the request tell the server that?\n2. Add the missing header. Header names are not case-sensitive.\n3. Press Run.\n\n**When it works you will see:** the tests pass. The server answers 201 and a `Location` header.\n\nStuck? Hints are free.",
+  "skills": ["api-fundamentals"],
+  "hints": [
+    "Status 415 means \"unsupported media type\". The server does not like the kind of body it got.",
+    "When you send a string as the body, fetch labels it `text/plain`. You must say that it is JSON.",
+    "The header is `Content-Type`. Its value is `application/json`.",
+    "headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },"
+  ],
+  "learnerFile": { "js": "create.js" },
+  "mutants": ["api-create-returns-200", "api-create-missing-location"],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

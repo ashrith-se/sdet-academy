@@ -1,0 +1,27 @@
+{
+  "id": "s08-advanced-shadow-svg-canvas-boss",
+  "title": "Boss challenge: click a chart bar and a canvas region",
+  "kind": "challenge",
+  "lessonId": "s08-advanced-shadow-svg-canvas",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The task.** The SVG chart has five bars. Each bar is in the page, so a locator can find it. The canvas picture is different: its shapes are **not** in the page. You can only click at a **position** and read the text the page writes.\n\nThe starter handles the SVG chart. You write the canvas part.\n\n1. Find the block marked `// 👉 YOUR TURN`.\n2. Click the canvas at `x: 250, y: 75`.\n3. Expect `canvas-status` to read `Clicked at x=250, y=75 in the Blue region`.\n4. Press Run.\n\n**When it works you will see:** one test passes.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-advanced-elements"
+  ],
+  "hints": [
+    "The canvas has the label `Colour canvas with three regions`. Find it with `getByLabel`.",
+    "`canvas.click({ position: { x: 20, y: 75 } })` clicks at that point inside the canvas.",
+    "The canvas has three colour regions side by side. The left one is Red.",
+    "`await canvas.click({ position: { x: 20, y: 75 } });`"
+  ],
+  "learnerFile": {
+    "js": "svg-canvas.spec.js",
+    "ts": "svg-canvas.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

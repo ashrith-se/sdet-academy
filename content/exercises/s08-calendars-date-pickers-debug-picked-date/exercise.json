@@ -1,0 +1,29 @@
+{
+  "id": "s08-calendars-date-pickers-debug-picked-date",
+  "title": "Debug mission: the day button that matched three days",
+  "kind": "debug",
+  "lessonId": "s08-calendars-date-pickers",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix a test that tries to click `1 February 2024` and fails.\n\n**Steps**\n1. Run the test. The error says that the locator matched more than one element.\n2. Find the day button line marked `// 👉 YOUR TURN`.\n3. Change the locator so it matches only the first of February.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. It checks the picked date as text and checks that the closed day 14 February is disabled. Two broken copies of the page must make it fail.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-calendars-date-pickers"
+  ],
+  "hints": [
+    "A name match is a \"contains\" match. `1 February 2024` is inside `11 February 2024` and `21 February 2024` too.",
+    "Add an option to `getByRole` so the name must match in full.",
+    "`picker.getByRole('button', { name: '1 February 2024', exact: true })`"
+  ],
+  "learnerFile": {
+    "js": "picked-date.spec.js",
+    "ts": "picked-date.spec.ts"
+  },
+  "mutants": [
+    "lab-date-off-by-one",
+    "lab-date-blackout-selectable"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

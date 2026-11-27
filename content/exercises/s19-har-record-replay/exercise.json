@@ -1,0 +1,27 @@
+{
+  "id": "s19-har-record-replay",
+  "title": "Quick win: record a HAR file, then replay it",
+  "kind": "guided",
+  "lessonId": "s19-har",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A **HAR file** is a saved copy of network calls. The test below records one, then plays it back. During playback the real server must get **no** new calls.\n\n**Goal:** make the replay read the file only.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. It uses `update: true`, which records again. Replace it with `notFound: 'abort'`.\n3. Press Run.\n\n**When it works you will see:** one test passes. The page shows `All 3 calls finished` in both parts. The server counters do not grow during the replay.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "Look at the second `routeFromHAR` call, the one for the replay.",
+    "`update: true` means \"record again\". A replay must only read the file.",
+    "Write `notFound: 'abort'`. It means: anything that is not in the file fails.",
+    "The line becomes `await replayPage.routeFromHAR('lab.har', { url: '**/api/lab/net/**', notFound: 'abort' });`"
+  ],
+  "learnerFile": {
+    "js": "har-replay.spec.js",
+    "ts": "har-replay.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

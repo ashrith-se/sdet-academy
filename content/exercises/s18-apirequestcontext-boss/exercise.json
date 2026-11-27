@@ -1,0 +1,19 @@
+{
+  "id": "s18-apirequestcontext-boss",
+  "title": "Mini boss: build a helper that cleans up after itself",
+  "kind": "challenge",
+  "lessonId": "s18-apirequestcontext",
+  "languages": ["js", "ts"],
+  "instructions": "A **helper** is a small function you write once and use in many tests. This helper makes its own API context. It must also close the context when the work is done.\n\n**Goal:** finish `createApi` and `withApi`.\n\n1. `createApi` must use the given `baseURL`.\n2. `createApi` must send the header `X-Request-Id` with the given `requestId` on every call.\n3. `withApi` must dispose the context at the end, even when the work fails.\n4. Press Run.\n\nThe hidden test calls your helper, reads the `X-Request-Id` header of the answer, and then tries to use the context after `withApi` finished. That call must fail.\n\n**When it works you will see:** three tests pass in about 10 seconds.\n\nStuck? The hints are free.",
+  "skills": ["pw-api-testing"],
+  "hints": [
+    "There are three `TODO` places: the `baseURL` value, the header value, and the line in `finally`.",
+    "The function parameters already hold the values. The names are `baseURL` and `requestId`.",
+    "A context is closed with `await api.dispose()`. Put it in `finally` so it runs even after an error.",
+    "baseURL, 'X-Request-Id': requestId, and `await api.dispose();`"
+  ],
+  "learnerFile": { "js": "api-helper.js", "ts": "api-helper.ts" },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "s19-network-lab-apps-boss",
+  "title": "Mini boss: the checkout under pressure",
+  "kind": "challenge",
+  "lessonId": "s19-network-lab-apps",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The checkout page has three more states: a double submit, a validation error and a server error. Two of them are already written for you. You fill in the values.\n\n**Goal:** fix the three marked values so all three tests pass.\n\n1. Test 1: a user presses the button and the form is submitted a second time. How many requests should the server get? Write the number.\n2. Test 2: the server says only the name is wrong. Write how many field errors the page should show. Write the number.\n3. Test 3: the server fails with status 500. Write the banner text.\n4. Press Run.\n\n**When it works you will see:** three tests pass. The double submit test also fails when the page has the duplicate bug.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "The page disables the button while it waits. A second submit must be ignored.",
+    "The mock sends an error for `name` only. The other fields are fine, so only one `<p>` shows.",
+    "The 500 text is `Order failed. Please try again later.`",
+    "`1`, `1`, `'Order failed. Please try again later.'`"
+  ],
+  "learnerFile": {
+    "js": "checkout-states.spec.js",
+    "ts": "checkout-states.spec.ts"
+  },
+  "mutants": [
+    "net-duplicate-submit-allowed"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

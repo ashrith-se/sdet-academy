@@ -1,0 +1,19 @@
+{
+  "id": "s18-apirequestcontext-params",
+  "title": "Quick win: ask for closed tickets only",
+  "kind": "guided",
+  "lessonId": "s18-apirequestcontext",
+  "languages": ["js", "ts"],
+  "instructions": "**Query parameters** are extra choices added to the address, like `?status=closed`. In Playwright you give them as a `params` object. Playwright builds the address for you.\n\n**Goal:** make the test ask for the closed tickets of the user. The user has exactly one closed ticket.\n\n1. Read the test. It resets the data, logs in with the API, and lists tickets.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace `TODO` with the status value `closed`.\n4. Press Run.\n\n**When it works you will see:** one test passes. The run takes about 10 seconds. If the API ever ignores the filter, this test fails.\n\nStuck? The hints are free.",
+  "skills": ["pw-api-testing"],
+  "hints": [
+    "Only the word `TODO` changes. It sits inside quotes in the `params` object.",
+    "The API says the allowed status values are `open`, `in_progress` and `closed`.",
+    "A wrong value gives status 400, so the first check fails. Use the status that the test name asks for.",
+    "`params: { status: 'closed' }`"
+  ],
+  "learnerFile": { "js": "list-params.spec.js", "ts": "list-params.spec.ts" },
+  "mutants": ["api-status-filter-ignored", "api-wrong-total"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

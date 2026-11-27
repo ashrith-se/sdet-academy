@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-projects-signup",
+  "title": "Quick win: sign up and log in, good and bad",
+  "kind": "guided",
+  "lessonId": "s18-api-projects",
+  "languages": ["js", "ts"],
+  "instructions": "Project 1 is a sign-up and login API. A good test covers the happy path and the bad inputs.\n\n**Goal:** state the status code of a login with the wrong password.\n\n1. Read the three tests. The first checks a good sign-up. The second checks a sign-up with empty fields. The third checks logins.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace the `0` with the status code for \"you are not logged in\". The error text is already written.\n4. Press Run.\n\n**When it works you will see:** three tests pass in about 10 seconds. If the server lets a wrong password in, or accepts an empty sign-up, a test fails.\n\nStuck? The hints are free.",
+  "skills": ["pw-api-testing", "integrated-projects"],
+  "hints": [
+    "Only the number `0` changes, in the line about the wrong password.",
+    "A wrong password means the server does not accept who you are. That is the same family as a missing token.",
+    "The login answers 401 for a wrong email or password.",
+    "`expect(bad.status()).toBe(401);`"
+  ],
+  "learnerFile": { "js": "signup-login.spec.js", "ts": "signup-login.spec.ts" },
+  "mutants": ["login-accepts-any-password", "login-wrong-error-text", "signup-no-validation"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

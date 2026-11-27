@@ -1,0 +1,29 @@
+{
+  "id": "s19-routing-core-boss",
+  "title": "Mini boss: fetch, abort and unroute",
+  "kind": "challenge",
+  "lessonId": "s19-routing-core",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "Three tests, three route tools. `route.fetch()` gets the real answer so your test can change it. `route.abort()` makes a request fail. `page.unroute` removes a mock.\n\n**Goal:** fill in the two `'TODO'` values and write one line.\n\n1. Test 1: give the first product a new name. The test checks for `Edited Notebook`.\n2. Test 2: write the glob that matches the analytics call. The call is `/api/lab/net/analytics`.\n3. Test 3: write one line that removes the mock with `page.unroute`. Give it the pattern and the handler `failProducts`.\n4. Press Run.\n\n**When it works you will see:** three tests pass. The page keeps working when analytics is blocked. After `unroute` the Retry button loads the real list.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "Test 1: `json.items[0].name` is the name of the first product. Set it to the text `Edited Notebook`.",
+    "Test 2: the glob starts with `**/` and ends with the endpoint name `analytics`. It needs no `*` at the end, because the call has no query.",
+    "Test 3: `page.unroute(url, handler)` needs the same pattern and the same handler function that you gave to `page.route`.",
+    "`json.items[0].name = 'Edited Notebook';`, `'**/api/lab/net/analytics'`, then a new line: `await page.unroute('**/api/lab/net/products*', failProducts);`"
+  ],
+  "learnerFile": {
+    "js": "route-actions.spec.js",
+    "ts": "route-actions.spec.ts"
+  },
+  "mutants": [
+    "net-retry-does-nothing"
+  ],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

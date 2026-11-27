@@ -1,0 +1,92 @@
+{
+  "id": "s08-advanced-dynamic-content-quiz",
+  "lessonId": "s08-advanced-dynamic-content",
+  "title": "Check yourself: dynamic content",
+  "skills": ["ui-advanced-elements", "actions-assertions-sync"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A toast hides itself after about 3 seconds. Which test step checks this best?",
+      "options": [
+        "`await page.waitForTimeout(3000)`",
+        "`await expect(toast).toBeHidden()`",
+        "`await toast.click()`",
+        "Nothing, toasts are not testable"
+      ],
+      "answer": [1],
+      "explanation": "`toBeHidden()` waits until the toast is gone, up to 5 seconds by default. It is as fast as the page allows. A fixed pause is always a guess.",
+      "optionNotes": {
+        "0": "A pause waits too long when the page is fast, and too short when it is slow. It also checks nothing.",
+        "3": "Toasts are testable. Wait for the text and then for the hide."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The test scrolls the feed to the bottom four times in a row. It never waits. The page shows only 20 items. Why?",
+      "options": [
+        "The server is broken",
+        "The box was already at the bottom, so the next scrolls did not start a new load",
+        "Feeds cannot show more than 20 items",
+        "The test used the wrong browser"
+      ],
+      "answer": [1],
+      "explanation": "Setting `scrollTop` to the bottom when the box is already there does nothing. The new items arrive later. The test must wait for the new count before it scrolls again.",
+      "optionNotes": {
+        "0": "The server works. The test asked too fast.",
+        "2": "The healthy feed has 50 items."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A lazy section shows `Scroll down to load this section.` What makes it load?",
+      "options": [
+        "A long pause",
+        "Scrolling its placeholder into view, for example with `scrollIntoViewIfNeeded()`",
+        "A page reload",
+        "Pressing Enter"
+      ],
+      "answer": [1],
+      "explanation": "A lazy section loads when it comes into view. So the test must bring it into view and then wait for the heading `Lazy section loaded`.",
+      "optionNotes": {
+        "0": "Time alone does not load it. It waits for a view event.",
+        "2": "A reload starts the page again, with the section not loaded."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A test needs `locator.tap()`. What must the test setup contain?",
+      "options": [
+        "`test.use({ hasTouch: true })`",
+        "`test.use({ headless: false })`",
+        "`page.setViewportSize({ width: 100, height: 100 })`",
+        "Nothing, `tap()` always works"
+      ],
+      "answer": [0],
+      "explanation": "A context needs a touch screen for taps. `hasTouch: true` turns it on. Without it, `tap()` reports an error.",
+      "optionNotes": {
+        "1": "That only shows the browser window. It does not add touch.",
+        "2": "The size changes the layout. It does not turn on touch."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "The window is 500 px wide. Which statements are true on the healthy page? Choose all that apply.",
+      "options": [
+        "The text reads `Layout: narrow`",
+        "The Menu button is visible",
+        "The links Home, About and Contact are visible before you click Menu",
+        "After a click on Menu, `aria-expanded` is `true`"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Below 600 px the page is narrow. The links hide and the Menu button shows. A click on Menu opens the links and sets `aria-expanded` to `true`.",
+      "optionNotes": {
+        "2": "In the narrow layout the links are hidden until Menu is pressed."
+      }
+    }
+  ]
+}

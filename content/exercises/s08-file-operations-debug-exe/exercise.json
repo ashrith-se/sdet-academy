@@ -1,0 +1,28 @@
+{
+  "id": "s08-file-operations-debug-exe",
+  "title": "Debug mission: the error that was not in the list",
+  "kind": "debug",
+  "lessonId": "s08-file-operations",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix a test that uploads `virus.exe` and looks for the error in the wrong box.\n\n**Steps**\n1. Run the test. It expects the error text in the list of accepted files, but the list is empty.\n2. The page puts error text in a different box. Find it in the lesson table.\n3. Fix the marked check so it reads the error box. Add a second check that the accepted list has no items.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. The page says `virus.exe: file type not allowed. Use .txt, .csv or .png.` A broken copy accepts the file, and your test must fail on it.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-file-operations"
+  ],
+  "hints": [
+    "The list shows accepted files. The error text has its own box with the test id `multi-error`.",
+    "For the list, check that it has zero list items: `toHaveCount(0)` on `getByRole('listitem')`.",
+    "`await expect(page.getByTestId('multi-error')).toHaveText('virus.exe: file type not allowed. Use .txt, .csv or .png.');` and `await expect(page.getByTestId('multi-list').getByRole('listitem')).toHaveCount(0);`"
+  ],
+  "learnerFile": {
+    "js": "bad-type.spec.js",
+    "ts": "bad-type.spec.ts"
+  },
+  "mutants": [
+    "lab-upload-accepts-exe"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

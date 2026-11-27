@@ -1,0 +1,94 @@
+{
+  "id": "s08-tables-grids-quiz",
+  "lessonId": "s08-tables-grids",
+  "title": "Check yourself: tables and grids",
+  "skills": ["ui-tables-grids"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test must press Delete for Grace Hopper. Which line is the safest?",
+      "options": [
+        "`page.getByRole('button', { name: 'Delete' }).nth(1).click()`",
+        "`page.getByRole('row', { name: /Grace Hopper/ }).getByRole('button', { name: 'Delete' }).click()`",
+        "`page.locator('tr:nth-child(3) button').click()`",
+        "`page.getByRole('button', { name: 'Delete' }).click()`"
+      ],
+      "answer": [1],
+      "explanation": "The row is found by the text inside it. The button is searched inside that row only. If new people are added, the test still deletes Grace.",
+      "optionNotes": {
+        "0": "`nth(1)` means the second Delete button. If the order changes, a different person is deleted.",
+        "2": "A row number is a position. Positions change when data changes.",
+        "3": "This matches one Delete button for every row. Playwright stops with a strict mode error."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test clicks the Name header once. Then it checks only `aria-sort=\"ascending\"` on the header. A planted bug sorts the data from Z to A. What happens?",
+      "options": [
+        "The test fails, because the data is wrong",
+        "The test passes, because the header says ascending",
+        "The test fails, because sorting is not possible",
+        "The test is skipped"
+      ],
+      "answer": [1],
+      "explanation": "The attribute only says what the header claims. The bug changes the data, not the attribute. Also check the first row, for example `Ada Lovelace`.",
+      "optionNotes": {
+        "0": "The test never looks at the data. So it cannot see the wrong data.",
+        "2": "Sorting works. The data order is wrong, and this test does not check it."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The test ticks `Select all rows` and then checks the text `5 selected`. Which extra check best catches a bug that forgets the last row?",
+      "options": [
+        "Check that the Delete selected button exists",
+        "Check that the checkbox `Select Linus Torvalds` (the last row) is checked",
+        "Check that the page title is correct",
+        "Click Select all rows two times"
+      ],
+      "answer": [1],
+      "explanation": "The bug skips the last row. A check on the last row's own checkbox fails when it is not ticked. The count text `5 selected` also fails in that case.",
+      "optionNotes": {
+        "0": "The button is there with or without the bug.",
+        "2": "The page title does not change with this bug.",
+        "3": "Clicking twice unticks everything. It tests nothing about the last row."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "The long list has 1000 items. Which statements are true? Choose all that apply.",
+      "options": [
+        "Only the items near the visible area are in the page",
+        "`Item 500` is in the page before any scrolling",
+        "A test must scroll the list before it looks for `Item 500`",
+        "The text `Drawn N of 1000 items.` shows how many items are drawn"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "A virtualised list draws only what you can see. So a test scrolls first and then looks. The text under the list shows how many items exist in the page.",
+      "optionNotes": {
+        "1": "It is not drawn yet. A locator for it finds nothing until the list is scrolled."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "After typing `london` in the filter, which test step is best?\n\n```js\nawait page.getByLabel('Filter people').fill('london');\n```",
+      "options": [
+        "Count the rows right away with `await rows.count()`",
+        "Wait one second with a fixed pause, then count",
+        "Wait for the text `Showing 4 of 4 people.` and then use `toHaveCount`",
+        "Do not check the rows at all"
+      ],
+      "answer": [2],
+      "explanation": "The table reloads from the server. A web-first check waits for the text and then for the count. It is fast when the page is fast and patient when it is slow.",
+      "optionNotes": {
+        "0": "`count()` reads once. The table may still be loading.",
+        "1": "A fixed pause is too long on a fast day and too short on a slow day."
+      }
+    }
+  ]
+}

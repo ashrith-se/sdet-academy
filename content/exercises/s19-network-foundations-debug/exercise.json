@@ -1,0 +1,29 @@
+{
+  "id": "s19-network-foundations-debug",
+  "title": "Debug mission: the request that was never caught",
+  "kind": "debug",
+  "lessonId": "s19-network-foundations",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The test clicks **Next** and then waits for the products request. It fails with a timeout. The report screenshot shows page 2 of the list, so the request clearly happened.\n\n**Steps**\n1. Read the lines after the click. When does the test start to wait?\n2. Move the waiting so it starts before the click.\n3. Check that the request asks for page `2`. Press Run.\n\n**When it works you will see:** one test passes. The request has `page=2` and the page says `Page 2 of 3`.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-monitoring"
+  ],
+  "hints": [
+    "The request leaves the browser at the moment of the click. A wait that starts after the click comes too late.",
+    "Start the wait first and keep the promise. Then click. Then `await` the promise.",
+    "`page.waitForRequest` accepts a function. Use it to match the products URL.",
+    "`const requestPromise = page.waitForRequest((r) => r.url().includes('/api/lab/net/products'));` before the click, then `const request = await requestPromise;`"
+  ],
+  "learnerFile": {
+    "js": "pager-request.spec.js",
+    "ts": "pager-request.spec.ts"
+  },
+  "mutants": [
+    "net-pagination-wrong-page"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

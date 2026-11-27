@@ -72,3 +72,16 @@ Not re-run after the wording passes: the full 649-test behavioural suite for Sta
 | Rest of the unit suite excluding the exercise run and e2e | 23 files, **1087 passed** |
 | `npm run typecheck`, `npm run lint` | no errors |
 | pw-actions, pw-config, pw-debug re-run by the lead: `-t "(s07-actions|s07-assertions|s07-sync|s10-|s11-|s14-|s15-|s17-)"`, 88 exercises JS and TS | **351 passed / 352**, 3056 s. The one failure was a real defect: the starter of `s07-sync-explicit-waits-debug` [js] passed on a fast machine because the page moved before the test read the address. Fixed by slowing the logout request by 500 ms in starter and solution; the 4 tests of that exercise then passed (1 run) |
+
+## Phase 4 (2026-11-27, executed by the lead unless noted)
+| What | Result |
+|---|---|
+| Lab builders' own tests (each agent ran its own file): lab-api 27, lab-elements-a 25, lab-elements-b 40, lab-network 40 | all passed as reported by the agents; re-run inside the full unit suite below |
+| New exercises, real runner, quiet machine, nothing else running: `exercises.test.ts -t "(s08-|s18-|s19-)" --testTimeout=400000`, 81 exercises (78 in JS and TS, 3 JS only) | **318 passed / 318**, 3115 s. Each: reference solution validated, starter NOT validated, listed mutants caught |
+| Rest of unit suite, excluding the exercise run and e2e (`--exclude tests/content/exercises.test.ts`) | 27 files, 1380 passed, **1 failed**: `practice-app.test.ts` hard-coded the old mutant count of 11. Test updated to 11 + 46; file re-run: 18 passed |
+| Regression of earlier exercises that use the practice app: `-t "(locators-login|s04-|s05-|s06-)"` | 287 passed, **1 failed**: `s04-cookies-storage-inspect [js]`. Cause: since Phase 3 the login sets an HttpOnly session cookie, so the exercise answer `cookiesSet: 0` was wrong (a Phase 3 regression the Phase 3 run missed). Fixed the exercise (answer 1, hints, message); re-run 2 passed / 2 |
+| e2e `npx playwright test -c tests/e2e/playwright.config.ts` | 12 passed, **1 failed**: the test expected API Testing Academy to be "Coming later", but it is built now. Test changed to use Projects & Capstone (empty) and CI/CD & Reporting (partly built, planned chapters); re-run of that test: passed |
+| Guards: inventory, lessons, quizzes, prerequisites, outline, solutions-api, readability (empty baseline) | 1059 passed (one cross-stage prerequisite found and fixed first: a Stage 8 lesson listed a Stage 9 lesson) |
+| `npx tsc --noEmit`, `npx eslint .` | no errors |
+
+Not re-run in Phase 4: exercises of Stages 7 and 9-17 (Phase 4 only added routes and files to the practice app; the Phase 3 run was against the same existing routes), and a full e2e re-run after the two test edits (only the edited e2e test and the edited s04 exercise were re-run). A human browser walk-through is the review milestone.

@@ -1,0 +1,28 @@
+{
+  "id": "s08-frames-iframes-profile-form",
+  "title": "Quick win: save a nickname inside a frame",
+  "kind": "guided",
+  "lessonId": "s08-frames-iframes",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make a test reach the form inside the `Profile frame` and check the saved message.\n\n**Steps**\n1. Run the test once and read the failure. The page itself has no `Nickname` box: it is inside a frame.\n2. Find the line marked `// 👉 YOUR TURN`. Make `profile` point to the frame with title `Profile frame`.\n3. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. The frame shows `Saved nickname: Sam`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-frames-iframes"
+  ],
+  "hints": [
+    "A frame is a page inside the page. A locator on `page` only looks in the main page.",
+    "Use `page.frameLocator(...)` with a CSS selector for the iframe. The iframe has the title `Profile frame`.",
+    "`const profile = page.frameLocator('iframe[title=\"Profile frame\"]');`"
+  ],
+  "learnerFile": {
+    "js": "profile-frame.spec.js",
+    "ts": "profile-frame.spec.ts"
+  },
+  "mutants": [
+    "lab-frame-save-never-confirms"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

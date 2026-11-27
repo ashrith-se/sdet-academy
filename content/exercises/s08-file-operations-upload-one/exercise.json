@@ -1,0 +1,26 @@
+{
+  "id": "s08-file-operations-upload-one",
+  "title": "Quick win: upload one file and read its size",
+  "kind": "guided",
+  "lessonId": "s08-file-operations",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a test that uploads a file made in memory and checks the list.\n\n**Steps**\n1. Read the test. It makes a file called `notes.txt` with 100 letters. No file is needed on your disk.\n2. Find the line marked `// 👉 YOUR TURN`. Write the text the page shows for this file: the name, then the size in brackets.\n3. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. The page shows `notes.txt (100 bytes)`. A file of exactly 20480 bytes is accepted. A file of 20481 bytes shows an error.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-file-operations"
+  ],
+  "hints": [
+    "A byte is one unit of file size. One plain letter is one byte. The file has 100 letters.",
+    "The shape is `<name> (<number> bytes)`.",
+    "`await expect(page.getByTestId('single-list')).toHaveText('notes.txt (100 bytes)');`"
+  ],
+  "learnerFile": {
+    "js": "upload.spec.js",
+    "ts": "upload.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

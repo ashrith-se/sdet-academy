@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-assertions-validation-created",
+  "title": "Quick win: check a created ticket from top to bottom",
+  "kind": "guided",
+  "lessonId": "s18-api-assertions-validation",
+  "languages": ["js", "ts"],
+  "instructions": "A strong API test checks more than the status code. It checks the **status**, the **headers** and the **whole body**.\n\n**Goal:** make the test check that a new ticket is answered with the status for \"created\".\n\n1. Read the test. It creates a ticket and then checks the Location header, the content type and every field of the body.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace the `0` with the right status code.\n4. Press Run.\n\n**When it works you will see:** one test passes in about 10 seconds. If the API answers 200, or leaves out the `Location` header, this test fails.\n\nStuck? The hints are free.",
+  "skills": ["pw-api-testing"],
+  "hints": [
+    "Only the number `0` changes. The check is `expect(res.status()).toBe(...)`.",
+    "Creating a resource has its own status code in the 2xx family. It is not 200.",
+    "The lesson table says: 201 means Created.",
+    "`expect(res.status()).toBe(201);`"
+  ],
+  "learnerFile": { "js": "created.spec.js", "ts": "created.spec.ts" },
+  "mutants": ["api-create-returns-200", "api-create-missing-location"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

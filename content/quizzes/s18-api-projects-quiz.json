@@ -1,0 +1,63 @@
+{
+  "id": "s18-api-projects-quiz",
+  "lessonId": "s18-api-projects",
+  "title": "Check yourself: API projects",
+  "skills": ["pw-api-testing", "integrated-projects"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A sign-up test sends an empty name, the email `nope` and no terms. What should the API answer?",
+      "options": ["201, because the request was sent", "400 with one message for each wrong field", "401, because the user is unknown", "200 with an empty body"],
+      "answer": [1],
+      "explanation": "The input is wrong, so the answer is 400. The body lists one message per field, so the user can fix every field at once.",
+      "optionNotes": {
+        "2": "401 is about the login. Sign-up needs no login. The problem is the input."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test sends `GET /api/products?query=lamp` and gets 24 items. What is the most likely cause?",
+      "options": ["The shop has only lamps", "The API ignored `query`, because the parameter is called `q`", "The server is broken", "The test forgot to log in"],
+      "answer": [1],
+      "explanation": "An unknown parameter is usually ignored. The API then returns the full list. Always check `total` and the exact parameter name.",
+      "optionNotes": {
+        "3": "The product list is public. A missing login would not give 24 items."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A cart holds 2 items of 12.50 and 1 item of 9.99. What do `count` and `total` show?",
+      "options": ["`count` 2 and `total` 22.49", "`count` 3 and `total` 34.99", "`count` 3 and `total` 22.49", "`count` 2 and `total` 34.99"],
+      "answer": [1],
+      "explanation": "`count` adds the quantities: 2 + 1 = 3. `total` adds price times quantity: 25 + 9.99 = 34.99.",
+      "optionNotes": {
+        "0": "This adds each price once and counts product lines. The API counts quantities."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which statements are true about the projects in this lesson? Select all that apply.",
+      "options": ["The ticket API is the CRUD project", "The academy has a banking API you can test now", "Insurance projects are marked as coming later, with no exercises", "A transfer should be protected from double submits, for example with an idempotency key"],
+      "answer": [0, 2, 3],
+      "explanation": "The ticket API serves as the CRM CRUD project. Banking and insurance APIs do not exist in the academy, so the lesson gives only a plan. A transfer must not run twice.",
+      "optionNotes": {
+        "1": "There is no banking API here. The lesson says this honestly."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Why does the order test call `POST /__reset` first?",
+      "options": ["To log in", "To bring the data back to its start, so the order history has only this test's order", "To speed up the server", "To create the products"],
+      "answer": [1],
+      "explanation": "Orders and carts live in memory. A reset gives every run the same start, so the test can expect exactly one order in the history.",
+      "optionNotes": {
+        "0": "Login is a separate call, `POST /api/login`. A reset even removes old tokens."
+      }
+    }
+  ]
+}

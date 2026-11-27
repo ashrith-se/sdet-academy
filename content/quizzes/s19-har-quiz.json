@@ -1,0 +1,104 @@
+{
+  "id": "s19-har-quiz",
+  "lessonId": "s19-har",
+  "title": "Check yourself: HAR files",
+  "skills": [
+    "network-mocking",
+    "security-test-data"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test records a HAR file, but reads the file right after `goto`, before the context is closed. What does it find?",
+      "options": [
+        "A file with only the page HTML",
+        "The complete file",
+        "No finished file yet, because the file is written when the context closes",
+        "An error from the server"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Playwright writes the HAR file when the context closes. Close the context first, then read the file.",
+      "optionNotes": {
+        "1": "The calls are kept in memory until the close. The file is not complete before that."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A strict replay uses `notFound: 'abort'`. The page asks for a call that is NOT in the file. What happens?",
+      "options": [
+        "The call fails",
+        "Playwright adds it to the file",
+        "The call gets an empty 200 answer",
+        "The call goes to the real server"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`'abort'` means unknown calls fail. This makes new, unrecorded calls easy to see. With `'fallback'` they go to the real server.",
+      "optionNotes": {
+        "3": "That is the `'fallback'` choice, the lenient replay."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which items of a recorded HAR file can hold secrets that you must remove before you share it? Select all that apply.",
+      "options": [
+        "The `authorization` request header",
+        "The `set-cookie` response header",
+        "An API key inside a response body",
+        "The HTTP method GET"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Tokens, cookies and keys can be in headers and in bodies. A method name such as GET is not a secret.",
+      "optionNotes": {
+        "3": "GET only says that the call reads data. It does not give access to anything."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which replay line is safest for a stable test that must never reach the server?",
+      "options": [
+        "`page.routeFromHAR('lab.har', { notFound: 'fallback' })`",
+        "`page.route('**/*', route => route.continue())`",
+        "`page.routeFromHAR('lab.har', { update: true })`",
+        "`page.routeFromHAR('lab.har', { url: '**/api/lab/net/**', notFound: 'abort' })`"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "This line replays only from the file, handles only the API calls and fails on unknown calls. The `update: true` line records again and uses the real server.",
+      "optionNotes": {
+        "0": "Lenient replay sends unknown calls to the real server, and it has no `url` filter.",
+        "2": "This records again, so the real server is used."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "How can a test prove that a replay did not reach the real server?",
+      "options": [
+        "Check that the page looks the same",
+        "Read `/api/lab/net/hits` before and after, and check the counts are the same",
+        "Close the browser",
+        "Delete the HAR file"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A replayed call never reaches the server, so its counter does not grow. The page looks the same for real and replayed answers.",
+      "optionNotes": {
+        "0": "A page that shows the same data does not show where the data came from."
+      }
+    }
+  ]
+}

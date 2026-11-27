@@ -1,0 +1,102 @@
+{
+  "id": "s19-network-lab-apps-quiz",
+  "lessonId": "s19-network-lab-apps",
+  "title": "Check yourself: the twelve states",
+  "skills": [
+    "network-mocking"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "The suggestion box waits 300 ms after the last key before it sends a request. A test types `blue` quickly in one go. How many suggestion requests should the page send?",
+      "options": [
+        "2",
+        "4, one for each letter",
+        "1",
+        "0"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The wait restarts at each key. Only after the last key, 300 ms of quiet start the one request. This is called debounce.",
+      "optionNotes": {
+        "1": "That is what a page WITHOUT debounce would do."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Why can the test below never catch the race bug?\n\n```js\nawait page.route('**/api/lab/net/suggest*', (route) =>\n  route.fulfill({ json: { suggestions: ['Fresh answer'] } }));\n```",
+      "options": [
+        "Every answer comes at once, so the old answer never arrives late",
+        "Race bugs cannot be tested",
+        "`route.fulfill` is too slow",
+        "The glob is wrong"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A race needs an older request to finish after a newer one. A mock without a delay answers everything in order. Delay only the old query.",
+      "optionNotes": {
+        "2": "It is the opposite. A fulfill without a wait is very fast, and that hides the race."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user double-clicks the Place order button. The page is healthy. How many order requests reach the server?",
+      "options": [
+        "0",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The button is disabled while the first request is pending, and a second submit is ignored. The page with the bug `net-duplicate-submit-allowed` sends 2.",
+      "optionNotes": {
+        "2": "Two requests is the bug. A user would then get two orders."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "The server answers 400 with `{ \"errors\": { \"name\": \"Name is required\" } }`. What should the checkout page show?",
+      "options": [
+        "A blank page",
+        "A message under the name field only",
+        "A message for all three fields",
+        "`Order confirmed`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Only the wrong fields appear in the answer. The page shows one message for each of them. Here that is only the name.",
+      "optionNotes": {
+        "2": "The server named one wrong field, not three. The page must not invent errors."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these are states of a data page in the twelve-state checklist? Select all that apply.",
+      "options": [
+        "Empty",
+        "Rate limit",
+        "Malformed data",
+        "Colour theme"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Empty, rate limit and malformed data are all states of a data call. The colour theme is a setting. It is not part of the network states.",
+      "optionNotes": {
+        "3": "A theme does not change how a data call goes."
+      }
+    }
+  ]
+}

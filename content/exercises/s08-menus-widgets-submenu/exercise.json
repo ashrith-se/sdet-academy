@@ -1,0 +1,29 @@
+{
+  "id": "s08-menus-widgets-submenu",
+  "title": "Quick win: choose Chargers from a nested menu",
+  "kind": "guided",
+  "lessonId": "s08-menus-widgets",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The Main menu opens when you **hover** over Products. Inside it, Accessories opens a second menu when you hover over it. The starter already hovers both items. It then chooses an item.\n\n**Goal:** choose **Chargers** and see the page confirm it.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change `'Cables'` to `'Chargers'`.\n3. Press Run.\n\n**When it works you will see:** one test passes. It also fails on a planted bug where the nested menu does not open on hover.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-menus-widgets"
+  ],
+  "hints": [
+    "Only one word changes. It is on the line that clicks a menu item.",
+    "The Accessories menu has two items: Cables and Chargers. The test must click the second one.",
+    "The page writes `You chose: ...` with the item you clicked. The test expects `You chose: Chargers`.",
+    "`await page.getByRole('menuitem', { name: 'Chargers' }).click();`"
+  ],
+  "learnerFile": {
+    "js": "submenu.spec.js",
+    "ts": "submenu.spec.ts"
+  },
+  "mutants": [
+    "lab-menu-submenu-no-hover"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

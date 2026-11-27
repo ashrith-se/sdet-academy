@@ -1,0 +1,63 @@
+{
+  "id": "s18-api-auth-authz-quiz",
+  "lessonId": "s18-api-auth-authz",
+  "title": "Check yourself: API authentication and authorisation",
+  "skills": ["api-auth-test-data", "security-test-data"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which request is correct for the API-key demo route?",
+      "options": ["`Authorization: Bearer academy-demo-key`", "`Cookie: X-API-Key=academy-demo-key`", "`X-API-Key: academy-demo-key`", "`?password=academy-demo-key` in the address"],
+      "answer": [2],
+      "explanation": "The demo route reads the key from the header `X-API-Key`. Another header name is not read, so the answer would be 401.",
+      "optionNotes": {
+        "0": "A bearer header carries a login token, not the demo key."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test logs in, calls `POST /api/logout`, and then reads `/api/v1/tickets` with the same token. What status do you expect?",
+      "options": ["200, tokens last forever", "403, because the user is now banned", "404, because the list is gone", "401, because the token is dead"],
+      "answer": [3],
+      "explanation": "Logout ends the token. The server no longer knows it, so it answers 401. This API has no timer, so logout is how a test shows a dead token.",
+      "optionNotes": {
+        "1": "403 needs a known user. After logout the server does not know the token at all."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The user (logged in) deletes the admin ticket 2003. What does a correct API answer?",
+      "options": ["204, because the user is logged in", "401, because the user is not an admin", "403, because the user is known but not allowed", "404, because tickets of other owners are hidden"],
+      "answer": [2],
+      "explanation": "The user is known, so it is not 401. The user may not delete this ticket, so the answer is 403. The ticket must still exist afterwards.",
+      "optionNotes": {
+        "3": "404 is for tickets that do not exist. This API answers 403 for tickets of other owners."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why does each row of a role matrix make its own API context?",
+      "options": ["Contexts are free, so we may as well", "So the cookie of one role never leaks into the test of another role", "Because Playwright allows only one request per context", "To make the tests run in a different order"],
+      "answer": [1],
+      "explanation": "The login cookie lives in the context. A shared context would keep the admin's cookie and a row meant for \"nobody\" would run as admin. A fresh context per row keeps rows independent.",
+      "optionNotes": {
+        "2": "A context can send as many requests as you like."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these are good practice for credentials in API tests? Select all that apply.",
+      "options": ["Use made-up accounts made only for tests", "Keep real passwords in the test file so it is easy to find", "In real projects, read secrets from environment variables", "Log in once and reuse the token for many requests"],
+      "answer": [0, 2, 3],
+      "explanation": "Made-up accounts cannot leak anything real. Environment variables keep secrets out of the repository. Reusing a token makes tests faster.",
+      "optionNotes": {
+        "1": "A password in code ends up in the repository history, where many people can read it."
+      }
+    }
+  ]
+}

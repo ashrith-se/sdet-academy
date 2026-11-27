@@ -1,0 +1,90 @@
+{
+  "id": "s08-dialogs-modals-tabs-quiz",
+  "lessonId": "s08-dialogs-modals-tabs",
+  "title": "Check yourself: dialogs and modals",
+  "skills": ["ui-dialogs-modals-tabs"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test clicks `Delete report.txt` and there is no dialog handler. A confirm box opens. What happens?",
+      "options": [
+        "The test waits for ever",
+        "Playwright presses OK",
+        "Playwright closes the dialog with Cancel and the file stays",
+        "The test fails with a syntax error"
+      ],
+      "answer": [2],
+      "explanation": "Without a handler Playwright dismisses the dialog. A confirm is cancelled, so the file is not deleted.",
+      "optionNotes": {
+        "0": "A dialog blocks a real person, but Playwright answers for you.",
+        "1": "The safe default is to cancel, not to accept."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "How do you find the page modal named Settings?",
+      "options": [
+        "`page.once('dialog', ...)`",
+        "`page.getByRole('dialog', { name: 'Settings' })`",
+        "`page.frameLocator('dialog')`",
+        "`page.waitForEvent('popup')`"
+      ],
+      "answer": [1],
+      "explanation": "A page modal is made of normal elements with the role `dialog`. A normal locator finds it. The `dialog` event is for browser boxes only.",
+      "optionNotes": {
+        "0": "This is for browser boxes like `confirm`. A page modal never fires this event."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You want to type `Ada` into a prompt and press OK. Which line is right?",
+      "options": [
+        "`await dialog.dismiss('Ada')`",
+        "`await dialog.accept('Ada')`",
+        "`await dialog.fill('Ada')`",
+        "`await page.fill('Ada')`"
+      ],
+      "answer": [1],
+      "explanation": "`accept` presses OK. Its optional text is the answer typed in a prompt.",
+      "optionNotes": {
+        "0": "`dismiss` is Cancel. It takes no text."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which test fails to catch this bug: the modal saves an empty email?",
+      "options": [
+        "A test that saves with an empty email and checks the alert `Email is required`",
+        "A test that saves with an empty email and checks the modal is still visible",
+        "A test that only saves a valid email and checks the result text",
+        "A test that saves empty and checks the result text is not shown"
+      ],
+      "answer": [2],
+      "explanation": "The valid save works in a broken page too. Only a test that tries the empty email can see the bug.",
+      "optionNotes": {
+        "3": "This one would catch the bug, because the broken page shows the saved text."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these close the Settings modal without saving? Choose all that apply.",
+      "options": [
+        "Click `Cancel`",
+        "Press Escape",
+        "Click `Save settings` with an empty email",
+        "Click `Save settings` with a bad email"
+      ],
+      "answer": [0, 1],
+      "explanation": "`Cancel` and Escape close it with no save. A save with an empty or bad email shows an error and the modal stays open.",
+      "optionNotes": {
+        "2": "It shows `Email is required` and stays open.",
+        "3": "It shows `Enter a valid email address` and stays open."
+      }
+    }
+  ]
+}

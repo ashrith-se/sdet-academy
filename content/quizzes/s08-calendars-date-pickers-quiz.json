@@ -1,0 +1,90 @@
+{
+  "id": "s08-calendars-date-pickers-quiz",
+  "lessonId": "s08-calendars-date-pickers",
+  "title": "Check yourself: calendars and date pickers",
+  "skills": ["ui-calendars-date-pickers"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What text do you give `fill` for a native date input for 5 March 2025?",
+      "options": [
+        "`05/03/2025`",
+        "`March 5, 2025`",
+        "`2025-03-05`",
+        "`5-3-2025`"
+      ],
+      "answer": [2],
+      "explanation": "A native date input always takes ISO text: year, month, day. The browser may show the date in another way on screen, but the value is ISO.",
+      "optionNotes": {
+        "0": "This is a common local format. The box rejects it and stays empty."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You write `getByRole('button', { name: '2 March 2024' })` and Playwright reports a strict mode violation. What is the best fix?",
+      "options": [
+        "Add `.first()`",
+        "Add `exact: true` to the options",
+        "Use `force: true` on the click",
+        "Wait one second"
+      ],
+      "answer": [1],
+      "explanation": "The name `2 March 2024` is also inside `12 March 2024` and `22 March 2024`. With `exact: true` only the button with the full name matches.",
+      "optionNotes": {
+        "0": "It hides the problem. The first match might be the wrong day if the order changes.",
+        "2": "`force` skips checks. It does not change which elements match."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test clicks `29 February 2024` and checks `aria-pressed` is `true`. The page then shows `Selected date: 2024-02-28`. What does the test do?",
+      "options": [
+        "It fails, because the date is wrong",
+        "It passes, so the bug is missed",
+        "It crashes, because the day does not exist",
+        "It passes only in Firefox"
+      ],
+      "answer": [1],
+      "explanation": "The button was pressed, so the check is happy. Only a check of the `Selected date` text can see the wrong date.",
+      "optionNotes": {
+        "0": "The test never reads the date text, so it cannot notice."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which pair of checks tests the leap year rule best?",
+      "options": [
+        "February 2024 has 29 days and February 2025 has 28 days",
+        "February 2024 has 28 days and February 2025 has 29 days",
+        "Every February has 28 days",
+        "The year list has three options"
+      ],
+      "answer": [0],
+      "explanation": "2024 is a leap year, so its February has 29 days. 2025 is not, so it has 28. Test both sides of the rule.",
+      "optionNotes": {
+        "1": "This has the years the wrong way round."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these are good checks for a blackout day (a closed day inside the allowed range)? Choose all that apply.",
+      "options": [
+        "The day button is disabled",
+        "Clicking the day does not change `Selected date`",
+        "The day button has a red colour",
+        "The page title is unchanged"
+      ],
+      "answer": [0, 1],
+      "explanation": "A closed day must not be usable. A disabled button and an unchanged selected date show this as behaviour. Colour and title say nothing about it.",
+      "optionNotes": {
+        "2": "Colour is only how it looks. A day can be red and still be selectable.",
+        "3": "The title does not change for any day."
+      }
+    }
+  ]
+}

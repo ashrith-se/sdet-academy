@@ -1,7 +1,7 @@
 export default {
   tokenStore: 'sessionStorage',
   tokenKey: 'token',
-  cookiesSet: 0,
+  cookiesSet: 1,
   survivesReload: true,
   newTabHasToken: false,
 };

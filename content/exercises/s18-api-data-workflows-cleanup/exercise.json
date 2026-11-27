@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-data-workflows-cleanup",
+  "title": "Debug mission: the test that fails only after its sibling",
+  "kind": "debug",
+  "lessonId": "s18-api-data-workflows",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** The file has two tests. Each one creates a ticket called `Weekly report`. The first test passes. The second fails with status `409` and the code `DUPLICATE_TITLE`. Run alone, each test would pass. The API is healthy.\n\n**Steps**\n1. Read both tests. What does the first one leave behind?\n2. Fill in the `afterEach` block so that every test cleans up the tickets it made. The cleanup route is `POST /api/v1/test-support/reset-my-tickets`.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about 10 seconds. They also pass in any order.\n\nStuck? Hints are free.",
+  "skills": ["api-auth-test-data", "test-data-management"],
+  "hints": [
+    "The first test creates a ticket and never removes it. The second test runs on the same server and meets the old ticket.",
+    "A cleanup step belongs in `afterEach`. It runs after every test, even after a failed one.",
+    "Send a POST request to the cleanup route. It needs no body. The `request` already holds the login cookie.",
+    "`await request.post('/api/v1/test-support/reset-my-tickets');`"
+  ],
+  "learnerFile": { "js": "cleanup.spec.js", "ts": "cleanup.spec.ts" },
+  "mutants": ["api-create-returns-200"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

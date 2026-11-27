@@ -1,0 +1,29 @@
+{
+  "id": "s08-popup-iframe-context-workflow-debug",
+  "title": "Debug mission: the popup that came too early",
+  "kind": "debug",
+  "lessonId": "s08-popup-iframe-context-workflow",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The test clicks **Open payment window** and then waits for the popup. The page says `Waiting for payment...`, so the popup did open. But the test waits for 3 seconds and then fails with a timeout.\n\n**Steps**\n1. Read the lines under `// 👉 YOUR TURN`. When does the test start waiting for the popup?\n2. Start waiting **before** the click. Save the promise in a variable, click, then `await` the variable.\n3. Press Run.\n\n**When it works you will see:** one test passes. It also checks that a wrong card is declined and the popup stays open.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-frames-iframes",
+    "ui-dialogs-modals-tabs",
+    "contexts-auth-state"
+  ],
+  "hints": [
+    "The `popup` event happens once, when the popup opens. A test that starts listening later never sees it.",
+    "Use two steps: `const popupPromise = page.waitForEvent('popup');` first, then the click, then `const popup = await popupPromise;`.",
+    "Move the `waitForEvent` line above the click. Remove the old line.",
+    "`const popupPromise = page.waitForEvent('popup');` `await page.getByRole('button', { name: 'Open payment window' }).click();` `const popup = await popupPromise;`"
+  ],
+  "learnerFile": {
+    "js": "popup-race.spec.js",
+    "ts": "popup-race.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

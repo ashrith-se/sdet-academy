@@ -1,0 +1,28 @@
+{
+  "id": "s08-forms-inputs-fill-submit",
+  "title": "Quick win: fill the form and read the result",
+  "kind": "guided",
+  "lessonId": "s08-forms-inputs",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a test that fills a form and checks the whole `Interests` line in the result.\n\n**Steps**\n1. Read the test. It fills text boxes, ticks two boxes and submits the form.\n2. Find the line marked `// 👉 YOUR TURN`. Change the expected text to the full `Interests` line.\n3. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. The page lists `Interests: music, coding`. A broken copy of the page loses the last interest, and your test must fail on it.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-forms-inputs"
+  ],
+  "hints": [
+    "Tick two boxes: Music and Coding. The test already does this.",
+    "The line is `Interests:` and then the two names, in the order you ticked them. The names are in lowercase and have a comma and a space between them.",
+    "`await expect(result).toContainText('Interests: music, coding');`"
+  ],
+  "learnerFile": {
+    "js": "profile-form.spec.js",
+    "ts": "profile-form.spec.ts"
+  },
+  "mutants": [
+    "lab-form-checkbox-last-dropped"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

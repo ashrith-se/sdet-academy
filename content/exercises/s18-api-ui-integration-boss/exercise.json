@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-ui-integration-boss",
+  "title": "Mini boss: the page and the API must agree",
+  "kind": "challenge",
+  "lessonId": "s18-api-ui-integration",
+  "languages": ["js", "ts"],
+  "instructions": "In an **end-to-end workflow** the page and the API tell the same story. Here the UI creates a ticket, and the API proves it was saved. A second test sends a title that is too short. Nothing may be saved.\n\n**Goal:** finish the API checks of the first test.\n\n1. Read the first test. The page creates the ticket. The code that reads the new id from the page message is already written.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace the three `0` or `'TODO'` values with the status of a found ticket, the title, and the priority that the test typed in the page.\n4. Press Run.\n\n**When it works you will see:** two tests pass in about 20 seconds. If the API accepts a title that is too short, the second test fails.\n\nStuck? The hints are free.",
+  "skills": ["pw-api-testing", "contexts-auth-state"],
+  "hints": [
+    "The API check asks for the ticket the page made. Three values change.",
+    "A ticket that exists answers 200. The title is the text typed into the page. The priority was chosen with `selectOption`.",
+    "Look at the `fill` and `selectOption` lines of the same test for the exact text.",
+    "200, 'Created in the page', 'high'"
+  ],
+  "learnerFile": { "js": "ui-api-flow.spec.js", "ts": "ui-api-flow.spec.ts" },
+  "mutants": ["api-validation-missing", "api-wrong-total"],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

@@ -1,0 +1,194 @@
+{
+  "lessons": [
+    {
+      "id": "s18-http-api-foundations",
+      "title": "HTTP and API foundations",
+      "topic": "s18-http-api-foundations",
+      "stage": 18,
+      "legacyLevel": 13,
+      "section": "api-testing",
+      "languages": [
+        "js"
+      ],
+      "prerequisites": [
+        "s04-http-requests",
+        "s04-http-headers-bodies"
+      ],
+      "skills": [
+        "api-fundamentals"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s18-http-api-foundations-repeat",
+        "s18-http-api-foundations-debug",
+        "s18-http-api-foundations-boss"
+      ],
+      "quizId": "s18-http-api-foundations-quiz"
+    },
+    {
+      "id": "s18-apirequestcontext",
+      "title": "Playwright APIRequestContext",
+      "topic": "s18-apirequestcontext",
+      "stage": 18,
+      "legacyLevel": 13,
+      "section": "api-testing",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s18-http-api-foundations",
+        "s06-first-test"
+      ],
+      "skills": [
+        "pw-api-testing"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s18-apirequestcontext-params",
+        "s18-apirequestcontext-debug",
+        "s18-apirequestcontext-boss"
+      ],
+      "quizId": "s18-apirequestcontext-quiz"
+    },
+    {
+      "id": "s18-api-assertions-validation",
+      "title": "API assertions, schemas and negative and boundary tests",
+      "topic": "s18-api-assertions-validation",
+      "stage": 18,
+      "legacyLevel": 13,
+      "section": "api-testing",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s18-apirequestcontext",
+        "s07-assertions-core"
+      ],
+      "skills": [
+        "pw-api-testing"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s18-api-assertions-validation-created",
+        "s18-api-assertions-validation-paging",
+        "s18-api-assertions-validation-boss"
+      ],
+      "quizId": "s18-api-assertions-validation-quiz"
+    },
+    {
+      "id": "s18-api-auth-authz",
+      "title": "API authentication and authorisation",
+      "topic": "s18-api-auth-authz",
+      "stage": 18,
+      "legacyLevel": 13,
+      "section": "api-testing",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s18-api-assertions-validation",
+        "s09-auth-ui-api-login"
+      ],
+      "skills": [
+        "api-auth-test-data",
+        "security-test-data"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s18-api-auth-authz-methods",
+        "s18-api-auth-authz-forbidden",
+        "s18-api-auth-authz-matrix"
+      ],
+      "quizId": "s18-api-auth-authz-quiz"
+    },
+    {
+      "id": "s18-api-data-workflows",
+      "title": "API data, CRUD workflows and cleanup",
+      "topic": "s18-api-data-workflows",
+      "stage": 18,
+      "legacyLevel": 13,
+      "section": "api-testing",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s18-api-auth-authz"
+      ],
+      "skills": [
+        "api-auth-test-data",
+        "test-data-management"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s18-api-data-workflows-chain",
+        "s18-api-data-workflows-cleanup",
+        "s18-api-data-workflows-boss"
+      ],
+      "quizId": "s18-api-data-workflows-quiz"
+    },
+    {
+      "id": "s18-api-ui-integration",
+      "title": "API plus UI integration",
+      "topic": "s18-api-ui-integration",
+      "stage": 18,
+      "legacyLevel": 13,
+      "section": "api-testing",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s18-api-data-workflows",
+        "s09-auth-storage-state"
+      ],
+      "skills": [
+        "pw-api-testing",
+        "contexts-auth-state"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s18-api-ui-integration-see",
+        "s18-api-ui-integration-delete",
+        "s18-api-ui-integration-boss"
+      ],
+      "quizId": "s18-api-ui-integration-quiz"
+    },
+    {
+      "id": "s18-api-projects",
+      "title": "API projects on local synthetic APIs",
+      "topic": "s18-api-projects",
+      "stage": 18,
+      "legacyLevel": 13,
+      "section": "api-testing",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s18-api-ui-integration"
+      ],
+      "skills": [
+        "pw-api-testing",
+        "integrated-projects"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s18-api-projects-signup",
+        "s18-api-projects-search",
+        "s18-api-projects-order"
+      ],
+      "quizId": "s18-api-projects-quiz"
+    }
+  ]
+}

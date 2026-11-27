@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-auth-authz-forbidden",
+  "title": "Debug mission: the wrong refusal",
+  "kind": "debug",
+  "lessonId": "s18-api-auth-authz",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** The first test logs in as the user and reads the admin's ticket 2001. The API refuses, which is right. But the test fails: it expected status 401 and got another number. The second test, with no login, passes.\n\n**Steps**\n1. Read both tests. Who is logged in in the first one?\n2. Fix the expected status and the expected error code of the first test.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about 10 seconds.\n\nStuck? Hints are free.",
+  "skills": ["api-auth-test-data", "security-test-data"],
+  "hints": [
+    "In the first test the user is logged in. The server knows who the user is.",
+    "401 means \"I do not know who you are\". A known user who is not allowed gets a different number.",
+    "The status is 403 and the code is `FORBIDDEN`.",
+    "`expect(res.status()).toBe(403);` and `expect(...code).toBe('FORBIDDEN');`"
+  ],
+  "learnerFile": { "js": "forbidden.spec.js", "ts": "forbidden.spec.ts" },
+  "mutants": ["api-foreign-ticket-readable", "api-unauth-allowed"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "s08-calendars-date-pickers-native-inputs",
+  "title": "Quick win: fill the native date and time boxes",
+  "kind": "guided",
+  "lessonId": "s08-calendars-date-pickers",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a test that fills native date, month and time inputs and checks what the page read.\n\n**Steps**\n1. The test fills a date and a month. Look at the check at the end of the test.\n2. Find the line marked `// 👉 YOUR TURN` and fill the `Alarm time` box with `07:45`.\n3. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. The page text reads `date=2024-02-29; month=2024-02; time=07:45; datetime=`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-calendars-date-pickers"
+  ],
+  "hints": [
+    "The box has the label `Alarm time`. Use `page.getByLabel('Alarm time')`.",
+    "Use `fill`. Native date and time boxes always take ISO text: hours and minutes as `07:45`.",
+    "`await page.getByLabel('Alarm time').fill('07:45');`"
+  ],
+  "learnerFile": {
+    "js": "native-dates.spec.js",
+    "ts": "native-dates.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

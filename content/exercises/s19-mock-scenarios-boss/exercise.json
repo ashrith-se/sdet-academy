@@ -1,0 +1,31 @@
+{
+  "id": "s19-mock-scenarios-boss",
+  "title": "Mini boss: rate limit, bad data and offline",
+  "kind": "challenge",
+  "lessonId": "s19-mock-scenarios",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "Three more failures that real users meet. Each one needs a different mock.\n\n**Goal:** fill in the three `'TODO'` values and one more value.\n\n1. Test 1: the server answers `429 Too Many Requests` and the header `retry-after: 9`. Write the banner text. It tells the user to try again in 9 seconds.\n2. Test 2: the server answers 200 but the body is broken JSON. Write the body as one open brace: `{`.\n3. Test 2: write the banner text for bad data.\n4. Test 3: the user goes offline. Change `false` to `true`.\n5. Press Run.\n\n**When it works you will see:** three tests pass. Each test shows the correct banner.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "The lesson has a table with the exact banner texts. The rate limit text has the number from `retry-after` in it.",
+    "A broken JSON body can be the single character `{`. The page cannot read it.",
+    "Going offline is a context setting: `context.setOffline(true)`. The banner says `You are offline`.",
+    "`'Too many requests, try again in 9 seconds'`, `'{'`, `'Something went wrong with the data'`, `true`."
+  ],
+  "learnerFile": {
+    "js": "three-failures.spec.js",
+    "ts": "three-failures.spec.ts"
+  },
+  "mutants": [
+    "net-429-no-message",
+    "net-malformed-crash",
+    "net-offline-no-message"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

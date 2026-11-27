@@ -1,0 +1,29 @@
+{
+  "id": "s08-tables-grids-row-actions",
+  "title": "Quick win: delete one person by their row",
+  "kind": "guided",
+  "lessonId": "s08-tables-grids",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The people table has a **Delete** button in every row. A good test finds the row by the text inside it. Then it presses the button **inside that row**.\n\n**Goal:** delete Grace Hopper and check that only her row went away.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change `'Edit'` to `'Delete'`.\n3. Press Run.\n\n**When it works you will see:** one test passes. It also fails on a planted bug that deletes the wrong row.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-tables-grids"
+  ],
+  "hints": [
+    "Only one word changes. It is the name of the button.",
+    "`getByRole('button', { name: 'Edit' })` finds a button called Edit. Edit opens text boxes. It does not delete.",
+    "Each row has three buttons: Edit, Delete and Details. Choose the one that deletes.",
+    "`await grace.getByRole('button', { name: 'Delete' }).click();`"
+  ],
+  "learnerFile": {
+    "js": "row-actions.spec.js",
+    "ts": "row-actions.spec.ts"
+  },
+  "mutants": [
+    "lab-table-delete-wrong-row"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

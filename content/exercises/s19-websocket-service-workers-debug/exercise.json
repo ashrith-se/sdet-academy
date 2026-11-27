@@ -1,0 +1,27 @@
+{
+  "id": "s19-websocket-service-workers-debug",
+  "title": "Debug mission: the mock that the service worker ignores",
+  "kind": "debug",
+  "lessonId": "s19-websocket-service-workers",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The test mocks the call `sw-data`. It expects the message `Mock data`. The page shows `Hello from the network` instead. The mock is correct, and the route matches the URL.\n\n**Steps**\n1. Read the lesson part about service workers. Who answers the page's request first?\n2. Find a Playwright setting that stops service workers.\n3. Add it to the test file. Press Run.\n\n**When it works you will see:** one test passes. Both clicks show `Mock data` and `Served from network`.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "A service worker sits between the page and the network. A `page.route` mock does not see calls that the worker makes itself.",
+    "The context option is called `serviceWorkers`. It accepts `'allow'` or `'block'`.",
+    "`test.use({ ... })` sets context options for every test in the file. Put it above the test.",
+    "`test.use({ serviceWorkers: 'block' });`"
+  ],
+  "learnerFile": {
+    "js": "sw-mock.spec.js",
+    "ts": "sw-mock.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-auth-authz-methods",
+  "title": "Quick win: open the API-key door",
+  "kind": "guided",
+  "lessonId": "s18-api-auth-authz",
+  "languages": ["js", "ts"],
+  "instructions": "An **API key** is a fixed secret text. The caller sends it in a header, here `X-API-Key`. The demo API accepts exactly one key.\n\n**Goal:** use the right demo key. The function then tries five more logins and returns every status code.\n\n1. Read `tryAuthMethods`. It tests the API key, Basic auth, no login, a token, and a token after logout.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace `TODO` with the demo key: `academy-demo-key`.\n4. Press Run.\n\n**When it works you will see:** two tests pass in about one second. Note the last result: the token stops working after logout.\n\nStuck? The hints are free.",
+  "skills": ["api-auth-test-data", "security-test-data"],
+  "hints": [
+    "Only the word `TODO` changes. Keep the quotes.",
+    "The key is written in this exercise text and in the lesson. It starts with `academy`.",
+    "The demo key is `academy-demo-key`. It is a made-up value for practice.",
+    "`const API_KEY = 'academy-demo-key';`"
+  ],
+  "learnerFile": { "js": "auth-methods.js", "ts": "auth-methods.ts" },
+  "mutants": ["api-unauth-allowed", "logout-keeps-session"],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

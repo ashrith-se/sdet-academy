@@ -1,0 +1,90 @@
+{
+  "id": "s08-dialogs-modals-tabs-popups-quiz",
+  "lessonId": "s08-dialogs-modals-tabs-popups",
+  "title": "Check yourself: popups and new tabs",
+  "skills": ["ui-dialogs-modals-tabs"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which order is right for catching a popup?",
+      "options": [
+        "Click, then `await page.waitForEvent('popup')`",
+        "Save `page.waitForEvent('popup')` in a variable, click, then await the variable",
+        "`await page.waitForEvent('popup')`, then click",
+        "Click twice"
+      ],
+      "answer": [1],
+      "explanation": "Start listening before the click so the event cannot be missed. Do not await before the click, because only the click opens the popup.",
+      "optionNotes": {
+        "0": "The popup may open before the wait starts, so the test can wait for ever.",
+        "2": "This waits for an event that only the click can start. The click never runs."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "After `const newTab = await newTabPromise;` which line checks the title of the NEW tab?",
+      "options": [
+        "`await expect(page).toHaveTitle('Popup page')`",
+        "`await expect(newTab).toHaveTitle('Popup page')`",
+        "`await expect(context).toHaveTitle('Popup page')`",
+        "`await expect(newTabPromise).toHaveTitle('Popup page')`"
+      ],
+      "answer": [1],
+      "explanation": "Each tab has its own page object. A check runs on the object you pass to `expect`.",
+      "optionNotes": {
+        "0": "`page` is still the first tab. It would say `Dialogs lab`."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does `Opened from: link` on the popup page tell your test?",
+      "options": [
+        "The link was clicked on the popup page",
+        "The new page was opened by the link, not by the button",
+        "The popup page has a link",
+        "The page failed to load"
+      ],
+      "answer": [1],
+      "explanation": "The lab writes the source into the page address. The line proves that the right control opened the page.",
+      "optionNotes": {
+        "2": "The line is about how the page was opened, not what it contains."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A test fails with: Expected \"Popup page\", Received \"Dialogs lab\". What is the most likely cause?",
+      "options": [
+        "The check ran on the first tab",
+        "The popup page is broken",
+        "The title has a typo in the app",
+        "The browser is too slow"
+      ],
+      "answer": [0],
+      "explanation": "`Dialogs lab` is the title of the first tab. So the check looked at the wrong page object.",
+      "optionNotes": {
+        "3": "A slow browser gives a timeout, not a different title."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these can catch a new tab that was opened by a link with `target=\"_blank\"`? Choose all that apply.",
+      "options": [
+        "`context.waitForEvent('page')`",
+        "`page.waitForEvent('popup')`",
+        "`page.waitForEvent('dialog')`",
+        "`page.waitForEvent('load')`"
+      ],
+      "answer": [0, 1],
+      "explanation": "The context event fires for every new page. The page `popup` event fires for pages that this page opened. A dialog is a different thing, and `load` is about the current page.",
+      "optionNotes": {
+        "2": "A dialog is an alert, confirm or prompt box.",
+        "3": "This is about the first page loading, not a new tab."
+      }
+    }
+  ]
+}

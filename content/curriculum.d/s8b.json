@@ -1,0 +1,168 @@
+{
+  "lessons": [
+    {
+      "id": "s08-tables-grids",
+      "title": "Tables and grids: rows, sorting, filtering and bulk actions",
+      "topic": "s08-tables-grids",
+      "stage": 8,
+      "legacyLevel": 6,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-chaining-filtering",
+        "s07-assertions-core"
+      ],
+      "skills": [
+        "ui-tables-grids"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-tables-grids-row-actions",
+        "s08-tables-grids-debug",
+        "s08-tables-grids-boss"
+      ],
+      "quizId": "s08-tables-grids-quiz"
+    },
+    {
+      "id": "s08-menus-widgets",
+      "title": "Menus and widgets: hover, tabs, accordion and keyboard",
+      "topic": "s08-menus-widgets",
+      "stage": 8,
+      "legacyLevel": 7,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-actions-keyboard-mouse",
+        "s07-assertions-core"
+      ],
+      "skills": [
+        "ui-menus-widgets"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-menus-widgets-submenu",
+        "s08-menus-widgets-debug",
+        "s08-menus-widgets-boss"
+      ],
+      "quizId": "s08-menus-widgets-quiz"
+    },
+    {
+      "id": "s08-advanced-shadow-svg-canvas",
+      "title": "Advanced: Shadow DOM, SVG and canvas",
+      "topic": "s08-advanced-shadow-svg-canvas",
+      "stage": 8,
+      "legacyLevel": 9,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-locator-best-practices"
+      ],
+      "skills": [
+        "ui-advanced-elements"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-advanced-shadow-svg-canvas-shadow-greet",
+        "s08-advanced-shadow-svg-canvas-debug",
+        "s08-advanced-shadow-svg-canvas-boss"
+      ],
+      "quizId": "s08-advanced-shadow-svg-canvas-quiz"
+    },
+    {
+      "id": "s08-advanced-rich-text-drag",
+      "title": "Advanced: rich text, contenteditable and drag and drop",
+      "topic": "s08-advanced-rich-text-drag",
+      "stage": 8,
+      "legacyLevel": 7,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-actions-drag-scroll-evaluate",
+        "s07-actions-keyboard-mouse"
+      ],
+      "skills": [
+        "ui-advanced-elements"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-advanced-rich-text-drag-bold",
+        "s08-advanced-rich-text-drag-debug",
+        "s08-advanced-rich-text-drag-boss"
+      ],
+      "quizId": "s08-advanced-rich-text-drag-quiz"
+    },
+    {
+      "id": "s08-advanced-dynamic-content",
+      "title": "Advanced: dynamic content, infinite scroll, responsive pages and touch",
+      "topic": "s08-advanced-dynamic-content",
+      "stage": 8,
+      "legacyLevel": 7,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-sync-autowaiting",
+        "s07-assertions-retry-soft"
+      ],
+      "skills": [
+        "ui-advanced-elements",
+        "actions-assertions-sync"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-advanced-dynamic-content-skeleton-toast",
+        "s08-advanced-dynamic-content-debug",
+        "s08-advanced-dynamic-content-boss"
+      ],
+      "quizId": "s08-advanced-dynamic-content-quiz"
+    },
+    {
+      "id": "s08-popup-iframe-context-workflow",
+      "title": "Workflow: popup, iframe and two browser contexts",
+      "topic": "s08-popup-iframe-context-workflow",
+      "stage": 8,
+      "legacyLevel": 9,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s08-frames-iframes",
+        "s08-dialogs-modals-tabs-popups"
+      ],
+      "skills": [
+        "ui-frames-iframes",
+        "ui-dialogs-modals-tabs",
+        "contexts-auth-state"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-popup-iframe-context-workflow-pay",
+        "s08-popup-iframe-context-workflow-debug",
+        "s08-popup-iframe-context-workflow-boss"
+      ],
+      "quizId": "s08-popup-iframe-context-workflow-quiz"
+    }
+  ]
+}

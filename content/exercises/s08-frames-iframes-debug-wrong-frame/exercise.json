@@ -1,0 +1,26 @@
+{
+  "id": "s08-frames-iframes-debug-wrong-frame",
+  "title": "Debug mission: the Send button that was not there",
+  "kind": "debug",
+  "lessonId": "s08-frames-iframes",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix a test that clicks `Send` in Frame B but times out.\n\n**Steps**\n1. Run the test and read the error. It waits for a button called `Send` and never finds it.\n2. Look at the page in the lesson: the two `Send` buttons are inside frames.\n3. Fix the click line marked `// 👉 YOUR TURN` so it clicks `Send` in Frame B. Then fill in the two missing checks.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. Frame B shows `Sent from frame B`, Frame A stays empty, and the main page says `Last message: sent from frame B`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-frames-iframes"
+  ],
+  "hints": [
+    "`page.getByRole('button', { name: 'Send' })` only looks in the main page. There is no such button there.",
+    "Make a frame locator for each frame, with the iframe title in a CSS selector. Use it instead of `page` for the button.",
+    "`const frameB = page.frameLocator('iframe[title=\"Frame B\"]'); await frameB.getByRole('button', { name: 'Send' }).click();`"
+  ],
+  "learnerFile": {
+    "js": "wrong-frame.spec.js",
+    "ts": "wrong-frame.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

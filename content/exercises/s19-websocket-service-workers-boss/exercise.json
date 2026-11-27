@@ -1,0 +1,28 @@
+{
+  "id": "s19-websocket-service-workers-boss",
+  "title": "Mini boss: live events and a real service worker",
+  "kind": "challenge",
+  "lessonId": "s19-websocket-service-workers",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "Two small tests. The first mocks **Server-Sent Events**: a stream where the server sends text lines to the page. The second uses the real service worker and shows its cache.\n\n**Goal:** fill in the three `'TODO'` values.\n\n1. Test 1: the mock body must send two events, `hi` and `there`, and then the `done` event. Each event is a `data:` line followed by an empty line.\n2. Test 1: write the status text the page shows when the stream is finished.\n3. Test 2: write the source text the page shows on the second click.\n4. Press Run.\n\n**When it works you will see:** two tests pass. The page lists `hi` and `there`. The second click says it was served by the service worker.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking",
+    "network-monitoring"
+  ],
+  "hints": [
+    "One event looks like `data: hi` and then a blank line. In a string, a blank line is `\\n\\n`.",
+    "The finishing event is `event: done` and a `data:` line. After it the page shows `Finished`.",
+    "The first click goes to the network. The worker keeps the answer, so the second click is `Served from service worker`.",
+    "`body: 'data: hi\\n\\ndata: there\\n\\nevent: done\\ndata: x\\n\\n'`, then `'Finished'`, then `'Served from service worker'`."
+  ],
+  "learnerFile": {
+    "js": "live-sw.spec.js",
+    "ts": "live-sw.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

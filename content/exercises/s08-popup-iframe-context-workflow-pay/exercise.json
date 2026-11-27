@@ -1,0 +1,31 @@
+{
+  "id": "s08-popup-iframe-context-workflow-pay",
+  "title": "Quick win: pay in a popup that holds an iframe",
+  "kind": "guided",
+  "lessonId": "s08-popup-iframe-context-workflow",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The button **Open payment window** opens a popup. The popup holds an **iframe** (a page inside a page) with a card form. After a good payment the popup closes by itself. Then the main page shows the order.\n\n**Goal:** pay with the test card and check the main page.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change the card number to the test card `4242 4242 4242 4242`.\n3. Press Run.\n\n**When it works you will see:** one test passes. It also fails on a planted bug where the popup closes but never tells the main page.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-frames-iframes",
+    "ui-dialogs-modals-tabs",
+    "contexts-auth-state"
+  ],
+  "hints": [
+    "Only the number inside `fill( )` changes.",
+    "A different number is declined. The popup then stays open, so the wait for it to close fails.",
+    "The test card is `4242 4242 4242 4242`. Spaces are fine.",
+    "`await card.getByLabel('Card number').fill('4242 4242 4242 4242');`"
+  ],
+  "learnerFile": {
+    "js": "pay-popup.spec.js",
+    "ts": "pay-popup.spec.ts"
+  },
+  "mutants": [
+    "lab-pay-no-confirm"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

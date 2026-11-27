@@ -1,0 +1,27 @@
+{
+  "id": "s08-advanced-rich-text-drag-boss",
+  "title": "Boss challenge: drag a slider with the mouse and move a card",
+  "kind": "challenge",
+  "lessonId": "s08-advanced-rich-text-drag",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The task.** Some drags do not work with `dragTo`. The Volume slider needs real mouse steps: move to the knob, press down, move, release. The card board does work with `dragTo`.\n\nThe starter finds the knob and does the board. You write the mouse steps.\n\n1. Find the block marked `// 👉 YOUR TURN`.\n2. Write three lines: `mouse.down()`, then `mouse.move(x + 60, y, { steps: 5 })`, then `mouse.up()`.\n3. Press Run.\n\n**When it works you will see:** one test passes. The volume reads `Volume: 70`. The board shows `Done (2)`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-advanced-elements"
+  ],
+  "hints": [
+    "The starter already moved the mouse to the middle of the knob. The variables `x` and `y` hold that point.",
+    "A drag is three steps: press the button, move, release the button.",
+    "The track is 300 px wide. Moving 60 px right adds 20 to the volume. 50 plus 20 is 70.",
+    "`await page.mouse.down();` then `await page.mouse.move(x + 60, y, { steps: 5 });` then `await page.mouse.up();`"
+  ],
+  "learnerFile": {
+    "js": "slider-board.spec.js",
+    "ts": "slider-board.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

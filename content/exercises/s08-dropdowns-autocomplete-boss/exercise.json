@@ -1,0 +1,28 @@
+{
+  "id": "s08-dropdowns-autocomplete-boss",
+  "title": "Mini boss: search a city, then plan a trip",
+  "kind": "challenge",
+  "lessonId": "s08-dropdowns-autocomplete",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a test that uses the city search, the linked lists and the custom colour list.\n\n**Steps**\n1. The linked lists and the colour list are done for you.\n2. Write the city search part where the comment says `// 👉 YOUR TURN`: type `ber`, check the text `3 suggestions` and the three names, click `Bern`, and check `Selected city: Bern`.\n3. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. Your test must also fail on the broken copy where the search ignores what you type. If your test passes but is not validated, your checks are too weak.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-dropdowns-autocomplete"
+  ],
+  "hints": [
+    "The search box is `page.getByRole('combobox', { name: 'Search for a city' })`. The count text has the test id `city-count`.",
+    "Use `await expect(...).toHaveText(...)` for the count and the names. The names are `Berlin`, `Bern`, `Bergen`.",
+    "`await search.fill('ber'); await expect(page.getByTestId('city-count')).toHaveText('3 suggestions'); await expect(options).toHaveText(['Berlin', 'Bern', 'Bergen']); await page.getByRole('option', { name: 'Bern', exact: true }).click(); await expect(page.getByTestId('city-result')).toHaveText('Selected city: Bern');`"
+  ],
+  "learnerFile": {
+    "js": "trip.spec.js",
+    "ts": "trip.spec.ts"
+  },
+  "mutants": [
+    "lab-autocomplete-ignores-query"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

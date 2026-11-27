@@ -1,0 +1,28 @@
+{
+  "id": "s08-file-operations-boss",
+  "title": "Mini boss: download the report and read it",
+  "kind": "challenge",
+  "lessonId": "s08-file-operations",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write the CSV download part of a test and check the real content of the file.\n\n**Steps**\n1. The notes download and the drag and drop part are done for you.\n2. Where the comment says `// 👉 YOUR TURN`, click the link `Download report (CSV)` and wait for the `download` event BEFORE the click.\n3. Check the suggested file name `report.csv`. Read the file with `readFileSync` and check its content: `id,name,score`, then the lines `1,Ada,90`, `2,Ben,85` and `3,Cy,77`, each ending with a new line.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. Your test must fail on the broken copy whose file has 0 bytes: the file name alone is not enough.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-file-operations"
+  ],
+  "hints": [
+    "Look at the notes download in the same file. Your part has the same shape, with a different link.",
+    "Use `const downloadPromise = page.waitForEvent('download');` before the click. The content is `readFileSync(await download.path(), 'utf8')`.",
+    "The expected text is `'id,name,score\\n1,Ada,90\\n2,Ben,85\\n3,Cy,77\\n'`. Compare it with `expect(content).toBe(...)`."
+  ],
+  "learnerFile": {
+    "js": "downloads.spec.js",
+    "ts": "downloads.spec.ts"
+  },
+  "mutants": [
+    "lab-download-empty"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

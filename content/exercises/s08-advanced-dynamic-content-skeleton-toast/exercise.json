@@ -1,0 +1,28 @@
+{
+  "id": "s08-advanced-dynamic-content-skeleton-toast",
+  "title": "Quick win: wait for a skeleton and a toast",
+  "kind": "guided",
+  "lessonId": "s08-advanced-dynamic-content",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The daily tip starts as a grey **skeleton** with the text `Loading tip...`. While it loads, its attribute `aria-busy` is `true`. After about 1 second the real tip appears and `aria-busy` becomes `false`.\n\nA **toast** is a small message that shows for a few seconds and then hides itself.\n\n**Goal:** wait for the real tip. Then check the toast shows and hides.\n\n1. Find the line marked `// 👉 YOUR TURN`.\nIt reads the attribute only one time.\n2. Replace it with the line `await expect(tip).toHaveAttribute('aria-busy', 'false');`. This check waits.\n3. Press Run.\n\n**When it works you will see:** one test passes.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-advanced-elements",
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Only one line changes. It reads `aria-busy` one time, right after the page opens.",
+    "At that moment the tip is still loading, so the value is `true`. A reading taken once does not wait.",
+    "An `expect` check retries for up to 5 seconds, so it waits for the tip by itself.",
+    "`await expect(tip).toHaveAttribute('aria-busy', 'false');`"
+  ],
+  "learnerFile": {
+    "js": "skeleton-toast.spec.js",
+    "ts": "skeleton-toast.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

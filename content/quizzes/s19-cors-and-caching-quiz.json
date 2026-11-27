@@ -1,0 +1,103 @@
+{
+  "id": "s19-cors-and-caching-quiz",
+  "lessonId": "s19-cors-and-caching",
+  "title": "Check yourself: CORS, caching and mocking limits",
+  "skills": [
+    "network-mocking",
+    "network-monitoring"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "The page on `127.0.0.1` asks `localhost` for data. The server answers 200 with no `access-control-allow-origin` header. What does the page code get?",
+      "options": [
+        "The data from the cache",
+        "The data, and a warning",
+        "An error. The browser hides the answer from the page",
+        "An empty list"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The browser blocks the read. The fetch fails with an error. The server did send the data, but the page cannot see it.",
+      "optionNotes": {
+        "1": "There is no read at all. The browser fully blocks it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test mocks a cross-origin call with `route.fulfill({ json })` and no allow header. The page shows `CORS allowed`. What does this tell you about the real server?",
+      "options": [
+        "The real server allows the page",
+        "Nothing. A mock can hide a CORS problem, so the real server must be tested without a mock",
+        "The real server is down",
+        "The real server sends a 304"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Playwright adds CORS headers to a fulfilled answer. The test therefore cannot show if the real server sends the allow header. Run one test with no mock.",
+      "optionNotes": {
+        "0": "The mock answered, not the server. The result says nothing about the real server."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A user presses Fetch cached data twice. The server counter says it sent the full body 1 time. Where did the second answer come from?",
+      "options": [
+        "A 304 answer from the server",
+        "The service worker",
+        "A second full answer from the server",
+        "The browser cache. The server never saw it"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "With `max-age=60` the browser keeps its copy and does not ask again. Only the first call reaches the server.",
+      "optionNotes": {
+        "0": "A 304 needs a request to the server. With `max-age` there is no request."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why should a test about caching NOT use `page.route`?",
+      "options": [
+        "Routes only work on the first page load",
+        "Enabling routing turns the browser HTTP cache off, so the result is no longer real",
+        "Routes can only handle 304",
+        "It works, but it is slower"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The Playwright documentation says enabling routing disables the HTTP cache. A cache test with routes would not show the real cache.",
+      "optionNotes": {
+        "3": "The problem is not speed. The result is wrong."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these are limits of network mocking? Select all that apply.",
+      "options": [
+        "A mock does not prove the real server is correct",
+        "A service worker can answer before your route",
+        "A mocked event stream arrives all at once",
+        "A mock can only return status 200"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A mock can return any status. The first three are real limits you should remember.",
+      "optionNotes": {
+        "3": "A mock can return 201, 404, 429, 500 and any other status."
+      }
+    }
+  ]
+}

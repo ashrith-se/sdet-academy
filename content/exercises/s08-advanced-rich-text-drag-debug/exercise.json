@@ -1,0 +1,29 @@
+{
+  "id": "s08-advanced-rich-text-drag-debug",
+  "title": "Debug mission: the order that never matches",
+  "kind": "debug",
+  "lessonId": "s08-advanced-rich-text-drag",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The test drags **Write tests** onto **Run tests**. It expects the first item to stay first. The test fails and the message shows a different order. Is the page broken, or is the test wrong?\n\nThe rule of this list: when you drop an item on another item, the dragged item takes **that item's place**. Dragging down lands after the target.\n\n**Steps**\n1. Run the test and read the real order in the message.\n2. Fix the expected text so it matches the rule.\n3. Press Run.\n\n**When it works you will see:** one test passes. It also fails on a planted bug where every dropped item lands at the end.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-advanced-elements"
+  ],
+  "hints": [
+    "Read the line marked `// 👉 YOUR TURN`. The expected order is the same as the start order. Nothing would have moved.",
+    "Write tests is first. It is dragged down onto Run tests. It takes the place of Run tests. Run tests moves up.",
+    "The new order is: Run tests, Write tests, Fix bugs, Ship it.",
+    "`await expect(order).toHaveText('Order: Run tests, Write tests, Fix bugs, Ship it');`"
+  ],
+  "learnerFile": {
+    "js": "sort-order.spec.js",
+    "ts": "sort-order.spec.ts"
+  },
+  "mutants": [
+    "lab-drag-wrong-drop"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

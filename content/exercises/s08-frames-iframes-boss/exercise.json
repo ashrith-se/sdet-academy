@@ -1,0 +1,28 @@
+{
+  "id": "s08-frames-iframes-boss",
+  "title": "Mini boss: the secret in the frame inside a frame",
+  "kind": "challenge",
+  "lessonId": "s08-frames-iframes",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a test that reaches the inner frame and checks the secret code.\n\n**Steps**\n1. The late frame part is done for you.\n2. Where the comment says `// 👉 YOUR TURN`, build `inner`: the frame `Inner frame` inside the frame `Outer frame`.\n3. Check that the inner heading `Inner frame page` is visible. Click `Reveal secret`. Check `Secret code: 4242`.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. Your test must fail on the broken copy that shows `Secret code: 0000`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-frames-iframes"
+  ],
+  "hints": [
+    "`frameLocator` can be chained: the second call looks inside the first frame.",
+    "Start with `page.frameLocator('iframe[title=\"Outer frame\"]')`, then add `.frameLocator('iframe[title=\"Inner frame\"]')`.",
+    "`const inner = page.frameLocator('iframe[title=\"Outer frame\"]').frameLocator('iframe[title=\"Inner frame\"]'); await inner.getByRole('button', { name: 'Reveal secret' }).click(); await expect(inner.getByTestId('secret-result')).toHaveText('Secret code: 4242');`"
+  ],
+  "learnerFile": {
+    "js": "nested.spec.js",
+    "ts": "nested.spec.ts"
+  },
+  "mutants": [
+    "lab-frame-nested-wrong-secret"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

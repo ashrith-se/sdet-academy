@@ -1,0 +1,29 @@
+{
+  "id": "s19-network-foundations-payload",
+  "title": "Quick win: read the request the page sends",
+  "kind": "guided",
+  "lessonId": "s19-network-foundations",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "When you press **Place order**, the page sends a `POST` request with a JSON body. Your test can catch that request and read its body. This checks what the page really sent.\n\n**Goal:** make the test compare the body with the values the test typed.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. The test types the quantity `2`. The expected body says `1`. Change it to match.\n3. Press Run.\n\n**When it works you will see:** one test passes. The method is `POST`. The body is `{ name: 'Sam', productId: 2, quantity: 2 }`.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-monitoring"
+  ],
+  "hints": [
+    "Look at what the test types into the Quantity field. Then look at the expected object.",
+    "The expected `quantity` must be the same number the test typed.",
+    "The number is `2`, without quotes. The body holds numbers, not text.",
+    "`expect(request.postDataJSON()).toEqual({ name: 'Sam', productId: 2, quantity: 2 });`"
+  ],
+  "learnerFile": {
+    "js": "payload.spec.js",
+    "ts": "payload.spec.ts"
+  },
+  "mutants": [
+    "net-payload-wrong"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

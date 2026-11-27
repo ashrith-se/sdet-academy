@@ -1,0 +1,28 @@
+{
+  "id": "s19-har-boss",
+  "title": "Mini boss: edit and clean a HAR file",
+  "kind": "challenge",
+  "lessonId": "s19-har",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "You record a HAR file, then change it with code. The file holds fake secrets: a token, a session cookie and an API key. A HAR file with real secrets must never be shared.\n\n**Goal:** clean the secrets out of the file, change the saved theme to `dark`, and replay it.\n\n1. Find the five `'TODO'` values near `// 👉 YOUR TURN`.\n2. Name the request header and the response header that hold secrets. Use lower case names.\n3. Name the secret text inside the settings body: the API key.\n4. Give the old and the new theme text. The old text is the JSON piece for `light`.\n5. Press Run.\n\n**When it works you will see:** one test passes. The replayed page shows `Settings: theme dark, language en`. The file holds none of the three secrets.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking",
+    "security-test-data"
+  ],
+  "hints": [
+    "The request header with the token is `authorization`. The response header with the cookie is `set-cookie`.",
+    "The API key text is `demo-key-123456`. It is the fake key in the settings body.",
+    "The old theme text is `\"theme\":\"light\"`. The new one is `\"theme\":\"dark\"`. Keep the quotes and use no spaces.",
+    "`secretRequestHeader = 'authorization'`, `secretResponseHeader = 'set-cookie'`, `secretValue = 'demo-key-123456'`."
+  ],
+  "learnerFile": {
+    "js": "har-clean.spec.js",
+    "ts": "har-clean.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

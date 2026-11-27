@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-auth-authz-matrix",
+  "title": "Mini boss: the 401 and 403 table",
+  "kind": "challenge",
+  "lessonId": "s18-api-auth-authz",
+  "languages": ["js", "ts"],
+  "instructions": "A **matrix** test runs the same checks for many roles. Each row says who sends which request and which status the API must answer.\n\n**Goal:** fill in the five missing statuses in the table `matrix`.\n\n1. Read the rows. `nobody` has no login, `user` is a normal user and `admin` is the admin.\n2. Four rows are already filled in. Use them as examples.\n3. Replace each `0` with the status code. Use the lesson table.\n4. Press Run.\n\n**When it works you will see:** nine tests pass in about 15 seconds. If a protected request gets through when it should not, the test fails.\n\nStuck? The hints are free.",
+  "skills": ["api-auth-test-data", "security-test-data"],
+  "hints": [
+    "No login at all is 401. The user touching the admin ticket 2001 or 2003 is 403.",
+    "The admin may read, change and delete every ticket. Reading ticket 1001 as admin works.",
+    "The `nobody` GET and DELETE rows are 401. The user GET 2001 and user DELETE 2003 rows are 403.",
+    "nobody get 401, nobody delete 401, user get 403, user delete 403, admin get 200"
+  ],
+  "learnerFile": { "js": "matrix.spec.js", "ts": "matrix.spec.ts" },
+  "mutants": ["api-unauth-allowed", "api-foreign-ticket-readable", "api-delete-foreign-allowed"],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "s19-websocket-service-workers-ws",
+  "title": "Quick win: mock a WebSocket server",
+  "kind": "guided",
+  "lessonId": "s19-websocket-service-workers",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A **WebSocket** is a connection that stays open. The server and the page can both send messages at any time. `page.routeWebSocket` lets your test play the server.\n\n**Goal:** make the fake server answer every message with `mock echo: ` and the message.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Replace `'TODO'` with a text made of `mock echo: ` and the message. A template string works well.\n3. Press Run.\n\n**When it works you will see:** one test passes. The page lists `Mock hello`, then `mock echo: ping`.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "The handler gets one argument: `message`. It is the text the page sent.",
+    "A template string uses backticks and `${ }` to put a value inside text.",
+    "The text is `mock echo: ` followed by the message.",
+    "`ws.onMessage((message) => ws.send(`mock echo: ${message}`));`"
+  ],
+  "learnerFile": {
+    "js": "ws-mock.spec.js",
+    "ts": "ws-mock.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

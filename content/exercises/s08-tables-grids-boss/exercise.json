@@ -1,0 +1,29 @@
+{
+  "id": "s08-tables-grids-boss",
+  "title": "Boss challenge: select everyone, delete, and prove it",
+  "kind": "challenge",
+  "lessonId": "s08-tables-grids",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The task.** Test the bulk action. Select all five rows on page 1. Then delete them with one button. Then check the page.\n\nThe starter already deletes the rows and checks the result. You write the part that **selects every row and proves it worked**.\n\n1. Find the block marked `// 👉 YOUR TURN`.\n2. Write the three small steps the comments list.\n3. Press Run.\n\n**When it works you will see:** one test passes. A hidden planted bug forgets the last row when you select all. Your checks must fail on it.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-tables-grids"
+  ],
+  "hints": [
+    "The box in the table header is called `Select all rows`. A box is checked with `.check()`.",
+    "The count text is in the element with test id `selected-count`. It reads `5 selected`.",
+    "Check the LAST row on purpose. A checkbox called `Select Linus Torvalds` belongs to the last row.",
+    "`await page.getByLabel('Select all rows').check();` then `await expect(page.getByTestId('selected-count')).toHaveText('5 selected');` then `await expect(page.getByRole('checkbox', { name: 'Select Linus Torvalds' })).toBeChecked();`"
+  ],
+  "learnerFile": {
+    "js": "bulk-delete.spec.js",
+    "ts": "bulk-delete.spec.ts"
+  },
+  "mutants": [
+    "lab-table-select-all-misses-last"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

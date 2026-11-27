@@ -1,0 +1,26 @@
+{
+  "id": "s08-dialogs-modals-tabs-popups-boss",
+  "title": "Mini boss: open the link in a new tab and come back",
+  "kind": "challenge",
+  "lessonId": "s08-dialogs-modals-tabs-popups",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write the new tab part of a test, then come back to the main tab.\n\n**Steps**\n1. The popup window part is done for you.\n2. Where the comment says `// 👉 YOUR TURN`, make `newTab` a real new page. Wait for the `page` event on `context` BEFORE you click the link `Open in new tab`.\n3. The checks after it are ready. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. The new tab says `Opened from: link`. After you close it, the main tab still works.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-dialogs-modals-tabs"
+  ],
+  "hints": [
+    "A new tab is a new page in the same context. Wait with `context.waitForEvent('page')`.",
+    "Save the promise, click the link, then `await` the promise. Replace the line `const newTab = page;` and put the click right after it.",
+    "`const newTabPromise = context.waitForEvent('page'); await page.getByRole('link', { name: 'Open in new tab' }).click(); const newTab = await newTabPromise;`"
+  ],
+  "learnerFile": {
+    "js": "tab-trip.spec.js",
+    "ts": "tab-trip.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

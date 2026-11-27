@@ -1,0 +1,28 @@
+{
+  "id": "s08-advanced-dynamic-content-boss",
+  "title": "Boss challenge: a phone-sized page with touch and a shortcut",
+  "kind": "challenge",
+  "lessonId": "s08-advanced-dynamic-content",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The task.** A page changes at 600 px wide. Wide: links show. Narrow: the links hide and a **Menu** button shows. You will test the narrow layout, a touch tap, and the `/` shortcut.\n\nThe starter checks the wide layout, then the narrow menu. You write the step that makes the window narrow.\n\n1. Find the block marked `// 👉 YOUR TURN`.\n2. Write one line: `await page.setViewportSize({ width: 500, height: 800 });`\n3. Press Run.\n\n**When it works you will see:** one test passes. The layout text changes from `Layout: wide` to `Layout: narrow`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-advanced-elements",
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "The size is set with `page.setViewportSize`. It takes an object with `width` and `height`.",
+    "The page switches to narrow below 600 px wide. 500 is narrow.",
+    "The line does not need `expect`. It only changes the window size.",
+    "`await page.setViewportSize({ width: 500, height: 800 });`"
+  ],
+  "learnerFile": {
+    "js": "responsive-touch.spec.js",
+    "ts": "responsive-touch.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

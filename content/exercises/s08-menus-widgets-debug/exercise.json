@@ -1,0 +1,29 @@
+{
+  "id": "s08-menus-widgets-debug",
+  "title": "Debug mission: the green test that lies",
+  "kind": "debug",
+  "lessonId": "s08-menus-widgets",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** A teammate wrote a test for the tabs. It is green. But a user says: \"I click Security and I still see the Profile text.\" The test did not notice.\n\nA planted bug in the page keeps the Profile panel on screen when you click Security. The tab itself still looks selected.\n\n**Steps**\n1. Press Run. The test passes, but the result is **not validated**. It did not catch the bug.\n2. Read what the test checks. It only checks the `aria-selected` attribute of the tab.\n3. Add a check on the visible **tab panel text**: `Security panel: your password and sign-in checks.`\n4. Press Run again.\n\n**When it works you will see:** one test passes and the result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-menus-widgets"
+  ],
+  "hints": [
+    "A tab can look selected while its panel is wrong. The test must look at the panel.",
+    "The panel has the role `tabpanel`. Only one panel is visible at a time.",
+    "Use `toHaveText` on `page.getByRole('tabpanel')`. The healthy text is `Security panel: your password and sign-in checks.`",
+    "`await expect(page.getByRole('tabpanel')).toHaveText('Security panel: your password and sign-in checks.');`"
+  ],
+  "learnerFile": {
+    "js": "tabs.spec.js",
+    "ts": "tabs.spec.ts"
+  },
+  "mutants": [
+    "lab-tabs-panel-not-switching"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

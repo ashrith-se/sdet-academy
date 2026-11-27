@@ -1,0 +1,28 @@
+{
+  "id": "s08-dropdowns-autocomplete-debug-suggestions",
+  "title": "Debug mission: the suggestions that were never counted",
+  "kind": "debug",
+  "lessonId": "s08-dropdowns-autocomplete",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix a test that types `ber` in the city search but fails with a count of 0.\n\n**Steps**\n1. Run the test and read the failure. It says the count is 0, but you can see three cities in the real page.\n2. Think about when the suggestions arrive. The page asks the server first.\n3. Replace the marked lines with checks that wait. Check the count (3) and the three names.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. A broken copy of the page gives five unrelated cities, and your test must fail on it.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-dropdowns-autocomplete"
+  ],
+  "hints": [
+    "`options.count()` reads the number one time, right after typing. The suggestions need about 150 milliseconds.",
+    "A web-first assertion waits and looks again. For a number of elements it is `toHaveCount`. For their texts it is `toHaveText` with a list.",
+    "`await expect(options).toHaveCount(3);` then `await expect(options).toHaveText(['Berlin', 'Bern', 'Bergen']);`"
+  ],
+  "learnerFile": {
+    "js": "suggestions.spec.js",
+    "ts": "suggestions.spec.ts"
+  },
+  "mutants": [
+    "lab-autocomplete-ignores-query"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

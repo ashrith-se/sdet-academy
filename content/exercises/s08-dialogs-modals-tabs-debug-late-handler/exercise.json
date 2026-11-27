@@ -1,0 +1,26 @@
+{
+  "id": "s08-dialogs-modals-tabs-debug-late-handler",
+  "title": "Debug mission: the name that was never typed",
+  "kind": "debug",
+  "lessonId": "s08-dialogs-modals-tabs",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix a test that should answer the name prompt with `Ada` but gets `No name given`.\n\n**Steps**\n1. Run the test. The page says `No name given`, but the test code does answer `Ada`.\n2. Read the order of the two marked lines.\n3. Fix the order so the answer is ready when the prompt opens.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. The page says `Hello, Ada`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-dialogs-modals-tabs"
+  ],
+  "hints": [
+    "When no handler exists, Playwright closes a dialog for you right away, as Cancel.",
+    "The handler must be registered BEFORE the click that opens the dialog.",
+    "Put `page.once('dialog', (dialog) => dialog.accept('Ada'));` on the line above the click."
+  ],
+  "learnerFile": {
+    "js": "prompt.spec.js",
+    "ts": "prompt.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

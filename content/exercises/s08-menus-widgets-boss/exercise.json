@@ -1,0 +1,27 @@
+{
+  "id": "s08-menus-widgets-boss",
+  "title": "Boss challenge: use the menu with the keyboard only",
+  "kind": "challenge",
+  "lessonId": "s08-menus-widgets",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The task.** Some users never touch a mouse. Drive the Main menu with the keyboard only and choose **Chargers**.\n\nThe starter already opens the Products menu and moves to Cables. You write the last steps.\n\n1. Find the block marked `// 👉 YOUR TURN`.\n2. Write three lines: press the Down arrow, expect Chargers to have focus, press Enter.\n3. Press Run.\n\n**When it works you will see:** one test passes. The page says `You chose: Chargers`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-menus-widgets"
+  ],
+  "hints": [
+    "Keys are sent with `page.keyboard.press('Name')`. The key names are `ArrowDown` and `Enter`.",
+    "Cables has focus. The next item below it is Chargers.",
+    "To check focus, use `await expect(locator).toBeFocused();` on the Chargers menu item.",
+    "`await page.keyboard.press('ArrowDown');` then `await expect(page.getByRole('menuitem', { name: 'Chargers' })).toBeFocused();` then `await page.keyboard.press('Enter');`"
+  ],
+  "learnerFile": {
+    "js": "keyboard-menu.spec.js",
+    "ts": "keyboard-menu.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

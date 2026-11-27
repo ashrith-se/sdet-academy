@@ -1,0 +1,65 @@
+{
+  "id": "s18-api-data-workflows-quiz",
+  "lessonId": "s18-api-data-workflows",
+  "title": "Check yourself: API data, workflows and cleanup",
+  "skills": ["api-auth-test-data", "test-data-management"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test creates a ticket, deletes it, and gets 204. What is the best last step to prove the delete worked?",
+      "options": ["Check that the 204 answer has no body", "Create the same ticket again", "GET the ticket and expect 404", "List all tickets and count them"],
+      "answer": [2],
+      "explanation": "A server can say 204 and still keep the ticket. Only a GET afterwards shows the truth. A missing ticket answers 404.",
+      "optionNotes": {
+        "0": "A 204 never has a body. This check proves nothing about the data.",
+        "3": "This could work, but it fails when other tickets change. A GET on the exact id is clear and precise."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Test A creates `Report`. Test B reads `Report` and passes only after A ran. What is the problem?",
+      "options": ["Test B needs a longer timeout", "Test B depends on the order of the tests", "The title is too short", "Test A should use PUT"],
+      "answer": [1],
+      "explanation": "Test B passes only if A ran first. Run alone or in a new order, it fails. Each test must create what it needs.",
+      "optionNotes": {
+        "0": "Waiting longer cannot create the missing data."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Select the statements that are true for this API and this lesson.",
+      "options": ["The ticket API has no upload or download endpoint", "Mocking an API is practised in the Network lab", "A fixture can run a login before the test and cleanup after it", "Addresses and secrets belong inside every test"],
+      "answer": [0, 1, 2],
+      "explanation": "The ticket API only takes JSON. Mocking comes in the Network lab. Fixtures share setup and cleanup. Addresses and secrets belong in config or environment variables, so one test runs in many places.",
+      "optionNotes": {
+        "3": "Typed addresses make tests hard to move to another server."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A test sends `POST /api/v1/tickets` with `Idempotency-Key: pay-42` twice, with the same body. What do you expect?",
+      "options": ["201 and 201, with two different tickets", "201 and 200, with the same ticket and the header `Idempotent-Replayed: true`", "200 and 409", "409 and 409"],
+      "answer": [1],
+      "explanation": "The first call creates the ticket. The replay with the same key returns the same ticket and creates nothing. It says so with the replay header.",
+      "optionNotes": {
+        "0": "Two tickets are exactly what the key prevents.",
+        "2": "409 appears for a repeat WITHOUT a key, when the title already exists."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You test the limit of 5 calls in 30 seconds. Which plan is correct?",
+      "options": ["Call the route 6 times and expect 429 on the 6th, after resetting the counter first", "Call the route 6 times and expect 200 each time", "Wait 30 seconds before every test", "Call the route once and expect 429"],
+      "answer": [0],
+      "explanation": "Reset the counter so the test starts at zero. Then calls 1 to 5 answer 200 and call 6 answers 429. Without the reset, earlier tests change the result.",
+      "optionNotes": {
+        "2": "Waiting makes the suite slow. The reset route does the same job at once."
+      }
+    }
+  ]
+}

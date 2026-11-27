@@ -1,0 +1,29 @@
+{
+  "id": "s19-mock-scenarios-debug",
+  "title": "Debug mission: the retry that can never work",
+  "kind": "debug",
+  "lessonId": "s19-mock-scenarios",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The test should show an error first. Then it presses **Retry** and expects the list. The error shows, but the list never comes. The page itself works for real users.\n\n**Steps**\n1. Read the route. How many calls does it answer with an error?\n2. A retry test needs a first call that fails and a later call that works.\n3. Fix the condition. Press Run.\n\n**When it works you will see:** one test passes. The page shows the error, then after Retry it shows one product.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "The route counts the calls in `calls`. The condition `calls >= 1` is true for every call, so every call fails.",
+    "Only the first call must fail.",
+    "Use the strict comparison `===` with the number 1.",
+    "`if (calls === 1) {`"
+  ],
+  "learnerFile": {
+    "js": "retry-flow.spec.js",
+    "ts": "retry-flow.spec.ts"
+  },
+  "mutants": [
+    "net-retry-does-nothing"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

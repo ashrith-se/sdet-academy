@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-projects-search",
+  "title": "Debug mission: the search that finds everything",
+  "kind": "debug",
+  "lessonId": "s18-api-projects",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** The shop has 24 products. The test searches for `lamp`. It expects one product, the `Headless Lamp`. The test fails: the API returned all 24 products. The API is healthy.\n\n**Steps**\n1. Read the `params`. Does the API know a parameter with that name?\n2. Fix the name of the search parameter. The shop search uses a one-letter name.\n3. Press Run.\n\n**When it works you will see:** one test passes in about 10 seconds. The test also checks a category filter.\n\nStuck? Hints are free.",
+  "skills": ["pw-api-testing", "integrated-projects"],
+  "hints": [
+    "An unknown query parameter is ignored by most APIs. No error is shown. The API just returns everything.",
+    "The lesson says that the search text goes into the parameter `q`.",
+    "Rename `query` to `q`.",
+    "`params: { q: 'lamp' }`"
+  ],
+  "learnerFile": { "js": "search.spec.js", "ts": "search.spec.ts" },
+  "mutants": ["shop-search-ignored"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

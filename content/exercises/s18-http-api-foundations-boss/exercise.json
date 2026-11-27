@@ -1,0 +1,19 @@
+{
+  "id": "s18-http-api-foundations-boss",
+  "title": "Mini boss: predict five status codes",
+  "kind": "challenge",
+  "lessonId": "s18-http-api-foundations",
+  "languages": ["js"],
+  "instructions": "A good tester can predict what an API will answer before the request is sent. The hidden test sends five real requests as the user `user@example.test` and compares them with your guesses.\n\n**Goal:** write the status code the server answers for each request.\n\n1. Read the five comments in `predictions`.\n2. Replace each `0` with a status code. Use the lesson and the contract in it.\n3. Press Run.\n\nThe requests are:\n- `noToken`: list tickets with no token.\n- `ownTicket`: read ticket 1001, which belongs to the user.\n- `otherUsersTicket`: read ticket 2001, which belongs to the admin.\n- `missingTicket`: read ticket 9999, which does not exist.\n- `createdTicket`: create a ticket with a valid title.\n\n**When it works you will see:** the tests pass.\n\nStuck? The hints are free.",
+  "skills": ["api-fundamentals"],
+  "hints": [
+    "A request without a token is not logged in. The API answers 401 and not 403.",
+    "Reading your own ticket gives 200. A ticket that does not exist gives 404.",
+    "The user is logged in but may not read the admin's ticket. That is 403. Creating something gives 201.",
+    "{ noToken: 401, ownTicket: 200, otherUsersTicket: 403, missingTicket: 404, createdTicket: 201 }"
+  ],
+  "learnerFile": { "js": "predict.js" },
+  "mutants": ["api-unauth-allowed", "api-foreign-ticket-readable", "api-create-returns-200"],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

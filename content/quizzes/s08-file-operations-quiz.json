@@ -1,0 +1,91 @@
+{
+  "id": "s08-file-operations-quiz",
+  "lessonId": "s08-file-operations",
+  "title": "Check yourself: upload, download and drag and drop",
+  "skills": ["ui-file-operations"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "How do you give a file to a file input in a Playwright test?",
+      "options": [
+        "Click the input and type the path with the keyboard",
+        "`input.setInputFiles(...)`",
+        "`input.fill('C:\\\\files\\\\notes.txt')`",
+        "`page.upload(...)`"
+      ],
+      "answer": [1],
+      "explanation": "`setInputFiles` gives the file straight to the input. You can pass a path or a file built in memory.",
+      "optionNotes": {
+        "0": "The system window is not part of the page. Playwright cannot type in it.",
+        "2": "`fill` is for text. A file input needs `setInputFiles`.",
+        "3": "There is no such method."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The limit is 20480 bytes. Which two files test the edge best?",
+      "options": [
+        "10 bytes and 100 bytes",
+        "20480 bytes and 20481 bytes",
+        "1 byte and 1,000,000 bytes",
+        "20480 bytes only"
+      ],
+      "answer": [1],
+      "explanation": "Bugs hide at the edge. Test the biggest allowed file and a file that is one byte over.",
+      "optionNotes": {
+        "2": "Both are far from the edge. A wrong limit of 30000 would pass."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A download test checks only `download.suggestedFilename()` is `report.csv`. The server sends an empty file. What happens?",
+      "options": [
+        "The test fails",
+        "The test passes and the bug is missed",
+        "Playwright refuses to download",
+        "The test shows a warning"
+      ],
+      "answer": [1],
+      "explanation": "The name is right, so the check is happy. You must read the saved file to see that it is empty.",
+      "optionNotes": {
+        "0": "The check never looks at the content."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Where do you register the wait for a download?",
+      "options": [
+        "After the click",
+        "Before the click, saved as a promise, and awaited after the click",
+        "Inside the page's scripts",
+        "At the end of the test"
+      ],
+      "answer": [1],
+      "explanation": "The download can start right after the click. Start listening first, so the event cannot be missed.",
+      "optionNotes": {
+        "0": "The download may already have started. The test could wait for ever."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "A test uploads `virus.exe`. Which checks show that the page refuses it? Choose all that apply.",
+      "options": [
+        "The error box shows `virus.exe: file type not allowed. Use .txt, .csv or .png.`",
+        "The list of accepted files has no items",
+        "The input has the `accept` attribute",
+        "The upload button is blue"
+      ],
+      "answer": [0, 1],
+      "explanation": "The refusal is the error text and the empty list. The `accept` attribute is only a hint for the file window, and colour has no meaning here.",
+      "optionNotes": {
+        "2": "A test with `setInputFiles` skips `accept`. The page must still check the type.",
+        "3": "Colour says nothing about the rule."
+      }
+    }
+  ]
+}

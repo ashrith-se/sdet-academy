@@ -124,9 +124,11 @@ test('language-neutral courses (Getting Started) work on the TypeScript path too
   await expect(page.getByRole('button', { name: /Open exercise/ }).first()).toBeVisible();
 
   // a section whose content is not built yet lists its planned chapters honestly
-  await sidebar(page).getByRole('link', { name: 'API Testing Academy' }).click();
+  await sidebar(page).getByRole('link', { name: 'Projects & Capstone' }).click();
   await expect(page.getByText('Coming later')).toBeVisible();
-  await expect(page.getByText(/Planned: Phase 4, not built yet/).first()).toBeVisible();
+  // a partly built section shows its unbuilt chapters as planned
+  await sidebar(page).getByRole('link', { name: 'CI/CD & Reporting' }).click();
+  await expect(page.getByText(/Planned: Phase 6, not built yet/).first()).toBeVisible();
 });
 
 test('a lesson written for one language opens in that language by itself; a two-language lesson has its own tabs', async ({ page }) => {

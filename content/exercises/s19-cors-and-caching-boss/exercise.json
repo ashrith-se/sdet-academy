@@ -1,0 +1,28 @@
+{
+  "id": "s19-cors-and-caching-boss",
+  "title": "Mini boss: count what the server really sent",
+  "kind": "challenge",
+  "lessonId": "s19-cors-and-caching",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The profile page has two buttons that fetch the same data. The server counts how many full bodies it sent and how many `304 Not Modified` answers it gave. A `304` means: \"your saved copy is still good\".\n\n**Goal:** fix the four numbers in the two `statsText(...)` calls marked `// 👉 YOUR TURN`.\n\n1. Test 1 is done for you: two normal clicks give one full body. The second click comes from the browser cache.\n2. Test 2: two clicks on \"Fetch with revalidation\". The browser asks the server again each time.\n3. Test 3: a mocked answer. Think about what the server sees.\n4. Press Run.\n\n**When it works you will see:** three tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-monitoring",
+    "network-mocking"
+  ],
+  "hints": [
+    "With revalidation the browser asks every time. The first answer is a full body. The second answer is a `304`.",
+    "So test 2 is 1 full body and 1 `304`.",
+    "A mocked request never reaches the server. The server counts nothing.",
+    "Test 2 is `statsText(1, 1)`. Test 3 is `statsText(0, 0)`."
+  ],
+  "learnerFile": {
+    "js": "cache-counts.spec.js",
+    "ts": "cache-counts.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-assertions-validation-boss",
+  "title": "Mini boss: the edges of the title rule",
+  "kind": "challenge",
+  "lessonId": "s18-api-assertions-validation",
+  "languages": ["js", "ts"],
+  "instructions": "The title of a ticket must be 3 to 80 characters long. **Boundary tests** check the values at the edge of a rule: just inside it and just outside it.\n\n**Goal:** fill in the status code the API answers for five title lengths.\n\n1. Read the table `cases`. The test sends a title of that length.\n2. Replace each `0` with the status code. A title that breaks the rule is a *validation error*. A good title creates a ticket.\n3. Press Run.\n\nThe test also checks the error body of every rejected title, and the error body for a missing ticket.\n\n**When it works you will see:** six tests pass. If the API accepts an empty title, or changes its error shape, the test fails.\n\nStuck? The hints are free.",
+  "skills": ["pw-api-testing"],
+  "hints": [
+    "Lengths 0 and 2 are too short. Length 81 is too long. Those break the rule.",
+    "A title that breaks the rule gets 422 (validation failed). A good title gets 201 (created).",
+    "Length 3 and length 80 are the edges that still work.",
+    "Lengths 0, 2 and 81 give 422. Lengths 3 and 80 give 201."
+  ],
+  "learnerFile": { "js": "title-rule.spec.js", "ts": "title-rule.spec.ts" },
+  "mutants": ["api-validation-missing", "api-create-returns-200", "api-error-shape-changed"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

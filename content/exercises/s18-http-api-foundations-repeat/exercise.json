@@ -1,0 +1,19 @@
+{
+  "id": "s18-http-api-foundations-repeat",
+  "title": "Quick win: send the same request twice",
+  "kind": "guided",
+  "lessonId": "s18-http-api-foundations",
+  "languages": ["js"],
+  "instructions": "A request is **idempotent** when sending it twice leaves the same result as sending it once. Some methods are idempotent. Some are not.\n\n**Goal:** replace a whole ticket and send the same request two times. Both answers must be status 200.\n\n1. Read the code. It logs in and sends one request two times.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Replace `TODO` with the method that **replaces** a whole resource. It is one of GET, POST, PUT, PATCH, DELETE.\n4. Press Run.\n\n**When it works you will see:** two tests pass in about one second.\n\nStuck? The hints are free.",
+  "skills": ["api-fundamentals"],
+  "hints": [
+    "Only the word `TODO` changes. It is the HTTP method, written in capital letters inside quotes.",
+    "POST creates a new thing, so a second POST would add another one. One method replaces a whole thing and can safely repeat.",
+    "The method that replaces a whole resource is PUT.",
+    "`method: 'PUT',`"
+  ],
+  "learnerFile": { "js": "repeat.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

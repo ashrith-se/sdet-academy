@@ -1,0 +1,92 @@
+{
+  "id": "s08-dropdowns-autocomplete-quiz",
+  "lessonId": "s08-dropdowns-autocomplete",
+  "title": "Check yourself: dropdowns and autocomplete",
+  "skills": ["ui-dropdowns-autocomplete"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A list has two options with the label `Springfield`. Their values are `springfield-il` and `springfield-mo`. How do you choose the second one safely?",
+      "options": [
+        "`selectOption({ label: 'Springfield' })`",
+        "`selectOption('springfield-mo')`",
+        "`selectOption('Springfield 2')`",
+        "Click the list twice"
+      ],
+      "answer": [1],
+      "explanation": "The values are different even when the labels are the same. Choosing by value (or by index) always reaches the option you mean.",
+      "optionNotes": {
+        "0": "Both options have this label, so Playwright cannot know which one you mean.",
+        "2": "No option has this text, so the call would wait and then fail."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The Colour control is a button with a hidden list. What do you do to pick `Green`?",
+      "options": [
+        "Call `selectOption('green')` on the button",
+        "Click the combobox to open it, then click the option `Green`",
+        "Click the option `Green` first, because Playwright opens the list for you",
+        "Set the text of the button with `fill('Green')`"
+      ],
+      "answer": [1],
+      "explanation": "A custom dropdown is made of normal elements, so you do the same steps as a person: open it, then click the option. `selectOption` only works on a real `select` tag.",
+      "optionNotes": {
+        "0": "`selectOption` works only on a native `select` tag. This control is a button.",
+        "2": "The option is hidden until the list is open. Playwright would wait and then fail."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "After you pick Apple, the page shows `You picked: Apple (value: banana)`. Your test only checks that the text starts with `You picked: Apple`. What happens?",
+      "options": [
+        "The test fails, because the value is wrong",
+        "The test passes and the bug is missed",
+        "The test cannot run",
+        "The test shows a warning only"
+      ],
+      "answer": [1],
+      "explanation": "A check that reads only part of the text passes. The bug is in the value part. Check the whole text, or check the value with `toHaveValue`.",
+      "optionNotes": {
+        "0": "Only if your check reads the value part. This one stops before it."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You type `ber` in the city search. Which line is the safest way to check there are three suggestions?",
+      "options": [
+        "`expect(await options.count()).toBe(3)`",
+        "`await page.waitForTimeout(150)` and then `count()`",
+        "`await expect(options).toHaveCount(3)`",
+        "`await options.first().click()`"
+      ],
+      "answer": [2],
+      "explanation": "`toHaveCount` is a web-first check. It looks again and again until the count is 3 or the time runs out. No guessing of the wait time is needed.",
+      "optionNotes": {
+        "0": "`count()` reads the number once. The suggestions have not arrived yet, so it is 0.",
+        "1": "A fixed sleep is a guess. It can be too short on a slow machine and wastes time on a fast one."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which checks would catch a search that ignores what you type and always shows five cities? Choose all that apply.",
+      "options": [
+        "The list is visible",
+        "The list has exactly three options",
+        "The option texts are `Berlin`, `Bern` and `Bergen`",
+        "The input has focus"
+      ],
+      "answer": [1, 2],
+      "explanation": "A broken search still shows a list, so a visible list proves nothing. The count and the names are the real result of the search.",
+      "optionNotes": {
+        "0": "The broken page also shows a list.",
+        "3": "Focus says nothing about the suggestions."
+      }
+    }
+  ]
+}

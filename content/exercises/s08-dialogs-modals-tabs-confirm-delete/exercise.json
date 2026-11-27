@@ -1,0 +1,28 @@
+{
+  "id": "s08-dialogs-modals-tabs-confirm-delete",
+  "title": "Quick win: say No to a confirm box",
+  "kind": "guided",
+  "lessonId": "s08-dialogs-modals-tabs",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make the test press Cancel in the confirm box and check that the file stays.\n\n**Steps**\n1. Read the test. It registers a dialog handler BEFORE the click, so the test controls the answer.\n2. Find the line marked `// 👉 YOUR TURN`. The first handler must dismiss the box (Cancel), not accept it.\n3. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. After Cancel the page says `Delete cancelled` and the file state stays `report.txt exists`. After OK it says `Deleted report.txt`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-dialogs-modals-tabs"
+  ],
+  "hints": [
+    "A dialog object has two answers: one for OK and one for Cancel.",
+    "`dialog.accept()` presses OK. `dialog.dismiss()` presses Cancel.",
+    "`await dialog.dismiss();`"
+  ],
+  "learnerFile": {
+    "js": "confirm.spec.js",
+    "ts": "confirm.spec.ts"
+  },
+  "mutants": [
+    "lab-confirm-cancel-still-deletes"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

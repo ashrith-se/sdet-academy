@@ -1,10 +1,14 @@
 # Project State
 
-_Last updated: 2026-11-27, Phase 4 IN PROGRESS (started on the user's go-ahead)._
+_Last updated: 2026-11-27, Phase 4 BUILT and verified; waiting for the user's review and approval._
 
-## PHASE 4 IN PROGRESS (started 2026-11-27)
-**Order of work:** (1) practice app grows first: `src/practice-app/labs/*` (plumbing by lead: LabModule interface, mutants merge, ctx.identify/onReset; four agents build elements-a, elements-b, api-lab, network-lab with contract docs `docs/LAB_CONTRACT_*.md`); (2) 4 content authors (Stage 8 a, Stage 8 b, Stage 18, Stage 19; 2-3 at a time); (3) serial validation with the real runner; (4) docs, curriculum doc, commit, restart app, review milestone.
-**Status:** step 1 running.
+## PHASE 4 BUILT (2026-11-27), WAITING FOR USER REVIEW
+- **Delivered:** 27 lessons, 81 exercises, 27 quizzes (JS and TS). Totals now **175 lessons, 600 exercises, 174 quizzes**. Stage 8 Interactive Elements Lab: 14 lessons (12 topics; dialogs split in 2). Stage 18 API Testing Academy: 7. Stage 19 Network Mocking Lab: 7 (WebSocket/service worker/CORS split in 2). All hands-on.
+- **Practice app grew first:** `src/practice-app/labs/{elements-a,elements-b,api-lab,network-lab}.ts` (LabModule interface), 22 lab pages, REST API under /api/v1 (tickets), network scenario pages, WebSocket and SSE, 46 new mutants (57 in total). Contracts: `docs/LAB_CONTRACT_{ELEMENTS_A,ELEMENTS_B,API,NETWORK}.md`. Lab index: /lab.html.
+- **Verified:** see TEST_STATUS (Phase 4): 318/318 new exercise checks on a quiet machine, guards 1059, unit suite green after fixing one stale count, e2e green after fixing one test that expected an unbuilt section. Also fixed a Phase 3 regression found by the re-run: `s04-cookies-storage-inspect` (login now sets a cookie).
+- **Decision needed from the user:** banking and insurance API projects in `s18-api-projects` have no local API; the lesson says "coming later" and gives a test plan only. Accept, or build them in Phase 6 (see traceability section P).
+- **Honest limits:** see REQUIREMENTS_TRACEABILITY section P (cross-origin frames, canvas pixels, several widget and mocking sub-ideas are text and quiz only). Playwright runs take 20-60 s; the runner's 45 s tsc limit can give false "tsc timed out" results when the machine is loaded (validate on a quiet machine).
+- **Next:** the user reviews in the browser (`npm start`, http://127.0.0.1:4310). Phase 5 (Skill Mastery Tracker) starts only on explicit approval. No new features before then.
 
 ## Previous phase status
 

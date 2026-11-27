@@ -1,0 +1,27 @@
+{
+  "id": "s19-network-lab-apps-slow",
+  "title": "Quick win: a slow answer and the spinner",
+  "kind": "guided",
+  "lessonId": "s19-network-lab-apps",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "While the page waits, it shows `Loading...`. After 2 seconds without an answer it shows `Still loading...`. You can test both states if your mock answers late.\n\n**Goal:** delay the mocked answer long enough to see the second message.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. The delay is 500 milliseconds. That is too short. Use 2500.\n3. Press Run.\n\n**When it works you will see:** one test passes. The page shows `Loading...`, then `Still loading...`, then the list.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "The page changes its message after 2000 milliseconds. The delay must be longer than that.",
+    "The delay is the number in `setTimeout(resolve, 500)`.",
+    "Use a number a bit above 2000, for example 2500.",
+    "`await new Promise((resolve) => setTimeout(resolve, 2500));`"
+  ],
+  "learnerFile": {
+    "js": "slow-spinner.spec.js",
+    "ts": "slow-spinner.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

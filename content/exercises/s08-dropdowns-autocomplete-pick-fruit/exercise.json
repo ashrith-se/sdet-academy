@@ -1,0 +1,28 @@
+{
+  "id": "s08-dropdowns-autocomplete-pick-fruit",
+  "title": "Quick win: pick a fruit and check the value",
+  "kind": "guided",
+  "lessonId": "s08-dropdowns-autocomplete",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a test that picks Banana and checks BOTH the label and the value.\n\n**Steps**\n1. Read the test. It opens the Dropdowns lab and picks `banana` in the fruit list.\n2. Find the line marked `// 👉 YOUR TURN`.\n3. Change `expectedText` to the exact text the page shows after the pick. It has a label and a value.\n4. Press Run.\n\n**When it works you will see:** the test passes. The result shows **validated**. The test also fails on a broken copy of the page that shows the wrong value.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-dropdowns-autocomplete"
+  ],
+  "hints": [
+    "The page shows the text in the box with the test id `fruit-result`. Run once and read the failure message: it shows the real text.",
+    "The shape is `You picked: <label> (value: <value>)`.",
+    "`const expectedText = 'You picked: Banana (value: banana)';`"
+  ],
+  "learnerFile": {
+    "js": "fruit.spec.js",
+    "ts": "fruit.spec.ts"
+  },
+  "mutants": [
+    "lab-select-wrong-value"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

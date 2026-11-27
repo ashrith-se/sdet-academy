@@ -1,0 +1,102 @@
+{
+  "id": "s19-mock-scenarios-quiz",
+  "lessonId": "s19-mock-scenarios",
+  "title": "Check yourself: mock scenarios",
+  "skills": [
+    "network-mocking"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does the products page show for a mocked answer with status 429 and the header `retry-after: 9`?",
+      "options": [
+        "No products found",
+        "Error 429: Could not load products.",
+        "Too many requests, try again in 9 seconds",
+        "You are offline"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The page reads the number from the `retry-after` header and puts it in the message.",
+      "optionNotes": {
+        "1": "This is the text of a page with a bug. The healthy page reads the header and tells the user how long to wait."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which mock makes the page show `You are offline`?",
+      "options": [
+        "`context.setOffline(true)` before the call",
+        "`route.continue()`",
+        "`route.abort()` on the products call",
+        "`route.fulfill({ status: 500 })`"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Offline is a setting of the whole browser context. `route.abort()` is a network failure of one request, and the page shows a different message for it.",
+      "optionNotes": {
+        "2": "The page shows `Could not reach the server. Try again.` for this. It cannot know the browser is offline."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A retry test uses a mock that always answers 500. After pressing Retry the test expects a product list. What is wrong?",
+      "options": [
+        "500 is not a valid status",
+        "Retry only works for 404",
+        "The Retry button is broken",
+        "The mock never lets any call succeed, so Retry cannot work"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A retry test needs a first call that fails and a later call that works. Count the calls in the handler and fail only the first.",
+      "optionNotes": {
+        "2": "The test cannot tell. A mock that always fails would break any Retry button."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which is the best way to prove that a mocked call did not reach the server?",
+      "options": [
+        "Look at the page for a while",
+        "Read `/api/lab/net/hits` before and after, and check the count did not grow",
+        "Restart the practice app",
+        "Add a second mock"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The server counts each real request. A mocked request never arrives, so its count stays the same.",
+      "optionNotes": {
+        "0": "What the page shows is the same for a mock and a real answer. Only a counter can tell."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which are good reasons to keep some tests with NO mocks? Select all that apply.",
+      "options": [
+        "They show that the page and the real server work together",
+        "A test that mocks everything only tests the mock",
+        "They are the only tests that can check an empty list",
+        "They catch changes in the real answer format"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Unmocked tests prove the real pieces fit. An empty list can be tested well with a mock, so that one is not a reason.",
+      "optionNotes": {
+        "2": "A mock is the easy way to make an empty list. It is not the only way to test it."
+      }
+    }
+  ]
+}

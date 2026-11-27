@@ -1,0 +1,29 @@
+{
+  "id": "s08-advanced-shadow-svg-canvas-shadow-greet",
+  "title": "Quick win: greet someone inside a shadow root",
+  "kind": "guided",
+  "lessonId": "s08-advanced-shadow-svg-canvas",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The page has a contact card built with **Shadow DOM**. Its input and button live inside a hidden inner tree. Playwright locators still find them when you search **inside the card**.\n\n**Goal:** type the name `Sam`, press Greet, and see `Hello, Sam!`.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Change the empty text `''` to `'Sam'`.\n3. Press Run.\n\n**When it works you will see:** one test passes. It also fails on a planted bug where the Greet button does nothing.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-advanced-elements"
+  ],
+  "hints": [
+    "Only the text inside `fill( )` changes.",
+    "An empty name makes the card say `Please type your name first.`",
+    "`fill('Sam')` types the name Sam.",
+    "`await card.getByLabel('Your name').fill('Sam');`"
+  ],
+  "learnerFile": {
+    "js": "shadow-greet.spec.js",
+    "ts": "shadow-greet.spec.ts"
+  },
+  "mutants": [
+    "lab-shadow-button-dead"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

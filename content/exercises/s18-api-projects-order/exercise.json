@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-projects-order",
+  "title": "Mini boss: from empty cart to placed order",
+  "kind": "challenge",
+  "lessonId": "s18-api-projects",
+  "languages": ["js", "ts"],
+  "instructions": "Project 3 is a cart and order API. One test follows a whole shopping trip.\n\n**Goal:** fill in the four missing expected values.\n\n1. Read the test. The user first tries to order with an empty cart. Then the user adds 2 posters at 12.50 and 1 mug at 9.99.\n2. Replace each `0` with the right value: the status of an order with an empty cart, the item count, the total of the cart, and the total of the order.\n3. Press Run.\n\n**When it works you will see:** one test passes in about 10 seconds. If the cart count is off by one, or the order history shows another total, the test fails.\n\nStuck? The hints are free.",
+  "skills": ["pw-api-testing", "integrated-projects"],
+  "hints": [
+    "An order with an empty cart is a bad request. The API explains it in the error text `Cart is empty`.",
+    "The count is the sum of the quantities: 2 + 1. The total is 2 x 12.50 + 9.99.",
+    "2 x 12.50 is 25. Add 9.99. The cart total and the order total are the same number.",
+    "400, 3, 34.99, 34.99"
+  ],
+  "learnerFile": { "js": "order-flow.spec.js", "ts": "order-flow.spec.ts" },
+  "mutants": ["cart-count-wrong", "orders-wrong-total"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

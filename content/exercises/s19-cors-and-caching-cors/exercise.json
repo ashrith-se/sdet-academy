@@ -1,0 +1,27 @@
+{
+  "id": "s19-cors-and-caching-cors",
+  "title": "Quick win: a blocked and an allowed CORS call",
+  "kind": "guided",
+  "lessonId": "s19-cors-and-caching",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The page on `127.0.0.1` asks the same server by the name `localhost`. For the browser these are two different **origins**. An origin is the scheme, the host name and the port together.\n\n**Goal:** see both CORS results. CORS means Cross-Origin Resource Sharing: the other server must allow the page to read its answer.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Replace `'TODO'` with the text the page shows when CORS allows the read. Use the text from the lesson.\n3. Press Run.\n\n**When it works you will see:** two tests pass. The blocked call still reaches the server. The browser only hides the answer.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-monitoring"
+  ],
+  "hints": [
+    "The allowed text starts with `CORS allowed:` and then the message from the server.",
+    "The server message is `Hello across origins`.",
+    "The full text is `CORS allowed: the page read the data: Hello across origins`.",
+    "`await expect(result).toHaveText('CORS allowed: the page read the data: Hello across origins');`"
+  ],
+  "learnerFile": {
+    "js": "cors-basic.spec.js",
+    "ts": "cors-basic.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

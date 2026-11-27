@@ -1,0 +1,103 @@
+{
+  "id": "s19-network-foundations-quiz",
+  "lessonId": "s19-network-foundations",
+  "title": "Check yourself: network foundations",
+  "skills": [
+    "network-monitoring"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test needs to check that the page keeps working when the server answers with an error. Which kind of test fits best?",
+      "options": [
+        "Neither. You must stop the real server by hand",
+        "A test that only reads the page title",
+        "Network mocking: keep the page and control the answer",
+        "API testing: send requests without a page"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The question is about how the PAGE behaves. Network mocking keeps the page and lets you choose the answer. API testing checks the server, not the page.",
+      "optionNotes": {
+        "0": "You never need to stop a real server. A mock gives the same answer, and it is faster and safer.",
+        "3": "API testing is good for the server. It does not open the page, so it cannot show how the page reacts."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which status number means the request went well?",
+      "options": [
+        "200",
+        "429",
+        "500",
+        "404"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Numbers from 200 to 299 mean success. 404 means not found, 429 means too many requests, and 500 means the server failed.",
+      "optionNotes": {
+        "3": "404 is an error. The server answered, but it could not find the thing."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test uses `route.abort()` on the products call. What happens in the browser?",
+      "options": [
+        "The server answers with status 404",
+        "The page loads the products from the cache",
+        "The server answers with status 500",
+        "The request fails and no response arrives, so a `requestfailed` event fires"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "`route.abort()` cuts the request. This is a network failure. There is no status, because no answer exists.",
+      "optionNotes": {
+        "2": "A 500 is an answer from the server. An aborted request never gets an answer."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "This test times out. Why?\n\n```js\nawait page.getByTestId('place-order').click();\nconst request = await page.waitForRequest('**/api/lab/net/orders');\n```",
+      "options": [
+        "The glob is wrong",
+        "The wait starts after the click, so the request has already gone",
+        "A POST request cannot be caught",
+        "`click()` blocks all requests"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The request leaves when the click happens. Start the wait first, keep the promise, click, then await the promise.",
+      "optionNotes": {
+        "0": "The glob looks fine. The timing is the problem."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these can your test read from a captured request? Select all that apply.",
+      "options": [
+        "The method, for example POST",
+        "The URL and its query",
+        "The JSON body that the page sent",
+        "The server's source code"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "A request holds the method, the URL, the headers and the body. The server's code is not part of it.",
+      "optionNotes": {
+        "3": "The test only sees the messages. It never sees the code of the server."
+      }
+    }
+  ]
+}

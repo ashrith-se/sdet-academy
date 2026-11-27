@@ -1,0 +1,29 @@
+{
+  "id": "s19-mock-scenarios-empty",
+  "title": "Quick win: show the empty state",
+  "kind": "guided",
+  "lessonId": "s19-mock-scenarios",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A real server may have no data. Then the page must say so. This is the **empty state**. With a mock you can test it at any time.\n\n**Goal:** answer the products call with an empty list and check the empty message.\n\n1. Find the line marked `// 👉 YOUR TURN`.\n2. The mock now sends one item. Change `items` to an empty list `[]`.\n3. Press Run.\n\n**When it works you will see:** one test passes. The page shows `No products found` and no product items.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "Look at the `items` property inside the mocked JSON.",
+    "An empty list is two square brackets with nothing between them.",
+    "Keep `page`, `pages`, `total` and `q` as they are. They describe a list with no results.",
+    "`json: { items: [], page: 1, pages: 1, total: 0, q: '' }`"
+  ],
+  "learnerFile": {
+    "js": "empty-state.spec.js",
+    "ts": "empty-state.spec.ts"
+  },
+  "mutants": [
+    "net-empty-state-missing"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

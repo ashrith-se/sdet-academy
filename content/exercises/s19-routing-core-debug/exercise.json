@@ -1,0 +1,27 @@
+{
+  "id": "s19-routing-core-debug",
+  "title": "Debug mission: the mock that never wins",
+  "kind": "debug",
+  "lessonId": "s19-routing-core",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The test sets up two routes. One mocks the products list. The other blocks every other lab call, so no unmocked call goes out by mistake. The page shows `Error 500` and not the mocked list.\n\n**Steps**\n1. Read the lesson part about the order of handlers. Which handler runs first when two routes match?\n2. Look at the two routes. Which one does the products call match?\n3. Fix the order. Press Run.\n\n**When it works you will see:** one test passes. The page shows `Mock Pen - $3`.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "Both routes match the products call. Playwright runs the route that was added last first.",
+    "The block route is added last, so it answers first and the mock never runs.",
+    "Add the broad block route first and the specific mock after it.",
+    "Swap the two `await page.route(...)` statements."
+  ],
+  "learnerFile": {
+    "js": "route-order.spec.js",
+    "ts": "route-order.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

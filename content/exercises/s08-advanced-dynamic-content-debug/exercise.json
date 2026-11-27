@@ -1,0 +1,30 @@
+{
+  "id": "s08-advanced-dynamic-content-debug",
+  "title": "Debug mission: the scroll that did not wait",
+  "kind": "debug",
+  "lessonId": "s08-advanced-dynamic-content",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The feed loads 10 items each time you scroll to the bottom. The test scrolls four times. It expects `No more items` after 50 items. It fails: the end text never shows.\n\n**Steps**\n1. Read the loop. It scrolls again at once, before the new items have arrived. The page ignores a scroll when it is already at the bottom.\n2. Under `// 👉 YOUR TURN`, add one line that **waits** for the count text `Showing N items` after each scroll. The variable `n` holds the number to expect.\n3. Press Run.\n\n**When it works you will see:** one test passes. The lazy section also loads. A planted bug stops the feed at 20 items. Your test must fail on it.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-advanced-elements",
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Each scroll starts a request. The next scroll must wait until the new items are in the page.",
+    "The count text is `getByTestId('feed-count')`. It reads `Showing 20 items`, then 30, 40 and 50.",
+    "Build the text with `'Showing ' + n + ' items'`.",
+    "`await expect(count).toHaveText('Showing ' + n + ' items');`"
+  ],
+  "learnerFile": {
+    "js": "feed-scroll.spec.js",
+    "ts": "feed-scroll.spec.ts"
+  },
+  "mutants": [
+    "lab-scroll-stops-page2"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

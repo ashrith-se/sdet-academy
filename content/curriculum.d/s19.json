@@ -1,0 +1,191 @@
+{
+  "lessons": [
+    {
+      "id": "s19-network-foundations",
+      "title": "Network foundations: watch what the page sends",
+      "topic": "s19-network-foundations",
+      "stage": 19,
+      "legacyLevel": 11,
+      "section": "network-mocking",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-assertions-core",
+        "s07-sync-autowaiting",
+        "s09-browser-context-page"
+      ],
+      "skills": [
+        "network-monitoring"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s19-network-foundations-payload",
+        "s19-network-foundations-debug",
+        "s19-network-foundations-boss"
+      ],
+      "quizId": "s19-network-foundations-quiz"
+    },
+    {
+      "id": "s19-routing-core",
+      "title": "Routing: route, fulfill, continue, abort and fetch",
+      "topic": "s19-routing-core",
+      "stage": 19,
+      "legacyLevel": 11,
+      "section": "network-mocking",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s19-network-foundations"
+      ],
+      "skills": [
+        "network-mocking"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s19-routing-core-fulfill",
+        "s19-routing-core-debug",
+        "s19-routing-core-boss"
+      ],
+      "quizId": "s19-routing-core-quiz"
+    },
+    {
+      "id": "s19-mock-scenarios",
+      "title": "Mock scenarios: empty, error, retry, slow and offline",
+      "topic": "s19-mock-scenarios",
+      "stage": 19,
+      "legacyLevel": 11,
+      "section": "network-mocking",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s19-routing-core"
+      ],
+      "skills": [
+        "network-mocking"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s19-mock-scenarios-empty",
+        "s19-mock-scenarios-debug",
+        "s19-mock-scenarios-boss"
+      ],
+      "quizId": "s19-mock-scenarios-quiz"
+    },
+    {
+      "id": "s19-network-lab-apps",
+      "title": "Lab apps: the twelve states of a page",
+      "topic": "s19-network-lab-apps",
+      "stage": 19,
+      "legacyLevel": 11,
+      "section": "network-mocking",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s19-mock-scenarios"
+      ],
+      "skills": [
+        "network-mocking"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s19-network-lab-apps-slow",
+        "s19-network-lab-apps-debug",
+        "s19-network-lab-apps-boss"
+      ],
+      "quizId": "s19-network-lab-apps-quiz"
+    },
+    {
+      "id": "s19-har",
+      "title": "HAR files: record, replay and clean",
+      "topic": "s19-har",
+      "stage": 19,
+      "legacyLevel": 11,
+      "section": "network-mocking",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s19-routing-core"
+      ],
+      "skills": [
+        "network-mocking",
+        "security-test-data"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s19-har-record-replay",
+        "s19-har-debug",
+        "s19-har-boss"
+      ],
+      "quizId": "s19-har-quiz"
+    },
+    {
+      "id": "s19-websocket-service-workers",
+      "title": "WebSockets, live events and service workers",
+      "topic": "s19-websocket-sw-cors",
+      "stage": 19,
+      "legacyLevel": 11,
+      "section": "network-mocking",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s19-routing-core"
+      ],
+      "skills": [
+        "network-mocking",
+        "network-monitoring"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s19-websocket-service-workers-ws",
+        "s19-websocket-service-workers-debug",
+        "s19-websocket-service-workers-boss"
+      ],
+      "quizId": "s19-websocket-service-workers-quiz"
+    },
+    {
+      "id": "s19-cors-and-caching",
+      "title": "CORS, caching and the limits of mocking",
+      "topic": "s19-websocket-sw-cors",
+      "stage": 19,
+      "legacyLevel": 11,
+      "section": "network-mocking",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s19-websocket-service-workers"
+      ],
+      "skills": [
+        "network-mocking",
+        "network-monitoring"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s19-cors-and-caching-cors",
+        "s19-cors-and-caching-debug",
+        "s19-cors-and-caching-boss"
+      ],
+      "quizId": "s19-cors-and-caching-quiz"
+    }
+  ]
+}

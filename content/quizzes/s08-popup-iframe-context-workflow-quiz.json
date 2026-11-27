@@ -1,0 +1,93 @@
+{
+  "id": "s08-popup-iframe-context-workflow-quiz",
+  "lessonId": "s08-popup-iframe-context-workflow",
+  "title": "Check yourself: popup, iframe and contexts",
+  "skills": ["ui-frames-iframes", "ui-dialogs-modals-tabs", "contexts-auth-state"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which order catches a popup safely?",
+      "options": [
+        "Click the button, then call `page.waitForEvent('popup')`",
+        "Call `page.waitForEvent('popup')` without `await`, click the button, then `await` the saved promise",
+        "Wait 5 seconds, then click",
+        "Reload the page, then click"
+      ],
+      "answer": [1],
+      "explanation": "The popup event happens once. The wait must start before the click that opens the popup. Then you collect the result after the click.",
+      "optionNotes": {
+        "0": "The popup may already be open. The late listener never hears the event.",
+        "2": "A pause does not start any listener."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The card form is inside an iframe in the popup. Which line finds the input?",
+      "options": [
+        "`popup.getByLabel('Card number')`",
+        "`popup.frameLocator('iframe[title=\"Card form\"]').getByLabel('Card number')`",
+        "`page.getByLabel('Card number')`",
+        "`browser.getByLabel('Card number')`"
+      ],
+      "answer": [1],
+      "explanation": "An iframe is its own page inside the page. You enter it with `frameLocator`, then search inside. The iframe belongs to the popup, so you start from `popup`.",
+      "optionNotes": {
+        "0": "This searches the popup page only. It does not look inside the iframe.",
+        "2": "`page` is the main page. The form is in the popup."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "After a good payment the popup closes itself. Which wait is the most reliable for the close?",
+      "options": [
+        "`await popup.waitForEvent('close')` started after the click on Pay now",
+        "`await expect.poll(() => popup.isClosed()).toBe(true)`",
+        "`await page.waitForTimeout(100)`",
+        "No wait at all"
+      ],
+      "answer": [1],
+      "explanation": "The popup may close before your test starts to listen for the close event. Polling `isClosed()` works whether the popup is already closed or closes a moment later.",
+      "optionNotes": {
+        "0": "The close can happen before the listener starts. Then the wait never ends.",
+        "2": "A fixed short pause is a guess."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "The test pays in context 1. Then it opens `/lab-workflow.html` in a new context. What does the second page show?",
+      "options": [
+        "`Payment confirmed: ORD-1001`",
+        "`Payment confirmed: ORD-1002`",
+        "`No payment yet.`",
+        "`Waiting for payment...`"
+      ],
+      "answer": [2],
+      "explanation": "The server keeps the payment per cookie. The new context has a new cookie, so it starts clean.",
+      "optionNotes": {
+        "0": "That is what context 1 shows after a reload. The second context has its own cookie.",
+        "1": "The order number counts per session. The second context has no orders yet."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A planted bug closes the popup after paying but never tells the main page. Which final check catches it?",
+      "options": [
+        "`expect(popup.isClosed()).toBe(true)`",
+        "`await expect(status).toHaveText('Payment confirmed: ORD-1001')`",
+        "`await expect(popup).toBeTruthy()`",
+        "`await page.goBack()`"
+      ],
+      "answer": [1],
+      "explanation": "With the bug, the popup closes and the main page stays on `Waiting for payment...`. Only a check on the main page text fails.",
+      "optionNotes": {
+        "0": "The popup does close with the bug. This check still passes.",
+        "2": "A popup object exists whether the payment worked or not."
+      }
+    }
+  ]
+}

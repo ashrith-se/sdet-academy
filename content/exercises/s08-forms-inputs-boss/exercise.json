@@ -1,0 +1,28 @@
+{
+  "id": "s08-forms-inputs-boss",
+  "title": "Mini boss: the switch, the slider and the colour",
+  "kind": "challenge",
+  "lessonId": "s08-forms-inputs",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** set five more controls so that the result lines match the checks at the end.\n\n**Steps**\n1. The text boxes, the checkboxes and the Enter key are done for you.\n2. Where the comment says `// 👉 YOUR TURN`, do five things. Choose the radio `Phone`. Turn on the switch `Email notifications`. Set the slider `Volume` to 8. Set `Favourite colour` to `#ff0000`. Fill the `Short bio` box with `Likes tests`.\n3. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. The page lists `Contact: phone`, `Notifications: on`, `Volume: 8`, `Colour: #ff0000` and `Bio: Likes tests`. After `Reset form` it says `Nothing submitted yet`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-forms-inputs"
+  ],
+  "hints": [
+    "`check()` works for radio buttons and for switches. `fill()` works for the slider, the colour box and the bio.",
+    "Find them by role or label: `getByRole('radio', { name: 'Phone' })`, `getByRole('switch', { name: 'Email notifications' })`, `getByLabel(/Volume/)`, `getByLabel('Favourite colour')`, `getByRole('textbox', { name: 'Short bio' })`.",
+    "`await page.getByRole('radio', { name: 'Phone' }).check();` then the switch with `.check()`, then `fill('8')`, `fill('#ff0000')` and `fill('Likes tests')`."
+  ],
+  "learnerFile": {
+    "js": "controls.spec.js",
+    "ts": "controls.spec.ts"
+  },
+  "mutants": [
+    "lab-form-checkbox-last-dropped"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

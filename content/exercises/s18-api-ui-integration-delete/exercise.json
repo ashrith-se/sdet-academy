@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-ui-integration-delete",
+  "title": "Debug mission: the delete that is not finished yet",
+  "kind": "debug",
+  "lessonId": "s18-api-ui-integration",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** The test creates a ticket with the API. It presses **Delete ticket** in the page. Then it asks the API for the ticket and expects 404. The test fails: the API still answers 200. The ticket does disappear a moment later. The API is healthy.\n\nTo make the problem show every time, the test slows the delete request by half a second.\n\n**Steps**\n1. Read the lines after the click. When does the test ask the API?\n2. Add a check that **waits** until the page shows `Ticket <id> was deleted.` Put it before the API check.\n3. Press Run.\n\n**When it works you will see:** one test passes in about 20 seconds.\n\nStuck? Hints are free.",
+  "skills": ["pw-api-testing", "contexts-auth-state"],
+  "hints": [
+    "The click returns at once. The delete request is still on its way when the next line runs.",
+    "The page shows a message when the server answers. Wait for that message with a web-first check.",
+    "Use `getByText` with the message, and `toBeVisible()`. Put it between the click and the API check.",
+    "`await expect(page.getByText(`Ticket ${id} was deleted.`)).toBeVisible();`"
+  ],
+  "learnerFile": { "js": "delete-check.spec.js", "ts": "delete-check.spec.ts" },
+  "mutants": ["api-delete-not-deleted"],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

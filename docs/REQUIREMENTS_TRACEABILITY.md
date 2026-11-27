@@ -141,13 +141,13 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | 4 | Stages 0, 4 | Not implemented |
 | 5 | Stage 6 | Not implemented |
 | 6 | Stage 7 (+ tables in Stage 8) | Partial: 1 lesson |
-| 7 | Stage 7 and Stage 8 | Not implemented |
+| 7 | Stage 7 and Stage 8 | Built (Phase 3 and 4); Stage 8 12 topics, 14 lessons hands-on |
 | 8 | Stage 7 | Not implemented |
 | 9 | Stages 8, 9 | Not implemented |
 | 10 | Stage 9 (+ API auth in Stage 18) | Not implemented |
-| 11 | Stage 19 | Not implemented |
+| 11 | Stage 19 | Built (Phase 4): 7 lessons, hands-on; WebSocket/service worker/CORS exercised, see section P |
 | 12 | Stages 10, 11 | Not implemented |
-| 13 | Stage 18 | Not implemented |
+| 13 | Stage 18 | Built (Phase 4): 7 lessons, hands-on; banking/insurance API projects descoped, see section P |
 | 14 | Stages 14, 15 | Not implemented |
 | 15 | Stages 12, 13 | Not implemented |
 | 16 | Stages 5, 13 | Not implemented |
@@ -226,3 +226,12 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | O2 | The rule binds future phases | Implemented | CLAUDE.md, CONTENT_GUIDE section 10, memory; the test baseline is empty so new content must be clean |
 | O3 | Quality of explanation (not only length) | Not machine-checkable | needs the user's reading; the scorer cannot judge clarity |
 | O4 | Beginner-first exercises in Getting Started (no programs from a blank page) | Implemented and verified | 100 exercises through the real runner (200 checks); judged by user review |
+
+## P. Phase 4 (Interactive Elements Lab, API Testing Academy, Network Mocking Lab), built 2026-11-27
+**Built:** 27 lessons, 81 exercises, 27 quizzes (JS and TS; s18-http-api-foundations is JS only because it is a shared topic). Stage 8: 14 lessons for 12 topics (dialogs split in 2). Stage 18: 7. Stage 19: 7 (WebSocket/service-worker/CORS split in 2). The practice app gained 46 planted defects (12 + 10 elements, 14 API, 10 network; 57 mutants in total) and the contracts `docs/LAB_CONTRACT_*.md`.
+**Honest depth notes (nothing is silently dropped):**
+- **DESCOPE FOR USER APPROVAL:** s18-api-projects: banking and insurance API projects have no local API. The lesson says so, marks them "coming later" and gives a test-ideas plan only. The tickets API serves as the CRM-style CRUD project. Needs the user's decision (build in Phase 6 projects, or accept).
+- Cross-origin frames are text only (the lab has one origin). Canvas pixels and screenshot comparison are text only; touch is simulated by Playwright.
+- Subtopics taught as lesson text and quiz questions without a running exercise: file chooser event, date-picker min/max and arrows, nested tables, virtualised list, context menu, carousel/stepper/breadcrumbs, lazy section "not loaded" state, debounce counting, feature-flag and chained-call mocks, `ws.connectToServer`, `route.continue` with changed headers, `context.route`, form/multipart bodies, basic-auth `httpCredentials`, token expiry, JSON Schema libraries.
+- Multi-file API and network project frameworks stay in Phase 6.
+- Contract corrections found by the Stage 19 author (kept in the lessons): HAR needs `updateContent: 'embed'`; an empty-state check needs `toBeVisible()`; Playwright adds CORS headers to mocked cross-origin answers.

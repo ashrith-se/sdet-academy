@@ -1,0 +1,29 @@
+{
+  "id": "s19-network-foundations-boss",
+  "title": "Mini boss: HTTP failure or network failure?",
+  "kind": "challenge",
+  "lessonId": "s19-network-foundations",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "Two things can go wrong with a request. In an **HTTP failure** the server answers with an error status, for example 500. In a **network failure** there is no answer at all.\n\n**Goal:** fill in the three `'TODO'` values so the test describes each failure correctly.\n\n1. Test 1: the page loads with `?simulate=500`. Write the status that the `response` event sees. It is a number.\n2. Test 2: `route.abort()` makes a network failure. Write the text of the error banner.\n3. Test 2: write how many `requestfailed` events happen. It is a number.\n4. Press Run.\n\n**When it works you will see:** two tests pass. The error banner shows in both tests.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-monitoring"
+  ],
+  "hints": [
+    "In test 1 the server really answers, so there is a response with a status code. `simulate=500` asks for the status 500.",
+    "In test 2 nothing answers, so the page shows `Could not reach the server. Try again.` Compare it with the HTTP error text in test 1.",
+    "The page asks for the products one time, so one request fails.",
+    "`[500]`, then `'Could not reach the server. Try again.'`, then `1`."
+  ],
+  "learnerFile": {
+    "js": "two-failures.spec.js",
+    "ts": "two-failures.spec.ts"
+  },
+  "mutants": [
+    "net-error-not-shown"
+  ],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

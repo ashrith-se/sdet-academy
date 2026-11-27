@@ -1,0 +1,19 @@
+{
+  "id": "s18-apirequestcontext-debug",
+  "title": "Debug mission: the title that is undefined",
+  "kind": "debug",
+  "lessonId": "s18-apirequestcontext",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** The test creates a ticket. The server answers `201`, so the first check passes. The next check fails: the title is `undefined`. The ticket was created with the title `Write the tests`. The server is fine.\n\n**Steps**\n1. Read the line that reads the answer body. Reading a body takes time.\n2. Fix that line.\n3. Press Run.\n\n**When it works you will see:** one test passes. In TypeScript the editor also shows a type error on the broken line. That error is a clue.\n\nStuck? Hints are free.",
+  "skills": ["pw-api-testing"],
+  "hints": [
+    "`res.json()` does not give the object at once. Look at what kind of value it gives back.",
+    "It gives a Promise. A Promise is a value that arrives later. You need to wait for it.",
+    "Put the word `await` in front of the call.",
+    "`const ticket = await res.json();`"
+  ],
+  "learnerFile": { "js": "create-ticket.spec.js", "ts": "create-ticket.spec.ts" },
+  "mutants": ["api-create-returns-200", "api-create-missing-location"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

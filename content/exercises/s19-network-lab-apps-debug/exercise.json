@@ -1,0 +1,29 @@
+{
+  "id": "s19-network-lab-apps-debug",
+  "title": "Debug mission: the green test that misses a bug",
+  "kind": "debug",
+  "lessonId": "s19-network-lab-apps",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The suggestion box has a bug. When a user types `a` and then `b`, an old slow answer can replace the newer one. The test below passes, but it did not catch the bug. A test that always passes protects nothing.\n\n**Goal:** make the mock reproduce the problem so the test fails when the bug is there.\n\n1. Read the mock. It answers every query at once, so the answers never arrive in the wrong order.\n2. The first query is `a`. Make only that answer slow, and name its answer `Stale answer`.\n3. Press Run. The result shows **validated** only when the test also catches the bug.\n\n**When it works you will see:** one test passes. It shows `Fresh answer`, the answer for the newest text.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "The variable `slow` decides which answer is late. It is always `false` now.",
+    "Only the query for the single letter `a` must be slow. The query for `ab` is new and fast.",
+    "`q` holds the typed text. Compare it with `'a'`.",
+    "`const slow = q === 'a';`"
+  ],
+  "learnerFile": {
+    "js": "suggest-race.spec.js",
+    "ts": "suggest-race.spec.ts"
+  },
+  "mutants": [
+    "net-suggest-race"
+  ],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

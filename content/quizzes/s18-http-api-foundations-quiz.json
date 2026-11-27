@@ -1,0 +1,66 @@
+{
+  "id": "s18-http-api-foundations-quiz",
+  "lessonId": "s18-http-api-foundations",
+  "title": "Check yourself: HTTP and API basics",
+  "skills": ["api-fundamentals"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You want to create a new ticket. Which request do you send?",
+      "options": ["`GET /api/v1/tickets`", "`POST /api/v1/tickets`", "`DELETE /api/v1/tickets/1001`", "`PUT /api/v1/tickets/1001`"],
+      "answer": [1],
+      "explanation": "POST creates a new resource in the list. The server chooses the new id.",
+      "optionNotes": {
+        "0": "GET only reads the list. It creates nothing.",
+        "3": "PUT replaces ticket 1001, which already exists. It does not add a new ticket."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test asks for ticket 9999. The answer is `404`. Which family is that?",
+      "options": ["2xx: it worked", "3xx: use your saved copy", "5xx: the server failed", "4xx: the caller made a mistake"],
+      "answer": [3],
+      "explanation": "404 starts with 4, so it is a client error. The ticket does not exist, so the request was wrong. The server itself worked fine.",
+      "optionNotes": {
+        "2": "5xx means the server broke. Here the server worked and said the ticket does not exist."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A logged-in user reads ticket 2001. It belongs to the admin. The server answers with a status code. Which one is correct for this API?",
+      "options": ["401, because the user did something wrong", "200, because the user is logged in", "403, because the user is known but not allowed", "404, because the ticket is hidden"],
+      "answer": [2],
+      "explanation": "The token is valid, so the server knows who you are. You may not read this ticket, so the answer is 403 Forbidden. In this API 404 is only for tickets that do not exist.",
+      "optionNotes": {
+        "0": "401 is for a missing or bad token. This user has a good token.",
+        "3": "Some APIs hide other users' data with 404. This API does not. It answers 403."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You send the same `PUT /api/v1/tickets/1001` request two times with the same body. What do you expect?",
+      "options": ["Two tickets exist now", "Both answers are 200 and the ticket is the same", "The second answer is 409", "The second answer is 201"],
+      "answer": [1],
+      "explanation": "PUT is idempotent. It replaces the whole ticket with the same data. A repeat leaves the same result.",
+      "optionNotes": {
+        "0": "That would happen with POST. PUT changes one ticket and creates no new one.",
+        "2": "409 is the answer to a repeated POST with the same title. PUT does not create."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A test sends a JSON string as the body of `POST /api/v1/tickets` but sets no `Content-Type` header. What is the likely answer?",
+      "options": ["201 Created", "415 Unsupported Media Type", "401 Unauthorized", "204 No Content"],
+      "answer": [1],
+      "explanation": "The client labels the body as plain text. The API only reads JSON, so it answers 415. Add `Content-Type: application/json`.",
+      "optionNotes": {
+        "2": "401 is about the token. Here the token may be fine. The body label is wrong."
+      }
+    }
+  ]
+}

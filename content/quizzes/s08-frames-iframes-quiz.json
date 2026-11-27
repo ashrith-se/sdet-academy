@@ -1,0 +1,89 @@
+{
+  "id": "s08-frames-iframes-quiz",
+  "lessonId": "s08-frames-iframes",
+  "title": "Check yourself: frames and iframes",
+  "skills": ["ui-frames-iframes"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test runs `page.getByLabel('Nickname').fill('Sam')` and times out. You can see the box on the screen. It sits inside an iframe. What is the cause?",
+      "options": [
+        "The box is hidden by CSS",
+        "A locator made from `page` only looks in the main frame",
+        "The label text is wrong",
+        "The page is not loaded"
+      ],
+      "answer": [1],
+      "explanation": "The box lives in a child frame. `page.getByLabel` does not look there. Use `page.frameLocator(...)` first, then `getByLabel`.",
+      "optionNotes": {
+        "0": "A hidden box would be found, but not visible. Here Playwright finds nothing at all.",
+        "3": "The test waited 30 seconds. The page was loaded long before that."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "How do you point at the inner frame, which is inside the frame titled `Outer frame`?",
+      "options": [
+        "`page.frameLocator('iframe[title=\"Inner frame\"]')`",
+        "`page.frameLocator('iframe[title=\"Outer frame\"]').frameLocator('iframe[title=\"Inner frame\"]')`",
+        "`page.getByTitle('Inner frame').click()`",
+        "`page.frame('Inner frame')` with no wait"
+      ],
+      "answer": [1],
+      "explanation": "Each `frameLocator` looks inside the one before it. The inner frame is not in the main page, so you must go through the outer frame.",
+      "optionNotes": {
+        "0": "This looks for the inner iframe in the main page only. It is not there."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You click `Send` in Frame B. What do you expect to see?",
+      "options": [
+        "`Sent from frame B` in both frames",
+        "`Sent from frame B` in Frame B only, and the main page log shows `Last message: sent from frame B`",
+        "`Sent from frame B` in the main page only",
+        "Nothing, because two buttons have the same name"
+      ],
+      "answer": [1],
+      "explanation": "The two buttons are separate, even with the same name. Only the frame you clicked in changes, and it tells the main page, which writes the log.",
+      "optionNotes": {
+        "3": "A same name is fine when you say which frame to use."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A frame is added to the page 800 ms after load. What is the best way to click a button inside it?",
+      "options": [
+        "`await page.waitForTimeout(1000)` and then click",
+        "Use `page.frameLocator(...)` and click. The locator waits for the frame",
+        "Reload the page until the frame shows",
+        "Click the main page button first"
+      ],
+      "answer": [1],
+      "explanation": "Locators wait for their element, and a frame locator also waits for its iframe. A fixed sleep is slow and can still be too short.",
+      "optionNotes": {
+        "0": "It works only if the delay is always smaller than your guess."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "What is a cross-origin frame?",
+      "options": [
+        "A frame that is hidden",
+        "A frame from a different website address than the main page",
+        "A frame with two buttons of the same name",
+        "A frame inside a frame"
+      ],
+      "answer": [1],
+      "explanation": "Origin means scheme, name and port of the address. Frames from other origins are shielded from the page's own scripts. Playwright still controls them from outside. This lab has none, so this part is only explained.",
+      "optionNotes": {
+        "3": "That is a nested frame. It can be same-origin or cross-origin."
+      }
+    }
+  ]
+}

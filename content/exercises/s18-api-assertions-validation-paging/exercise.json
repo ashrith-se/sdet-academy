@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-assertions-validation-paging",
+  "title": "Debug mission: page two is empty",
+  "kind": "debug",
+  "lessonId": "s18-api-assertions-validation",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** The user has 6 tickets. The test asks for the second page and expects the tickets 1003 and 1004. The test fails: it gets an empty list. The API is healthy.\n\n**Steps**\n1. Read the `params`. How many tickets are on one page when you do not say?\n2. Fix the request so page two holds tickets 1003 and 1004.\n3. Press Run.\n\n**When it works you will see:** one test passes in about 10 seconds. The test also checks `total` and the `X-Total-Count` header.\n\nStuck? Hints are free.",
+  "skills": ["pw-api-testing"],
+  "hints": [
+    "The default page size is 10. With 6 tickets, page 2 of size 10 has nothing.",
+    "Page two of two-per-page tickets holds the 3rd and 4th ticket. You must send the page size.",
+    "Add `pageSize: 2` next to `page: 2`.",
+    "`params: { page: 2, pageSize: 2 }`"
+  ],
+  "learnerFile": { "js": "paging.spec.js", "ts": "paging.spec.ts" },
+  "mutants": ["api-list-ignores-page", "api-wrong-total"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

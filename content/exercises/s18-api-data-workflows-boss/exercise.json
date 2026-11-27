@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-data-workflows-boss",
+  "title": "Mini boss: double clicks and too many calls",
+  "kind": "challenge",
+  "lessonId": "s18-api-data-workflows",
+  "languages": ["js", "ts"],
+  "instructions": "A user can click \"Pay\" twice. A program can retry a request. You must test what the API does with a **duplicate submission**. You also test the **rate limit**: the API allows only 5 calls in 30 seconds.\n\n**Goal:** fill in the four missing status codes.\n\n1. Test 1 sends the same create request twice with the header `Idempotency-Key`. The first call creates. The second call is a replay.\n2. Test 2 sends the same title twice without a key.\n3. Test 3 calls the limited route six times.\n4. Replace each `0` with a status code. Use the lesson.\n5. Press Run.\n\n**When it works you will see:** three tests pass in about 10 seconds. The tests would fail if the API created twice, or if it never said \"too many\".\n\nStuck? The hints are free.",
+  "skills": ["api-auth-test-data", "test-data-management"],
+  "hints": [
+    "The first create with a new key gives 201. A replay with the same key gives a different success status.",
+    "The replay returns the same ticket and creates nothing. The lesson table says 200. A repeat without a key gives 409. The sixth limited call gives 429.",
+    "Test 1: 201 then 200. Test 2: the second answer is 409. Test 3: five 200 answers and then 429.",
+    "201, 200, 409 and 429"
+  ],
+  "learnerFile": { "js": "duplicates.spec.js", "ts": "duplicates.spec.ts" },
+  "mutants": ["api-create-returns-200", "api-rate-limit-missing"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

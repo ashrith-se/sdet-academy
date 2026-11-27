@@ -1,0 +1,28 @@
+{
+  "id": "s08-forms-inputs-debug-required-error",
+  "title": "Debug mission: the error message that matched many",
+  "kind": "debug",
+  "lessonId": "s08-forms-inputs",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix a test that submits an empty form and fails with a strict mode error.\n\n**Steps**\n1. Run the test. The error says the locator matched more than one element.\n2. The page has one alert box for each field. Most of them are empty.\n3. Change the marked line so it finds only the alert with the text `Full name is required`.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. A broken copy of the page does not enforce the rule, and your test must fail on it.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-forms-inputs"
+  ],
+  "hints": [
+    "`getByRole('alert')` finds every alert box. Playwright refuses to guess which one you mean.",
+    "Narrow the locator with `filter`. A filter can keep only the elements that contain some text.",
+    "`page.getByRole('alert').filter({ hasText: 'Full name is required' })` and then `toBeVisible()`."
+  ],
+  "learnerFile": {
+    "js": "required.spec.js",
+    "ts": "required.spec.ts"
+  },
+  "mutants": [
+    "lab-form-required-not-enforced"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "s08-dialogs-modals-tabs-popups-window",
+  "title": "Quick win: catch the popup window",
+  "kind": "guided",
+  "lessonId": "s08-dialogs-modals-tabs-popups",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make the test wait for the popup window and check the page inside it.\n\n**Steps**\n1. Read the test. The button opens a new window. The checks must run on that window, not on the main page.\n2. At the line marked `// 👉 YOUR TURN`, start waiting for the `popup` event BEFORE the click. Save the result in `popupPromise`.\n3. After the click, get the popup with `await popupPromise` and name it `popup`.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. The popup title is `Popup page` and it says `Opened from: button`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-dialogs-modals-tabs"
+  ],
+  "hints": [
+    "Playwright can wait for a page event: `page.waitForEvent('popup')`. It returns a promise.",
+    "Do not use `await` on the promise before the click. Save the promise first, click, then `await` it.",
+    "`const popupPromise = page.waitForEvent('popup');` above the click, and `const popup = await popupPromise;` below it."
+  ],
+  "learnerFile": {
+    "js": "popup.spec.js",
+    "ts": "popup.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

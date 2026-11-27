@@ -1,0 +1,91 @@
+{
+  "id": "s08-menus-widgets-quiz",
+  "lessonId": "s08-menus-widgets",
+  "title": "Check yourself: menus and widgets",
+  "skills": ["ui-menus-widgets"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A hover menu is closed. Its items are hidden, not removed. Which check says \"the menu is closed\"?",
+      "options": [
+        "`await expect(menu).toHaveCount(0)`",
+        "`await expect(menu).toBeHidden()`",
+        "`await expect(menu).toBeVisible()`",
+        "`await expect(menu).toBeFocused()`"
+      ],
+      "answer": [1],
+      "explanation": "The menu is still in the page, but not shown. `toBeHidden()` passes for that. A count of zero would fail, because the menu element exists.",
+      "optionNotes": {
+        "0": "The menu element exists. It is only hidden, so the count is not zero.",
+        "2": "That checks the opposite: that the menu is open."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A tab test clicks Security and checks `aria-selected=\"true\"`. A bug keeps the Profile text on screen. Which extra check catches the bug?",
+      "options": [
+        "Check that the Security tab is visible",
+        "Check the text of the visible `tabpanel`",
+        "Click Security a second time",
+        "Check the page title"
+      ],
+      "answer": [1],
+      "explanation": "The bug is in the panel, not in the tab. Reading the panel text shows `Profile panel...` instead of `Security panel...`, so the check fails.",
+      "optionNotes": {
+        "0": "The tab is visible with or without the bug.",
+        "2": "A second click does not show what the panel contains."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The pager shows page 3 of 3. Which statement must be true in a healthy page?",
+      "options": [
+        "The Next button is enabled",
+        "The Next button is disabled",
+        "The Previous button is disabled",
+        "The text says `Showing page 1 of 3`"
+      ],
+      "answer": [1],
+      "explanation": "There is no page after page 3, so Next is disabled. Previous is enabled because pages 1 and 2 exist.",
+      "optionNotes": {
+        "2": "Previous is disabled only on page 1."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Focus is on the Accessories item. The test presses `ArrowRight`. What should the page do?",
+      "options": [
+        "Close all menus",
+        "Open the Accessories menu and focus Cables",
+        "Choose Accessories",
+        "Move focus to Help"
+      ],
+      "answer": [1],
+      "explanation": "Right arrow on an item with a nested menu opens that menu. The first item, Cables, gets focus. A test checks this with `toBeFocused()`.",
+      "optionNotes": {
+        "0": "Tab or a choice closes menus. The right arrow opens the nested menu.",
+        "3": "Right and left arrows move across the top bar only when focus is on the top bar."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which checks make a tooltip test strong? Choose all that apply.",
+      "options": [
+        "Hover the Help button and expect the role `tooltip` to be visible",
+        "Check that the tooltip text is `Saves your changes to the list.`",
+        "Move the mouse away and expect the tooltip to be hidden",
+        "Check only that the Help button exists"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "A strong test shows the tooltip, reads its text, and checks that it goes away. Checking only that the button exists proves nothing about the tooltip.",
+      "optionNotes": {
+        "3": "The button exists even when the tooltip is broken."
+      }
+    }
+  ]
+}

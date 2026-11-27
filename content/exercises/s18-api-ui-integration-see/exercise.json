@@ -1,0 +1,19 @@
+{
+  "id": "s18-api-ui-integration-see",
+  "title": "Quick win: make a ticket with the API, find it in the page",
+  "kind": "guided",
+  "lessonId": "s18-api-ui-integration",
+  "languages": ["js", "ts"],
+  "instructions": "Making data through the API is faster than typing in a form. Then the browser only has to show it.\n\n**Goal:** find the table row of the ticket that the API just created.\n\n1. Read the test. It logs in with the API, creates a ticket, and gives the login to a new browser context.\n2. Find the line marked `// 👉 YOUR TURN`. Every table row has a test id like `ticket-row-3001`.\n3. Replace the `0` with the `id` that the API gave back.\n4. Press Run.\n\n**When it works you will see:** one test passes in about 20 seconds. The page opens in a hidden browser.\n\nStuck? The hints are free.",
+  "skills": ["pw-api-testing", "contexts-auth-state"],
+  "hints": [
+    "Only the `0` inside `ticket-row-${...}` changes.",
+    "The variable `id` was filled by `const { id } = await created.json();` a few lines above.",
+    "Write the variable name `id` and nothing else inside the braces.",
+    "`page.getByTestId(`ticket-row-${id}`)`"
+  ],
+  "learnerFile": { "js": "see-ticket.spec.js", "ts": "see-ticket.spec.ts" },
+  "mutants": ["api-create-returns-200"],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

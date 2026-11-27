@@ -1,0 +1,29 @@
+{
+  "id": "s08-calendars-date-pickers-boss",
+  "title": "Mini boss: leap day in the date picker",
+  "kind": "challenge",
+  "lessonId": "s08-calendars-date-pickers",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write the date picker part of a test: month length in 2025 and 2024, then pick the leap day.\n\n**Steps**\n1. The range picker and the time slots are done for you.\n2. Where the comment says `// 👉 YOUR TURN`, use the `Year` list of the date picker to choose 2025. Check the text `Days in February 2025: 28`.\n3. Choose 2024 again and check `Days in February 2024: 29`. Click `29 February 2024` (exact name) and check `Selected date: 2024-02-29`.\n4. Check that `14 February 2024` is disabled. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. Your test must fail on both broken copies: one picks the wrong day and one allows the closed day.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-calendars-date-pickers"
+  ],
+  "hints": [
+    "Find the lists inside the group: `picker.getByLabel('Year')`. Use `selectOption('2025')`.",
+    "The month length text has the test id `days-in-month`. The picked date text has the test id `picked-date`.",
+    "`await picker.getByLabel('Year').selectOption('2025'); await expect(page.getByTestId('days-in-month')).toHaveText('Days in February 2025: 28');` then repeat with `2024` and 29, then click the day and check `picked-date`."
+  ],
+  "learnerFile": {
+    "js": "leap-day.spec.js",
+    "ts": "leap-day.spec.ts"
+  },
+  "mutants": [
+    "lab-date-off-by-one",
+    "lab-date-blackout-selectable"
+  ],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

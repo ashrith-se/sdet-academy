@@ -1,0 +1,27 @@
+{
+  "id": "s08-advanced-shadow-svg-canvas-debug",
+  "title": "Debug mission: the button that JavaScript cannot find",
+  "kind": "debug",
+  "lessonId": "s08-advanced-shadow-svg-canvas",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The Like button sits in a shadow root inside another shadow root. The test uses plain browser code to find it. It crashes with `Cannot read properties of null`.\n\n**Steps**\n1. Read the line marked `// 👉 YOUR TURN`. It uses `document.querySelector`. That search does **not** go inside shadow roots.\n2. Replace that line with a Playwright locator: find the button called `Like` and click it.\n3. Press Run.\n\n**When it works you will see:** one test passes. The text goes from `Likes: 0` to `Likes: 1` and then `Likes: 2`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-advanced-elements"
+  ],
+  "hints": [
+    "`document.querySelector` stops at the edge of a shadow root. Playwright locators do not stop there (for open shadow roots).",
+    "Remove the `page.evaluate` line. Use the same kind of locator as the next lines.",
+    "`page.getByRole('button', { name: 'Like', exact: true })` finds the button.",
+    "`await page.getByRole('button', { name: 'Like', exact: true }).click();`"
+  ],
+  "learnerFile": {
+    "js": "nested-shadow.spec.js",
+    "ts": "nested-shadow.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "s08-dialogs-modals-tabs-popups-debug-wrong-page",
+  "title": "Debug mission: the title of the wrong page",
+  "kind": "debug",
+  "lessonId": "s08-dialogs-modals-tabs-popups",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix a test that opens a link in a new tab but fails with the title `Dialogs lab`.\n\n**Steps**\n1. Run the test. It expects the title `Popup page` but gets `Dialogs lab`.\n2. Find which page object each marked line uses.\n3. Make the two marked checks use the new tab. Keep the last check on the main page.\n4. Press Run.\n\n**When it works you will see:** the test passes and the result shows **validated**. The new tab says `Popup page` and the main page still says `Dialogs lab`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-dialogs-modals-tabs"
+  ],
+  "hints": [
+    "After the click there are two pages: `page` (the first tab) and `newTab` (the second). A check runs on the page object you call it on.",
+    "Change `page` to `newTab` in the two lines marked with the comment.",
+    "`await expect(newTab).toHaveTitle('Popup page');` and `await expect(newTab.getByRole('heading', { name: 'Popup page' })).toBeVisible();`"
+  ],
+  "learnerFile": {
+    "js": "new-tab.spec.js",
+    "ts": "new-tab.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

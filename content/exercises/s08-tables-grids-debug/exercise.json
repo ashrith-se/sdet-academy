@@ -1,0 +1,29 @@
+{
+  "id": "s08-tables-grids-debug",
+  "title": "Debug mission: the rows that were counted too early",
+  "kind": "debug",
+  "lessonId": "s08-tables-grids",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The test types `london` in the filter box. Four people live in London. The test counts the rows and expects the header plus 4 people, which is 5 rows. It fails and says the count is wrong. In the screenshot the table looks right.\n\n**Steps**\n1. Read the line that counts the rows. When does it count? Has the table reloaded yet?\n2. Replace the count with a check that **waits** until the page shows `Showing 4 of 4 people.` and then waits for 5 rows.\n3. Press Run.\n\n**When it works you will see:** one test passes and the result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "ui-tables-grids"
+  ],
+  "hints": [
+    "The filter reloads the table from the server. That takes a short moment. The count line looks only once.",
+    "`await rows.count()` reads the number one time. It never waits. A web-first check looks again and again.",
+    "Use `await expect(status).toHaveText(...)` and `await expect(rows).toHaveCount(5)` instead of reading a number.",
+    "`await expect(status).toHaveText('Showing 4 of 4 people.');` then `await expect(rows).toHaveCount(5);`"
+  ],
+  "learnerFile": {
+    "js": "filter-race.spec.js",
+    "ts": "filter-race.spec.ts"
+  },
+  "mutants": [
+    "lab-table-sort-reversed"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

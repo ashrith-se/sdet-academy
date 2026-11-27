@@ -1,0 +1,190 @@
+{
+  "lessons": [
+    {
+      "id": "s08-dropdowns-autocomplete",
+      "title": "Dropdowns and autocomplete",
+      "topic": "s08-dropdowns-autocomplete",
+      "stage": 8,
+      "legacyLevel": 7,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-actions-form-controls",
+        "s07-assertions-core",
+        "s07-sync-autowaiting"
+      ],
+      "skills": [
+        "ui-dropdowns-autocomplete"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-dropdowns-autocomplete-pick-fruit",
+        "s08-dropdowns-autocomplete-debug-suggestions",
+        "s08-dropdowns-autocomplete-boss"
+      ],
+      "quizId": "s08-dropdowns-autocomplete-quiz"
+    },
+    {
+      "id": "s08-calendars-date-pickers",
+      "title": "Calendars and date pickers",
+      "topic": "s08-calendars-date-pickers",
+      "stage": 8,
+      "legacyLevel": 7,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s08-dropdowns-autocomplete"
+      ],
+      "skills": [
+        "ui-calendars-date-pickers"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-calendars-date-pickers-native-inputs",
+        "s08-calendars-date-pickers-debug-picked-date",
+        "s08-calendars-date-pickers-boss"
+      ],
+      "quizId": "s08-calendars-date-pickers-quiz"
+    },
+    {
+      "id": "s08-frames-iframes",
+      "title": "Frames and iframes",
+      "topic": "s08-frames-iframes",
+      "stage": 8,
+      "legacyLevel": 9,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s08-dropdowns-autocomplete"
+      ],
+      "skills": [
+        "ui-frames-iframes"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-frames-iframes-profile-form",
+        "s08-frames-iframes-debug-wrong-frame",
+        "s08-frames-iframes-boss"
+      ],
+      "quizId": "s08-frames-iframes-quiz"
+    },
+    {
+      "id": "s08-dialogs-modals-tabs",
+      "title": "Dialogs and modals",
+      "topic": "s08-dialogs-modals-tabs",
+      "stage": 8,
+      "legacyLevel": 9,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s08-frames-iframes"
+      ],
+      "skills": [
+        "ui-dialogs-modals-tabs"
+      ],
+      "minutes": 17,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-dialogs-modals-tabs-confirm-delete",
+        "s08-dialogs-modals-tabs-debug-late-handler",
+        "s08-dialogs-modals-tabs-boss"
+      ],
+      "quizId": "s08-dialogs-modals-tabs-quiz"
+    },
+    {
+      "id": "s08-dialogs-modals-tabs-popups",
+      "title": "Popups and new tabs",
+      "topic": "s08-dialogs-modals-tabs",
+      "stage": 8,
+      "legacyLevel": 9,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s08-dialogs-modals-tabs"
+      ],
+      "skills": [
+        "ui-dialogs-modals-tabs"
+      ],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-dialogs-modals-tabs-popups-window",
+        "s08-dialogs-modals-tabs-popups-debug-wrong-page",
+        "s08-dialogs-modals-tabs-popups-boss"
+      ],
+      "quizId": "s08-dialogs-modals-tabs-popups-quiz"
+    },
+    {
+      "id": "s08-forms-inputs",
+      "title": "Forms and input controls",
+      "topic": "s08-forms-inputs",
+      "stage": 8,
+      "legacyLevel": 7,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s08-dropdowns-autocomplete",
+        "s07-actions-form-controls"
+      ],
+      "skills": [
+        "ui-forms-inputs"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-forms-inputs-fill-submit",
+        "s08-forms-inputs-debug-required-error",
+        "s08-forms-inputs-boss"
+      ],
+      "quizId": "s08-forms-inputs-quiz"
+    },
+    {
+      "id": "s08-file-operations",
+      "title": "File upload, download and drag and drop",
+      "topic": "s08-file-operations",
+      "stage": 8,
+      "legacyLevel": 7,
+      "section": "interactive-elements",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s08-forms-inputs",
+        "s07-actions-files-values"
+      ],
+      "skills": [
+        "ui-file-operations"
+      ],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s08-file-operations-upload-one",
+        "s08-file-operations-debug-exe",
+        "s08-file-operations-boss"
+      ],
+      "quizId": "s08-file-operations-quiz"
+    }
+  ]
+}

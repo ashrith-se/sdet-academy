@@ -1,0 +1,27 @@
+{
+  "id": "s19-har-debug",
+  "title": "Debug mission: the replay that blocks the page itself",
+  "kind": "debug",
+  "lessonId": "s19-har",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** The recording part works. The replay part fails at `page.goto`. The error says the page could not load. The page is on the local server, so the server is fine.\n\n**Steps**\n1. Read the replay line. Which requests does it handle?\n2. Think about what a strict replay does with a request that is not in the file.\n3. Limit the replay to the API calls. Press Run.\n\n**When it works you will see:** one test passes. The replay shows `All 3 calls finished` and the server counters do not grow.\n\nStuck? Hints are free.",
+  "skills": [
+    "network-mocking"
+  ],
+  "hints": [
+    "The replay line has no `url` option, so it handles every request. That includes the page `/net-har.html` itself.",
+    "The page was never recorded. A strict replay aborts any request that is not in the file.",
+    "Add the same `url` filter that the recording uses.",
+    "`await replayPage.routeFromHAR('lab.har', { url: '**/api/lab/net/**', notFound: 'abort' });`"
+  ],
+  "learnerFile": {
+    "js": "har-debug.spec.js",
+    "ts": "har-debug.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}
