@@ -1,0 +1,25 @@
+{
+  "id": "s16-yaml-basics-quote-version",
+  "title": "Quick win: quotes keep a version as text",
+  "kind": "guided",
+  "lessonId": "s16-yaml-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** make `nodeLts` the text `22.10`, not the number `22.1`.\n\nYAML turns `22.10` into the number 22.1. The zero at the end is lost. A version number is text, so it needs quotes.\n\n**Steps**\n1. Find the line marked `YOUR TURN`.\n2. Put double quotes around `22.10`.\n3. Press Run.\n\n**When it works you will see:** three green checks. `nodeLts` is the text `\"22.10\"`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ci-cd-yaml"
+  ],
+  "hints": [
+    "The line is `nodeLts: 22.10`. YAML reads the value as a number.",
+    "In YAML, quotes around a value make it text.",
+    "Write the value inside double quotes: `\"22.10\"`.",
+    "The full line is `nodeLts: \"22.10\"`."
+  ],
+  "learnerFile": {
+    "js": "workflow.js"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s16-gha-workflow-basics-never-fails-debug",
+  "title": "Debug mission: green on a red day",
+  "kind": "debug",
+  "lessonId": "s16-gha-workflow-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**The mystery.** Last Friday three tests failed. The pipeline still showed a green tick. Nobody looked at the report. A bug went to the users.\n\nYou find two problems. The second one only shows after you fix the first.\n\n1. A test failure does not stop the pipeline. A green tick means \"all steps ended with exit code 0\".\n2. When tests do fail, the pipeline should still upload the report. Today it uploads the report only when everything passed.\n\n**Goal:** the test step must be able to fail the pipeline, and the report must be uploaded even when tests fail.\n\n**Steps**\n1. Read the test step. Find the part that hides the exit code. Remove it.\n2. Read the `if:` line of the upload step. It runs the upload only on success. Change it so the upload also runs after a failure, but not after a cancel.\n3. Press Run.\n\n**When it works you will see:** four green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "ci-cd-yaml",
+    "reporting"
+  ],
+  "hints": [
+    "Look at the end of the line `npx playwright test || true`. The `|| true` part says: if the command fails, say success anyway.",
+    "The test step should be only `npx playwright test`. Playwright then returns a non-zero exit code when a test fails.",
+    "The upload step has `if: success()`. That means: only when all earlier steps passed. You need a condition that is also true after a failure.",
+    "Use `if: \\${{ !cancelled() }}`. It is true after a pass and after a failure, but false after a cancel."
+  ],
+  "learnerFile": {
+    "js": "workflow.js",
+    "ts": "workflow.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

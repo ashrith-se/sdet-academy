@@ -1,0 +1,19 @@
+{
+  "id": "s16-gha-flaky-secrets-nightly-boss",
+  "title": "Boss challenge: a safe nightly workflow",
+  "kind": "challenge",
+  "lessonId": "s16-gha-flaky-secrets",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** finish a nightly workflow that is safe. It runs by itself every night, reads its password from a secret, and keeps the report for a short time.\n\nThe rest of the file is written. You change four places, marked `YOUR TURN 1` to `4`.\n\n**Steps**\n1. Add a schedule that runs every day at 01:15 UTC.\n2. Make the job use the environment named `staging`.\n3. Add `PRACTICE_PASSWORD` under `env`, read from the secret with the same name.\n4. Keep the uploaded report for 14 days.\n5. Press Run.\n\n**When it works you will see:** six green checks.\n\nThe academy never runs this on GitHub. A test reads the text as YAML. Stuck? Hints are free.",
+  "skills": ["ci-cd-yaml", "reporting"],
+  "hints": [
+    "Four small edits. Do them in the order of the markers. Each one is one to three lines.",
+    "Cron order is minute, hour, day-of-month, month, day-of-week. For 01:15 every day, the first two fields are 15 and 1.",
+    "The edits are: `schedule:` with `- cron: '15 1 * * *'`, then `environment: staging`, then the secret under `env`, then `retention-days` under `with:` of the upload step.",
+    "on:\n  schedule:\n    - cron: '15 1 * * *'\n...\nenvironment: staging\n...\nPRACTICE_PASSWORD: \\${{ secrets.PRACTICE_PASSWORD }}\n...\nretention-days: 14"
+  ],
+  "learnerFile": { "js": "workflow.js", "ts": "workflow.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

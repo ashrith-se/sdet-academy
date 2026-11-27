@@ -1,0 +1,19 @@
+{
+  "id": "s16-gha-flaky-secrets-secrets-debug",
+  "title": "Debug mission: the nightly run that never ran",
+  "kind": "debug",
+  "lessonId": "s16-gha-flaky-secrets",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** A team wants a test run every weekday at 02:30 UTC. A week later nobody has seen one nightly run. A reviewer also found something worse in the file.\n\nA **cron** text is five fields in a fixed order: `minute hour day-of-month month day-of-week`. Example: `0 6 * * *` means every day at 06:00.\n\nA **secret** is a value stored in GitHub, such as a password. The workflow reads it as `secrets.NAME` inside a dollar-and-double-braces block.\n\n**Goal:** fix the cron text and stop the password from sitting in the file.\n\n**Steps**\n1. Run the starter and read the failing messages.\n2. Fix the cron text at `YOUR TURN 1`.\n3. Replace the typed password at `YOUR TURN 2` with the secret `PRACTICE_PASSWORD`. In a template string, write a backslash before the dollar sign.\n\n**When it works you will see:** four green checks.\n\nThe password is synthetic. Stuck? Hints are free.",
+  "skills": ["ci-cd-yaml"],
+  "hints": [
+    "Read the cron text field by field. The first field is the minute, the second is the hour. Is there an hour 30?",
+    "02:30 means minute 30 and hour 2. Keep the last three fields as they are.",
+    "The second fix reads the password from the secret with the same name: `PRACTICE_PASSWORD`. A secret is written as secrets, a dot, then the name.",
+    "- cron: '30 2 * * 1-5'\n...\nPRACTICE_PASSWORD: \\${{ secrets.PRACTICE_PASSWORD }}"
+  ],
+  "learnerFile": { "js": "workflow.js", "ts": "workflow.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

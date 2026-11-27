@@ -1,0 +1,93 @@
+{
+  "id": "s16-gha-scale-matrix-shard-quiz",
+  "lessonId": "s16-gha-scale-matrix-shard",
+  "title": "Check yourself: cache, matrix and shards",
+  "skills": ["ci-cd-yaml", "parallel-sharding"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Your install step is slow. You want the safest first speed-up. What do you add?",
+      "options": [
+        "A hand-made cache of the Playwright browser folder",
+        "The line `cache: npm` under `with:` of the setup-node step",
+        "A cache of the whole `node_modules` folder",
+        "A second `npm ci` step"
+      ],
+      "answer": [1],
+      "explanation": "The `cache: npm` line saves npm's download files and uses your lock file as the cache key. Browser files are big and must match the Playwright version, so a careless browser cache can use the wrong browser.",
+      "optionNotes": {
+        "0": "This is the risky one. After a Playwright upgrade the cached browser can be the wrong version.",
+        "2": "npm ci deletes node_modules and installs it again, so this cache does not help.",
+        "3": "Running the install twice makes the run slower, not faster."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A workflow has a job `test` with a matrix of 4 values and a job `report` with `needs: [test]`. When does `report` start?",
+      "options": [
+        "At the same time as the first `test` copy",
+        "After the first `test` copy ends",
+        "After all 4 `test` copies end",
+        "Never, because `needs` only works with one copy"
+      ],
+      "answer": [2],
+      "explanation": "`needs: [test]` waits for the whole job `test`. That means every copy the matrix made. A job that waits for all the shards is how you merge their reports.",
+      "optionNotes": {
+        "0": "Jobs without `needs` start together. This one has `needs`.",
+        "1": "needs waits for every copy, not only the first one."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A matrix has `shard: [1, 2, 3, 4]` and the command is `npx playwright test --shard=2/4`. What runs on the four jobs?",
+      "options": [
+        "Parts 1, 2, 3 and 4 of the suite, one for each job",
+        "Part 2 of the suite on all four jobs, so the other parts never run",
+        "The whole suite four times",
+        "Nothing, because the shard count must start at 0"
+      ],
+      "answer": [1],
+      "explanation": "The command does not use the matrix value, so each job runs part 2. The pipeline stays green and three quarters of the tests never run. The command must say `--shard=` then the matrix value, then `/4`.",
+      "optionNotes": {
+        "0": "This would be right only if the command used the matrix value.",
+        "3": "Shard counting starts at 1 in Playwright."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Why does each shard job use `--reporter=blob` and then a merge job runs `npx playwright merge-reports`? Select all that apply.",
+      "options": [
+        "Each shard only knows its own part of the results",
+        "A blob report is a raw file made to be joined with others",
+        "Blob reports are the only reporter that can show a failed test",
+        "The merge step can then make one HTML report for the whole run"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "A shard sees only its part. A blob report keeps all the raw detail so the merge job can join the parts into one report, such as an HTML report.",
+      "optionNotes": {
+        "2": "Every reporter can show a failed test. Blob is special because it can be merged."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "The suite takes 24 minutes. Install takes 2 minutes. You use 4 shards. About how long does each shard job take?",
+      "options": [
+        "About 6 minutes",
+        "About 8 minutes",
+        "About 26 minutes",
+        "About 12 minutes"
+      ],
+      "answer": [1],
+      "explanation": "The tests split into 4 parts of about 6 minutes each. Every job still pays the 2 minute install. So each job takes about 8 minutes. This is why more shards help less and less.",
+      "optionNotes": {
+        "0": "This forgets the install time that every shard job repeats.",
+        "2": "This adds the install to the full, unsplit run. Sharding splits the tests."
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s16-gha-workflow-basics-checkout",
+  "title": "Quick win: download the code first",
+  "kind": "guided",
+  "lessonId": "s16-gha-workflow-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** add the step that downloads your code onto the runner.\n\nA pipeline starts on an empty machine. The machine has no code. The step `actions/checkout@v4` copies your repository onto it. Every other step needs that code.\n\n**Steps**\n1. Find the comment marked `YOUR TURN` under `steps:`.\n2. Under it, add one step. A step in a list starts with a dash: `- uses: actions/checkout@v4`\n3. Press Run.\n\n**When it works you will see:** four green checks. The checkout step is the first step.\n\nCheck the current version of each action on its page on GitHub. The `v4` here is the version used in this course.\n\nStuck? Hints are free.",
+  "skills": [
+    "ci-cd-yaml",
+    "reporting"
+  ],
+  "hints": [
+    "The step list has setup-node, npm ci and the test command. The first step is missing.",
+    "The step uses a ready-made action, so the key is `uses`, not `run`.",
+    "The action is called `actions/checkout` and the version is `v4`, joined with `@`.",
+    "Write `      - uses: actions/checkout@v4` with six spaces before the dash."
+  ],
+  "learnerFile": {
+    "js": "workflow.js",
+    "ts": "workflow.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

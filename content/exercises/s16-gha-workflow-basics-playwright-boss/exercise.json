@@ -1,0 +1,28 @@
+{
+  "id": "s16-gha-workflow-basics-playwright-boss",
+  "title": "Mini boss: finish the Playwright workflow",
+  "kind": "challenge",
+  "lessonId": "s16-gha-workflow-basics",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a workflow that is almost complete. It has three problems.\n\nA good Playwright pipeline does these things in order: download the code, install Node, install the packages from the lockfile, install the browser, run the tests, upload the report.\n\n**Steps**\n1. Find the three comments marked `YOUR TURN`.\n2. The workflow must also run on pull requests, not only on pushes.\n3. The packages must be installed exactly as the lockfile says. Use the right npm command.\n4. Add the step that installs the chromium browser and its system packages. It must come before the test step.\n\nBrowser installation belongs only in an approved CI environment. Never run it on a managed computer.\n\n**When it works you will see:** five green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "ci-cd-yaml",
+    "reporting"
+  ],
+  "hints": [
+    "The `on:` block has `push` only. Add `pull_request:` at the same indentation as `push:`.",
+    "`npm install` can change the lockfile. The command that follows the lockfile exactly is `npm ci`.",
+    "The browser step is `- run:` followed by the install command. Put it between `npm ci` and the test step.",
+    "The command is `npx playwright install --with-deps chromium`."
+  ],
+  "learnerFile": {
+    "js": "workflow.js",
+    "ts": "workflow.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

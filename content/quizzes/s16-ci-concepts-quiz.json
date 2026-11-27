@@ -1,0 +1,130 @@
+{
+  "id": "s16-ci-concepts-quiz",
+  "lessonId": "s16-ci-concepts",
+  "title": "Check yourself: CI/CD concepts",
+  "skills": ["ci-cd-yaml"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A teammate says: \"We do not run tests by hand. A robot runs them after every change.\" Which main benefit does this give?",
+      "options": [
+        "The tests never fail",
+        "A new bug is found minutes after it is made",
+        "Nobody needs to read test results",
+        "The app needs fewer tests"
+      ],
+      "answer": [1],
+      "explanation": "Early feedback is the main benefit. The robot does not make tests pass. It only runs them often, so a problem is found while the change is still small and fresh.",
+      "optionNotes": {
+        "0": "Tests still fail when the app has a bug. That is their job.",
+        "2": "People still read the results. The robot only collects them.",
+        "3": "CI runs the same tests. It does not reduce them."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Read this pipeline.\n\n```\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - run: npm ci\n      - run: npx playwright test\n```\n\nWhich answer is correct?",
+      "options": [
+        "There are two jobs and one step",
+        "There is one job named test with two steps, on a Linux runner",
+        "There is one step with two jobs",
+        "The tests run on your own computer"
+      ],
+      "answer": [1],
+      "explanation": "The word under `jobs:` is the job name, so `test` is one job. The two lines that start with `- run:` are two steps. `runs-on` names the runner machine.",
+      "optionNotes": {
+        "0": "Count again. The two `- run:` lines are steps, not jobs.",
+        "3": "`runs-on` names a machine owned by the CI service, not your computer."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "You finished a fix on your own branch and pushed it. What is the usual next move?",
+      "options": [
+        "Edit the main branch directly so the fix is fast",
+        "Delete the branch",
+        "Open a pull request, wait for checks and a review, then merge",
+        "Ask the pipeline owner for their password"
+      ],
+      "answer": [2],
+      "explanation": "A pull request asks the team to join your branch to the main code. The checks and the review protect the main branch before the merge.",
+      "optionNotes": {
+        "0": "Many teams block direct changes to main on purpose.",
+        "3": "Never ask for, or share, a password. Use the normal PR flow."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Read this trigger.\n\n```\non:\n  schedule:\n    - cron: '30 1 * * *'\n```\n\nWhen does the pipeline start?",
+      "options": [
+        "Every time someone pushes code",
+        "Every day at 01:30",
+        "Every hour at minute 30",
+        "Only when a person presses a button"
+      ],
+      "answer": [1],
+      "explanation": "The fields are minute, hour, day of month, month, day of week. `30 1 * * *` means minute 30, hour 1, every day. GitHub reads this time as UTC.",
+      "optionNotes": {
+        "0": "A push trigger is written as `push:`.",
+        "2": "To run every hour you would put `*` in the hour field.",
+        "3": "A button trigger is written as `workflow_dispatch:`."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Your team wants fast feedback on each pull request, and also a full check of old features each day. Which plan fits?",
+      "options": [
+        "Run all 2,000 tests on every pull request and never use a schedule",
+        "Run a small smoke set on each pull request and a full regression every night",
+        "Run only smoke tests, and never run a full regression",
+        "Run the full regression only once a year"
+      ],
+      "answer": [1],
+      "explanation": "Smoke tests are fast, so they suit every pull request. The slow regression suite runs on a schedule, when nobody is waiting.",
+      "optionNotes": {
+        "0": "A very slow check on each PR makes people wait and skip the process.",
+        "2": "Smoke tests miss many problems in old features.",
+        "3": "A year is far too long. Bugs would stay hidden."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Your pull request cannot be merged. Which of these can be a quality gate that blocks it? Select all that apply.",
+      "options": [
+        "The smoke tests failed",
+        "No teammate has approved the review yet",
+        "The linter found an error",
+        "Your branch has a long name"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "A gate is a rule that must pass first. Failing tests, a missing review and lint errors are all common gates. The length of a branch name is not a quality rule.",
+      "optionNotes": {
+        "3": "Teams may have naming rules, but a name length does not show that the code is healthy."
+      }
+    },
+    {
+      "id": "q7",
+      "type": "single",
+      "prompt": "A tester is curious. They have a organization pipeline link and want to press Run, just to see what happens. Nobody asked them to. What should they do?",
+      "options": [
+        "Press Run. One run does no harm",
+        "Change a small setting to see the effect",
+        "Not touch it, and ask the pipeline owner for written permission first",
+        "Copy the secrets so they can try it at home"
+      ],
+      "answer": [2],
+      "explanation": "Never connect to or change a organization pipeline without written permission. Even one run can use paid machines, send alerts or block other people's work.",
+      "optionNotes": {
+        "0": "A run may deploy, send alerts or use shared machines. It is not harmless.",
+        "1": "Changing settings is exactly what needs written permission.",
+        "3": "Copying secrets is a serious breach. Never do it."
+      }
+    }
+  ]
+}

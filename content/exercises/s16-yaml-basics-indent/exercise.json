@@ -1,0 +1,25 @@
+{
+  "id": "s16-yaml-basics-indent",
+  "title": "Quick win: line up the keys",
+  "kind": "guided",
+  "lessonId": "s16-yaml-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** fix the YAML so the parser can read it.\n\nYAML groups items by how far they are indented. Two keys in the same group must start in the same column.\n\nThe parser says:\n\n```\nAll mapping items must start at the same column at line 4, column 1\n```\n\n**Steps**\n1. Find the line marked `YOUR TURN`.\n2. Look at the line under it. It starts one space too early.\n3. Add one space in front of `workers`. Press Run.\n\n**When it works you will see:** three green checks. `settings` holds `retries: 2` and `workers: 1`.\n\nStuck? Hints are free.",
+  "skills": [
+    "ci-cd-yaml"
+  ],
+  "hints": [
+    "The key `retries` starts after two spaces. The key `workers` starts after only one space.",
+    "Both keys belong to `settings`, so both must start in the same column.",
+    "Put one more space in front of `workers`, so it also has two spaces.",
+    "The two lines must look like this: `  retries: 2` and `  workers: 1`."
+  ],
+  "learnerFile": {
+    "js": "workflow.js"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

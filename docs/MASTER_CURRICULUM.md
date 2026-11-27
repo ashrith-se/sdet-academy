@@ -4,7 +4,7 @@ _Generated from `content/inventory/*.json` by `npm run curriculum:doc`. Do not e
 
 This is the curriculum baseline. Every topic required by the Master Brief (MB), the Expansion (EX) and the Execution Prompt (EP) is listed here with its build phase. A topic is only "done" when a lesson attached to it exists at the stated depth; the **Built** column reflects the real lessons in `content/curriculum.json`.
 
-**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 110. Topics not yet built: 13.
+**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 114. Topics not yet built: 9.
 
 ## Phase map
 
@@ -860,28 +860,28 @@ Section: `cicd-reporting` · Build phase: 6 · Source: EX §20
 
 ### s16-ci-concepts: CI/CD concepts and pipeline vocabulary
 
-- Phase 6 · target depth: content · tracks: shared · original levels: 18 · Built: not built
+- Phase 6 · target depth: content · tracks: shared · original levels: 18 · Built: s16-ci-concepts (content)
 - Skills: ci-cd-yaml · Sources: EX §20, MB L18
 - Subtopics: What CI/CD means and why tests run in pipelines; Pipeline, job, step, runner, artifact; Git branch and pull-request workflow; Pipeline triggers; Smoke versus regression; nightly execution; Pull request quality gates; Never connect to or modify a organization pipeline without explicit authorisation
 - Practice and assessment: Scenario questions; pipeline-reading exercises
 
 ### s16-yaml-basics: YAML from beginner level
 
-- Phase 6 · target depth: hands-on · tracks: shared · original levels: 18 · Built: not built
+- Phase 6 · target depth: hands-on · tracks: shared · original levels: 18 · Built: s16-yaml-basics (hands-on)
 - Skills: ci-cd-yaml · Sources: EX §20, MB L18
 - Subtopics: YAML syntax: scalars, maps, lists, indentation; Common YAML mistakes; Environment variables and secrets in YAML
 - Practice and assessment: Fix invalid YAML; validate structure by parsing it
 
 ### s16-github-actions-pipeline: GitHub Actions sample pipeline for Playwright
 
-- Phase 6 · target depth: hands-on · tracks: both · original levels: 18 · Built: not built
+- Phase 6 · target depth: hands-on · tracks: both · original levels: 18 · Built: s16-gha-workflow-basics (hands-on), s16-gha-practical-outcome (hands-on), s16-gha-scale-matrix-shard (hands-on), s16-gha-flaky-secrets (hands-on)
 - Skills: ci-cd-yaml, parallel-sharding, reporting · Sources: EX §20, MB L18
 - Subtopics: Dependency installation and lockfiles; Browser installation in an approved CI environment; Run Playwright; fail the pipeline on test failure; Publish reports and artifacts; Caching; Matrix execution, parallel jobs and sharding; Retries and flaky tests in CI; failure triage; Environment secrets; Practical outcome: sample pipeline (no real organization pipeline)
 - Practice and assessment: Author a workflow YAML validated structurally; no real pipeline is run
 
 ### s16-other-ci-docker-linux: Jenkins, Azure DevOps, Docker and Linux essentials (concepts)
 
-- Phase 6 · target depth: content · tracks: shared · original levels: 18 · Built: not built
+- Phase 6 · target depth: content · tracks: shared · original levels: 18 · Built: s16-other-ci-docker-linux (content), s16-docker-linux-essentials (content)
 - Skills: ci-cd-yaml, terminal-shell · Sources: EX §20, MB L18
 - Subtopics: Jenkins concepts; Azure DevOps concepts; Docker concepts (no Docker required); Linux command-line essentials; Local pipeline concepts where feasible
 - Practice and assessment: Concept questions and config-reading exercises; limitation documented (no Docker/admin)

@@ -1,0 +1,42 @@
+{
+  "lessons": [
+    {
+      "id": "s16-gha-scale-matrix-shard",
+      "title": "Scale a pipeline: cache, matrix and shards",
+      "topic": "s16-github-actions-pipeline",
+      "stage": 16,
+      "legacyLevel": 18,
+      "section": "cicd-reporting",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s16-gha-practical-outcome", "s10-parallel-retries-timeouts"],
+      "skills": ["ci-cd-yaml", "parallel-sharding", "reporting"],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s16-gha-scale-matrix-shard-cache-quickwin",
+        "s16-gha-scale-matrix-shard-matrix-debug",
+        "s16-gha-scale-matrix-shard-shard-boss"
+      ],
+      "quizId": "s16-gha-scale-matrix-shard-quiz"
+    },
+    {
+      "id": "s16-gha-flaky-secrets",
+      "title": "Flaky tests, secrets and the nightly run",
+      "topic": "s16-github-actions-pipeline",
+      "stage": 16,
+      "legacyLevel": 18,
+      "section": "cicd-reporting",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s16-gha-scale-matrix-shard", "s14-flaky-diagnosis"],
+      "skills": ["ci-cd-yaml", "parallel-sharding", "reporting"],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s16-gha-flaky-secrets-config-quickwin",
+        "s16-gha-flaky-secrets-secrets-debug",
+        "s16-gha-flaky-secrets-nightly-boss"
+      ],
+      "quizId": "s16-gha-flaky-secrets-quiz"
+    }
+  ]
+}

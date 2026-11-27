@@ -1,0 +1,19 @@
+{
+  "id": "s16-gha-practical-outcome-review-debug",
+  "title": "Debug mission: the slow pipeline review",
+  "kind": "debug",
+  "lessonId": "s16-gha-practical-outcome",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** A teammate asks you to review their pipeline. It works, but it is slow. Every run downloads all packages again. Sometimes the run also uses package versions that nobody tested.\n\nYou find two problems.\n\n1. The `cache: npm` line is on the wrong step. It does nothing there.\n2. The install step does not use the lockfile.\n\n**Goal:** the packages are cached, and the install uses exactly the versions in the lockfile.\n\n**Steps**\n1. Find the line `cache: npm`. Move it to the setup-node step, under its `with:` list.\n2. Find the install step. Change it so it uses the lockfile.\n3. Press Run.\n\n**When it works you will see:** all checks green.\n\nStuck? Hints are free.",
+  "skills": ["ci-cd-yaml", "reporting"],
+  "hints": [
+    "Look at the first step, `actions/checkout`. It has a `with:` list that contains `cache: npm`. That step has no cache option.",
+    "Cut the line `cache: npm` from the checkout step. Paste it under `with:` of the `actions/setup-node` step, next to `node-version`.",
+    "For the second problem, read the step `run: npm install`. Which command installs exactly what the lockfile says?",
+    "Change it to `run: npm ci`. Keep the browser install and the test step after it."
+  ],
+  "learnerFile": { "js": "workflow.js", "ts": "workflow.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

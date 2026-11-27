@@ -1,0 +1,25 @@
+{
+  "id": "s16-yaml-basics-secrets-boss",
+  "title": "Mini boss: never type a secret",
+  "kind": "challenge",
+  "lessonId": "s16-yaml-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** remove the typed secrets. Each secret value must come from the secret store instead.\n\nA real file must never hold a password or token. A pipeline reads it from a secret store. You point to it with `${{ secrets.NAME }}`.\n\nBecause this YAML sits inside a JavaScript text, write a backslash before the dollar sign: `\\${{ secrets.NAME }}`. The backslash is not part of the YAML.\n\n**Steps**\n1. Find the two lines under the `YOUR TURN` comment.\n2. Replace the value of `API_TOKEN` with a reference to the secret `API_TOKEN`.\n3. Replace the value of `DB_PASSWORD` with a reference to the secret `DB_PASSWORD`.\n4. Leave `BASE_URL` as it is. It is not secret.\n\n**When it works you will see:** four green checks. The parsed text shows the reference, not the typed value.\n\nStuck? Hints are free.",
+  "skills": [
+    "ci-cd-yaml"
+  ],
+  "hints": [
+    "Both secret lines hold a typed value that starts with `fake-`. Real secrets must not be typed in the file.",
+    "A reference has the shape `\\${{ secrets.NAME }}`. NAME is the name of the secret.",
+    "For `API_TOKEN` the name is `API_TOKEN`. Do the same for `DB_PASSWORD`.",
+    "The lines are `  API_TOKEN: \\${{ secrets.API_TOKEN }}` and `  DB_PASSWORD: \\${{ secrets.DB_PASSWORD }}`."
+  ],
+  "learnerFile": {
+    "js": "workflow.js"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

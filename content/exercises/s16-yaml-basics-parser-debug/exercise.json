@@ -1,0 +1,25 @@
+{
+  "id": "s16-yaml-basics-parser-debug",
+  "title": "Debug mission: the error points at the wrong line",
+  "kind": "debug",
+  "lessonId": "s16-yaml-basics",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**The mystery.** The nightly settings file will not load. The parser prints this error and stops:\n\n```\nTabs are not allowed as indentation at line 3, column 1\n```\n\nYou fix that one. Then a second error appears:\n\n```\nMissing closing \"quote at line 7, column 1\n```\n\nLine 7 is after the last line of the file. The real mistake is higher up. The parser only finds out at the end that a quote was never closed.\n\n**Goal:** make the text parse, with these values: `name` is `Nightly checks`, `settings` holds `retries: 2` and `workers: 1`, `title` is `Nightly run`, `owner` is `Sam Tester`.\n\n**Steps**\n1. Run the starter. Read the first error.\n2. Find the line that starts with `\\t`. Replace `\\t` with two spaces.\n3. Run again. Read the second error. Look UP the file for a quote that is never closed.\n4. Close the quote.\n\n**When it works you will see:** three green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "ci-cd-yaml"
+  ],
+  "hints": [
+    "First error: line 3 starts with a tab. In this file a tab is written as `\\t`.",
+    "Delete the `\\t` and type two spaces. Now `retries` lines up with `workers`.",
+    "Second error: a text that starts with a double quote must also end with one. Look at the `title` line.",
+    "The line must be `title: \"Nightly run\"`, with a closing quote."
+  ],
+  "learnerFile": {
+    "js": "workflow.js"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

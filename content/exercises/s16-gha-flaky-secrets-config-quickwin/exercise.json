@@ -1,0 +1,19 @@
+{
+  "id": "s16-gha-flaky-secrets-config-quickwin",
+  "title": "Quick win: retries only on CI",
+  "kind": "guided",
+  "lessonId": "s16-gha-flaky-secrets",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** make the settings use 2 retries on CI and 0 retries on your own computer.\n\nGitHub sets an environment value named `CI` to `true` on every run. A **retry** runs a failed test again. On your computer you want to see every failure, so you use no retries.\n\nThis is a small function. The real `playwright.config` does the same with `process.env`.\n\n**Steps**\n1. Find the line marked `YOUR TURN`.\n2. Change `2` so it is `2` only when `env.CI` has a value, and `0` otherwise.\n3. Press Run.\n\n**When it works you will see:** four green checks.\n\nStuck? Hints are free.",
+  "skills": ["ci-cd-yaml", "reporting"],
+  "hints": [
+    "The line is `const retries = 2;`. Right now it gives 2 everywhere.",
+    "Use a question-mark choice: `condition ? valueIfTrue : valueIfFalse`.",
+    "The condition is `env.CI`. The two values are 2 and 0.",
+    "const retries = env.CI ? 2 : 0;"
+  ],
+  "learnerFile": { "js": "config.js", "ts": "config.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

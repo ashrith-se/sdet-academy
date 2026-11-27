@@ -1,0 +1,28 @@
+{
+  "lessons": [
+    {
+      "id": "s16-yaml-basics", "title": "YAML from beginner level", "topic": "s16-yaml-basics",
+      "stage": 16, "legacyLevel": 18, "section": "cicd-reporting",
+      "languages": ["js"], "prerequisites": ["s05-git-remotes-gitignore"], "skills": ["ci-cd-yaml"],
+      "minutes": 20, "depth": "hands-on",
+      "exerciseIds": ["s16-yaml-basics-indent", "s16-yaml-basics-quote-version", "s16-yaml-basics-parser-debug", "s16-yaml-basics-secrets-boss"],
+      "quizId": "s16-yaml-basics-quiz"
+    },
+    {
+      "id": "s16-gha-workflow-basics", "title": "GitHub Actions workflow basics for Playwright", "topic": "s16-github-actions-pipeline",
+      "stage": 16, "legacyLevel": 18, "section": "cicd-reporting",
+      "languages": ["js", "ts"], "prerequisites": ["s16-yaml-basics", "s15-reporters"], "skills": ["ci-cd-yaml", "reporting"],
+      "minutes": 20, "depth": "hands-on",
+      "exerciseIds": ["s16-gha-workflow-basics-checkout", "s16-gha-workflow-basics-never-fails-debug", "s16-gha-workflow-basics-playwright-boss"],
+      "quizId": "s16-gha-workflow-basics-quiz"
+    },
+    {
+      "id": "s16-gha-practical-outcome", "title": "Practical outcome: a full sample pipeline", "topic": "s16-github-actions-pipeline",
+      "stage": 16, "legacyLevel": 18, "section": "cicd-reporting",
+      "languages": ["js", "ts"], "prerequisites": ["s16-gha-workflow-basics"], "skills": ["ci-cd-yaml", "reporting"],
+      "minutes": 20, "depth": "hands-on",
+      "exerciseIds": ["s16-gha-practical-outcome-review-debug", "s16-gha-practical-outcome-boss"],
+      "quizId": "s16-gha-practical-outcome-quiz"
+    }
+  ]
+}

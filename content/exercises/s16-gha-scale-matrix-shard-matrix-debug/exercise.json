@@ -1,0 +1,19 @@
+{
+  "id": "s16-gha-scale-matrix-shard-matrix-debug",
+  "title": "Debug mission: four jobs, one quarter",
+  "kind": "debug",
+  "lessonId": "s16-gha-scale-matrix-shard",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** A team split their tests into 4 shards. The pipeline shows 4 green jobs and the run is fast. Yet a bug in the checkout tests reached users. Nobody saw a failure.\n\nA **matrix** makes one job run several times, once for each value in a list. Here the list is `shard: [1, 2, 3, 4]`.\n\n**Goal:** make the four jobs run four different parts of the suite.\n\n**Steps**\n1. Run the starter and read the failing message.\n2. Find the line marked `YOUR TURN`.\n3. Change that one command so it uses the matrix value.\n\n**When it works you will see:** three green checks.\n\nStuck? Hints are free.",
+  "skills": ["ci-cd-yaml", "parallel-sharding"],
+  "hints": [
+    "Look at the last step. It always says `--shard=1/4`, so every job runs part 1.",
+    "A matrix value is read with `${{ matrix.shard }}`. The matrix key is `shard`.",
+    "Replace only the `1`. Keep `/4`, because the suite is always split in 4. In the template string, write a backslash before the dollar sign.",
+    "      - run: npx playwright test --shard=\\${{ matrix.shard }}/4"
+  ],
+  "learnerFile": { "js": "workflow.js", "ts": "workflow.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

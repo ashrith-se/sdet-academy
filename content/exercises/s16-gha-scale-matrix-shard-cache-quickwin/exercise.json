@@ -1,0 +1,19 @@
+{
+  "id": "s16-gha-scale-matrix-shard-cache-quickwin",
+  "title": "Quick win: add one cache line",
+  "kind": "guided",
+  "lessonId": "s16-gha-scale-matrix-shard",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** make the workflow keep the npm download files between runs, so `npm ci` gets faster.\n\nThe workflow is text inside a template string. The academy never runs it on GitHub. A test reads the text as YAML and checks its shape.\n\n**Steps**\n1. Find the line marked `YOUR TURN`.\n2. Replace that comment with the line `cache: npm`.\n3. Line it up with `node-version` above it. Use spaces, not tabs.\n4. Press Run.\n\n**When it works you will see:** three green checks.\n\nStuck? Hints are free.",
+  "skills": ["ci-cd-yaml"],
+  "hints": [
+    "The line to change is under `with:` of the `actions/setup-node@v4` step.",
+    "The caching switch is an option of setup-node. Its name is `cache`.",
+    "Its value is the name of the package tool: `npm`. Keep the same number of spaces as `node-version`.",
+    "          cache: npm"
+  ],
+  "learnerFile": { "js": "workflow.js", "ts": "workflow.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -85,3 +85,6 @@ Not re-run after the wording passes: the full 649-test behavioural suite for Sta
 | `npx tsc --noEmit`, `npx eslint .` | no errors |
 
 Not re-run in Phase 4: exercises of Stages 7 and 9-17 (Phase 4 only added routes and files to the practice app; the Phase 3 run was against the same existing routes), and a full e2e re-run after the two test edits (only the edited e2e test and the edited s04 exercise were re-run). A human browser walk-through is the review milestone.
+
+## Stage 16 CI/CD and YAML (Phase 6, first part), built 2026-11-28
+Real runs: 52/52 Stage 16 exercise checks through the real runner (`-t "s16-"`, 11 exercises; JS and TS); tests/content guards 1112/1112; readability 0 debt; typecheck and lint clean. Not run: full unit suite, e2e (user asked for testing after the full build). Playwright is not used by these exercises: the YAML is parsed with the `yaml` package (new devDependency, v2.9.1).

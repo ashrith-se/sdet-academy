@@ -1,0 +1,96 @@
+{
+  "id": "s16-docker-linux-essentials-quiz",
+  "lessonId": "s16-docker-linux-essentials",
+  "title": "Check yourself: Docker and Linux essentials",
+  "skills": ["ci-cd-yaml", "terminal-shell"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Read this Dockerfile.\n\n```\nFROM mcr.microsoft.com/playwright:v1.63.0-noble\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nCMD [\"npx\", \"playwright\", \"test\"]\n```\n\nWhen does `npx playwright test` run?",
+      "options": [
+        "While the image is built",
+        "When a container is started from the image",
+        "Never. `CMD` is only a comment",
+        "Only on the first line"
+      ],
+      "answer": [1],
+      "explanation": "`RUN` happens while the image is built. `CMD` is the default command for a container, so it runs when a container starts.",
+      "optionNotes": {
+        "0": "That is what `RUN npm ci` does. `CMD` waits for a container.",
+        "2": "A comment starts with `#` in a Dockerfile."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You are in a folder with these files:\n\n```\n$ ls\npackage.json  tests  run.sh\n```\n\nWhich command prints only the lines with the word FAIL from a file named log.txt?",
+      "options": [
+        "cat FAIL log.txt",
+        "grep \"FAIL\" log.txt",
+        "cd FAIL log.txt",
+        "mkdir FAIL"
+      ],
+      "answer": [1],
+      "explanation": "`grep` prints the lines of a file that contain the word you give it. `cat` prints the whole file. `cd` changes folder. `mkdir` makes a folder.",
+      "optionNotes": {
+        "0": "`cat` prints a whole file and would treat FAIL as a file name.",
+        "2": "`cd` only moves into a folder.",
+        "3": "`mkdir` makes a new folder. It does not search."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A step runs one command. The command ends with exit code 2. What does the pipeline do?",
+      "options": [
+        "Marks the step as passed, because 2 is a good number",
+        "Marks the step as failed, because any code other than 0 means failure",
+        "Runs the step again 2 times",
+        "Skips the code and carries on"
+      ],
+      "answer": [1],
+      "explanation": "Exit code 0 means success. Any other number means the command failed. Pipelines use this number to decide pass or fail.",
+      "optionNotes": {
+        "0": "Only 0 means success.",
+        "2": "A retry is a separate setting. The code is not a retry count."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Read this log.\n\n```\n$ npm ci\nadded 120 packages\n$ npx playwright test\nRunning 3 tests using 1 worker\n  2 passed\n  1 failed\n    login.spec.ts:8  wrong error text\nError: Process completed with exit code 1.\n```\n\nWhere do you start to find the problem?",
+      "options": [
+        "The install, because `npm ci` is always the cause",
+        "The line `login.spec.ts:8  wrong error text`",
+        "The line `2 passed`",
+        "Nowhere, because the install worked"
+      ],
+      "answer": [1],
+      "explanation": "The install worked. The failing test is named with its file and line. Open that test first.",
+      "optionNotes": {
+        "0": "The install printed `added 120 packages`, so it worked.",
+        "2": "Passed tests do not show the problem.",
+        "3": "One test failed. The job is red."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A teammate wants to put a real password in a Dockerfile `RUN` line, so the build can log in. What is the best advice?",
+      "options": [
+        "Do it. The Dockerfile is private anyway",
+        "Never put a secret in a Dockerfile or a log. Use the secret store of the pipeline",
+        "Print the password in the log to check it",
+        "Put it in the test file"
+      ],
+      "answer": [1],
+      "explanation": "An image and its files can be shared and copied. A secret saved in them can leak. Use the secret features of the CI service and keep secrets out of logs. In this academy, data is always synthetic.",
+      "optionNotes": {
+        "0": "Files and images are often shared and stored. They are not a safe place.",
+        "2": "Logs are read by many people.",
+        "3": "Test files go into the repository, so everyone can read the secret."
+      }
+    }
+  ]
+}

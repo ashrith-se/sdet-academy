@@ -1,0 +1,19 @@
+{
+  "id": "s16-gha-scale-matrix-shard-shard-boss",
+  "title": "Boss challenge: one job becomes 4 shards",
+  "kind": "challenge",
+  "lessonId": "s16-gha-scale-matrix-shard",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** a slow suite runs as one job. Make it run as 4 shard jobs that run at the same time. A second job then merges their reports.\n\nThe merge job is already written. You change three places, marked `YOUR TURN 1`, `2` and `3`.\n\n**Steps**\n1. Add a `strategy` block to the `test` job: `fail-fast` off and a matrix `shard` with 1, 2, 3 and 4.\n2. Make the test command run only its own part, out of 4.\n3. Give each shard its own artifact name.\n4. Press Run.\n\n**When it works you will see:** five green checks.\n\nThe academy never runs this on GitHub. A test reads the text as YAML. Stuck? Hints are free.",
+  "skills": ["ci-cd-yaml", "parallel-sharding", "reporting"],
+  "hints": [
+    "Three edits. First the `strategy:` block under `runs-on`, then the `--shard` flag, then the artifact `name`.",
+    "The block has this shape: `strategy:` then `fail-fast: false` then `matrix:` then `shard: [1, 2, 3, 4]`, each one level deeper where needed.",
+    "The flag is `--shard=` then the matrix value, then `/4`. The artifact name is `blob-report-` then the matrix value. In a template string, write a backslash before each dollar sign.",
+    "strategy:\n  fail-fast: false\n  matrix:\n    shard: [1, 2, 3, 4]\n...\nnpx playwright test --shard=\\${{ matrix.shard }}/4 --reporter=blob\nname: blob-report-\\${{ matrix.shard }}"
+  ],
+  "learnerFile": { "js": "workflow.js", "ts": "workflow.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

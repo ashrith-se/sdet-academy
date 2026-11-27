@@ -1,0 +1,97 @@
+{
+  "id": "s16-other-ci-docker-linux-quiz",
+  "lessonId": "s16-other-ci-docker-linux",
+  "title": "Check yourself: Jenkins, Azure DevOps and local pipelines",
+  "skills": ["ci-cd-yaml"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Read this Jenkinsfile.\n\n```\npipeline {\n  agent any\n  stages {\n    stage('Test') {\n      steps { sh 'npx playwright test' }\n    }\n  }\n  post {\n    always { archiveArtifacts artifacts: 'report/**' }\n  }\n}\n```\n\nThe tests fail. What happens to the report folder?",
+      "options": [
+        "It is lost, because the build failed",
+        "It is kept, because the `always` block runs even after a failure",
+        "It is kept only if the tests pass",
+        "It is sent to the team by email"
+      ],
+      "answer": [1],
+      "explanation": "The `post` block with `always` runs at the end of every build, red or green. That is why teams keep reports there: the failed run is the one you need to read.",
+      "optionNotes": {
+        "0": "This is the problem `always` solves.",
+        "2": "A report is most useful when tests fail.",
+        "3": "Nothing in the file sends an email."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Read this Azure DevOps file.\n\n```\ntrigger:\n  - main\npool:\n  vmImage: ubuntu-latest\nsteps:\n  - script: npm ci\n  - script: npx playwright test\n```\n\nWhich statement is true?",
+      "options": [
+        "It starts only when someone presses a button",
+        "It starts when code arrives on the main branch, and runs two commands on an Ubuntu machine",
+        "It runs on your own computer",
+        "It starts every night"
+      ],
+      "answer": [1],
+      "explanation": "`trigger: - main` starts the run when code arrives on `main`. `pool` with `vmImage` names the machine. Each `script` is one command.",
+      "optionNotes": {
+        "0": "A button would be a manual run. This file has a branch trigger.",
+        "2": "`pool` names a machine owned by the service.",
+        "3": "A nightly run needs a schedule, which is not in this file."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which pair names the same idea in two tools? The idea is: the machine that runs the work.",
+      "options": [
+        "`agent` in Jenkins and `pool` in Azure DevOps",
+        "`stage` in Jenkins and `pool` in Azure DevOps",
+        "`sh` in Jenkins and `trigger` in Azure DevOps",
+        "`post` in Jenkins and `runs-on` in GitHub Actions"
+      ],
+      "answer": [0],
+      "explanation": "Jenkins calls the machine an agent. Azure DevOps names it with `pool`. GitHub Actions uses `runs-on`.",
+      "optionNotes": {
+        "1": "A stage is a group of steps, not a machine.",
+        "2": "`sh` runs a command. `trigger` decides when to start.",
+        "3": "`post` holds end-of-build actions. It is not a machine."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You have this script in package.json:\n\n```\n\"ci\": \"npm run lint && npm run typecheck && npm test\"\n```\n\n`npm run lint` fails. What happens?",
+      "options": [
+        "All three commands still run",
+        "Only `npm test` is skipped",
+        "The chain stops. `typecheck` and `npm test` do not run",
+        "The chain starts again from the top"
+      ],
+      "answer": [2],
+      "explanation": "`&&` runs the next command only when the one before it succeeded. A failed lint step stops the whole chain, which is what you want from a quick local check.",
+      "optionNotes": {
+        "0": "That would need `;` or separate lines. `&&` does not do this.",
+        "1": "`typecheck` is also skipped, because it comes after `lint`."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Your local pipeline passes, but the real pipeline fails. Which sentence is the best way to think about it?",
+      "options": [
+        "The real pipeline is wrong",
+        "The tests are flaky, so ignore it",
+        "The two machines differ, so read the pipeline log to find what is different",
+        "Add retries until it passes"
+      ],
+      "answer": [2],
+      "explanation": "A local pass does not promise a pipeline pass. The runner has different files, settings and system. The log shows the first failing step, which is the best clue.",
+      "optionNotes": {
+        "0": "It is more likely that the machines differ.",
+        "1": "Do not ignore a failure before you know the cause.",
+        "3": "Retries hide the cause. Read the log first."
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s16-gha-practical-outcome-boss",
+  "title": "Boss challenge: the full sample pipeline",
+  "kind": "challenge",
+  "lessonId": "s16-gha-practical-outcome",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish the sample pipeline for the practice project. It must be a workflow you could later use on your own GitHub repository.\n\nThe first step is done. Add the steps that are missing, in this order:\n\n1. Install Node.js version 24 and save the downloaded npm packages for the next run (the setup-node action has a `cache` setting).\n2. Install the packages from the lockfile.\n3. Install the chromium browser with its system packages.\n4. Run the Playwright tests.\n5. Upload the `playwright-report/` folder as an artifact named `playwright-report`, also when tests fail.\n\nThe academy does not run this workflow. It checks the structure of your YAML. Use the lesson text as your guide.\n\n**When it works you will see:** six green checks.\n\nStuck? Hints are free.",
+  "skills": [
+    "ci-cd-yaml",
+    "reporting"
+  ],
+  "hints": [
+    "Each step is a list item that starts with a dash. Use `uses:` for an action and `run:` for a command.",
+    "Step 1 is `actions/setup-node@v4` with `node-version: 24` and `cache: npm` under `with:`.",
+    "The next three steps are run lines: `npm ci`, `npx playwright install --with-deps chromium`, `npx playwright test`.",
+    "The last step is `actions/upload-artifact@v4` with `if: \\${{ !cancelled() }}` and `with:` holding `name: playwright-report` and `path: playwright-report/`."
+  ],
+  "learnerFile": {
+    "js": "workflow.js",
+    "ts": "workflow.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

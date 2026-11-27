@@ -1,0 +1,22 @@
+{
+  "lessons": [
+    {
+      "id": "s16-ci-concepts", "title": "CI/CD concepts and pipeline vocabulary", "topic": "s16-ci-concepts",
+      "stage": 16, "legacyLevel": 18, "section": "cicd-reporting",
+      "languages": ["js"], "prerequisites": ["s05-git-branches-merges", "s10-parallel-retries-timeouts"], "skills": ["ci-cd-yaml"],
+      "minutes": 18, "depth": "content", "exerciseIds": [], "quizId": "s16-ci-concepts-quiz"
+    },
+    {
+      "id": "s16-other-ci-docker-linux", "title": "Jenkins, Azure DevOps and local pipelines (concepts)", "topic": "s16-other-ci-docker-linux",
+      "stage": 16, "legacyLevel": 18, "section": "cicd-reporting",
+      "languages": ["js"], "prerequisites": ["s16-ci-concepts"], "skills": ["ci-cd-yaml"],
+      "minutes": 17, "depth": "content", "exerciseIds": [], "quizId": "s16-other-ci-docker-linux-quiz"
+    },
+    {
+      "id": "s16-docker-linux-essentials", "title": "Docker and Linux command-line essentials (concepts)", "topic": "s16-other-ci-docker-linux",
+      "stage": 16, "legacyLevel": 18, "section": "cicd-reporting",
+      "languages": ["js"], "prerequisites": ["s16-ci-concepts"], "skills": ["ci-cd-yaml", "terminal-shell"],
+      "minutes": 18, "depth": "content", "exerciseIds": [], "quizId": "s16-docker-linux-essentials-quiz"
+    }
+  ]
+}

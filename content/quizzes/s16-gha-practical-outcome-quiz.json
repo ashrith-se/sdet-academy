@@ -1,0 +1,90 @@
+{
+  "id": "s16-gha-practical-outcome-quiz",
+  "lessonId": "s16-gha-practical-outcome",
+  "title": "Check yourself: the sample pipeline",
+  "skills": ["ci-cd-yaml", "reporting"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What is the correct order of these steps in the sample pipeline?",
+      "options": [
+        "npm ci, checkout, setup-node, playwright install, playwright test, upload",
+        "checkout, setup-node, npm ci, playwright install, playwright test, upload",
+        "checkout, playwright test, npm ci, playwright install, upload, setup-node",
+        "setup-node, checkout, playwright test, npm ci, upload, playwright install"
+      ],
+      "answer": [1],
+      "explanation": "Each step needs the one before it. First the code, then Node, then the packages, then the browser, then the tests. Last comes the report.",
+      "optionNotes": {
+        "0": "npm ci needs package.json, which comes from checkout.",
+        "2": "The tests need the packages and the browser first."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "You review a workflow. The upload step has `if: ${{ success() }}`. What is the problem?",
+      "options": [
+        "The report is not saved when tests fail, which is when you need it",
+        "The step runs twice",
+        "The upload never runs at all",
+        "Nothing, this is the best choice"
+      ],
+      "answer": [0],
+      "explanation": "`success()` is true only if all earlier steps passed. After a failed test the upload is skipped, and the report is lost.",
+      "optionNotes": {
+        "2": "It runs when all earlier steps pass. It is skipped after a failure."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A colleague asks you to \"just check why the pipeline of the payments team is red\" and gives you the login of the pipeline tool. What do you do first?",
+      "options": [
+        "Log in and re-run the pipeline",
+        "Edit the workflow to add `|| true` so it turns green",
+        "Confirm that you have clear permission from the pipeline owner, then act only inside what they allow",
+        "Copy the secrets to your own repository to test them"
+      ],
+      "answer": [2],
+      "explanation": "A organization pipeline can deploy code and use secrets. Never connect to it or change it without clear permission from its owner.",
+      "optionNotes": {
+        "1": "Hiding failures is the worst change you can make to a pipeline.",
+        "3": "Secrets must never be copied. That can leak them."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which of these are problems you should report when you review a workflow? Select all that apply.",
+      "options": [
+        "The test step is `npx playwright test || true`",
+        "The workflow has `timeout-minutes: 15`",
+        "A password is typed in the `env:` block",
+        "The `on:` block has no `pull_request`, so tests do not run before a merge"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "Hidden exit codes, typed secrets and no pull request trigger are all problems. A timeout is good. It stops a stuck run.",
+      "optionNotes": {
+        "1": "A timeout is a safe choice, not a problem."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which statement about the academy and this pipeline is true?",
+      "options": [
+        "The academy runs your workflow on GitHub and shows the result",
+        "The academy parses your YAML and checks its structure. It never runs a pipeline",
+        "The academy installs browsers on the managed computer for the pipeline",
+        "The academy sends your YAML to a organization pipeline"
+      ],
+      "answer": [1],
+      "explanation": "The academy has no GitHub connection. It reads your YAML text with a parser and checks keys, order and safe choices. You run the real pipeline later on your own repository.",
+      "optionNotes": {
+        "0": "No pipeline is started. That would need a GitHub connection, which the academy does not have."
+      }
+    }
+  ]
+}
