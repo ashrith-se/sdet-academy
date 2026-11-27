@@ -42,7 +42,7 @@ describe('lesson template conformance', () => {
 
       it('hands-on lessons include a debug mission and a boss challenge', () => {
         if (meta.depth !== 'hands-on') return;
-        const isProject = PROJECT_TOPICS.test(meta.topic ?? '');
+        const isProject = PROJECT_TOPICS.test(meta.topic ?? '') || /^p\d\d-/.test(meta.id); // project lessons are ids p03-... to p10-...
         const kinds = meta.exerciseIds.map((id) => content.exercise(id)?.kind);
         if (!isProject) expect(kinds, 'needs a debug mission').toContain('debug');
         expect(kinds, 'needs a boss (challenge)').toContain('challenge');
