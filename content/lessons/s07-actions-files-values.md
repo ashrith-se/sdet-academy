@@ -33,7 +33,23 @@ await page.getByLabel('Choose a file').setInputFiles({
 
 The file lives only in memory. Your test never touches a real file on your computer. A **mimeType** is a short label for the kind of file. `text/plain` means plain text.
 
-Some pages open a **file chooser** (the dialog window) when you click a button. Then you wait for the chooser first. You call `page.waitForEvent('filechooser')` and click at the same time.
+Some pages have no visible file box. They show a button called **Upload photo**. When you click it, the browser opens a **file chooser**. This is the dialog window where a person picks a file. The page keeps the real file box hidden, so `setInputFiles` has nothing to talk to.
+
+In that case you wait for the chooser first, and click at the same time:
+
+```js
+const [chooser] = await Promise.all([
+  page.waitForEvent('filechooser'),
+  page.getByRole('button', { name: 'Upload photo' }).click(),
+]);
+console.log(chooser.isMultiple());   // false: the page allows one file only
+await chooser.setFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('fake') });
+// the page now shows: Chosen: photo.png
+```
+
+The `chooser` object has `setFiles`, which works like `setInputFiles`. It also has `isMultiple()`, which says if the page allows many files. We ran this code on a small page. It printed `false`, and the page showed `Chosen: photo.png`.
+
+The pattern is the same as for downloads: listen first, then click.
 
 A **download** is a file that the page sends to you. Start waiting for it, then click:
 
@@ -57,11 +73,13 @@ console.log(download.suggestedFilename());   // report.csv
 
 > **Common mistake:** Clicking the link first and calling `waitForEvent('download')` on the next line. The download may already be over.
 
-In plain English: give files to the page with `setInputFiles`. Catch files from the page with `waitForEvent('download')`.
+In plain English: give files to a file box with `setInputFiles`. When a button opens the chooser, wait for `filechooser`. Catch files from the page with `waitForEvent('download')`.
 
 {{check:s07-actions-files-values-quiz:q1}}
 
 {{check:s07-actions-files-values-quiz:q2}}
+
+{{check:s07-actions-files-values-quiz:q6}}
 
 ## Concept 2: read text, values and attributes
 

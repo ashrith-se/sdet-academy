@@ -1,0 +1,26 @@
+{
+  "id": "s10-hooks-after-cleanup-finally",
+  "title": "Debug mission: the cleanup that never ran",
+  "kind": "debug",
+  "lessonId": "s10-hooks-after-cleanup",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** a teammate wrote a tiny runner. When a test body fails, the cleanup is skipped and old data stays behind. Fix it.\n\n1. Press Run. Read which test fails.\n2. Find the two lines at `// 👉 YOUR TURN`.\n3. Change them so the cleanup runs every time, and the error still comes out.\n\n**When it works you will see:** 4 tests pass and the result says **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "When a line throws an error, JavaScript jumps over the lines after it. The cleanup line is after the throwing line.",
+    "JavaScript has a block for this. `try { ... } finally { ... }`. The `finally` part always runs, with or without an error.",
+    "Put `await body();` inside `try { }`. Put `await cleanup();` inside `finally { }`."
+  ],
+  "learnerFile": {
+    "js": "run-test.js",
+    "ts": "run-test.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -23,7 +23,7 @@ Above `=======` is your version. Below it is the other branch. Edit the file to 
 
 2. Detached HEAD. You are on a commit, not on a branch (for example after `git checkout <commit>`). Git warns about it. New commits can be lost. To keep work, make a branch: `git switch -c my-branch`. To leave, `git switch main`. The wording can differ slightly between versions.
 
-3. Rejected push, non-fast-forward. The remote has commits you do not have. The message starts with `! [rejected]` and mentions `fetch first` or `non-fast-forward`. Run `git pull` (or `git fetch` then merge or rebase), fix conflicts, then push again. Do not use `--force` on a shared branch.
+3. Rejected push, non-fast-forward. The remote has commits you do not have. The message starts with `! [rejected]` and mentions `fetch first` or `non-fast-forward`. Run `git pull --no-rebase` to merge, or `git pull --rebase` to rebase. You can also run `git fetch` and then merge or rebase by hand. A plain `git pull` stops with "Need to specify how to reconcile divergent branches" until you choose one of these. Fix any conflicts, then push again. Do not use `--force` on a shared branch.
 
 In plain English: Git stops when it cannot choose for you. It asks you to decide, or to catch up with the others first.
 

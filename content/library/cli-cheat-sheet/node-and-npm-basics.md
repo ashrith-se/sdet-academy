@@ -11,7 +11,7 @@ Purpose: the Node and npm lines used in this course.
 | `npm install` | Install what `package.json` lists. It may update `package-lock.json`. |
 | `npm install <name>` | Add a package to `dependencies`. |
 | `npm install -D <name>` | Add a package to `devDependencies` (tools for development). |
-| `npm ci` | Install exactly what `package-lock.json` says. It deletes `node_modules` first. It fails if the lock file and `package.json` do not match. |
+| `npm ci` | Install exactly what `package-lock.json` says. It deletes `node_modules` first. It fails if `package.json` needs something that the lock file does not list, or lists at a different version. |
 | `npm run <script>` | Run a script from the `scripts` part of `package.json`. |
 | `npm test` | Short for `npm run test`. |
 | `npx <tool>` | Run a tool from `node_modules` (or fetch it), such as `npx playwright test`. |

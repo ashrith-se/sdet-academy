@@ -1,0 +1,19 @@
+{
+  "id": "s08-gaps-keyboard-forms-accordion-boss",
+  "title": "Mini boss: open and close the second question",
+  "kind": "challenge",
+  "lessonId": "s08-gaps-keyboard-forms-accordion",
+  "languages": ["js", "ts"],
+  "instructions": "**The task.** Test the question `What is an assertion?` in the accordion of the Menus lab. Open it, read the answer, then close it with the keyboard.\n\nThe starter already finds the question and its answer panel. You write the three checks.\n\n**Steps**\n1. Find the three blocks marked `// 👉 YOUR TURN`.\n2. After the click, expect `aria-expanded` to be `true` and the answer to read `An assertion checks that something is true.`\n3. After the Enter key, expect `aria-expanded` to be `false` and the answer to be hidden.\n4. Press Run.\n\n**When it works you will see:** one test passes and the result shows **validated**.\n\nThis page has no planted bug for the accordion. The check on the panel text still matters: it proves that the answer really opened.\n\nStuck? Hints are free.",
+  "skills": ["ui-menus-widgets"],
+  "hints": [
+    "The attribute check has the shape `toHaveAttribute('aria-expanded', 'true')`. Replace TODO with true.",
+    "The answer text is `An assertion checks that something is true.` Use `toHaveText` on the `answer` locator.",
+    "For the end: `await expect(question).toHaveAttribute('aria-expanded', 'false');` and `await expect(answer).toBeHidden();`.",
+    "Write both lines after the Enter key: the attribute check with 'false', then `await expect(answer).toBeHidden();`."
+  ],
+  "learnerFile": { "js": "accordion.spec.js", "ts": "accordion.spec.ts" },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

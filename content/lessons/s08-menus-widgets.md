@@ -136,3 +136,5 @@ The end quiz has five questions.
 ## What you just unlocked
 
 You can test the most common widgets, with the mouse and with the keyboard. Next you will meet harder elements: Shadow DOM, SVG and canvas.
+
+> **Try this:** For more practice, open the lesson `s08-gaps-keyboard-forms-accordion`. It covers: An accordion with `aria-expanded`, tested with a real exercise.

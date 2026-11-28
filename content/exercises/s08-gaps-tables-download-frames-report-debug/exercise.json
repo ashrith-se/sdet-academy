@@ -1,0 +1,19 @@
+{
+  "id": "s08-gaps-tables-download-frames-report-debug",
+  "title": "Debug mission: the download check that checks only the name",
+  "kind": "debug",
+  "lessonId": "s08-gaps-tables-download-frames",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** The function `checkReport` is green. Then a user says: \"The report file opens empty.\" The check did not notice.\n\nA planted bug in the practice app sends the right file name with 0 bytes. The check looks at the status and the file name only.\n\n**Steps**\n1. Press Run. Some checks fail. Read which ones.\n2. Look at the line marked `// 👉 YOUR TURN`. The variable `expected` holds the right text. The variable `body` holds the real text.\n3. Throw an `Error` when `body` is not the same as `expected`.\n4. Press Run again.\n\n**When it works you will see:** four checks pass and the result shows **validated**. Your check must also fail on the broken report with 0 bytes.\n\nStuck? Hints are free.",
+  "skills": ["ui-file-operations"],
+  "hints": [
+    "The function checks the status and the name, but never the content.",
+    "Compare `body` with `expected`. If they are different, throw an Error.",
+    "Use `!==` to compare two texts. Write `if (body !== expected) throw new Error('...');`",
+    "`if (body !== expected) throw new Error('The report content is wrong.');`"
+  ],
+  "learnerFile": { "js": "check-report.js", "ts": "check-report.ts" },
+  "mutants": ["lab-download-empty"],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

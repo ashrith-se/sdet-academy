@@ -1,0 +1,27 @@
+{
+  "id": "s12-solid-patterns-liskov-debug",
+  "title": "Debug mission: the admin page that breaks the promise",
+  "kind": "debug",
+  "lessonId": "s12-solid-patterns",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Mystery:** a helper called `loginAndReport` works with `LoginPage`. A test passes the child class `AdminLoginPage` to the same helper. Now two things go wrong:\n- An empty password makes the helper crash.\n- A password that the normal page accepts is refused by the admin page.\n\nA child class must work everywhere its parent works. This is the Liskov idea. The child may add things. It may not break what the parent promised.\n\n**Steps**\n1. Read `LoginPage`. It is correct. Do not change it.\n2. Find `// 👉 YOUR TURN` in `AdminLoginPage`. Fix the child.\n3. The admin page must still add `isAdmin: true` to the result.\n4. Press Run.\n\n**When it works you will see:** three tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Only the method `login` in `AdminLoginPage` needs to change.",
+    "The parent already has the rules: it returns an object and it never throws. Let the child ask the parent with `super.login(user, password)`.",
+    "Take the parent's result, then add one field to a copy of it.",
+    "Replace the body with: const base = super.login(user, password); return { ...base, isAdmin: true };"
+  ],
+  "learnerFile": {
+    "js": "login-pages.js",
+    "ts": "login-pages.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

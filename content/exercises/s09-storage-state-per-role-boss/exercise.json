@@ -1,0 +1,28 @@
+{
+  "id": "s09-storage-state-per-role-boss",
+  "title": "Mini boss: one fixture, two saved roles",
+  "kind": "challenge",
+  "lessonId": "s09-storage-state-per-role",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** a fixture signs in as the user and as the admin, saves one file for each, and opens pages from those files. Finish the two marked places.\n\n1. Press Run and read the first failure.\n2. At `// 👉 YOUR TURN 1`, start the new context from the saved file of the chosen role.\n3. At `// 👉 YOUR TURN 2`, write the alert text that a normal user sees on the admin page.\n4. Press Run again.\n\n**When it works you will see:** 3 tests pass and the result says **validated**. The academy also runs a broken app that lets normal users open the admin page. Your test must fail there.\n\nStuck? Hints are free.",
+  "skills": [
+    "contexts-auth-state"
+  ],
+  "hints": [
+    "`browser.newContext()` can take an option: `{ storageState: 'some/file.json' }`. The file name is built from the `role` variable.",
+    "The setup step saved the files as `auth/user.json` and `auth/admin.json`. Use a template string with `${role}`.",
+    "Write `browser.newContext({ storageState: `auth/${role}.json` })`. The alert says `Access denied: admins only`."
+  ],
+  "learnerFile": {
+    "js": "roles.spec.js",
+    "ts": "roles.spec.ts"
+  },
+  "mutants": [
+    "admin-open-to-all"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

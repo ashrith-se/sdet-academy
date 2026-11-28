@@ -1,6 +1,6 @@
 > **Mission:** By the end you can catch a request with `page.route`, then answer it, change it, block it or let it go. You can also keep a mock from touching other calls.
 
-**Time:** about 20 minutes. **Needs:** `s19-network-foundations`. Every tool in this lesson exists in Playwright 1.63.0, the version this academy uses.
+**Time:** about 20 minutes. **Needs:** `s19-network-foundations`. Every tool in this lesson exists in Playwright 1.63.0, the version this academy uses. You can check that yourself: see "Check that a tool exists" below.
 
 ## Hook
 
@@ -120,6 +120,20 @@ You can prove a mock is small. Call `/api/lab/net/hits` before and after. Calls 
 {{check:s19-routing-core-quiz:q3}}
 
 In plain English: the last route wins, so put the broad one first. Keep each mock small.
+
+### Check that a tool exists
+
+Do not only believe a lesson. Ask the object in your own test. A method has the type `function`:
+
+```js
+console.log(typeof page.route);        // function
+console.log(typeof page.routeFromHAR); // function
+console.log(typeof page.fly);          // undefined
+```
+
+Expected output: `function`, `function` and `undefined`. `fly` is made up, so the answer is `undefined`. You can also search the file `node_modules/playwright-core/types/types.d.ts`. The command `npx playwright --version` prints `Version 1.63.0`. The lesson `s19-mock-more-statuses` has a small exercise for this check.
+
+{{check:s19-routing-core-quiz:q-gap1}}
 
 ## Debug mission
 

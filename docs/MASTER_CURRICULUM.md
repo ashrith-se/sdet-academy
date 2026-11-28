@@ -143,7 +143,7 @@ Section: `getting-started` · Build phase: 2 · Source: EX §4
 
 ### s00-devtools-ide: Browser developer tools and the editor/IDE
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 4 · Built: s00-devtools-ide (hands-on), s00-ide-vscode (hands-on)
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1, 4 · Built: s00-devtools-ide (hands-on), s00-ide-vscode (hands-on), s00-devtools-network-evidence (hands-on)
 - Skills: html-css-dom, web-http · Sources: EX §4, MB L1, MB L4
 - Subtopics: DevTools: Elements, Console, Network, Storage/Application; What the DOM is and how it changes; IDE basics and VS Code workflow
 - Practice and assessment: Inspect the local practice app and answer questions from real DOM/Network evidence
@@ -155,7 +155,7 @@ Section: `getting-started` · Build phase: 2 · Source: EX §5
 
 ### s01-node-runtime: Node.js: what it is and how to run code
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s01-node-run (hands-on), s01-node-modules-async (hands-on), s01-node-async (hands-on)
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 1 · Built: s01-node-run (hands-on), s01-node-modules-async (hands-on), s01-node-async (hands-on), s01-exit-codes (hands-on)
 - Skills: nodejs · Sources: EX §5, MB L1
 - Subtopics: What Node.js is; why Playwright uses it; JavaScript language versus Node.js runtime; browser JS versus Node; What a runtime is; node --version; run a .js file; console.log, errors, stack traces, process exit; Built-in modules, file and path concepts; Async operations in Node; What a local server is; how Node runs tools and test commands
 - Practice and assessment: Run learner JS in the real runner and inspect exit code and output; Predict-the-output tasks
@@ -195,7 +195,7 @@ Section: `programming-foundations` · Build phase: 2 · Source: EX §6
 
 ### s02-values-types-variables: Values, types, variables and operators
 
-- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-values-variables (hands-on), s02-strings-operators (hands-on)
+- Phase 2 · target depth: hands-on · tracks: js · original levels: 2 · Built: s02-values-variables (hands-on), s02-strings-operators (hands-on), s02-logical-operators (hands-on)
 - Skills: javascript · Sources: EX §6, MB L2
 - Subtopics: Values, expressions, statements; let, const, var (prefer const); Primitive types and reference values; Type conversion and coercion; Strings, template literals, string methods; Numbers, booleans, operators and comparisons
 - Practice and assessment: Predict coercion results; Fix var/const bugs; String manipulation tasks (validated by hidden tests)
@@ -333,7 +333,7 @@ Section: `programming-foundations` · Build phase: 2 · Source: EX §7
 
 ### s03-typed-async-test-data: Typed async code, API models and test data
 
-- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-typed-async (hands-on), s03-js-to-ts (hands-on)
+- Phase 2 · target depth: hands-on · tracks: ts · original levels: 3 · Built: s03-typed-async (hands-on), s03-js-to-ts (hands-on), s03-typed-test-data (hands-on)
 - Skills: typescript · Sources: EX §7, MB L3
 - Subtopics: Typed async functions and Promises; API models and test data; Convert JavaScript utility code to TypeScript and explain type choices
 - Practice and assessment: Convert the JS utility library from Stage 2 to strict TS
@@ -352,7 +352,7 @@ Section: `web-foundations` · Build phase: 2 · Source: EX §8
 
 ### s04-html-structure-forms: HTML structure, forms, tables and lists
 
-- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s04-html-anatomy (hands-on), s04-html-forms-semantic (hands-on)
+- Phase 2 · target depth: hands-on · tracks: shared · original levels: 4 · Built: s04-html-anatomy (hands-on), s04-html-forms-semantic (hands-on), s04-read-real-page-html (hands-on)
 - Skills: html-css-dom · Sources: EX §8, MB L4
 - Subtopics: Document structure, elements, tags, attributes, text; Parent, child, sibling relationships; Forms, input types, buttons, links, labels, tables, lists; Semantic HTML
 - Practice and assessment: Read real HTML from the practice app and answer structure questions
@@ -507,7 +507,7 @@ Section: `playwright-academy` · Build phase: 3 · Source: EX §11
 
 ### s07-locators-user-facing: User-facing locators: role, label, text, placeholder, alt, title, test id
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 6 · Built: locators-login (hands-on)
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 6 · Built: locators-login (hands-on), s07-locators-more-getby (hands-on)
 - Skills: locators · Sources: EX §11, MB L6, MB §3.4
 - Subtopics: getByRole; getByLabel; getByPlaceholder; getByText; getByAltText; getByTitle; getByTestId; Accessible locator strategy; Stable versus brittle selectors
 - Practice and assessment: Existing: Locators: automate a login page (guided, debug fragile CSS, challenge)
@@ -589,7 +589,7 @@ Section: `interactive-elements` · Build phase: 4 · Source: EX §12
 
 ### s08-forms-inputs: Forms and input controls
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: s08-forms-inputs (hands-on)
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 7 · Built: s08-gaps-keyboard-forms-accordion (hands-on), s08-forms-inputs (hands-on)
 - Skills: ui-forms-inputs · Sources: EX §12, MB L7, EP §5
 - Subtopics: Text, email, password, number, telephone, textarea, search; Labels and placeholders; Checkbox groups, radio buttons, toggles; Sliders; date, time and colour inputs; Contenteditable; Required/optional, validation and inline errors; Disabled and readonly controls; Submit/reset and keyboard-driven forms
 - Practice and assessment: 13-step element lesson with validation-message assertions
@@ -603,7 +603,7 @@ Section: `interactive-elements` · Build phase: 4 · Source: EX §12
 
 ### s08-tables-grids: Tables and grids
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 6, 7 · Built: s08-tables-grids (hands-on)
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 6, 7 · Built: s08-gaps-tables-download-frames (hands-on), s08-tables-grids (hands-on)
 - Skills: ui-tables-grids · Sources: EX §12, MB L6, EP §5
 - Subtopics: Static and dynamic tables; Locate rows by cell content; row-specific actions; Sorting, filtering, pagination; Row selection and bulk actions; Nested tables; empty and loading states; Virtualised lists and grids; Verify data after operations
 - Practice and assessment: 13-step element lesson; wrong-row mutant
@@ -671,7 +671,7 @@ Section: `playwright-academy` · Build phase: 3 · Source: EX §13
 
 ### s09-auth-roles-sessions: Roles, expired sessions, logout and MFA strategies
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 10, 19 · Built: s09-auth-roles-sessions (hands-on)
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 10, 19 · Built: s09-storage-state-per-role (hands-on), s09-auth-roles-sessions (hands-on)
 - Skills: contexts-auth-state, security-test-data · Sources: EX §13, MB L10, MB L19
 - Subtopics: Multiple user roles; role-based scenarios; Expired sessions and logout; MFA test strategies using safe test environments; Multi-user workflows; Role-based access
 - Practice and assessment: Reuse authenticated state across roles and validate role-based behaviour (practical outcome)
@@ -690,7 +690,7 @@ Section: `playwright-academy` · Build phase: 3 · Source: EX §14
 
 ### s10-structure-hooks-tags: Test structure: describe, hooks, annotations, tags, parameterisation
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: s10-structure-hooks (hands-on), s10-tags-annotations (hands-on)
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 12 · Built: s10-hooks-after-cleanup (hands-on), s10-structure-hooks (hands-on), s10-tags-annotations (hands-on)
 - Skills: fixtures-hooks · Sources: EX §14, MB L12
 - Subtopics: test.describe; beforeEach, afterEach, beforeAll, afterAll; Annotations, tags, grep and filtering; skip, fixme, slow and conditional tests; responsible use; Parameterised tests
 - Practice and assessment: Restructure a flat file using hooks and tags
@@ -742,21 +742,21 @@ Section: `framework-engineering` · Build phase: 3 · Source: EX §16
 
 ### s12-components-composition: Component objects, base pages, inheritance versus composition
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: s12-components-composition (hands-on)
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: s12-solid-patterns (hands-on), s12-components-composition (hands-on)
 - Skills: pom-framework · Sources: EX §16, MB L15
 - Subtopics: Reusable component objects; Base-page benefits and trade-offs; Inheritance versus composition; Avoid giant page classes and over-abstraction; SOLID principles and useful design patterns
 - Practice and assessment: Replace a base-page hierarchy with composition
 
 ### s12-framework-structure: Framework structure, utilities, logging, standards and documentation
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: p09-framework-structure-config (hands-on), p09-framework-fixtures-pom-api (hands-on), p09-framework-quality-ci-docs (hands-on), s12-framework-structure (hands-on), s12-framework-standards (hands-on)
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: s12-lint-format-dependencies (hands-on), p09-framework-structure-config (hands-on), p09-framework-fixtures-pom-api (hands-on), p09-framework-quality-ci-docs (hands-on), s12-framework-structure (hands-on), s12-framework-standards (hands-on)
 - Skills: pom-framework, config-environments · Sources: EX §16, MB L15
 - Subtopics: Project folder structure; Fixtures and dependency management; Reusable utilities; Logging and error handling; Custom assertions; API service classes; Test organisation, naming and coding standards; ESLint and Prettier; Secrets and configuration separation; Documentation and onboarding; Practical outcome: small reusable framework
 - Practice and assessment: Build a small framework from a starter workspace; validated by running its suite and mutants
 
 ### s12-framework-review: Framework code review, safe refactoring and explaining trade-offs
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 15, 20 · Built: s12-framework-review (hands-on)
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 15, 20 · Built: s12-explain-your-framework (hands-on), s12-framework-review (hands-on)
 - Skills: pom-framework, interview-communication · Sources: EX §16
 - Subtopics: Framework code review; Safe refactoring; Separate test intent from implementation; Explain design decisions and trade-offs in interviews
 - Practice and assessment: Review a flawed framework; written explanation rubric-assessed
@@ -775,7 +775,7 @@ Section: `framework-engineering` · Build phase: 3 · Source: EX §17
 
 ### s13-test-data-basics: Test data: static, generated, unique, factories
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 16 · Built: s13-test-data-basics (hands-on)
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 16 · Built: s13-builders-pairwise (hands-on), s13-test-data-basics (hands-on)
 - Skills: test-data-management · Sources: EX §17, MB L16
 - Subtopics: Static versus generated data; Unique data and collisions; Setup, cleanup and isolation; Data factories and builders; JSON, CSV and spreadsheet input concepts; Synthetic data and privacy
 - Practice and assessment: Write a data factory; fix a collision bug
@@ -980,7 +980,7 @@ Section: `network-mocking` · Build phase: 4 · Source: EX §23
 
 ### s19-mock-scenarios: Mocking scenarios and UI-state verification
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: s19-mock-scenarios (hands-on)
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 11 · Built: s19-mock-more-statuses (hands-on), s19-mock-scenarios (hands-on)
 - Skills: network-mocking · Sources: EX §23, MB L11
 - Subtopics: Successful GET/POST; Empty results and malformed payloads; 400, 401, 403, 404, 409, 429, 500; Slow responses and loading indicators; Intermittent failure and retries; Abort and offline/unavailable service; Authentication and authorisation outcomes; Pagination, search, filtering, feature flags; Dependent API calls; Verify loading, empty, error and retry UI states; Confirm a mocked request did not reach an external service; Avoid over-mocking end-to-end tests
 - Practice and assessment: Test UI under successful, failed and mocked responses (practical outcome)
@@ -1020,7 +1020,7 @@ Section: `testing-foundations` · Build phase: 6 · Source: EX §24
 
 ### s20-enterprise-standards: Enterprise automation standards
 
-- Phase 6 · target depth: hands-on · tracks: shared · original levels: 20 · Built: s20-standards-governance (hands-on), s20-framework-review (hands-on)
+- Phase 6 · target depth: hands-on · tracks: shared · original levels: 20 · Built: s20-standards-practice (hands-on), s20-standards-governance (hands-on), s20-framework-review (hands-on)
 - Skills: enterprise-standards, pom-framework · Sources: MB L20
 - Subtopics: Governance and standards; Naming conventions; Code review; Reusability and maintainability; Framework scalability; Ownership and support; Quality gates; Flaky-test quarantine and remediation; Execution optimisation; Reporting and metrics; Documentation and onboarding; Version and dependency management; Secrets management; Observability; Failure triage and root-cause analysis; Practical outcome: review a framework and propose measurable improvements
 - Practice and assessment: Review a supplied framework and propose improvements with measures
@@ -1046,7 +1046,7 @@ Section: `testing-foundations` · Build phase: 6 · Source: EX §25
 
 ### s21-compatibility-i18n-visual: Cross-browser, responsive, i18n and visual regression
 
-- Phase 6 · target depth: hands-on · tracks: both · original levels: 19 · Built: s21-cross-browser-responsive (hands-on), s21-i18n-testing (hands-on), s21-visual-regression (hands-on)
+- Phase 6 · target depth: hands-on · tracks: both · original levels: 19 · Built: s21-suite-plan-practical (hands-on), s21-cross-browser-responsive (hands-on), s21-i18n-testing (hands-on), s21-visual-regression (hands-on)
 - Skills: a11y-compat, visual-regression-i18n · Sources: EX §25, MB L19
 - Subtopics: Cross-browser test strategy; Browser/viewport compatibility and responsive behaviour; Device emulation; Internationalisation and localisation testing; Visual regression testing (toHaveScreenshot): setup, baselines, platform variance, masking; Practical outcome: cross-browser and accessibility-aware suite
 - Practice and assessment: Cross-browser project run; visual baseline workflow in an isolated workspace
@@ -1077,7 +1077,7 @@ Section: `testing-foundations` · Build phase: 6 · Source: EX §27
 
 ### s23-professional-communication: Professional communication
 
-- Phase 6 · target depth: hands-on · tracks: shared · original levels: 20, 24 · Built: s23-defect-reports-rca (hands-on), s23-review-and-present (hands-on)
+- Phase 6 · target depth: hands-on · tracks: shared · original levels: 20, 24 · Built: s23-present-roi (hands-on), s23-defect-reports-rca (hands-on), s23-review-and-present (hands-on)
 - Skills: interview-communication · Sources: EX §27
 - Subtopics: Clear defect report: environment, steps, expected/actual, evidence; Root cause versus symptom; Code review and automation PR review; Explain framework architecture and trade-offs; Communicate coverage, risks and known gaps; Collaborate with developers, product owners and QA; Present test strategy and automation ROI
 - Practice and assessment: Written communication tasks scored against rubrics (not keywords)

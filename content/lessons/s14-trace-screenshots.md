@@ -115,9 +115,38 @@ You can also take a picture yourself: `await page.screenshot({ path: 'cart.png' 
 
 An **attachment** is a file or text that you add to one test result. It shows up in the HTML report. You learn how to add one in the next lesson.
 
-In plain English: screenshots and video are small clues. A trace holds all the clues.
+### Video in more detail
+
+A video is a recording of the browser page. Turn it on in the config:
+
+```js
+export default defineConfig({
+  use: { video: 'retain-on-failure' },
+});
+```
+
+These are the values of `video`:
+
+| Value | What it does |
+|---|---|
+| `'off'` | no video (the default) |
+| `'on'` | record and keep a video of every test |
+| `'retain-on-failure'` | record every test, keep only the videos of failed tests |
+| `'on-first-retry'` | record only when a test runs again after a failure |
+
+Playwright 1.63 knows more values, for example `'on-all-retries'`. You can also give an object with a size, such as `{ mode: 'on', size: { width: 640, height: 480 } }`.
+
+**Where the files go.** Each test gets a folder inside `outputDir`. The default is `test-results`. The video is a file called `video.webm` in that folder. We ran two tests with `video: 'on'`, and each test folder held one `video.webm`.
+
+**What it costs.** A video grows with the length of the test and with how much changes on the page. Our two short tests on tiny pages made files of about 3 KB and 7 KB. A long test on a busy page makes a much bigger file. So `'on'` for a big suite fills the disk quickly. `'retain-on-failure'` keeps only the videos that you need. A video also makes each test a little slower, because the browser must record it.
+
+> **Common mistake:** setting `video: 'on'` in CI for thousands of tests. You pay for the disk, and nobody watches 99 passed videos.
+
+In plain English: screenshots and video are small clues. A trace holds all the clues. For video, keep only failures.
 
 {{check:s14-trace-screenshots-quiz:q3}}
+
+{{check:s14-trace-screenshots-quiz:q6}}
 
 ## Concept 4: from evidence to a diagnosis
 

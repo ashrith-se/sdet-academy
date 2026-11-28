@@ -98,6 +98,24 @@
       "optionNotes": {
         "3": "This method does not exist. A route only handles one request."
       }
+    },
+    {
+      "id": "q-gap1",
+      "type": "single",
+      "prompt": "A snippet from the internet calls `page.unrouteAll()`. How do you check that your installed Playwright has this method?",
+      "options": [
+        "Check `typeof page.unrouteAll === 'function'`, or search the typings file",
+        "Run the snippet in production",
+        "Check `page.unrouteAll === 1`",
+        "It always exists in every version"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A method has the type `function`. `typeof` shows `undefined` for a missing tool. The typings file `node_modules/playwright-core/types/types.d.ts` also lists every tool of the installed version.",
+      "optionNotes": {
+        "3": "Tools are added and sometimes removed between versions. Check the installed one."
+      }
     }
   ]
 }

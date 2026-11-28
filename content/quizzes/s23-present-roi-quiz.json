@@ -1,0 +1,89 @@
+{
+  "id": "s23-present-roi-quiz",
+  "lessonId": "s23-present-roi",
+  "title": "Check yourself: present strategy and return",
+  "skills": ["interview-communication", "risk-test-strategy"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A manual check takes 30 minutes. The automated run needs 6 minutes of attention. It runs 50 times a month. Maintenance is 4 hours a month. How many NET hours does the automation save each month?",
+      "options": [
+        "20 hours",
+        "16 hours",
+        "24 hours",
+        "4 hours"
+      ],
+      "answer": [1],
+      "explanation": "Saved hours = (30 - 6) x 50 / 60 = 20. Net hours = 20 - 4 = 16.",
+      "optionNotes": {
+        "0": "20 is the gross figure. Subtract maintenance to get the net.",
+        "2": "24 is the minutes saved in one run, not the hours saved in a month."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which order of parts does the lesson recommend for an ROI talk?",
+      "options": [
+        "Ask, numbers, headline, risks, gaps, assumptions",
+        "Headline, numbers, assumptions, risks, gaps, ask",
+        "Gaps, risks, ask, headline, numbers, assumptions",
+        "Numbers only"
+      ],
+      "answer": [1],
+      "explanation": "Start with the result, then show the sums, then be honest about guesses, risks and gaps. End with one decision to make.",
+      "optionNotes": {
+        "3": "Numbers alone do not tell the manager what to decide."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The net hours of a plan are -2. What do you tell the manager?",
+      "options": [
+        "It pays back in -2 months",
+        "It never pays back at this size. Do not automate it, or change the plan",
+        "It pays back in 2 months",
+        "The sums are not needed"
+      ],
+      "answer": [1],
+      "explanation": "When the net is zero or less, the savings never cover the cost. Say so clearly. An honest \"no\" makes your other numbers more believable.",
+      "optionNotes": {
+        "0": "A negative number of months makes no sense. The correct value is `null`: never."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Build: 48 hours. Net saving: 10 hours a month. What is the break-even time, rounded up?",
+      "options": [
+        "4 months",
+        "5 months",
+        "6 months",
+        "48 months"
+      ],
+      "answer": [1],
+      "explanation": "48 / 10 = 4.8. Round up to 5 whole months.",
+      "optionNotes": {
+        "0": "4.8 rounded down is 4, but you are not done until month 5. Round up."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Select every statement that makes an ROI talk more honest.",
+      "options": [
+        "Use net hours, after maintenance",
+        "Say which numbers are guesses",
+        "Leave out the gaps so the plan looks complete",
+        "Say when a test should not be automated"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Net hours, named guesses and a clear \"no\" build trust. Hidden gaps become surprises later.",
+      "optionNotes": {
+        "2": "A named gap is a decision. A hidden gap is a surprise."
+      }
+    }
+  ]
+}

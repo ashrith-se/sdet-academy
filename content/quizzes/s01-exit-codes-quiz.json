@@ -1,0 +1,57 @@
+{
+  "id": "s01-exit-codes-quiz",
+  "lessonId": "s01-exit-codes",
+  "title": "Check yourself: exit codes",
+  "skills": ["nodejs"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A script ends and `echo $?` prints `1`. What does that mean?",
+      "options": [
+        "The script ran one line",
+        "The script ended with an error or failure",
+        "The script ended successfully",
+        "The script is still running"
+      ],
+      "answer": [1],
+      "explanation": "Exit code 0 means success. Any other number, often 1, means failure.",
+      "optionNotes": { "2": "Success is 0, not 1. This is the opposite of what many beginners expect." }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does this print, and what is the exit code?\n\n```js\nconsole.log('A');\nprocess.exit(2);\nconsole.log('B');\n```",
+      "options": [
+        "It prints A and B. The exit code is 2.",
+        "It prints A only. The exit code is 2.",
+        "It prints B only. The exit code is 0.",
+        "It prints A only. The exit code is 0."
+      ],
+      "answer": [1],
+      "explanation": "`process.exit(2)` stops the program at once, so `B` never prints. The number 2 becomes the exit code.",
+      "optionNotes": { "0": "That would happen with `process.exitCode = 2`, which lets the program finish." }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A script prints \"3 tests FAILED\" in red and then ends without setting an exit code. What does the build server see?",
+      "options": [
+        "A failure, because the text says FAILED",
+        "Success, because the exit code is 0",
+        "Nothing, because the server cannot run scripts",
+        "A crash in the server"
+      ],
+      "answer": [1],
+      "explanation": "The build server reads the exit code, not the text. With no error and no exit code set, Node ends with 0. The run looks like a success."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A tool gets an outcome it does not know. Which exit code is the safest choice?",
+      "options": ["0, so the build keeps going", "A non-zero number, such as 1", "No exit code at all", "The word \"unknown\""],
+      "answer": [1],
+      "explanation": "An exit code is a number. If you are not sure, report failure. Reporting success for something unknown could hide a real problem."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "area": "typescript",
+  "questions": [
+    {
+      "id": "iq-typescript-011",
+      "area": "typescript",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Review the use of type casts on API replies",
+      "prompt": "In a pull request you see `const order = (await response.json()) as Order;` in thirty places. The author says: \"Now TypeScript checks everything for us.\" As the lead, what do you say? What do you ask the team to do instead?",
+      "skills": [
+        "typescript",
+        "pw-api-testing",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer knows that types are removed at run time, so a cast proves nothing about real data. It moves the check to one place at the border and keeps the types and the check in step.",
+      "keyPoints": [
+        "`as Order` is a promise to the compiler, not a check. If the real reply differs, TypeScript stays silent",
+        "A wrong shape then fails later, at a confusing place, or never",
+        "`response.json()` gives `any` or `unknown` data; check the data at the border, where it comes in",
+        "Check with one shared function or a schema library, and let the types come from it",
+        "Keep casts rare, and name the reason in a comment when they are needed",
+        "Check the important fields in the test with real assertions"
+      ],
+      "modelAnswer": "I first agree with the aim: good types make tests easier to read. Then I explain the problem. A cast such as `as Order` only tells the compiler to trust us. It does not look at the data. If the API removes a field, the compiler is still happy and the test fails later with a message like \"cannot read property of undefined\". I would ask the team to check the data once, where it comes in. We can write one small helper that tests the reply and then returns a typed value. A schema library can build the type and the check from the same description. In the tests we assert on the fields that matter. Casts stay for rare cases and carry a short comment. This also gives a bonus: a contract change becomes a clear failure in one place.",
+      "commonMistakes": [
+        "Banning all casts: some are safe, such as casts on test-only values we built ourselves",
+        "Using `any` to remove the red lines: this removes the benefit of TypeScript",
+        "Believing that types exist at run time: the types are removed when the code is compiled"
+      ],
+      "followUps": [
+        "What is the difference between `any` and `unknown` here?",
+        "Where in the framework do you put the check, and who owns it?"
+      ]
+    },
+    {
+      "id": "iq-typescript-012",
+      "area": "typescript",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Set a team rule for silencing type errors",
+      "prompt": "Some tests have `// @ts-ignore` above lines with type errors. Years later nobody knows if the errors are still there. You want a rule that finds old silences. Which rule do you set?",
+      "skills": [
+        "typescript",
+        "enterprise-standards"
+      ],
+      "options": [
+        "Allow `// @ts-ignore` and review each one by hand every year.",
+        "Use `// @ts-expect-error` with a reason. TypeScript reports an error when the line no longer has a problem, so the comment cannot stay by mistake.",
+        "Turn off `strict` so that fewer errors appear.",
+        "Move all code with errors into a folder that the compiler does not check."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "`// @ts-expect-error` says \"an error is expected on the next line\". If the problem is fixed, `tsc` reports \"Unused '@ts-expect-error' directive\" (error TS2578). The old comment shows itself, and nobody must remember it.",
+      "optionNotes": {
+        "0": "`// @ts-ignore` never complains, even when the problem is gone. A yearly manual review will be forgotten.",
+        "2": "This hides many real problems at once. It treats the symptom and loses what the compiler offers.",
+        "3": "Code that is not checked is where defects hide. It also grows over time."
+      }
+    }
+  ]
+}

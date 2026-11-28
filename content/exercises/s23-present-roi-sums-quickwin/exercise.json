@@ -1,0 +1,25 @@
+{
+  "id": "s23-present-roi-sums-quickwin",
+  "title": "Quick win: work out the hours saved each month",
+  "kind": "guided",
+  "lessonId": "s23-present-roi",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** finish the first sum of an automation ROI calculation.\n\nROI means return on investment. It tells you how long automation takes to pay for itself. A manual check takes 36 minutes. The automated run needs 6 minutes of attention. It runs 40 times a month.\n\nThe sum:\n1. **Saved hours** a month = (manual minutes - automated minutes) x runs a month / 60.\n2. **Net hours** a month = saved hours - maintenance hours.\n3. **Break-even** (months) = build hours / net hours, rounded up. If the net hours are zero or less, it never pays back, and the answer is `null`.\n\nSteps 2 and 3 are done for you.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `roi`.\n2. Replace `0` with the saved-hours sum. Use the names from the `input` object `i`.\n3. Press Run.\n\n**When it works you will see:** three tests pass. The example gives 20 saved hours, 15 net hours and a break-even of 4 months.\n\nStuck? Hints are free.",
+  "skills": [
+    "interview-communication"
+  ],
+  "hints": [
+    "The only line to change is `const savedHours = 0;`.",
+    "The difference of the minutes is `i.manualMinutes - i.autoMinutes`. Multiply it by the runs a month. Divide by 60 to get hours.",
+    "Use brackets: (i.manualMinutes - i.autoMinutes) * i.runsPerMonth / 60.",
+    "const savedHours = ((i.manualMinutes - i.autoMinutes) * i.runsPerMonth) / 60;"
+  ],
+  "learnerFile": {
+    "js": "roi.js"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

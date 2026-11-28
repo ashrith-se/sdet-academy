@@ -1,0 +1,18 @@
+{
+  "id": "s04-read-real-page-html-debug",
+  "title": "Debug mission: notes that are out of date",
+  "kind": "debug",
+  "lessonId": "s04-read-real-page-html",
+  "languages": ["js"],
+  "instructions": "**Goal:** Fix three wrong notes about the login page by reading its real HTML.\n\nWhen you press **Run**, the code downloads `/login.html` from the practice app and prints the HTML in the Output panel. Your answers are checked against that same page.\n\n**Steps**\n1. Press **Run** once and read the printed HTML.\n2. Find the `<title>`, the `<input>` tags and the `<button>` in it.\n3. Fix the three wrong values under `YOUR TURN`. Copy text exactly, with the same capital letters.\n4. Press **Run** again.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": ["html-css-dom"],
+  "hints": [
+    "The three wrong notes are `pageTitle`, `inputCount` and `buttonText`.",
+    "Look for `<title>`, count the `<input` tags (a `<button>` is not one), and read the text between `<button ...>` and `</button>`.",
+    "Final answer: `pageTitle: 'Sign in',` `inputCount: 2,` `buttonText: 'Login',`"
+  ],
+  "learnerFile": { "js": "notes.js" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

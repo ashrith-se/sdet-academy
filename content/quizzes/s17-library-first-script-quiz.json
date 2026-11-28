@@ -2,7 +2,9 @@
   "id": "s17-library-first-script-quiz",
   "lessonId": "s17-library-first-script",
   "title": "Check yourself: the Playwright Library",
-  "skills": ["pw-library"],
+  "skills": [
+    "pw-library"
+  ],
   "questions": [
     {
       "id": "q1",
@@ -14,7 +16,9 @@
         "Locators",
         "The ability to click buttons"
       ],
-      "answer": [1],
+      "answer": [
+        1
+      ],
       "explanation": "The Library has the browser, pages and locators. The Test Runner adds the test framework around them.",
       "optionNotes": {
         "0": "The Library can open pages too.",
@@ -32,7 +36,9 @@
         "It is a rule of JavaScript.",
         "It stops the page from loading."
       ],
-      "answer": [1],
+      "answer": [
+        1
+      ],
       "explanation": "An error in the middle of try skips the lines after it. A finally block still runs, so the browser is always closed.",
       "optionNotes": {
         "0": "Speed is not the reason.",
@@ -50,7 +56,9 @@
         "Playwright retries the script.",
         "The browser shows a warning."
       ],
-      "answer": [1],
+      "answer": [
+        1
+      ],
       "explanation": "A script has no expect and no report. It only does what you wrote. To fail on a wrong value, throw an error or set a non-zero exit code.",
       "optionNotes": {
         "0": "The red report comes from the Test Runner.",
@@ -68,12 +76,33 @@
         "A set of tests that need retries and an HTML report",
         "A test that checks a login with expect"
       ],
-      "answer": [1],
+      "answer": [
+        1
+      ],
       "explanation": "A small tool needs a browser and a loop. It does not need test checks, retries or reports. The other three describe test suites.",
       "optionNotes": {
         "0": "This needs parallel workers and reports.",
         "2": "Retries and reports belong to the Test Runner.",
         "3": "expect belongs to the Test Runner."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A page has one `<iframe name=\"pay\">` with a button called Pay inside. What does `page.frames().length` return, and which line clicks the button?",
+      "options": [
+        "1, and `page.getByRole('button', { name: 'Pay' }).click()`",
+        "2, and `page.frame({ name: 'pay' }).locator('button').click()`",
+        "2, and `page.frame({ name: 'main' }).locator('button').click()`",
+        "0, because frames are not pages"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The list holds the main frame and the iframe, so the length is 2. A page locator does not look inside an iframe. You find the frame by its name and use its own `locator`.",
+      "optionNotes": {
+        "0": "A page locator does not look inside frames, so this finds nothing.",
+        "2": "The iframe is called `pay`. The main frame has no name."
       }
     }
   ]

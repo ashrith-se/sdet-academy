@@ -1,0 +1,58 @@
+import { test, expect } from '@playwright/test';
+
+// Four tests place an order in the practice shop. The shop keeps orders in memory.
+// A call to POST /__reset puts the shop back to its start.
+//
+// Right now the clean-up is written at the end of test 1 and test 2 only.
+// Test 3 is marked with test.fail(): it is a known bug, and its last line fails on purpose.
+// So test 3 never reaches a clean-up line, and its order stays behind.
+
+async function signIn(request) {
+  const login = await request.post('/api/login', { data: { email: 'user@example.test', password: 'Password123!' } });
+  const { token } = await login.json();
+  return { authorization: 'Bearer ' + token };
+}
+
+async function placeOrder(request, headers) {
+  await request.post('/api/cart', { headers, data: { productId: 1, qty: 1 } });
+  const order = await request.post('/api/orders', { headers });
+  expect(order.status(), 'The shop should accept the order.').toBe(201);
+}
+
+async function countOrders(request, headers) {
+  const history = await request.get('/api/orders', { headers });
+  const body = await history.json();
+  return body.orders.length;
+}
+
+// The clean-up runs after every test, passed or failed.
+test.afterEach(async ({ request }) => {
+  await request.post('/__reset');
+});
+
+test('test 1: an order appears in the history', async ({ request }) => {
+  await request.post('/__reset'); // start from a clean shop, even if an earlier run left orders behind
+  const headers = await signIn(request);
+  expect(await countOrders(request, headers), 'The history should start empty.').toBe(0);
+  await placeOrder(request, headers);
+  expect(await countOrders(request, headers)).toBe(1);
+});
+
+test('test 2: the history starts empty again', async ({ request }) => {
+  const headers = await signIn(request);
+  expect(await countOrders(request, headers), 'Test 1 left an order behind.').toBe(0);
+  await placeOrder(request, headers);
+});
+
+test('test 3: a known bug, expected to fail', async ({ request }) => {
+  test.fail();
+  const headers = await signIn(request);
+  await placeOrder(request, headers);
+  expect(await countOrders(request, headers), 'Known bug: this count is wrong on purpose.').toBe(99);
+});
+
+test('test 4: the history starts empty after a failed test', async ({ request }) => {
+  const headers = await signIn(request);
+  expect(await countOrders(request, headers), 'The failed test 3 left an order behind. The clean-up must not depend on a passing test.').toBe(0);
+  await placeOrder(request, headers);
+});

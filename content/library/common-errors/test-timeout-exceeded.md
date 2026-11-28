@@ -10,7 +10,7 @@ Real message (the number is your test timeout; here it was set to 1500):
 Test timeout of 1500ms exceeded.
 ```
 
-The default test timeout is 30000 ms (30 seconds). It covers the whole test, including fixtures and hooks. A single action also has its own time limit, and its message starts with `locator.click: Timeout ...` (see the locator timeout entry).
+The default test timeout is 30000 ms (30 seconds). It covers the whole test, including fixtures and hooks. By default a single action has no time limit of its own. It can use all the time the test has left, and the failure then says `locator.click: Test timeout of 30000ms exceeded`. If you set `actionTimeout` in `use`, the message starts with `locator.click: Timeout 5000ms exceeded` instead (see the locator timeout entry).
 
 Causes:
 - One step waited a long time, and the sum of steps went over the limit.

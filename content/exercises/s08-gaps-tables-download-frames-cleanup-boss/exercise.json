@@ -1,0 +1,19 @@
+{
+  "id": "s08-gaps-tables-download-frames-cleanup-boss",
+  "title": "Mini boss: save the report and clean up",
+  "kind": "challenge",
+  "lessonId": "s08-gaps-tables-download-frames",
+  "languages": ["js", "ts"],
+  "instructions": "**The task.** Finish the helper `saveReport`. It saves the CSV report in a new folder, reads it back and returns the text. It must refuse an empty report. It must remove its folder every time.\n\nThe starter already makes the folder, saves the file and reads it back. You write two short parts.\n\n**Steps**\n1. Find the two blocks marked `// 👉 YOUR TURN`.\n2. Part 1: throw an `Error` when `saved` is an empty text.\n3. Part 2: in the `finally` block, remove the folder with `rm(folder, { recursive: true, force: true })`. Use `await`.\n4. Press Run.\n\n**When it works you will see:** four checks pass and the result shows **validated**. No `report-` folder stays behind, not even after an error. Your helper must also fail on the broken report with 0 bytes.\n\nStuck? Hints are free.",
+  "skills": ["ui-file-operations"],
+  "hints": [
+    "Part 1 is one `if`. An empty text is `''`.",
+    "Part 2 goes inside `finally { ... }`. It runs after the `try` block, also when an Error is thrown.",
+    "`if (saved === '') throw new Error('The saved report is empty.');`",
+    "In the finally block write: `await rm(folder, { recursive: true, force: true });`"
+  ],
+  "learnerFile": { "js": "save-report.js", "ts": "save-report.ts" },
+  "mutants": ["lab-download-empty"],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

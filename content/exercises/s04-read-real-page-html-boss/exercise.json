@@ -1,0 +1,18 @@
+{
+  "id": "s04-read-real-page-html-boss",
+  "title": "Mini boss: six questions about the shop page",
+  "kind": "challenge",
+  "lessonId": "s04-read-real-page-html",
+  "languages": ["js"],
+  "instructions": "**Goal:** Answer six questions about the shop page from its real HTML.\n\nWhen you press **Run**, the code downloads `/shop.html` and prints its HTML in the Output panel. Your answers are checked against that same page.\n\n**Steps**\n1. Press **Run** once and read the printed HTML.\n2. Fill in the six answers under `YOUR TURN`. Numbers have no quotes. Text has quotes.\n3. Press **Run** again.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": ["html-css-dom"],
+  "hints": [
+    "Work through the questions one at a time. Find the tag in the printed HTML, then count or copy.",
+    "For the rows question, look at `<tbody id=\"rows\">`. Is anything between its opening and closing tag? JavaScript fills it later.",
+    "Answers in order: `4`, `5`, `'search-input'`, `'Pagination'`, `'cart-heading'`, `0`."
+  ],
+  "learnerFile": { "js": "shop-notes.js" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

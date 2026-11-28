@@ -92,6 +92,26 @@
       "optionNotes": {
         "1": "Hidden checks make a test hard to understand. Keep the checks visible in the test."
       }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A config has this setting:\n\n```js\nexport default defineConfig({\n  fullyParallel: true,\n  workers: 2,\n});\n```\n\nThe suite has a fixture `cart`. Each test adds items to it. Which scope keeps parallel runs safe?",
+      "options": [
+        "`{ scope: 'worker' }`, so the cart is built only once for each worker",
+        "The default test scope, so every test gets its own new cart",
+        "`workers: 1` is the only safe choice for a cart",
+        "A worker fixture that depends on the `request` fixture"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A test-scoped fixture is built again for every test. So each test has its own cart, and two workers never share one. A worker fixture is shared by all the tests on that worker, so tests would change the same cart. A worker fixture also cannot depend on a test fixture such as `request`.",
+      "optionNotes": {
+        "0": "Faster, but the tests on one worker then share and change one cart.",
+        "2": "One worker is slower. It is not needed when every test has its own data.",
+        "3": "Playwright stops with: worker fixture \"x\" cannot depend on a test fixture \"request\"."
+      }
     }
   ]
 }

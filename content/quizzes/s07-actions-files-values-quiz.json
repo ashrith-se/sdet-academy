@@ -85,6 +85,25 @@
         3
       ],
       "explanation": "A screenshot is evidence for people. It does not replace assertions, because a test cannot read a picture without a comparison tool."
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A page shows only a button called Upload photo. It opens the file chooser dialog when clicked. Which code gives it a file?",
+      "options": [
+        "await page.getByRole('button', { name: 'Upload photo' }).setInputFiles(file)",
+        "const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Upload photo' }).click()]);\nawait chooser.setFiles(file);",
+        "await page.getByRole('button', { name: 'Upload photo' }).click();\nawait page.waitForEvent('filechooser');",
+        "await page.getByRole('button', { name: 'Upload photo' }).fill(file)"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The chooser opens as soon as you click. So you start waiting for the `filechooser` event first, and click at the same time. Then `chooser.setFiles` gives the file.",
+      "optionNotes": {
+        "0": "A button is not a file box, so it has no files to set.",
+        "2": "The click may open the chooser before the wait starts, and the test can miss the event."
+      }
     }
   ]
 }

@@ -84,7 +84,7 @@
         "debugging-trace",
         "flaky-diagnosis"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer shows how to use a trace to see what happened on a machine you cannot reach. It covers saving traces on failure, opening them, and reading the actions, network and console."
     },
     {
       "id": "iq-debugging-flaky-004",
@@ -171,7 +171,7 @@
         "parallel-sharding",
         "test-data-management"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer treats the wrong count as a symptom and finds the cause by changing one thing at a time, such as the worker count. It fixes shared data, and it does not just wait longer."
     },
     {
       "id": "iq-debugging-flaky-007",
@@ -258,7 +258,7 @@
         "reporting",
         "debugging-trace"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer starts from data about which tests fail most. It sorts causes into code and design types, fixes the root cause, proves the fix with repeated runs, and tracks any quarantine."
     },
     {
       "id": "iq-debugging-flaky-010",
@@ -289,7 +289,7 @@
         "enterprise-standards",
         "reporting"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer treats flaky tests as defects with owners and deadlines, not as noise. It rebuilds trust with small retries, clear reports and review rules that stop new flakiness."
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "id": "s12-lint-format-dependencies-style-boss",
+  "title": "Boss challenge: a Prettier config and a version policy",
+  "kind": "challenge",
+  "lessonId": "s12-lint-format-dependencies",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write the team Prettier config, and explain what four version ranges allow.\n\n**Part 1: `prettier`.** An object with these team rules:\n- A line may be up to 100 characters long. (`printWidth`)\n- Use two spaces to indent. (`tabWidth`)\n- Always end a statement with a semicolon. (`semi`)\n- Use single quotes for text. (`singleQuote`)\n- Put a comma after the last item of a list that spans many lines, wherever it is allowed. (`trailingComma`, one of `'all'`, `'es5'`, `'none'`)\n\n**Part 2: `allowed`.** For each range, list the versions from `candidates` that npm may install. One range is done for you.\n\n**Part 3: `lockfile` and `ciInstall`.** Write the name of the file that records the exact installed versions. Write the command a CI machine uses to install exactly those versions.\n\nThe academy checks the structure and the facts. It cannot judge style choices. Ask a teammate to read it too.\n\n**When it works you will see:** four tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework",
+    "config-environments"
+  ],
+  "hints": [
+    "Prettier option names are written in the instructions in brackets. Values: numbers for the two sizes, true or false for the other two.",
+    "`^1.4.2` means 1.4.2 or newer, but below 2.0.0. `~1.4.2` means 1.4.2 or newer, but below 1.5.0.",
+    "An exact version like `1.4.2` allows only that one version. The star `*` allows every version.",
+    "The file is package-lock.json. The command is npm ci."
+  ],
+  "learnerFile": {
+    "js": "team-style.js",
+    "ts": "team-style.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -113,3 +113,5 @@ The end quiz has five questions.
 ## What you just unlocked
 
 You can wait for the right thing at the right time. Next you will join popups, iframes and several browser contexts in one workflow.
+
+> **Try this:** For more practice, open the lesson `s08-gaps-tables-download-frames`. It covers: A toast that hides itself, checked on its own.

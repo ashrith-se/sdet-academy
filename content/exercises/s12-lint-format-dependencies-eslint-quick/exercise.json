@@ -1,0 +1,27 @@
+{
+  "id": "s12-lint-format-dependencies-eslint-quick",
+  "title": "Quick win: set the level of three ESLint rules",
+  "kind": "guided",
+  "lessonId": "s12-lint-format-dependencies",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** choose the level of three ESLint rules in a config.\n\nESLint reads a list of config objects. Each rule has a **level**: `'off'` (do not check), `'warn'` (show a message, the run still passes) or `'error'` (the run fails). The academy runs your config with the real ESLint on a small sample file.\n\nThe rules and what the team wants:\n- `no-unused-vars`: a variable that is never used is probably a bug. It must stop the run.\n- `prefer-const`: a nicer style, but not a bug. Show a message only.\n- `no-console`: the team logs steps on purpose with `console.log`. Do not check it.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `eslint-config`.\n2. Replace each `'TODO'` with `'off'`, `'warn'` or `'error'`.\n3. Press Run.\n\n**When it works you will see:** three tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Three lines have `'TODO'`. Each one needs one of the three words in quotes.",
+    "`error` fails the run. `warn` only shows a message. `off` does not check the rule at all.",
+    "no-unused-vars is the bug rule, so it is `'error'`. prefer-const is only style, so it is `'warn'`.",
+    "The last one is `'no-console': 'off'`."
+  ],
+  "learnerFile": {
+    "js": "eslint-config.js",
+    "ts": "eslint-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

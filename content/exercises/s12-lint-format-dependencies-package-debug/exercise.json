@@ -1,0 +1,28 @@
+{
+  "id": "s12-lint-format-dependencies-package-debug",
+  "title": "Debug mission: the package.json that breaks on a new computer",
+  "kind": "debug",
+  "lessonId": "s12-lint-format-dependencies",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Mystery:** a new teammate clones the test project. Three things go wrong:\n- `npm test` says the command `playwrite` was not found.\n- A production install also downloads the test tool, which it does not need.\n- Yesterday the TypeScript version was one thing. Today `npm install` gives another.\n\nThe file `package.json` is shown as a JavaScript object called `pkg`. Fix it.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `package-json`.\n2. Fix the three problems. Do not change the version of `@playwright/test`.\n3. Press Run.\n\n**When it works you will see:** four tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework",
+    "config-environments"
+  ],
+  "hints": [
+    "Read the `scripts` first. One word is spelled wrong.",
+    "`dependencies` are needed to run the app. `devDependencies` are only for building and testing. The test tool belongs in the second group.",
+    "The word `latest` as a version means \"whatever is newest today\". Use a fixed version instead.",
+    "Set the test script to 'playwright test'. Move the `@playwright/test` line into `devDependencies`. Set typescript to '5.9.3'."
+  ],
+  "learnerFile": {
+    "js": "package-json.js",
+    "ts": "package-json.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

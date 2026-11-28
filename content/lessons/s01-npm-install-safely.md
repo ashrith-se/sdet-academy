@@ -1,4 +1,4 @@
-> **Mission:** By the end you can describe what happens during an install, read a common install error, and install only in a safe, approved way.
+> **Mission:** By the end you can describe what happens during an install, read a common install error, and install only in a safe, approved way. The academy cannot run npm or install packages for you, so this lesson uses reading and writing puzzles.
 
 ## Hook: the install that would not finish
 

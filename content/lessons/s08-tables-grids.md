@@ -139,3 +139,5 @@ The end quiz has five questions.
 ## What you just unlocked
 
 You can work with tables the way a careful tester does. Next you will test menus and common widgets such as tabs and tooltips.
+
+> **Try this:** For more practice, open the lesson `s08-gaps-tables-download-frames`. It covers: Testing the pages of a table.

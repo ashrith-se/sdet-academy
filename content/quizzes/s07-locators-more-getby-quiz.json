@@ -1,0 +1,89 @@
+{
+  "id": "s07-locators-more-getby-quiz",
+  "lessonId": "s07-locators-more-getby",
+  "title": "Check yourself: placeholder, alt, title, text and test ids",
+  "skills": ["locators"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A page has this box. It has no label.\n\n```html\n<input placeholder=\"Email address\">\n```\n\nWhich locator finds it?",
+      "options": [
+        "page.getByTitle('Email address')",
+        "page.getByAltText('Email address')",
+        "page.getByPlaceholder('Email address')",
+        "page.getByTestId('Email address')"
+      ],
+      "answer": [2],
+      "explanation": "`getByPlaceholder` reads the grey hint text of a box. `getByAltText` is for pictures. `getByTitle` reads the `title` attribute. `getByTestId` reads `data-testid`.",
+      "optionNotes": {
+        "1": "Alt text belongs to pictures, not to text boxes."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The page has two buttons: `Pay now` and `Payment methods`. What happens on `await page.getByText('Pay').click()`?",
+      "options": [
+        "It clicks Pay now, because it comes first",
+        "It stops with a strict mode violation that lists both buttons",
+        "It clicks nothing, because Pay is not the full text",
+        "It clicks both buttons"
+      ],
+      "answer": [1],
+      "explanation": "Plain text is a substring match. `Pay` is part of both texts, so the locator finds two elements. A click needs exactly one, so Playwright stops and lists both.",
+      "optionNotes": {
+        "0": "Playwright never guesses which element you meant.",
+        "2": "That is true for `{ exact: true }`. Without it, part of the text is enough."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Your shop marks elements with `data-qa=\"order-total\"`. The test uses `page.getByTestId('order-total')` and finds nothing. What is the fix?",
+      "options": [
+        "Add `.first()` to the locator",
+        "Change the page to use `data-testid`, or set `use: { testIdAttribute: 'data-qa' }` in the config",
+        "Use `getByText('order-total')`",
+        "Increase the timeout"
+      ],
+      "answer": [1],
+      "explanation": "`getByTestId` reads `data-testid` unless you change `testIdAttribute`. Either make the page and the setting agree. A longer timeout cannot help, because the element is never found.",
+      "optionNotes": {
+        "3": "The element is not slow. The locator looks at the wrong attribute."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which of these match the text `ORDER #1234 confirmed` with `page.getByText(...)`? Select all that apply.",
+      "options": [
+        "`/order #\\d+/i`",
+        "`'order #1234'`",
+        "`'Order #1234', { exact: true }`",
+        "`/^confirmed/`"
+      ],
+      "answer": [0, 1],
+      "explanation": "The pattern with `i` ignores capital letters, so it matches. The plain text `order #1234` is a part of the words, and a plain string ignores capitals too. `exact: true` needs the whole text, and the whole text is longer. The last pattern needs the text to start with `confirmed`.",
+      "optionNotes": {
+        "2": "With `exact: true` the whole text must match, with the same capital letters."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A button shows only an icon. A user cannot read any text. It has `data-testid=\"close\"` and no title or label. What is the best locator?",
+      "options": [
+        "page.getByTestId('close')",
+        "page.getByText('close')",
+        "page.getByPlaceholder('close')",
+        "page.locator('div > div > button')"
+      ],
+      "answer": [0],
+      "explanation": "No role name, label or text exists, so a test id is the best stable choice. A long CSS chain breaks when the layout changes. Also tell the team: an icon button should have an accessible name.",
+      "optionNotes": {
+        "1": "The button has no text, so this finds nothing."
+      }
+    }
+  ]
+}

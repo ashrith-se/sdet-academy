@@ -1,0 +1,26 @@
+{
+  "id": "s23-present-roi-present-boss",
+  "title": "Boss challenge: present the strategy and the ROI to a manager",
+  "kind": "challenge",
+  "lessonId": "s23-present-roi",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** work out the break-even time and present it in the structure a manager expects.\n\nThe facts: a manual check takes 40 minutes. The automated run needs 10 minutes of attention. It runs 24 times a month. Building the automation takes 48 hours. Maintenance takes 4 hours a month. The object `input` holds these numbers.\n\nFill in the object `answer`:\n- `numbers`: `savedHours`, `netHours` and `breakEvenMonths`. Use the same sums as in the lesson. Round the break-even up to a whole month.\n- `headline`: one sentence that contains the break-even months and the word `months`.\n- `assumptions`: at least two items. Each says where a number comes from or what must stay true. Example: the runs per month is a guess.\n- `risks`: at least one item. What could make the pay back later?\n- `gaps`: at least one item. What does this plan not cover?\n- `ask`: one sentence that asks for a decision. It must contain the build hours as a number.\n\nEvery text needs at least four words. No sentence may be longer than 30 words.\n\nThe academy checks the structure and the facts. It cannot judge how clear your writing is. Read it aloud, and ask a teammate to review it.\n\n**When it works you will see:** five tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "interview-communication",
+    "risk-test-strategy"
+  ],
+  "hints": [
+    "Saved hours: (40 - 10) x 24 / 60 = 12. Net hours: 12 - 4 = 8. Break-even: 48 / 8 = 6 months.",
+    "Headline example: \"The automation pays back in 6 months and then saves 8 hours a month.\"",
+    "An assumption example: \"The check runs 24 times a month. This is an estimate from last quarter.\" A risk example: \"The page changes often, so maintenance could grow.\"",
+    "The ask must say the hours, for example: \"Please approve 48 hours to build the automation.\""
+  ],
+  "learnerFile": {
+    "js": "present.js"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

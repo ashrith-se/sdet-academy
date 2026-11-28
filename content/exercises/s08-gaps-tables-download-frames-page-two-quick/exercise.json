@@ -1,0 +1,19 @@
+{
+  "id": "s08-gaps-tables-download-frames-page-two-quick",
+  "title": "Quick win: ask for page 2",
+  "kind": "guided",
+  "lessonId": "s08-gaps-tables-download-frames",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** read any page of the people table, not only page 1.\n\nThe Tables lab gets its rows from `GET /api/lab/people?page=2`. The function `readPage` should ask for the page number it receives.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Replace the number `1` in the address with `${pageNumber}`.\n3. Press Run.\n\n**When it works you will see:** three checks pass. Page 2 starts with `Margaret Hamilton`. Page 5 ends with `Yukihiro Matsumoto`.\n\nStuck? Hints are free.",
+  "skills": ["ui-tables-grids"],
+  "hints": [
+    "Look at the address inside the backticks. It ends with `page=1`.",
+    "In backticks you can put a value inside `${ }`.",
+    "Change `page=1` to `page=${pageNumber}`.",
+    "`const res = await fetch(`${baseUrl}/api/lab/people?page=${pageNumber}`);`"
+  ],
+  "learnerFile": { "js": "people-page.js", "ts": "people-page.ts" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

@@ -83,7 +83,7 @@
         "network-mocking",
         "risk-test-strategy"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer says when a mock helps, such as for errors and services you do not own. It also says that a mock can be wrong, so some tests must use the real API."
     },
     {
       "id": "iq-network-mocking-004",
@@ -167,7 +167,7 @@
         "network-mocking",
         "network-monitoring"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer explains that a HAR file replays saved traffic, which is fast but can become old. It also warns that recordings can hold private data and need a refresh plan."
     },
     {
       "id": "iq-network-mocking-007",
@@ -253,7 +253,7 @@
         "network-monitoring",
         "web-http"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer knows that `page.route` does not cover WebSockets and that `page.routeWebSocket` does. It mocks odd cases, keeps one real test, and waits for visible results, not for time."
     },
     {
       "id": "iq-network-mocking-010",
@@ -284,7 +284,7 @@
         "enterprise-standards",
         "risk-test-strategy"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer sets a clear rule for what may be mocked and where mock data comes from. It keeps real end-to-end tests for the main journeys, so a green result still means something."
     }
   ]
 }

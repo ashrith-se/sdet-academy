@@ -1,4 +1,4 @@
-> **Mission:** By the end you can describe how to create a small npm project, add a script, and run it.
+> **Mission:** By the end you can describe how to create a small npm project, add a script, and run it. The academy cannot run npm or install packages for you, so this lesson uses reading and writing puzzles.
 
 ## Hook: your first real project
 

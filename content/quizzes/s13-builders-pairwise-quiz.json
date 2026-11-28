@@ -1,0 +1,88 @@
+{
+  "id": "s13-builders-pairwise-quiz",
+  "lessonId": "s13-builders-pairwise",
+  "title": "Check yourself: builders and pairwise testing",
+  "skills": ["test-data-management", "testing-test-design"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A builder starts with a valid user. A test calls `.withoutTerms().build()`. Why start with a valid user?",
+      "options": [
+        "So the test breaks only the one thing it names",
+        "So the builder runs faster",
+        "So every test gets the same email",
+        "So the builder has no steps"
+      ],
+      "answer": [0],
+      "explanation": "If the default data is valid, a failure can only come from the step the test chose. The test tells the reader what is special.",
+      "optionNotes": {
+        "2": "Emails must be unique. A builder makes a new one for each user."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Order A is built with a pen. Order B is built later with a book and also contains the pen. What is the most likely cause?",
+      "options": [
+        "The test names are too long",
+        "Both builders use the same list that lives outside the class",
+        "The pen is too popular",
+        "The `build()` step is missing"
+      ],
+      "answer": [1],
+      "explanation": "A list outside the class is shared by every builder. Make the list inside the constructor, so each builder owns its data.",
+      "optionNotes": {
+        "3": "If `build()` were missing, you would get an error, not extra items."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Three factors have 3 values each. All combinations give 27 rows. What does pairwise testing promise?",
+      "options": [
+        "Every combination of three values is tested",
+        "Every PAIR of values appears in at least one row",
+        "Exactly 9 rows, always",
+        "Only the first value of each factor is tested"
+      ],
+      "answer": [1],
+      "explanation": "Pairwise covers all pairs with fewer rows. It does not cover every triple, so a bug that needs three values at once can be missed.",
+      "optionNotes": {
+        "0": "That would need all 27 rows."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Factors: browser (2 values), system (2 values), language (2 values). The pairwise table has 4 rows. How many value pairs must the 4 rows cover?",
+      "options": [
+        "4",
+        "8",
+        "12",
+        "24"
+      ],
+      "answer": [2],
+      "explanation": "There are 3 factor pairs. Each has 2 x 2 = 4 value pairs. So 3 x 4 = 12 pairs. Each row covers 3 pairs, and 4 rows cover 12.",
+      "optionNotes": {
+        "1": "8 is the number of full combinations, not the number of pairs."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A greedy pairwise method scores each row. What does the score count?",
+      "options": [
+        "The number of values in the row",
+        "The number of pairs in the row that are not covered yet",
+        "The number of letters in the row",
+        "The number of rows already chosen"
+      ],
+      "answer": [1],
+      "explanation": "A row is useful only for pairs that are still missing. The method keeps the row with the most missing pairs, then repeats.",
+      "optionNotes": {
+        "0": "Every row has the same number of values, one per factor."
+      }
+    }
+  ]
+}

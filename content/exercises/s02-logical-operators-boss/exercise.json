@@ -1,0 +1,18 @@
+{
+  "id": "s02-logical-operators-boss",
+  "title": "Mini boss: who may delete?",
+  "kind": "challenge",
+  "lessonId": "s02-logical-operators",
+  "languages": ["js"],
+  "instructions": "**Goal:** Write two one-line answers with `&&`, `||`, `!==` and `===`.\n\n**Steps**\n1. Read the two rules in the comment at the top of the file.\n2. Replace the `return false;` line in `canDelete` with one expression.\n3. Replace the `return 'guest';` line in `displayName` with one expression.\n4. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": ["javascript"],
+  "hints": [
+    "For `canDelete`, put the \"admin and not suspended\" part in round brackets. Then join it to the owner part with `||`.",
+    "For `displayName`, chain the choices: first the nickname, then the name, then 'guest'. Which operator gives back the first truthy value?",
+    "Final answer: `return (user.role === 'admin' && user.suspended !== true) || user.isOwner === true;` and `return user.nickname || user.name || 'guest';`"
+  ],
+  "learnerFile": { "js": "admin.js" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

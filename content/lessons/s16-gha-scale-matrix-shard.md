@@ -72,6 +72,8 @@ Imagine you must test on two Node versions. You could copy the job twice. A **ma
  GitHub makes:   test (20)   test (22)   <- both start together
 ```
 
+The two versions 20 and 22 are on purpose. A matrix may test several versions to see which ones your code supports. The practical outcome lesson uses one version, 24, because it builds one pipeline for one team.
+
 Two settings matter here.
 
 - `matrix:` lists the values. Read one with `${{ matrix.node }}`.

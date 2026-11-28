@@ -1,0 +1,26 @@
+{
+  "id": "s10-hooks-after-cleanup-order",
+  "title": "Quick win: what runs when?",
+  "kind": "guided",
+  "lessonId": "s10-hooks-after-cleanup",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write down the order of events for a file with four hooks and two tests.\n\n1. Read the file that is shown in the comment. Test B fails at its last line.\n2. At `// 👉 YOUR TURN`, replace each `'TODO'` with the right event name.\n3. Press Run.\n\n**When it works you will see:** 1 test passes and the result says **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "Every test is wrapped like this: `beforeEach`, then the test, then `afterEach`.",
+    "The second test starts with `beforeEach`. After test B comes `afterEach`, even though B failed.",
+    "`afterAll` runs one time, after the last test is finished."
+  ],
+  "learnerFile": {
+    "js": "hook-order.js",
+    "ts": "hook-order.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

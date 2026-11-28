@@ -1,0 +1,28 @@
+{
+  "id": "s13-builders-pairwise-pairwise-boss",
+  "title": "Boss challenge: shrink 27 test rows to about 10",
+  "kind": "challenge",
+  "lessonId": "s13-builders-pairwise",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a function that reduces a big table of test rows to a small table that still covers every pair of values.\n\nThree factors with three values each give 27 rows: browser (3) x system (3) x language (3). Pairwise testing keeps fewer rows. It makes sure that every PAIR of values, for example `chromium` with `mac`, appears in at least one row.\n\nThe function works in rounds. In each round it looks at every row and gives it a **score**. The score is the number of pairs in that row that are not covered yet. It keeps the row with the highest score. It stops when all pairs are covered.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `pairwise`.\n2. Replace `0` with the real score. The set `needed` holds the pairs that are not covered yet. `pairsOf(row)` lists the pairs of one row.\n3. Press Run.\n\n**When it works you will see:** four tests pass. The 27-row table shrinks to about 10 rows.\n\nStuck? Hints are free.",
+  "skills": [
+    "test-data-management",
+    "testing-test-design"
+  ],
+  "hints": [
+    "Only the line `const score = 0;` needs to change.",
+    "Take the pairs of this row, then keep only the ones that are still in `needed`.",
+    "Use `pairsOf(row).filter(...)` and then count the result with `.length`.",
+    "const score = pairsOf(row).filter((pair) => needed.has(pair)).length;"
+  ],
+  "learnerFile": {
+    "js": "pairwise.js",
+    "ts": "pairwise.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

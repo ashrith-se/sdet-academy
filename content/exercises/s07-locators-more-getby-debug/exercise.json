@@ -1,0 +1,26 @@
+{
+  "id": "s07-locators-more-getby-debug",
+  "title": "Debug mission: the text that matches two buttons",
+  "kind": "debug",
+  "lessonId": "s07-locators-more-getby",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** the helper `payButton` cannot click. Find out why and fix it.\n\n1. Press Run and read the error. It says `strict mode violation`.\n2. Count how many elements the error lists.\n3. Change the line at `// 👉 YOUR TURN` so it finds only the button `Pay now`.\n\n**When it works you will see:** 2 passed and the result says **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "The error lists two buttons. `getByText('Pay')` looks for the letters `Pay` anywhere in the text. Both buttons contain them.",
+    "`getByText` has an option `exact: true`. It matches the whole text only, with the same capital letters.",
+    "Write `page.getByText('Pay now', { exact: true })`."
+  ],
+  "learnerFile": {
+    "js": "pay.js",
+    "ts": "pay.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

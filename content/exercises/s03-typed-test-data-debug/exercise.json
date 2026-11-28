@@ -1,0 +1,18 @@
+{
+  "id": "s03-typed-test-data-debug",
+  "title": "Debug mission: the admin that never leaves",
+  "kind": "debug",
+  "lessonId": "s03-typed-test-data",
+  "languages": ["ts"],
+  "instructions": "**Goal:** Fix a test-data factory so one test cannot change the data of the next test.\n\nSymptom: after one test makes an admin user, every later test gets an admin too. The code compiles. The mistake is in how the object is built.\n\n**Steps**\n1. Read `makeUser` and the `YOUR TURN` line.\n2. Return a new object that starts with the defaults and then adds the overrides.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner and zero type errors.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": ["typescript"],
+  "hints": [
+    "`Object.assign(defaults, overrides)` writes the overrides INTO `defaults`. That changes the shared object.",
+    "Use spread inside a new object literal: braces, then `...defaults`, then `...overrides`.",
+    "Final answer: `return { ...defaults, ...overrides };`"
+  ],
+  "learnerFile": { "ts": "users.ts" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

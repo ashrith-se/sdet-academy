@@ -1,0 +1,91 @@
+{
+  "id": "s19-mock-more-statuses-quiz",
+  "lessonId": "s19-mock-more-statuses",
+  "title": "Check yourself: more mock statuses",
+  "skills": ["network-mocking"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "You want to know if the tool `page.routeFromHAR` exists in the installed Playwright. Which check proves it?",
+      "options": [
+        "`typeof page.routeFromHAR === 'function'`",
+        "`typeof page.routeFromHAR === 'undefined'`",
+        "`page.routeFromHAR === true`",
+        "Read a blog post about Playwright"
+      ],
+      "answer": [0],
+      "explanation": "A method has the type `function`. If the tool does not exist in your version, `typeof` gives `undefined`. You can also search the file `node_modules/playwright-core/types/types.d.ts`.",
+      "optionNotes": {
+        "1": "`undefined` means the tool is missing. This check passes only when the tool does NOT exist.",
+        "3": "A blog post may describe another version. Ask the installed version."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test mocks the products call with status 403. What does the page show?",
+      "options": [
+        "`You are not signed in. Please sign in and try again.`",
+        "`Error 403: Could not load products.`",
+        "`No products found`",
+        "`Too many requests, try again in 5 seconds`"
+      ],
+      "answer": [1],
+      "explanation": "The page gives 401 and 429 their own sentences. Every other error status shows `Error`, the number and `Could not load products.`",
+      "optionNotes": {
+        "0": "That sentence is for status 401. Status 403 means signed in but not allowed.",
+        "2": "That is the text for an empty list with status 200."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test mocks the checkout call `POST /api/lab/net/orders` with status 409. What does the checkout page show?",
+      "options": [
+        "`Order confirmed. Order id: ORD-1001`",
+        "One error line for each wrong field",
+        "`Order failed. Please try again later.`",
+        "`You are offline`"
+      ],
+      "answer": [2],
+      "explanation": "The checkout page has its own text for 201 and 400. Any other status shows `Order failed. Please try again later.`",
+      "optionNotes": {
+        "1": "Field lines belong to status 400 with an `errors` object.",
+        "3": "That text is for a browser that is offline. The server did answer here."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What is the difference between a mocked 401 and a mocked 403 on the products page?",
+      "options": [
+        "There is no difference. Both show the same text",
+        "401 shows the sign-in message. 403 shows `Error 403: Could not load products.`",
+        "401 shows the empty list. 403 shows the sign-in message",
+        "403 shows the sign-in message. 401 shows `Error 401`"
+      ],
+      "answer": [1],
+      "explanation": "401 means the server does not know you, so the page asks you to sign in. 403 means it knows you but you may not do this, so the page shows the general error.",
+      "optionNotes": {
+        "3": "This swaps them. The sign-in sentence belongs to 401."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A mock reads `page` from the request and answers with the same `page` and `pages: 3`. The page has a bug and asks for page 3 when you click Next on page 1. What does the test see?",
+      "options": [
+        "`Page 2 of 3`, so the test passes",
+        "`Page 3 of 3`, so a check for `Page 2 of 3` fails and finds the bug",
+        "`Page 1 of 3`",
+        "An error banner"
+      ],
+      "answer": [1],
+      "explanation": "The mock echoes the page that was asked for. The bug asks for page 3, so the page shows `Page 3 of 3`. The check for page 2 fails.",
+      "optionNotes": {
+        "0": "This would happen only if the mock always said page 2. Then it would hide the bug."
+      }
+    }
+  ]
+}

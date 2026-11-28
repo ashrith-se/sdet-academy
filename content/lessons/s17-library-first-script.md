@@ -91,6 +91,39 @@ In plain English: launch, work, and always close in `finally`.
 
 {{exercise:s17-library-first-script-title}}
 
+### The Frame object
+
+A page can hold other pages inside it. These are called **frames**. The most common one is an `<iframe>`: a box on the page that shows another web page, such as a payment form. Playwright gives each one a `Frame` object.
+
+Here is a page with one iframe called `pay`:
+
+```html
+<h1>Main</h1>
+<iframe name="pay" srcdoc="<button>Pay</button>"></iframe>
+```
+
+Every page has a **main frame**. That is the page itself. The iframe is a second frame inside it.
+
+```js
+console.log(page.frames().length);               // 2: the main frame and the iframe
+console.log(page.frames().map((f) => f.name())); // [ '', 'pay' ]
+const frame = page.frame({ name: 'pay' });       // find a frame by its name
+await frame.locator('button').click();           // locators work the same way
+console.log(await frame.getByRole('button', { name: 'Pay' }).count());   // 1
+```
+
+We ran this code. The first line printed `2`. The names were `''` for the main frame (it has no name) and `'pay'`. The last line printed `1`.
+
+A `Frame` has the same locator methods as a `Page`: `locator`, `getByRole`, `getByText` and more. A `Page` is really a main frame plus extras like `goto` and `screenshot`.
+
+A shorter way is `page.frameLocator('iframe[name=pay]')`. It gives a locator that looks inside the frame and waits for it. Most scripts use that. Use `page.frames()` when you need the list of frames, for example to find out how many a page has.
+
+> **Common mistake:** calling `page.getByRole('button', { name: 'Pay' })` for a button inside an iframe. A page locator does not look inside frames. It finds nothing.
+
+In plain English: a Frame is a page inside a page. Use `frame.locator` or `page.frameLocator` to reach what is inside it.
+
+{{check:s17-library-first-script-quiz:q5}}
+
 ## Debug mission
 
 A script throws an error for a missing page. The browser stays open after every error.

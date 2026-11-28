@@ -20,6 +20,6 @@ npx playwright test tests/login.spec.ts:12 --debug
 
 In plain English: `--headed` lets you watch. `--debug` lets you step one line at a time. `--ui` lets you go back in time.
 
-Common mistake: leaving `page.pause()` in code that runs in CI. The run waits for ever, or until the time limit.
+Common mistake: leaving `page.pause()` in saved code. In a headed or `--debug` run, the test stops at that line and waits for you. A headless run, such as most CI runs, ignores it. Remove it before you commit.
 
 See lesson s14-inspector-codegen and lesson s14-logging-breakpoints.

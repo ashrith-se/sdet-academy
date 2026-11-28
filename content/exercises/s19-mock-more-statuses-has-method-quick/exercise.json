@@ -1,0 +1,19 @@
+{
+  "id": "s19-mock-more-statuses-has-method-quick",
+  "title": "Quick win: does this tool exist?",
+  "kind": "guided",
+  "lessonId": "s19-mock-more-statuses",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** write a small helper that checks if an object has a method with a given name.\n\nExample: `typeof chromium.launch` is `'function'`, so the tool exists. `typeof chromium.fly` is `'undefined'`, so it does not.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Replace `return false;` with a check of `typeof target[name]`.\n3. Press Run.\n\n**When it works you will see:** three checks pass. The tool `launch` is found. The made-up tool `fly` is not found.\n\nStuck? Hints are free.",
+  "skills": ["network-mocking"],
+  "hints": [
+    "`typeof` gives the type of a value as text. For a method the text is `'function'`.",
+    "Read the property with `target[name]`. Then compare its type with the text 'function'.",
+    "Use `===` to compare. The check is `typeof target[name] === 'function'`.",
+    "`return typeof target[name] === 'function';`"
+  ],
+  "learnerFile": { "js": "has-method.js", "ts": "has-method.ts" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

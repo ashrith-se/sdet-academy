@@ -1,0 +1,64 @@
+{
+  "area": "git",
+  "questions": [
+    {
+      "id": "iq-git-011",
+      "area": "git",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Reduce merge conflicts on a busy test repository",
+      "prompt": "Six people work in one test repository. Branches live for two weeks. Every merge has conflicts in test files and in `package-lock.json`. As the lead, which practices do you set? How do you handle the lockfile conflicts?",
+      "skills": [
+        "git",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer attacks the cause, which is long branches and shared big files. It gives a safe, written way to fix lockfile conflicts and checks every merge with the pipeline.",
+      "keyPoints": [
+        "Keep branches short and pull requests small, so changes meet the main branch often",
+        "Update the branch from main before you ask for a review",
+        "Split large files and give shared code an owner, so fewer people edit the same lines",
+        "For a lockfile conflict, do not edit it by hand: take the main version, run `npm install`, and commit the result",
+        "Pipeline checks run on every pull request, so a bad merge is found at once",
+        "Agree on one way to join branches (merge or rebase) and write it down"
+      ],
+      "modelAnswer": "Conflicts grow with the time a branch lives apart from main, so I attack that first. I ask for small pull requests that live for a day or two. People update their branch from main often and before the review. Next I look at the files that conflict. If three people edit one huge file, I split it by feature, and shared helpers get an owner. For `package-lock.json`, we never edit by hand. The steps are: take the lockfile from main, run `npm install` so npm adds our change, and commit the new file. The pipeline then runs on every pull request, so a bad merge is found before it spreads. Finally, we agree on merge or rebase and put the choice in the contributing guide. The guide matters more than which choice we make, because mixed habits cause confusing history.",
+      "commonMistakes": [
+        "Choosing the lockfile by hand-editing lines: the file can become invalid and install wrong versions",
+        "Blaming people for conflicts: the cause is usually long branches and big files",
+        "Using force-push to \"fix\" history on a shared branch: this can delete the work of others"
+      ],
+      "followUps": [
+        "When would you choose rebase and when merge?",
+        "How do you teach a new person to resolve a conflict safely?"
+      ]
+    },
+    {
+      "id": "iq-git-012",
+      "area": "git",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Choose how to protect the main branch from force-pushes",
+      "prompt": "A new teammate ran `git push --force` to the main branch and removed three commits that others had made. You helped to restore them. Which step prevents a repeat?",
+      "skills": [
+        "git",
+        "enterprise-standards"
+      ],
+      "options": [
+        "Send an email that says \"never force-push\".",
+        "Turn on a branch protection rule on the server for main. It blocks force-pushes and can require reviews and passing checks.",
+        "Tell everyone to keep a copy of the repository on a USB disk.",
+        "Give the push right only to yourself, and merge everything by hand."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "A rule on the server is enforced for everyone, including a person who forgot or did not know. People make mistakes, so a safe system should not rely only on memory. The same rule can also require reviews and passing tests.",
+      "optionNotes": {
+        "0": "An email is easy to forget, and new people never saw it.",
+        "2": "This is a poor backup and does not stop the mistake.",
+        "3": "This makes you a bottleneck for the whole team and still leaves one person who can make the mistake."
+      }
+    }
+  ]
+}

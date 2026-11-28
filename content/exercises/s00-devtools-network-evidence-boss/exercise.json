@@ -1,0 +1,18 @@
+{
+  "id": "s00-devtools-network-evidence-boss",
+  "title": "Mini boss: read the whole table",
+  "kind": "challenge",
+  "lessonId": "s00-devtools-network-evidence",
+  "languages": ["js"],
+  "instructions": "**Goal:** Answer six questions from a Network table and the stored data of one visit.\n\n**Steps**\n1. Read the tables in the comment at the top of the file.\n2. Fill in the six answers under `YOUR TURN`. Numbers have no quotes. Text has quotes.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": ["html-css-dom", "web-http"],
+  "hints": [
+    "Red rows are rows with a Status of 400 or more. A 301 is a redirect, not an error.",
+    "For the slowest request, compare the Time numbers. Copy the Name of the row, including any `?` part.",
+    "Answers in order: `2`, `'api/products?q=mug'`, `'shop.html'`, `'Local storage'`, `'theme'`, `'Wrong email or password'`."
+  ],
+  "learnerFile": { "js": "answers.js" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

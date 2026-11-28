@@ -1,0 +1,28 @@
+{
+  "id": "s21-suite-plan-practical-visual-boss",
+  "title": "Boss challenge: finish the suite plan and say what the academy can run",
+  "kind": "challenge",
+  "lessonId": "s21-suite-plan-practical",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a cross-browser and accessibility-aware suite config, then say honestly which projects the academy can run.\n\nThe config has four browser projects and an `a11y` project. You add:\n1. A project named `visual` for the tests tagged `@visual`. Visual tests compare screenshots, and a screenshot depends on the browser and the system. So run them in ONE browser only: use `devices['Desktop Chrome']`. Select the tests with `grep: /@visual/`.\n2. The list `academyRuns`: the names of all projects that the academy can run. The academy runs Chromium only. A project uses Chromium when its device is a Chromium device (`defaultBrowserType` is `'chromium'`).\n\nThe academy checks the structure and the facts. It cannot judge if the plan is wise. Ask a teammate to read it too.\n\n**When it works you will see:** four tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "a11y-compat",
+    "visual-regression-i18n"
+  ],
+  "hints": [
+    "Copy the `a11y` project. Change the name to `visual` and the pattern to `/@visual/`.",
+    "Look at the device of each project. `Desktop Chrome` and `Pixel 7` are Chromium. `Desktop Firefox` is Firefox. `Desktop Safari` is WebKit.",
+    "The Chromium projects are: chromium, mobile-chrome, a11y and visual.",
+    "export const academyRuns = ['chromium', 'mobile-chrome', 'a11y', 'visual'];"
+  ],
+  "learnerFile": {
+    "js": "suite-plan.js",
+    "ts": "suite-plan.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

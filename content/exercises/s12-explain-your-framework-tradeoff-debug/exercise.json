@@ -1,0 +1,27 @@
+{
+  "id": "s12-explain-your-framework-tradeoff-debug",
+  "title": "Debug mission: the trade-off that reads wrong",
+  "kind": "debug",
+  "lessonId": "s12-explain-your-framework",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Mystery:** a reviewer reads two trade-offs and says: \"These sound strange. The cost sounds like a benefit. The reason sounds like a cost.\"\n\nA trade-off has three parts:\n- **option**: what we chose.\n- **cost**: what we give up.\n- **reason**: why the choice is still right.\n\nEach trade-off below has three sentences. The sentences are correct, but they sit in the wrong fields.\n\n**Steps**\n1. Read the sentences in `sentences`.\n2. Find `// 👉 YOUR TURN`. Fix the sentence ids in `tradeoffs`.\n3. Press Run.\n\n**When it works you will see:** two tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "interview-communication"
+  ],
+  "hints": [
+    "The option says \"We chose ...\". The cost says what is lost, and often has the word \"not\" or \"more\". The reason says why it is still worth it.",
+    "For the first trade-off: s1 is the choice, s2 is the loss, s3 is the gain.",
+    "For the second trade-off: p1 is the gain, p2 is the choice, p3 is the loss.",
+    "First: option s1, cost s2, reason s3. Second: option p2, cost p3, reason p1."
+  ],
+  "learnerFile": {
+    "js": "tradeoffs.js",
+    "ts": "tradeoffs.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

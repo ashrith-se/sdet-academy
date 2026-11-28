@@ -94,7 +94,22 @@ You can also stop a test at one line by writing `await page.pause();`. The Inspe
 
 **VS Code** has an extension named "Playwright Test for VS Code". It shows a green triangle next to each test. You click it to run that test, and you can tick "Show browser" to watch. You can also set a red dot (a breakpoint) on a line and step through the test. The academy cannot open VS Code for you, so try this on your own machine when you set up.
 
-In plain English: use the report for the big picture, the Inspector to step, and the trace to replay a failure later.
+### What you would see in VS Code
+
+**Honest note.** The academy cannot open VS Code. The list below only describes steps. You do them on your own computer, not here. The academy never ran them, so a button name can be a little different in your version of the extension. If your organization limits installs, ask before you add the extension.
+
+1. Open the Extensions panel (Ctrl+Shift+X). Search for "Playwright Test for VS Code". Install the one from Microsoft.
+2. Open your project folder. Click the **Testing** icon in the left bar. It looks like a small flask. The **Test Explorer** opens. It lists your test files and the tests inside them.
+3. Hold the mouse over a test. A green triangle appears. It is also in the gap next to the line of the test in the editor. Click it to run that test. This is the "Run Test" button.
+4. After the run, each test has a green tick or a red cross. Click a red one to read the error.
+5. Tick **Show browser** in the Testing panel. The next run opens a real browser window that you can watch.
+6. Click in the gap to the left of a line number. A red dot appears. This is a breakpoint. Run the test with the debug option, and it stops on the dot. You can then step line by line.
+
+The same run is available in the terminal with `npx playwright test`. The extension only gives you buttons for it.
+
+In plain English: use the report for the big picture, the Inspector to step, and the trace to replay a failure later. VS Code gives you buttons for the same jobs.
+
+{{check:s06-cli-output-debugging-quiz:q8}}
 
 {{check:s06-cli-output-debugging-quiz:q5}}
 

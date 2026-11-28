@@ -82,7 +82,7 @@
         "interview-communication",
         "pom-framework"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer explains a framework in plain words with one real example. It shows that you can talk to people who are not engineers without jargon."
     },
     {
       "id": "iq-architecture-communication-004",
@@ -169,7 +169,7 @@
         "pom-framework",
         "interview-communication"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer gives the benefit, the cost and a case where the idea does not fit. It backs the claim with a measure, so the manager can judge the two weeks of work."
     },
     {
       "id": "iq-architecture-communication-007",
@@ -230,7 +230,7 @@
         "enterprise-standards",
         "interview-communication"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer checks that each test can really fail and avoids fixed pauses and shared data. It labels each comment by importance and ends with a clear decision."
     },
     {
       "id": "iq-architecture-communication-009",
@@ -291,7 +291,7 @@
         "interview-communication",
         "reporting"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer shows where the time goes and offers options with estimates and costs. It makes no promise before measuring, and it says what will not change."
     },
     {
       "id": "iq-architecture-communication-011",
@@ -351,7 +351,7 @@
         "pom-framework",
         "enterprise-standards"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer explains the design in business words with one number for the result. It is honest about trade-offs, known gaps and the next step, and it does not promise zero bugs."
     },
     {
       "id": "iq-architecture-communication-013",
@@ -383,7 +383,7 @@
         "interview-communication",
         "pom-framework"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer sets a few written standards that tools check, with named owners and an easy start for new people. It keeps the shared core small and reviews the rules each quarter."
     },
     {
       "id": "iq-architecture-communication-014",

@@ -98,6 +98,44 @@
       "optionNotes": {
         "3": "The test only sees the messages. It never sees the code of the server."
       }
+    },
+    {
+      "id": "q-gap1",
+      "type": "single",
+      "prompt": "Which code gives the time in milliseconds from the start of a request to the end of its answer?",
+      "options": [
+        "`response.status()`",
+        "`response.request().timing().responseEnd`",
+        "`request.method()`",
+        "`page.title()`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`request.timing()` returns an object. Its `responseEnd` is the number of milliseconds from the start of the request to the end of the answer. Call `await response.finished()` first.",
+      "optionNotes": {
+        "0": "`status()` is the number such as 200. It is not a time.",
+        "2": "`method()` is the word GET or POST."
+      }
+    },
+    {
+      "id": "q-gap2",
+      "type": "single",
+      "prompt": "A test reads `timing.responseEnd` of a call that your mock slowed down by 400 ms. Which check is best?",
+      "options": [
+        "`expect(timing.responseEnd).toBe(400)`",
+        "`expect(timing.responseEnd).toBeGreaterThanOrEqual(400)` and `toBeLessThan(3000)`",
+        "`expect(timing.responseEnd).toBe(-1)`",
+        "No check. Timing cannot be measured"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The real number is a little above 400, for example 411. A busy computer changes it. A lower limit and a generous upper limit stay stable.",
+      "optionNotes": {
+        "0": "The number will be a little above 400. An exact check fails at random.",
+        "2": "`-1` means \"no number\". Our call has one."
+      }
     }
   ]
 }

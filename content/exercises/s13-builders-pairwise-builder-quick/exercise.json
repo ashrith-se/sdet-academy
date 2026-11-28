@@ -1,0 +1,27 @@
+{
+  "id": "s13-builders-pairwise-builder-quick",
+  "title": "Quick win: add one step to a user builder",
+  "kind": "guided",
+  "lessonId": "s13-builders-pairwise",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** add a `withoutTerms()` step to a builder.\n\nA **builder** makes a test object in small steps. Each step changes one thing and returns `this`, so you can chain the steps. The last step, `build()`, gives you the finished object. Example: `new UserBuilder().withPlan('pro').build()` gives a valid user on the pro plan.\n\n`UserBuilder` already starts with a valid user and a unique email. It has `withPlan`. You add `withoutTerms`.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `user-builder`.\n2. Add a method `withoutTerms()`. It sets `acceptedTerms` to `false` and returns `this`.\n3. Press Run.\n\n**When it works you will see:** four tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "test-data-management"
+  ],
+  "hints": [
+    "Copy the shape of `withPlan`. It sets one field, then returns `this`.",
+    "The method has no input. It sets `this.user.acceptedTerms` to `false`.",
+    "Do not forget the last line, `return this;`. Without it the chain breaks.",
+    "The method is: withoutTerms(): this { this.user.acceptedTerms = false; return this; }"
+  ],
+  "learnerFile": {
+    "js": "user-builder.js",
+    "ts": "user-builder.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

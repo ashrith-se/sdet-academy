@@ -63,6 +63,40 @@ A good API strategy has three groups of tests:
 
 > **Common mistake:** testing a rule in the browser that you could test through the API in 50 milliseconds.
 
+### Worked example: a contract test
+
+A **contract test** checks the agreed shape of a message. It does not check the business rule. It checks names and types. Here the contract says: an order response has `id` (a number) and `total` (a number, in cents).
+
+```js
+function checkOrderContract(body) {
+  const problems = [];
+  if (typeof body.id !== 'number') problems.push('id must be a number');
+  if (typeof body.total !== 'number') problems.push('total must be a number');
+  return problems;
+}
+
+const real = { id: 7, total: 1999 };       // what the real API sends
+const stub = { id: 7, total: '19.99' };    // what our test double sends
+
+console.log(checkOrderContract(real));
+console.log(checkOrderContract(stub));
+```
+
+Expected output:
+
+```
+[]
+[ 'total must be a number' ]
+```
+
+An empty list means the contract holds. The stub sends `total` as text, but the real API sends a number. Every test that uses this stub would pass, and the real shop would break. The contract test finds the drift.
+
+Run the same check on the real response and on the stub. Both must give an empty list.
+
+In plain English: a contract test checks the shape of a message, so a double cannot drift away from the real service.
+
+{{check:s20-test-pyramid-doubles-quiz:q-gap1}}
+
 In plain English: draw the dependencies, then test each rule at the API.
 
 {{check:s20-test-pyramid-doubles-quiz:q2}}

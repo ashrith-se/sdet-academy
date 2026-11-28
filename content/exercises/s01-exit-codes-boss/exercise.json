@@ -1,0 +1,18 @@
+{
+  "id": "s01-exit-codes-boss",
+  "title": "Mini boss: the exit code table",
+  "kind": "challenge",
+  "lessonId": "s01-exit-codes",
+  "languages": ["js"],
+  "instructions": "**Goal:** Give each outcome of a tool the right exit code.\n\nThe list at the top of the file says which number each outcome gets. The lookup code is already written. Only the numbers are wrong.\n\n**Steps**\n1. Read the list in the comment.\n2. Fix the four numbers in `CODES`.\n3. Fix `FALLBACK`. An unknown outcome must never give 0.\n4. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": ["nodejs"],
+  "hints": [
+    "Four numbers in the table are wrong. Match each name with its number from the comment.",
+    "`passed` is 0. `FALLBACK` must not be 0, because 0 means success.",
+    "Final answer: `passed: 0,` `'tests-failed': 1,` `'bad-usage': 2,` `timeout: 3,` and `const FALLBACK = 1;`"
+  ],
+  "learnerFile": { "js": "outcomes.js" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

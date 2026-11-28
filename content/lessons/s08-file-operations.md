@@ -155,3 +155,5 @@ The end quiz has five questions.
 ## What you just unlocked
 
 You can upload, download and drop files, and check the real content. Stage 8 continues with tables, menus and more widgets in later lessons.
+
+> **Try this:** For more practice, open the lesson `s08-gaps-tables-download-frames`. It covers: Saving a download with `saveAs()` and removing the files you create.

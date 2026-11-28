@@ -80,7 +80,20 @@ You can also write the word `debugger;` on a line in your code. When a debugger 
 
 Use a breakpoint when a log line is not enough. For example, use it when you do not know which value to print.
 
-In plain English: a breakpoint stops the code so you can look around.
+### What you would see in VS Code
+
+**Honest note.** The academy cannot open VS Code. The list below only describes steps. You do them on your own computer, not here. The academy never ran them, so a button name can be a little different in your version of the extension. Labels such as "Debug Test" can change between versions.
+
+1. In the **Testing** panel (the flask icon), find your test in the Test Explorer.
+2. Open the test file. Click in the gap left of a line number. A **red dot** appears. That is the breakpoint.
+3. Hold the mouse over the green triangle next to the test. Right-click it and choose **Debug Test**. A normal click on the triangle runs the test without stopping.
+4. The run stops on the red dot. The line is highlighted. A small bar appears with the buttons Continue, Step over and Step into.
+5. Look at the **Variables** panel. It shows the value of every name in your code at this moment.
+6. Click Step over. The next line runs, and the run stops again. Click Continue to run until the next dot or until the end.
+
+In plain English: a breakpoint stops the code so you can look around. Run with "Debug Test", not the plain green triangle.
+
+{{check:s14-logging-breakpoints-quiz:q5}}
 
 {{check:s14-logging-breakpoints-quiz:q2}}
 

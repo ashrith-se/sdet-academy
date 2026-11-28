@@ -1,0 +1,25 @@
+{
+  "id": "s20-standards-practice-scale-quickwin",
+  "title": "Quick win: find the signs of a framework that will not scale",
+  "kind": "guided",
+  "lessonId": "s20-standards-practice",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** read seven facts about a test framework and name the ones that will cause trouble when the framework grows.\n\nA framework **scales** when it still works with 10 times more tests and 10 more people. A framework is **reusable** when one step lives in one place. Each fact below is either a good sign or a problem.\n\n**Steps**\n1. Read the seven facts `F1` to `F7`.\n2. Find `// 👉 YOUR TURN`. Write the ids of the facts that are problems in `problemIds`, for example `['F1', 'F2']`.\n3. Press Run.\n\n**When it works you will see:** three tests pass. If a test fails, the message tells you which fact you judged wrongly.\n\nStuck? Hints are free.",
+  "skills": [
+    "enterprise-standards"
+  ],
+  "hints": [
+    "Ask for each fact: if we had 10 times more tests, would this still work?",
+    "Problems share state, copy code, put everything in one place or depend on test order. Good signs split the work, give each test its own data or let the run use many machines.",
+    "Four facts are problems. Three are good signs.",
+    "The problems are F1 (one shared account), F4 (one huge file), F5 (order dependence) and F7 (copied steps)."
+  ],
+  "learnerFile": {
+    "js": "scale-signs.js"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

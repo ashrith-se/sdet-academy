@@ -1,0 +1,26 @@
+{
+  "id": "s09-storage-state-per-role-config",
+  "title": "Quick win: one saved login for each role",
+  "kind": "guided",
+  "lessonId": "s09-storage-state-per-role",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** a config has one project for the user and one for the admin. Make the admin project use the admin file.\n\n1. Open `config`. Read the three projects.\n2. At `// 👉 YOUR TURN`, change the file path of `as-admin`.\n3. Press Run.\n\n**When it works you will see:** 4 tests pass and the result says **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "contexts-auth-state"
+  ],
+  "hints": [
+    "Look at the `storageState` line of the project `as-admin`. It points to the file of the user.",
+    "Each role has its own file in the folder `playwright/.auth/`. The names are `user.json` and `admin.json`.",
+    "Write `use: { storageState: 'playwright/.auth/admin.json' }`."
+  ],
+  "learnerFile": {
+    "js": "config.js",
+    "ts": "config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

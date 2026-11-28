@@ -1,0 +1,69 @@
+{
+  "area": "architecture-communication",
+  "questions": [
+    {
+      "id": "iq-architecture-communication-015",
+      "area": "architecture-communication",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Persuade developers to share ownership of tests",
+      "prompt": "Developers say: \"Testing is the QA team's job. We only write code.\" Bugs found late cost the team a lot of time. As the SDET, how do you change this view without a fight? Name two concrete steps.",
+      "skills": [
+        "interview-communication",
+        "risk-test-strategy",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer starts from a shared goal and the team's own data. It removes friction, asks for small concrete steps and shows the results.",
+      "keyPoints": [
+        "Start with a shared goal: fast, safe changes, not \"who does the work\"",
+        "Show the cost with the team's own data: bugs found late and the time to fix them",
+        "Make it easy: fast unit and API tests, a template, and a short guide",
+        "Step one: developers add a small test for each bug fix, which proves the fix",
+        "Step two: a short pairing session on the first tests, and a quick review of them",
+        "Share the results, so people see that it helps them"
+      ],
+      "modelAnswer": "I do not start with a rule. I start with a shared goal: we all want to change code fast and safely. Then I show our own data. Last month, five bugs were found late, and each one took about a day to fix. People respond to their own numbers. Next I remove the work from the way. I make the unit and API tests fast and easy to run. I give a template and a short guide. Then I ask for two small steps. First, each bug fix comes with a small test, which proves the fix and stops the bug from returning. Second, I pair with each developer on the first test, and I review it fast and kindly. After a month I show the results: fewer late bugs, and shorter fixes. I offer help, not blame. I own the tools and the guidance, and the developers own the tests for their code.",
+      "commonMistakes": [
+        "Making a rule by email: it creates anger and little change",
+        "Doing all the tests yourself: you become the bottleneck, and the habit stays",
+        "Using blame: people stop sharing information"
+      ],
+      "followUps": [
+        "What if a developer says there is no time?",
+        "How do you review a developer's test fast and kindly?"
+      ]
+    },
+    {
+      "id": "iq-architecture-communication-016",
+      "area": "architecture-communication",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Argue for retiring old tests with evidence",
+      "prompt": "You want to delete 150 old end-to-end tests. They take 30 minutes, fail often and cover features that few people use. The product owner is nervous: \"Less tests means less safety.\" How do you make the case and manage the risk?",
+      "skills": [
+        "risk-test-strategy",
+        "interview-communication",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer agrees that safety is the goal and replaces a test count with evidence for each group. It checks the risk is covered elsewhere and removes tests in reversible steps.",
+      "keyPoints": [
+        "Agree that safety is the goal; the aim is better protection, not a smaller number",
+        "Show data for each group: run time, flaky rate, bugs they found in a year, and feature use",
+        "Check that the risk is covered elsewhere, for example by an API test or a unit test",
+        "Remove in steps: first quarantine, watch a few weeks, then delete",
+        "Keep the history of the deleted tests, so they can come back if needed",
+        "Tell everyone what you removed and why, and what you will use the saved time for"
+      ],
+      "modelAnswer": "The product owner is right to care about safety, so I agree with the goal and say that the number of tests is not the goal. For each group of tests I bring data. I show how long it runs and how often it fails for no reason. I show how many real bugs it found last year. I also show how many users use that feature. A test that costs 10 minutes a day and found nothing in a year is a weak protection. Then I check where the risk is covered. If an API test covers the same rule, the end-to-end test adds little. I remove in steps. First the tests are quarantined, so they run but do not block. After a few weeks with no loss, we delete them. The code stays in the history, so we can bring a test back. I tell everyone what I removed and why, and I say how I will use the saved time, for example to add API tests for the risky areas.",
+      "commonMistakes": [
+        "Deleting tests by feeling: a real gap may appear and the trust is lost",
+        "Keeping all tests because deleting is scary: the cost goes up every day",
+        "Presenting only the time saved: the owner needs to hear about risk, not only cost"
+      ],
+      "followUps": [
+        "What evidence would make you keep a test that fails often?",
+        "How do you review the decision after three months?"
+      ]
+    }
+  ]
+}

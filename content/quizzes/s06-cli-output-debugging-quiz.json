@@ -113,6 +113,24 @@
         0
       ],
       "explanation": "The option `--last-failed` reads the list from the last run and runs just those tests."
+    },
+    {
+      "id": "q8",
+      "type": "single",
+      "prompt": "In VS Code with the Playwright extension, you want to run only one test and watch the browser. What do you do?",
+      "options": [
+        "Click the green triangle next to the test, with \"Show browser\" ticked",
+        "Edit `playwright.config` and restart VS Code",
+        "Delete the other tests from the file",
+        "Open the HTML report and press Run"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The green triangle runs the one test that it belongs to. \"Show browser\" opens a real window so you can watch. You do not need to change the config or delete other tests.",
+      "optionNotes": {
+        "3": "The HTML report only shows results of a run that is finished."
+      }
     }
   ]
 }

@@ -1,0 +1,57 @@
+{
+  "id": "s03-typed-test-data-quiz",
+  "lessonId": "s03-typed-test-data",
+  "title": "Check yourself: typed test data",
+  "skills": ["typescript"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Why does `makeUser()` return `{ ...defaults }` and not `defaults` itself?",
+      "options": [
+        "Spread is faster",
+        "Each call gets a new copy, so one test cannot change the data of another test",
+        "TypeScript does not allow returning a constant",
+        "It makes the type `Partial<User>`"
+      ],
+      "answer": [1],
+      "explanation": "If every call returned the same object, a test that changes it would change it for all later tests. A copy keeps tests apart.",
+      "optionNotes": { "0": "Speed is not the reason. Safety is." }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does this return?\n\n```ts\nconst defaults = { name: 'Mina', role: 'user' };\nfunction make(o: Partial<typeof defaults> = {}) {\n  return { ...o, ...defaults };\n}\nmake({ role: 'admin' }).role;\n```",
+      "options": ["'admin'", "'user'", "undefined", "A compiler error"],
+      "answer": [1],
+      "explanation": "In a spread, later fields win. Here `defaults` comes last, so it replaces the override. The right order is `{ ...defaults, ...o }`.",
+      "optionNotes": { "0": "That is what you want, but the order of the spread puts the defaults last." }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The model `User` gets a new required field `phone: string`. Your typed factory has `const defaults: User = { ... }` without `phone`. What happens?",
+      "options": [
+        "Nothing until a test fails at run time",
+        "The compiler reports an error on `defaults`, so you fix one place",
+        "All tests silently get `phone: undefined`",
+        "The compiler adds the field for you"
+      ],
+      "answer": [1],
+      "explanation": "The type `User` says `phone` is required. The compiler shows an error on the defaults object. You fix it in one place and every test gets the field."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which call does the compiler reject?\n\n```ts\ninterface User { id: number; name: string; role: 'user' | 'admin' }\ndeclare function makeUser(o?: Partial<User>): User;\n```",
+      "options": [
+        "`makeUser({ name: 'Sam' })`",
+        "`makeUser({ role: 'admin' })`",
+        "`makeUser({ role: 'boss' })`",
+        "`makeUser()`"
+      ],
+      "answer": [2],
+      "explanation": "The role can only be 'user' or 'admin'. The text 'boss' is not allowed. A plain JavaScript factory would accept it and fail later."
+    }
+  ]
+}

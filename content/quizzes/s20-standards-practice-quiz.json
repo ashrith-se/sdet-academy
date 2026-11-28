@@ -1,0 +1,89 @@
+{
+  "id": "s20-standards-practice-quiz",
+  "lessonId": "s20-standards-practice",
+  "title": "Check yourself: reuse, growth, ownership and logs",
+  "skills": ["enterprise-standards"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "The same 6 steps for \"add to cart\" are copied into 25 tests. The page changes. What is the best fix for the future?",
+      "options": [
+        "Edit all 25 tests every time",
+        "Move the steps into one helper that the 25 tests call",
+        "Delete 20 of the tests",
+        "Add a comment to each test"
+      ],
+      "answer": [1],
+      "explanation": "One helper means one place to change. This is reusability. It also makes the code easier to maintain.",
+      "optionNotes": {
+        "3": "A comment does not remove the copies. You still edit 25 places."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A suite has 120 tests of 30 seconds each, run in one line. The team splits it into 4 equal parts on 4 machines. About how long does one run take?",
+      "options": [
+        "About 15 minutes",
+        "About 60 minutes",
+        "About 30 seconds",
+        "About 120 minutes"
+      ],
+      "answer": [0],
+      "explanation": "120 x 30 seconds = 3600 seconds = 60 minutes. Split into 4 equal parts, each part takes about 15 minutes. This only works if the tests do not depend on each other.",
+      "optionNotes": {
+        "1": "That is the time in one line, before the split."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The support rota for week 3 names Dana. Dana is on leave in week 3. What is wrong with the rota?",
+      "options": [
+        "Nothing. A rota is only a suggestion",
+        "The person is not at work, so nobody will answer in week 3",
+        "The rota needs more channels",
+        "Dana should own all folders"
+      ],
+      "answer": [1],
+      "explanation": "A rota must name someone who can answer. Check leave before you write the name. Also check that nobody has two weeks in a row.",
+      "optionNotes": {
+        "0": "A support promise nobody can keep is worse than none."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which log line helps an engineer at 02:00 the most?",
+      "options": [
+        "`ERROR Timeout`",
+        "`ERROR something went wrong`",
+        "`2026-03-02T01:14:09Z ERROR run=R42 test=checkout step=pay Timeout 5000ms exceeded`",
+        "`checkout failed token=abc123`"
+      ],
+      "answer": [2],
+      "explanation": "This line has the time, level, run, test, step and message. The last option shows a secret, which a log must never do.",
+      "optionNotes": {
+        "3": "A token in a log can be read by everybody who can see the log."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Select every sign that a framework will have trouble when it grows.",
+      "options": [
+        "All tests log in with one shared account",
+        "Test B only passes after test A",
+        "Each test creates its own user",
+        "The suite can run in 4 parts at the same time"
+      ],
+      "answer": [0, 1],
+      "explanation": "Shared accounts and order dependence stop tests from running in parallel. Private data and a split run are good signs.",
+      "optionNotes": {
+        "2": "Private data is a good sign.",
+        "3": "A run that can be split is a good sign."
+      }
+    }
+  ]
+}

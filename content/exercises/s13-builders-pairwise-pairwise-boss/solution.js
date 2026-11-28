@@ -1,0 +1,42 @@
+// Boss challenge: pairwise reduction with a greedy rule (best row first).
+// Every combination: the full table.
+export function allRows(factors) {
+  let rows = [{}];
+  for (const [name, values] of Object.entries(factors)) {
+    rows = rows.flatMap((row) => values.map((value) => ({ ...row, [name]: value })));
+  }
+  return rows;
+}
+// All pairs of values that one row covers, as text such as "browser=chromium|os=mac".
+export function pairsOf(row) {
+  const names = Object.keys(row);
+  const pairs = [];
+  for (let i = 0; i < names.length; i++) {
+    for (let j = i + 1; j < names.length; j++) {
+      pairs.push(`${names[i]}=${row[names[i]]}|${names[j]}=${row[names[j]]}`);
+    }
+  }
+  return pairs;
+}
+export function pairwise(factors) {
+  const rows = allRows(factors);
+  const needed = new Set(rows.flatMap(pairsOf)); // every pair that must be covered
+  const chosen = [];
+  while (needed.size > 0) {
+    let best;
+    let bestScore = 0;
+    for (const row of rows) {
+      const score = pairsOf(row).filter((pair) => needed.has(pair)).length;
+      if (score > bestScore) {
+        best = row;
+        bestScore = score;
+      }
+    }
+    if (!best)
+      break;
+    chosen.push(best);
+    for (const pair of pairsOf(best))
+      needed.delete(pair);
+  }
+  return chosen;
+}

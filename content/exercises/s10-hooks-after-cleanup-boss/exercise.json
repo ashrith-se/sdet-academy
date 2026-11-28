@@ -1,0 +1,26 @@
+{
+  "id": "s10-hooks-after-cleanup-boss",
+  "title": "Mini boss: one afterEach that cleans up after every test",
+  "kind": "challenge",
+  "lessonId": "s10-hooks-after-cleanup",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** four tests place orders. One test fails on purpose. Make every test start with an empty history.\n\n1. Press Run. Read which test fails and why.\n2. At `// 👉 YOUR TURN`, add one `test.afterEach` hook. It sends `POST /__reset`.\n3. Press Run again.\n\n**When it works you will see:** 4 tests pass (test 3 is expected to fail, so it counts as a pass) and the result says **validated**. A hidden check then makes sure no order is left after test 4.\n\nStuck? Hints are free.",
+  "skills": [
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "Test 3 throws before it reaches its own reset line. So a reset line inside the test is not enough.",
+    "A hook has this shape: `test.afterEach(async ({ request }) => { ... });`. Playwright runs it after every test, also after a failed one.",
+    "Write `test.afterEach(async ({ request }) => { await request.post('/__reset'); });`"
+  ],
+  "learnerFile": {
+    "js": "cleanup-orders.spec.js",
+    "ts": "cleanup-orders.spec.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

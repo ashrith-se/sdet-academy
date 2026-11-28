@@ -1,4 +1,4 @@
-> **Mission:** By the end you can choose the right npm command to add, remove and run things, and explain what `npx` does.
+> **Mission:** By the end you can choose the right npm command to add, remove and run things, and explain what `npx` does. The academy cannot run npm or install packages for you, so this lesson uses reading and writing puzzles.
 
 ## Hook: ten commands for one job
 

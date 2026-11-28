@@ -1,0 +1,49 @@
+{
+  "lessons": [
+    {
+      "id": "s08-gaps-keyboard-forms-accordion",
+      "title": "Keyboard forms and accordions: Tab order, Enter, Reset and aria-expanded",
+      "topic": "s08-forms-inputs",
+      "stage": 8,
+      "legacyLevel": 7,
+      "section": "interactive-elements",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s08-forms-inputs", "s08-menus-widgets"],
+      "skills": ["ui-forms-inputs", "ui-menus-widgets"],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": ["s08-gaps-keyboard-forms-accordion-tab-debug", "s08-gaps-keyboard-forms-accordion-boss"],
+      "quizId": "s08-gaps-keyboard-forms-accordion-quiz"
+    },
+    {
+      "id": "s08-gaps-tables-download-frames",
+      "title": "Table pages, vanishing frames and toasts, saved downloads and cleanup",
+      "topic": "s08-tables-grids",
+      "stage": 8,
+      "legacyLevel": 6,
+      "section": "interactive-elements",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s08-tables-grids", "s08-frames-iframes", "s08-file-operations", "s08-advanced-dynamic-content"],
+      "skills": ["ui-tables-grids", "ui-file-operations", "ui-frames-iframes", "ui-advanced-elements"],
+      "minutes": 20,
+      "depth": "hands-on",
+      "exerciseIds": ["s08-gaps-tables-download-frames-page-two-quick", "s08-gaps-tables-download-frames-report-debug", "s08-gaps-tables-download-frames-cleanup-boss"],
+      "quizId": "s08-gaps-tables-download-frames-quiz"
+    },
+    {
+      "id": "s19-mock-more-statuses",
+      "title": "More mock statuses: 401, 403, 404, 409 and page 2 of 3",
+      "topic": "s19-mock-scenarios",
+      "stage": 19,
+      "legacyLevel": 11,
+      "section": "network-mocking",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s19-mock-scenarios"],
+      "skills": ["network-mocking"],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": ["s19-mock-more-statuses-has-method-quick", "s19-mock-more-statuses-glob-debug", "s19-mock-more-statuses-three-boss"],
+      "quizId": "s19-mock-more-statuses-quiz"
+    }
+  ]
+}

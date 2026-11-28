@@ -1,0 +1,66 @@
+{
+  "area": "js-async",
+  "questions": [
+    {
+      "id": "iq-js-async-011",
+      "area": "js-async",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Coach a teammate who adds await everywhere without thinking",
+      "prompt": "In a code review, you see a helper that makes three independent API calls one after the other, each with `await`. Another test uses `await` in front of a plain function that returns a number. The author says: \"I added await everywhere to be safe.\" How do you coach this person?",
+      "skills": [
+        "javascript",
+        "actions-assertions-sync",
+        "flaky-diagnosis"
+      ],
+      "explanation": "A strong answer teaches the reason behind the rule with a timed example. It separates dependent from independent work and backs the coaching with a lint rule.",
+      "keyPoints": [
+        "`await` is needed only for a Promise, and a missing one is the more common bug",
+        "An extra `await` on a plain value does nothing useful, but it hides what is really asynchronous",
+        "Independent calls can start together with `Promise.all`, and that saves time",
+        "Calls that depend on each other must stay in order",
+        "Show it with a small timed example, not only with a rule",
+        "Use a lint rule to catch floating promises, so the reviewer does not need to"
+      ],
+      "modelAnswer": "I start by agreeing with the goal. Missing an `await` is a real and common bug, so the instinct is good. Then I show the difference with a small example. Three calls of 100 ms each take about 300 ms in order and about 100 ms with `Promise.all`. I explain the rule in one line: wait for a Promise when you need its result or its order, and start independent work together. For a plain number, `await` does nothing useful, and it makes readers think the code is asynchronous. I also warn about the opposite mistake: `forEach(async ...)` returns at once and does not wait. After the talk I do not rely on memory. I turn on a lint rule for floating promises, so the tool finds the bug and the reviewer can focus on the design.",
+      "commonMistakes": [
+        "Saying \"never use await in a loop\": sometimes the order matters, so the rule is too strong",
+        "Fixing the code in silence: the person learns nothing and repeats it",
+        "Using `Promise.all` for calls that depend on each other: this breaks the order"
+      ],
+      "followUps": [
+        "What happens to the other calls when one call in `Promise.all` fails?",
+        "How would you teach the same lesson to a whole team in 15 minutes?"
+      ]
+    },
+    {
+      "id": "iq-js-async-012",
+      "area": "js-async",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Choose the way to run independent setup steps in a shared fixture",
+      "prompt": "A fixture creates a user, a product and a coupon through the API. The three calls do not depend on each other, and each takes about 300 ms. You want a fast fixture that still fails the test if any call fails. Which version do you choose?",
+      "skills": [
+        "javascript",
+        "fixtures-hooks",
+        "flaky-diagnosis"
+      ],
+      "options": [
+        "`users.forEach(async (c) => { await c(); })`",
+        "Three `await` lines one after the other",
+        "`const [user, product, coupon] = await Promise.all([makeUser(), makeProduct(), makeCoupon()])`",
+        "`makeUser(); makeProduct(); makeCoupon();` with no `await`"
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "`Promise.all` starts all three calls at once, so the fixture takes about 300 ms and not 900 ms. It rejects when any call rejects, so the test fails with a clear error. It also gives the three results back in order.",
+      "optionNotes": {
+        "0": "`forEach` ignores the Promise that the callback returns. The code moves on before the calls finish, and an error is never seen.",
+        "1": "This is correct but slow. It takes the sum of the times, about 900 ms, for no reason.",
+        "3": "The calls are not awaited. The fixture ends too early, and a failure becomes an unhandled rejection."
+      }
+    }
+  ]
+}

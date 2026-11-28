@@ -1,0 +1,28 @@
+{
+  "id": "s12-explain-your-framework-explain-boss",
+  "title": "Boss challenge: explain your framework in writing",
+  "kind": "challenge",
+  "lessonId": "s12-explain-your-framework",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write a short, honest explanation of a framework for a new teammate or an interviewer.\n\nThe starter has the files of a small framework, three decisions and four facts about the run. You write four parts:\n\n1. **summary**: at least three short sentences. No sentence has more than 30 words.\n2. **layers**: at least four layers. Each has a `name`, a `job` (one full sentence) and `files`. Every file goes into exactly one layer. Files in one layer come from the same folder.\n3. **tradeoff**: choose one decision. Write an `option`, a `cost` and a `reason`. Each text has at least four words and the three texts are different.\n4. **limitation**: name ONE known weakness. Choose its id from `weakSpots`. Careful: some items in the menu are not true for this framework. Use the facts. Then write `why` (what it means for the team) and `nextStep` (what you would do about it).\n\nThe academy checks the structure and the facts. It cannot judge how clear your writing is. Read it aloud, and ask a teammate to review it.\n\n**When it works you will see:** five tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework",
+    "interview-communication"
+  ],
+  "hints": [
+    "Group the files by folder: tests, pages, components, fixtures, api, and the config file with the docs.",
+    "A job sentence looks like: \"The pages layer knows where things are on each page.\" One sentence per layer.",
+    "Read the facts. The suite runs in CI and all data is synthetic, so no-ci and real-data are not true.",
+    "Pick chromium-only or fixed-pauses. Example nextStep: \"Add a Firefox project and run the five main tests there.\""
+  ],
+  "learnerFile": {
+    "js": "explain.js",
+    "ts": "explain.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

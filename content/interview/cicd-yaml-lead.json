@@ -1,0 +1,65 @@
+{
+  "area": "cicd-yaml",
+  "questions": [
+    {
+      "id": "iq-cicd-yaml-013",
+      "area": "cicd-yaml",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Balance pipeline speed, cost and coverage",
+      "prompt": "The pipeline for pull requests takes 35 minutes. Developers say it is too slow. The finance team says CI minutes already cost too much. A proposal says: \"Use 8 shards so it takes 5 minutes.\" How do you decide what to do? Say what to measure and what trade-offs you explain.",
+      "skills": [
+        "ci-cd-yaml",
+        "parallel-sharding",
+        "risk-test-strategy"
+      ],
+      "explanation": "A strong answer measures before choosing and shows that more parallel jobs can cost more total time. It lays out options with time, cost and risk and picks one with a review date.",
+      "keyPoints": [
+        "Measure first: where the 35 minutes go (install, build, tests, the slowest tests, the queue)",
+        "More shards cut the time of the test step, but each shard repeats install and start-up, so the total minutes can go up",
+        "Cache dependencies and use `npm ci`, and avoid waste such as repeated logins and fixed waits",
+        "Split by risk: a fast set on each pull request, and the full suite at night or before release",
+        "Show the numbers for the options: time, minutes and cost, and the risks of each",
+        "Set a target and review it, for example median time under 10 minutes"
+      ],
+      "modelAnswer": "I do not choose the number of shards first. I measure where the 35 minutes go: install, build, tests, and waiting in a queue. Then I look at the options with numbers. Shards cut the time of the test step. But each shard repeats the install and start-up, so 8 shards may use more total minutes, and cost more, even if each developer waits less. Cheaper steps come first. Cache the dependencies, use `npm ci`, remove fixed waits and repeated UI logins. After that, I split by risk: a fast set of high-value tests on each pull request, and the full suite on a schedule or before a release. This has a cost: some bugs are found a day later, and I say that to the team. I present a small table of options with time, cost and risk, and I recommend one. I set a goal, for example under 10 minutes median, and review it each month.",
+      "commonMistakes": [
+        "Adding shards at once: it can raise the cost and leave the real waste untouched",
+        "Cutting tests to save time with no risk review: coverage falls in places nobody checked",
+        "Optimising a guess: without measurements, the effort goes to the wrong step"
+      ],
+      "followUps": [
+        "How do you know the pull request set still catches the important bugs?",
+        "What would you cache, and what must you never cache?"
+      ]
+    },
+    {
+      "id": "iq-cicd-yaml-014",
+      "area": "cicd-yaml",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Choose how to make the test check mandatory for merging",
+      "prompt": "Your workflow runs the tests on every pull request. Last week a pull request was merged while the tests were red, because the person clicked merge. How do you make the check a real gate?",
+      "skills": [
+        "ci-cd-yaml",
+        "enterprise-standards"
+      ],
+      "options": [
+        "Ask people in the team chat to look at the colour before they merge.",
+        "Add a branch protection rule on the main branch that requires the test check to pass before merging.",
+        "Add `continue-on-error: true` so that the run is never red.",
+        "Run the tests after the merge instead of before it."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "A required status check is enforced by the server. GitHub does not let the pull request merge until the named check passes. A rule that depends on people remembering will fail some day.",
+      "optionNotes": {
+        "0": "A request in chat depends on memory. It fails on a busy day.",
+        "2": "This hides the failure. The result looks green, but the product is not protected.",
+        "3": "The defect is then already in the main branch. Everyone who pulls it is affected."
+      }
+    }
+  ]
+}

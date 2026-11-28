@@ -1,0 +1,27 @@
+{
+  "id": "s13-builders-pairwise-shared-debug",
+  "title": "Debug mission: the order that remembers another order",
+  "kind": "debug",
+  "lessonId": "s13-builders-pairwise",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Mystery:** a test builds an order with one item, a pen. A second test builds an order with a book. The second order contains the pen too. The tests pass alone and fail together.\n\n**Steps**\n1. Read `OrderBuilder`. Find what two builders share.\n2. Fix it at the line marked `// 👉 YOUR TURN`.\n3. Check what `build()` returns. A finished order must not change when the builder is used again.\n4. Press Run.\n\n**When it works you will see:** three tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "test-data-management"
+  ],
+  "hints": [
+    "Look at the first line of the file. Something lives outside the class, so every builder uses the same one.",
+    "Each builder needs its own list. A field of the class can start with `[]`.",
+    "`build()` hands out the builder's own list. A copy of a list is made with `[...list]`.",
+    "Change the field to: private items: string[] = [];  and make build return { items: [...this.items] }."
+  ],
+  "learnerFile": {
+    "js": "order-builder.js",
+    "ts": "order-builder.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

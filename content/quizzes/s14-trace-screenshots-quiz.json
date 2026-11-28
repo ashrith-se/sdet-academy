@@ -2,7 +2,9 @@
   "id": "s14-trace-screenshots-quiz",
   "lessonId": "s14-trace-screenshots",
   "title": "Check yourself: traces, screenshots and video",
-  "skills": ["debugging-trace"],
+  "skills": [
+    "debugging-trace"
+  ],
   "questions": [
     {
       "id": "q1",
@@ -14,7 +16,9 @@
         "trace: 'retain-on-failure'",
         "screenshot: 'on'"
       ],
-      "answer": [2],
+      "answer": [
+        2
+      ],
       "explanation": "retain-on-failure records every run but keeps the file only when the test failed. You get evidence where you need it and small storage.",
       "optionNotes": {
         "0": "This keeps 800 traces. The files get very big.",
@@ -32,7 +36,9 @@
         "The browser. It is out of date.",
         "Nobody. It is flaky."
       ],
-      "answer": [1],
+      "answer": [
+        1
+      ],
       "explanation": "The click worked, so the page was there. The server answered with status 500. This points to a defect in the product (the API).",
       "optionNotes": {
         "0": "Step 9 shows the click passed, so the button was found.",
@@ -50,7 +56,11 @@
         "An attachment you add yourself",
         "The password of the tester"
       ],
-      "answer": [0, 1, 2],
+      "answer": [
+        0,
+        1,
+        2
+      ],
       "explanation": "Screenshots, videos and attachments are all stored with the test result. Passwords are never evidence and must never be saved.",
       "optionNotes": {
         "3": "Never save secrets in reports."
@@ -66,7 +76,9 @@
         "Both are caused by the locator.",
         "Both need a longer timeout."
       ],
-      "answer": [1],
+      "answer": [
+        1
+      ],
       "explanation": "The message only says the element did not appear. The console and requests say why. A server error and a slow response need different fixes.",
       "optionNotes": {
         "0": "The same message does not mean the same cause.",
@@ -84,12 +96,32 @@
         "Delete the check.",
         "Retry the test five times."
       ],
-      "answer": [1],
+      "answer": [
+        1
+      ],
       "explanation": "You need facts first. If the requirement allows 6 seconds, the test timeout is too short. If the requirement says 2 seconds, the product is too slow and the test found a real defect.",
       "optionNotes": {
         "0": "A huge timeout can hide a real performance defect.",
         "2": "You would lose the check.",
         "3": "Retries hide the problem and do not explain it."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A team has 3000 tests and almost all pass. Their config has this setting:\n\n```js\nuse: { video: 'retain-on-failure' }\n```\n\nWhat happens to the video of a test that passes?",
+      "options": [
+        "It is kept in the test folder as `video.webm`",
+        "It is recorded, and then it is not kept",
+        "It is never recorded, so the test runs faster",
+        "It is kept, but only in the HTML report"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "With `'retain-on-failure'` Playwright records every test. When a test passes, it deletes the video. When a test fails, the video stays as `video.webm` in the folder of that test. Only `'off'` avoids recording.",
+      "optionNotes": {
+        "2": "Recording still happens. Only the keeping depends on the result."
       }
     }
   ]

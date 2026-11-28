@@ -1,0 +1,18 @@
+{
+  "id": "s01-exit-codes-inverted",
+  "title": "Debug mission: the green tick that lies",
+  "kind": "debug",
+  "lessonId": "s01-exit-codes",
+  "languages": ["js"],
+  "instructions": "**Goal:** Fix a function so the exit code is 0 only when no test failed.\n\nThe build server shows a green tick even when tests fail. The function `exitCodeFor` gets the number of failed tests and gives back the exit code. Something in it is the wrong way round.\n\n**Steps**\n1. Read the function and the two `YOUR TURN` lines.\n2. Fix both return values.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": ["nodejs"],
+  "hints": [
+    "Read the two `return` lines. Does the first one say success while tests failed?",
+    "Success is the number 0. Failure is the number 1. The two numbers are swapped.",
+    "Final answer: the first `return` is `return 1;` and the last `return` is `return 0;`"
+  ],
+  "learnerFile": { "js": "exitcode.js" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

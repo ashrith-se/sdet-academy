@@ -77,18 +77,52 @@ The body is usually **JSON** (JavaScript Object Notation). It is text with objec
 
 Two headers say what kind of data is used. `Content-Type` says what your body is. `Accept` says what answer you want. This API needs `Content-Type: application/json` when you send a body. Without it, the answer is `415`.
 
+### The Accept header
+
+`Accept` is a request header. It names the kinds of answer the caller can read. Try it with the ticket API:
+
+```js
+const res = await fetch(`${base}/api/v1/tickets/1001`, {
+  headers: { authorization: `Bearer ${token}`, accept: 'application/json' },
+});
+console.log(res.status, res.headers.get('content-type'));
+```
+
+Expected output:
+
+```text
+200 application/json; charset=utf-8
+```
+
+A strict server can answer `406 Not Acceptable` when it cannot make the kind of answer you asked for. This practice API is simple. It ignores `Accept` and always sends JSON. We sent `Accept: text/html` and it still answered `200` with JSON. So a test of this API checks the `content-type` of the answer. It does not trust the header it sent.
+
+> **Analogy:** `Accept` is like telling a waiter "I can only eat fish". A strict waiter says "sorry, we have no fish" (406). A simple waiter ignores you and brings the soup.
+
+{{check:s18-http-api-foundations-quiz:q-gap2}}
+
+In plain English: `Accept` says what you can read. Check the `content-type` that came back.
+
 The answer starts with a **status code**. It is a number. The first digit gives the family.
 
 | Family | Meaning | Examples in this API |
 |---|---|---|
 | 2xx | it worked | 200 OK, 201 Created, 204 No Content |
-| 3xx | use your saved copy | 304 Not Modified |
+| 3xx | look somewhere else, or use your saved copy | 301 and 302 (moved), 304 Not Modified |
 | 4xx | the caller made a mistake | 400, 401, 403, 404, 409, 415, 422, 429 |
 | 5xx | the server failed | 500 |
+
+The family 3xx means **redirection**. The answer does not hold the thing you asked for. It says what to do next:
+
+- `301` and `302` mean the thing moved. The header `Location` holds the new address. A browser follows it by itself.
+- `304 Not Modified` is special. It means "your saved copy is still good, use it". You get it when you send `If-None-Match` with the ETag of the ticket.
+
+This ticket API uses only 304. Other web servers use 301 and 302 often.
 
 > **Common mistake:** Checking only that the answer "has a body". Always check the status code first. A 404 also has a body.
 
 {{check:s18-http-api-foundations-quiz:q2}}
+
+{{check:s18-http-api-foundations-quiz:q-gap1}}
 
 In plain English: the status code says how it went. The headers describe the data. The body holds the data.
 
@@ -138,7 +172,61 @@ In plain English: 401 means "log in first". 403 means "you are logged in, but no
 
 ### API documents and the contract
 
-An API **contract** is the written list of what the API promises: paths, methods, status codes and body shapes. Testers read it, and then check that the real API keeps the promises. A common format is **OpenAPI**. In this academy the contract is the lab document for the ticket API. A mismatch between the contract and the real answer is a bug to report.
+An API **contract** is the written list of what the API promises: paths, methods, status codes and body shapes. Testers read it, and then check that the real API keeps the promises. A common format is **OpenAPI**. It is a text file, often written in YAML. In this academy the contract is the lab document for the ticket API. A mismatch between the contract and the real answer is a bug to report.
+
+Here is a tiny OpenAPI-style contract for one call. We wrote it for teaching. The academy does not ship this file:
+
+```yaml
+openapi: 3.0.3
+info:
+  title: Practice ticket API
+  version: "1.0"
+paths:
+  /api/v1/tickets/{id}:
+    get:
+      summary: Read one ticket
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: The ticket }
+        "401": { description: No token }
+        "403": { description: Ticket of another user }
+        "404": { description: No such ticket }
+```
+
+Read it from the top. `{id}` is a gap that you fill with a number, for example `1001`. Under `responses` the file lists the status codes that this call may give. Each one is a promise. A test turns each promise into one request and one check:
+
+```js
+const auth = { authorization: `Bearer ${token}` };
+const promises = [
+  { name: 'no token', headers: {}, path: '/tickets/1001', status: 401 },
+  { name: 'own ticket', headers: auth, path: '/tickets/1001', status: 200 },
+  { name: 'missing ticket', headers: auth, path: '/tickets/9999', status: 404 },
+  { name: 'admin ticket', headers: auth, path: '/tickets/2001', status: 403 },
+];
+for (const p of promises) {
+  const res = await fetch(`${base}/api/v1${p.path}`, { headers: p.headers });
+  console.log(p.name, res.status === p.status ? 'keeps the promise' : `BREAKS the promise (got ${res.status})`);
+}
+```
+
+Expected output on the healthy practice API:
+
+```text
+no token keeps the promise
+own ticket keeps the promise
+missing ticket keeps the promise
+admin ticket keeps the promise
+```
+
+If the API answered `200` for ticket 9999, the contract says 404, so the line would say `BREAKS the promise (got 200)`. That is a bug.
+
+{{check:s18-http-api-foundations-quiz:q-gap3}}
+
+In plain English: a contract lists what the API promises. A contract test sends one request for each promise.
 
 ## Debug mission
 

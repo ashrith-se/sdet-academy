@@ -1,0 +1,19 @@
+{
+  "id": "s19-mock-more-statuses-glob-debug",
+  "title": "Debug mission: the mock that never ran",
+  "kind": "debug",
+  "lessonId": "s19-mock-more-statuses",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** The 404 test waits for an error banner. It fails after 5 seconds. The page shows the normal product list. The page works. The test has a problem.\n\nThe 403 test and the 500 test are fine. A planted bug hides 5xx errors in the page. The 500 test must catch it.\n\n**Steps**\n1. Press Run. Read the error of the 404 test.\n2. Compare the glob in the 404 test with the globs in the other two tests.\n3. Fix the glob so it matches the real address of the products call.\n4. Press Run again.\n\n**When it works you will see:** three tests pass and the result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": ["network-mocking"],
+  "hints": [
+    "The test passes the page the real list, so the mock never answered. The glob did not match.",
+    "The other tests use a glob that works. Look at the part after `api/`.",
+    "The real path is `/api/lab/net/products`. The glob must contain `lab/net`.",
+    "`await page.route('**/api/lab/net/products*', (route) =>`"
+  ],
+  "learnerFile": { "js": "statuses.spec.js", "ts": "statuses.spec.ts" },
+  "mutants": ["net-error-not-shown"],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

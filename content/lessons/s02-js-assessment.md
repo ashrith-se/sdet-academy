@@ -46,6 +46,19 @@ The quiz below mixes concept questions with "explain your approach" questions. P
 
 A calm, clear explanation matters as much as the code. Cover the inputs, the outputs and the edge cases.
 
+## What the academy can and cannot check
+
+The academy checks your code with hidden tests. It also checks your multiple-choice reasoning. It cannot grade a free-text explanation that you write in your own words.
+
+You can still practise explaining. Answer each prompt out loud or on paper, as if you were talking to a teammate. Then compare your answer with the code you wrote.
+
+**Explain it to a teammate: checklist**
+
+- [ ] Pick one of your four functions. Explain in three sentences what it takes in and what it gives back.
+- [ ] Name two edge cases you handled, such as empty input or `null`. Say what happens without them.
+- [ ] Say which part was hardest to get right, and what you changed after a test failed.
+- [ ] Say how you would test the function again if the input were 100 times bigger.
+
 ## What you just unlocked
 
 JavaScript fundamentals are done. If you finished this assessment you can write, debug and explain real JavaScript, which is the foundation for TypeScript (next) and for Playwright.

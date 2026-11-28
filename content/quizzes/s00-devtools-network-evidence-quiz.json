@@ -1,0 +1,70 @@
+{
+  "id": "s00-devtools-network-evidence-quiz",
+  "lessonId": "s00-devtools-network-evidence",
+  "title": "Check yourself: Network and Application evidence",
+  "skills": ["html-css-dom", "web-http"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A Network row shows `GET  api/cart  404`. What does the status number tell you?",
+      "options": [
+        "The server answered, and it could not find what was asked for",
+        "The request was very fast",
+        "The user is logged in",
+        "The page has 404 elements"
+      ],
+      "answer": [0],
+      "explanation": "The status is a number the server sends back. 404 means \"not found\". 200 means OK. 401 means \"log in first\". 500 means \"the server broke\".",
+      "optionNotes": { "1": "Speed is in the Time column, not the Status column." }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Two rows are red: `favicon.ico 404` and `api/cart 401` with the response `{\"error\":\"Please log in\"}`. The page says \"Please log in\". Which row explains the page?",
+      "options": [
+        "favicon.ico, because it is first in the list",
+        "api/cart, because its response matches the message on the page",
+        "Both rows are equally important",
+        "Neither row, because red rows are always harmless"
+      ],
+      "answer": [1],
+      "explanation": "Read the response body, not only the colour. The api/cart response says \"Please log in\", the same words as the page. The favicon is only the small tab icon.",
+      "optionNotes": { "3": "Red means a status of 400 or more. Some are harmless, but you must read each one." }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The server answers 401 to every request. The Application panel shows only a `theme` cookie. What is the most likely reason?",
+      "options": [
+        "The Network tab is broken",
+        "The login cookie is missing, so the server does not know who the user is",
+        "The theme cookie is too short",
+        "The page has too many images"
+      ],
+      "answer": [1],
+      "explanation": "A login cookie is sent with each request. When it is missing, the server cannot tell who is asking. It answers 401."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A cookie has HttpOnly set to \"yes\". What does that mean?",
+      "options": [
+        "The cookie only works on HTTP pages",
+        "JavaScript on the page cannot read the cookie, but the browser still sends it",
+        "The cookie is deleted after one request",
+        "The cookie is empty"
+      ],
+      "answer": [1],
+      "explanation": "HttpOnly hides the cookie from page JavaScript. That protects login cookies from theft. The browser still sends the cookie to the server."
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You want to know whether a slow page is caused by one slow request. Which column do you compare?",
+      "options": ["Method", "Status", "Time", "Type"],
+      "answer": [2],
+      "explanation": "The Time column shows how long each answer took. The row with the biggest number is the slowest request."
+    }
+  ]
+}

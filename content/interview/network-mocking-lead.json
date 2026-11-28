@@ -1,0 +1,65 @@
+{
+  "area": "network-mocking",
+  "questions": [
+    {
+      "id": "iq-network-mocking-011",
+      "area": "network-mocking",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Decide whether to build a shared mock layer",
+      "prompt": "Across 300 tests, many teams write their own `page.route` code for the same five endpoints. The fake replies differ, and some are wrong. A teammate suggests a shared mock layer. As the lead, how do you decide? What are the costs and benefits?",
+      "skills": [
+        "network-mocking",
+        "fixtures-hooks",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer weighs shared fixes against ownership cost and starts small with the most copied endpoints. It checks the shared replies against the real API so they do not drift.",
+      "keyPoints": [
+        "Benefit: one fix in one place, and one reply that is checked against the real contract",
+        "Benefit: tests get shorter and easier to read",
+        "Cost: someone must own the layer and update it when the API changes",
+        "Cost: people may use it by default, and mock too much",
+        "Start with the five endpoints that are copied most, not with a big design",
+        "Check the shared replies against the real API in the pipeline, so they do not drift"
+      ],
+      "modelAnswer": "I start with the numbers. How many tests copy the code, and how many failures came from a wrong mock? If the answer is \"many\", a shared layer pays back. The benefit is clear. A fix is made once. The replies can follow the real contract. Tests get shorter. There are costs too. Someone must own the layer, and it must change when the API changes. Also, an easy mock can make people mock more than they should. So I start small: the five endpoints that are copied the most, as fixtures that tests can ask for by name. I also add a check that compares the shared replies with the real API, so the fake data cannot drift in silence. After one month I look at the numbers again: how many tests use it, how many mock failures remain. If the owner is unclear, I do not start.",
+      "commonMistakes": [
+        "Building a big layer for every endpoint first: it takes long, and nobody knows if it is used",
+        "Leaving every team alone: the same wrong replies will grow",
+        "Skipping the real-API check: the shared mocks will become old and mislead everyone"
+      ],
+      "followUps": [
+        "Who should own the layer: a central team or each service team?",
+        "What would make you remove the layer later?"
+      ]
+    },
+    {
+      "id": "iq-network-mocking-012",
+      "area": "network-mocking",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Choose how to speed up tests by blocking requests that are not under test",
+      "prompt": "Every page in your app loads an analytics script and an advertising image from outside services. They make tests slow and sometimes fail on CI. You do not test them. Which approach do you choose?",
+      "skills": [
+        "network-mocking",
+        "performance-awareness"
+      ],
+      "options": [
+        "Add `waitForTimeout` to every test so the outside services have time to load.",
+        "In a shared fixture, use `page.route` to abort these requests with `route.abort()`. Keep the fixture in one place, and say so in the docs.",
+        "Mock the whole app, so no real request is made at all.",
+        "Retry every failed test three times."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "Blocking requests that the test does not care about makes the run faster and removes a source of failures. One shared fixture means one place to change. The tests still use the real app for what they do check.",
+      "optionNotes": {
+        "0": "A longer wait makes tests slower and does not stop outside failures.",
+        "2": "The tests would then prove nothing about the real app. A mock should cover only what is hard or unneeded to run.",
+        "3": "Retries hide the cause and make runs longer. Removing the request removes the cause."
+      }
+    }
+  ]
+}

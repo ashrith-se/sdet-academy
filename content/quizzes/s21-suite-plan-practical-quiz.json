@@ -1,0 +1,88 @@
+{
+  "id": "s21-suite-plan-practical-quiz",
+  "lessonId": "s21-suite-plan-practical",
+  "title": "Check yourself: the cross-browser and accessibility suite",
+  "skills": ["a11y-compat", "visual-regression-i18n"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Why are visual (screenshot) tests usually run in one browser only?",
+      "options": [
+        "Screenshots only work in Chromium",
+        "A screenshot depends on the browser and the system, so each browser needs its own saved pictures",
+        "Visual tests are always too fast",
+        "Playwright forbids screenshots in Firefox"
+      ],
+      "answer": [1],
+      "explanation": "Each browser draws text and edges a little differently. Three browsers need three sets of baselines. One browser keeps the pictures few and stable.",
+      "optionNotes": {
+        "0": "Playwright can take screenshots in all three engines. The pictures are just different."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A project has `grep: /@acc/`. The tests are tagged `@a11y`. What happens?",
+      "options": [
+        "The project runs all the tests",
+        "The project runs the tests tagged @a11y",
+        "The project runs zero tests and the run can still be green",
+        "Playwright stops with an error about the tag"
+      ],
+      "answer": [2],
+      "explanation": "The pattern matches no title. The project selects nothing. An empty run is green and proves nothing. List the tests of the project to check.",
+      "optionNotes": {
+        "0": "Only a project with no grep runs all the tests."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A config has projects named chromium, firefox and webkit. The academy runs it. What is the honest report?",
+      "options": [
+        "Tested on three browsers",
+        "Tested on Chromium. Firefox and WebKit are in the config, but the academy never started them",
+        "Tested on Firefox and WebKit only",
+        "Nothing ran"
+      ],
+      "answer": [1],
+      "explanation": "A plan is not a result. The academy only runs Chromium. Say what ran and what did not.",
+      "optionNotes": {
+        "0": "That claims a result that does not exist."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which command lists the tests of the project `a11y` without running them?",
+      "options": [
+        "`npx playwright test --list --project=a11y`",
+        "`npx playwright test --grep a11y --run`",
+        "`npx playwright install a11y`",
+        "`npx playwright a11y`"
+      ],
+      "answer": [0],
+      "explanation": "`--list` collects the tests and reports them without running. `--project` limits it to one project. Both options exist in Playwright 1.63.",
+      "optionNotes": {
+        "1": "There is no `--run` option."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Select every item that belongs in a cross-browser and accessibility-aware suite plan.",
+      "options": [
+        "A phone project such as Pixel 7",
+        "A project that picks tests tagged @a11y",
+        "A note about what the academy could not run",
+        "A rule to delete tests that fail in Firefox"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "The plan has a phone project, a tag project and an honest note. Deleting failing tests hides defects instead of finding them.",
+      "optionNotes": {
+        "3": "A test that fails in Firefox may have found a real browser bug."
+      }
+    }
+  ]
+}

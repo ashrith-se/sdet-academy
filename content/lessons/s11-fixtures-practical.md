@@ -111,6 +111,52 @@ In plain English: fixtures in one file, small and clear, so tests can run on man
 
 {{check:s11-fixtures-practical-quiz:q3}}
 
+## Concept 4: run a fixture suite in parallel
+
+Playwright runs test files at the same time in separate **workers**. A worker is one process that runs tests one after the other. You choose how many in the config:
+
+```js
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  fullyParallel: true,   // tests inside one file may run on different workers
+  workers: 2,            // at most two workers at the same time
+});
+```
+
+Your fixtures decide how the work is shared. A test fixture is built again for every test. A worker fixture is built one time for each worker. Here is a small example. It uses `workerInfo.workerIndex`, which is the number of the worker.
+
+```js
+const test = base.extend({
+  shopName: [async ({}, use, workerInfo) => {
+    console.log('worker fixture start, worker ' + workerInfo.workerIndex);
+    await use('Practice Shop');
+  }, { scope: 'worker' }],
+  cart: async ({ shopName }, use, testInfo) => {
+    console.log('test fixture for: ' + testInfo.title);
+    await use([]);
+  },
+});
+```
+
+We ran four tests with `workers: 2`. The worker line printed two times, one time for each worker. The test line printed four times, one time for each test. The order of the lines can change from run to run, because the workers run at the same time.
+
+A worker fixture cannot use a test fixture. We made one on purpose. Playwright stopped before any test ran, with this message:
+
+```
+worker fixture "shopName" cannot depend on a test fixture "cart" defined in bad.spec.js:2:19.
+```
+
+The reason is time. A worker fixture lives for many tests. A test fixture lives for one test. The long one cannot lean on the short one.
+
+Which scope is right? Use the worker scope for things that are safe to share and slow to build, such as a read-only setting. Use the test scope for anything a test changes, such as a cart. A shared cart would break parallel runs, because two tests would change the same cart.
+
+> **Common mistake:** making a cart or an order a worker fixture to save time. Two tests on one worker then see each other's data, and the order of the tests starts to matter.
+
+In plain English: test fixtures are fresh for every test and are safe in parallel. Worker fixtures are shared on one worker, so they must only hold things that tests do not change.
+
+{{check:s11-fixtures-practical-quiz:q6}}
+
 ## Mini boss
 
 Finish a fixture that turns a cart into an order. Three tests start from it.

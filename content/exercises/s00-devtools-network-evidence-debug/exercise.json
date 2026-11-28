@@ -1,0 +1,18 @@
+{
+  "id": "s00-devtools-network-evidence-debug",
+  "title": "Debug mission: the wrong red row",
+  "kind": "debug",
+  "lessonId": "s00-devtools-network-evidence",
+  "languages": ["js"],
+  "instructions": "**Goal:** Fix a bug report so it names the request that really explains the problem.\n\nThe page says \"Please log in\", although the user is logged in. The two tables are in the comment at the top of the file. Your teammate wrote the report from the wrong red row.\n\n**Steps**\n1. Read the Network table. Find the row whose response says \"Please log in\".\n2. Change `failedRequest` to the name of that row.\n3. Change `status` to the number in that row.\n4. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": ["html-css-dom", "web-http"],
+  "hints": [
+    "There are two red rows. One is only the tab icon. Look at the one with a response about logging in.",
+    "The row is in the `api/` group, and its method is POST.",
+    "Final answer: `failedRequest: 'api/cart',` and `status: 401,`"
+  ],
+  "learnerFile": { "js": "report.js" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

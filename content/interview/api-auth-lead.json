@@ -1,0 +1,69 @@
+{
+  "area": "api-auth",
+  "questions": [
+    {
+      "id": "iq-api-auth-011",
+      "area": "api-auth",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Design a token strategy that survives expiry in long CI runs",
+      "prompt": "In CI, about 1 in 50 runs fails with `401 Unauthorized` in the middle of the suite. The access token lives for 15 minutes, and a long run takes 25 minutes. Developers say \"it is flaky, rerun it\". As the lead, how do you fix this for good and how do you stop it from returning?",
+      "skills": [
+        "api-auth-test-data",
+        "pw-api-testing",
+        "flaky-diagnosis"
+      ],
+      "explanation": "A strong answer sees that a regular failure has a predictable cause. It puts token renewal in one shared place and proves the renew path with a test of its own.",
+      "keyPoints": [
+        "Name the cause: the token expires during the run, so the failure is predictable, not random",
+        "Get a token when it is needed, and renew it before it expires or after the first 401",
+        "Keep the logic in one shared fixture or helper, not in each test",
+        "Do not raise the token life on the server for tests only: this makes the test setup different from real use",
+        "Add a clear error message that says \"token expired\", so the next person does not guess",
+        "Check with a test that uses a very short token life, so the renew path is covered"
+      ],
+      "modelAnswer": "This looks random, but it is not. The token lives for 15 minutes and the run takes 25. Tests that start late find an expired token. The fix belongs in one place. A shared fixture or helper holds the token and its expiry time. It renews the token a little before it expires. As a second safety, a 401 reply makes the helper fetch a new token and retry the call once. Tests never touch tokens themselves. I would not make the token live longer for the test environment, because then we no longer test the real set-up. I also add a clear message, such as \"token expired at 10:42, renewing\". Finally, I add a small test with a token that lives for a few seconds. It proves the renew path works, so the bug cannot come back unseen.",
+      "commonMistakes": [
+        "Rerunning until it passes: the cause is not found and time is wasted every day",
+        "Raising the token life: it hides the real expiry behaviour that users meet",
+        "Fixing it test by test: the same bug appears in each new test"
+      ],
+      "followUps": [
+        "Why retry a 401 only once?",
+        "How does the fix change if the tests run in many shards?"
+      ]
+    },
+    {
+      "id": "iq-api-auth-012",
+      "area": "api-auth",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Plan how the suite handles API rate limits",
+      "prompt": "The API allows 100 requests per minute for each account. When you run 8 workers, some tests fail with `429 Too Many Requests`. Developers ask you to turn off the limit in the test environment. What do you recommend?",
+      "skills": [
+        "api-auth-test-data",
+        "pw-api-testing",
+        "parallel-sharding"
+      ],
+      "explanation": "A strong answer treats the 429 as real product behaviour. It reduces needless calls first, handles the rule like a real client does and keeps one test that proves the limit.",
+      "keyPoints": [
+        "A 429 reply means the client sent too many calls; the limit is a real rule of the product",
+        "Turning it off removes a real behaviour from the test, so some bugs will not be seen",
+        "Reduce calls: create data in fewer requests and reuse tokens and setup per worker",
+        "Use one account per worker, if the limit is per account",
+        "Add a shared helper that reads the `Retry-After` header and waits, as a real client does",
+        "Keep one test that proves the limit works and returns 429 with a clear message"
+      ],
+      "modelAnswer": "A 429 is not a test bug. It means the product protects itself. So first I ask why we send so many calls. Often tests create data one record at a time and log in again and again. I fix that first: fewer calls, one login per worker, data made by one bulk call if the API allows it. If the limit is per account, each worker gets its own account. For the rest, I put a small helper in the shared client that reads the `Retry-After` header and waits, like a real client. I do not turn the limit off. That would remove real behaviour from the test environment, and it would hide a problem such as a missing wait in the app. Last, I add one test that proves the limit works: it sends calls until it gets a 429 and checks the message.",
+      "commonMistakes": [
+        "Turning off the limit: the test no longer matches production, and the real limit stays untested",
+        "Adding fixed sleeps between all calls: this makes the whole suite slow",
+        "Using fewer workers only: it slows the run and does not teach us why we use so many calls"
+      ],
+      "followUps": [
+        "How do you find which tests send the most calls?",
+        "Who should decide to change the limit for the test system?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "s21-suite-plan-practical-mobile-quick",
+  "title": "Quick win: add the phone project to the suite plan",
+  "kind": "guided",
+  "lessonId": "s21-suite-plan-practical",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** add one phone project to a Playwright config.\n\nA **project** is one named run with its own browser settings. The config below has three desktop projects: `chromium`, `firefox` and `webkit`. A cross-browser suite also needs a phone-size project. `devices['Pixel 7']` holds the settings of a real phone: its screen size, touch screen and browser type.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `suite-config`.\n2. Add a fourth project named `mobile-chrome` that uses `devices['Pixel 7']`. Copy the shape of the other projects.\n3. Press Run.\n\n**When it works you will see:** three tests pass.\n\nRemember: the academy only runs Chromium. It reads this config, but it never starts Firefox or WebKit. On your own computer the same config runs all of them.\n\nStuck? Hints are free.",
+  "skills": [
+    "a11y-compat",
+    "visual-regression-i18n"
+  ],
+  "hints": [
+    "Add one more object to the `projects` list, after the `webkit` line.",
+    "A project has a `name` and a `use` object. The `use` object spreads a device: `...devices['Desktop Safari']`.",
+    "The phone name in the `devices` list is exactly `Pixel 7`.",
+    "{ name: 'mobile-chrome', use: { ...devices['Pixel 7'] } },"
+  ],
+  "learnerFile": {
+    "js": "suite-config.js",
+    "ts": "suite-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -157,3 +157,5 @@ The end quiz has five questions.
 ## What you just unlocked
 
 You can drive every kind of form control and test the rules. Next you will upload and download files.
+
+> **Try this:** For more practice, open the lesson `s08-gaps-keyboard-forms-accordion`. It covers: Submit and Reset with the keyboard, Tab order and `toBeFocused()`.

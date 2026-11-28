@@ -1,0 +1,69 @@
+{
+  "area": "playwright-ui",
+  "questions": [
+    {
+      "id": "iq-playwright-ui-013",
+      "area": "playwright-ui",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Decide whether to wrap Playwright in a custom library",
+      "prompt": "A senior teammate proposes a custom library that wraps every Playwright call, for example `ui.clickButton(\"Save\")`. The reason given is that \"we can swap the tool later\". As the lead, how do you decide? What do you ask to see first?",
+      "skills": [
+        "pom-framework",
+        "enterprise-standards",
+        "locators"
+      ],
+      "explanation": "A strong answer asks for the real problem before judging the solution. It weighs the ongoing cost of a wrapper and decides after a small trial with numbers.",
+      "keyPoints": [
+        "Ask for the real problem: duplicated code, hard onboarding, a planned tool change, or a style problem",
+        "A thin wrapper is a cost: new people must learn it, and it must follow every Playwright update",
+        "Playwright already has good defaults: auto-waiting, web-first assertions and role locators; wrappers can hide them",
+        "Prefer fixtures and page objects for repeated steps, and use the tool directly for the rest",
+        "A tool change is rare, and a wrapper rarely makes it easy",
+        "Try a small trial on one area and measure test length, review time and onboarding time"
+      ],
+      "modelAnswer": "I do not say no at once. I ask what problem the library solves. \"We can swap the tool\" is a possible future, while the cost is certain today. Every wrapper is more code to learn, test and update with each Playwright version. A wrapper can also hide useful things: the error messages, the auto-waiting and the trace show actions by their real names, and a wrapper may make them harder to read. For repeated steps, I would first use fixtures and page objects, which keep Playwright visible. If the proposal still has value, I ask for a small trial in one area. We compare the length of the tests, the review time and how fast a new person understands them. After that we decide with numbers, and we write the decision down with the date, so we can look at it again.",
+      "commonMistakes": [
+        "Accepting it because the person is senior: the decision should rest on evidence",
+        "Rejecting it without a hearing: the person may have a real problem that you have not seen",
+        "Building it for the whole suite at once: a big change with no trial is the most expensive way to be wrong"
+      ],
+      "followUps": [
+        "What would make you change your mind?",
+        "How do you record a decision like this so it can be reviewed later?"
+      ]
+    },
+    {
+      "id": "iq-playwright-ui-014",
+      "area": "playwright-ui",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Mentor through review and automate the standard",
+      "prompt": "In your reviews you keep finding `page.waitForTimeout(3000)`, long CSS chains such as `div > div:nth-child(3) > span`, and tests that assert only that a button is visible. Comments in pull requests do not change the habit. How do you improve the team's tests, and how do you check the progress?",
+      "skills": [
+        "locators",
+        "actions-assertions-sync",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer changes the habit by teaching the reason with a real example. It uses tools for simple rules, pairs with people and watches numbers that show progress.",
+      "keyPoints": [
+        "Explain why with one example from the team's own failures, not only a rule",
+        "Show the better pattern: role and test id locators, and web-first assertions that wait for a result",
+        "Write the standard on one page with before and after code",
+        "Let tools enforce the simple rules, such as a lint rule against fixed waits, so reviews can focus on design",
+        "Pair on one test with each person, and ask them to explain the change",
+        "Track a number, such as the count of fixed waits and the flaky rate, month by month"
+      ],
+      "modelAnswer": "Repeated comments show that the team does not yet know why. I start with a short session that uses a real failure from our own pipeline. A test that waited 3000 ms failed when the server was slow, and passed when it was fast. This explains that a fixed wait is a guess. Then I show the better pattern side by side: `getByRole` or `getByTestId` for finding, and an assertion such as `toBeVisible` or `toHaveText` that waits until the result is true. I write this as a one-page standard with before and after code. Simple rules go into a lint rule, because a tool never gets tired. Then I pair with each person on one real test. Reviews now deal with design, not style. I track the number of fixed waits and the flaky rate each month, and I share the trend. If the numbers do not fall, I change my approach.",
+      "commonMistakes": [
+        "Rewriting their tests yourself: you do the work, and the habit stays",
+        "Only adding comments to each pull request: this is slow and feels like blame",
+        "Enforcing a rule that people do not understand: they find ways around it"
+      ],
+      "followUps": [
+        "What is a fair exception to the no-fixed-wait rule?",
+        "How do you keep the lint rules from becoming noise?"
+      ]
+    }
+  ]
+}

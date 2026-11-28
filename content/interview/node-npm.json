@@ -129,7 +129,7 @@
         3
       ],
       "multi": false,
-      "explanation": "`npm ci` starts from a clean `node_modules`, installs the exact versions from the lock file, and stops with an error if the lock file does not match `package.json`. It never changes the lock file. That is what a repeatable build needs.",
+      "explanation": "`npm ci` starts from a clean `node_modules` and installs the exact versions from the lock file. It stops with an error if `package.json` needs something that the lock file does not list, or lists at a different version. It never changes the lock file. That is what a repeatable build needs.",
       "optionNotes": {
         "0": "`npm install` may change the lock file and may pick newer versions inside the ranges. A build that edits its own inputs is not repeatable.",
         "1": "`npm update` moves to newer versions on purpose. A new version can break tests with no change in your code.",
@@ -157,7 +157,7 @@
         0
       ],
       "multi": false,
-      "explanation": "Node loads a module once and caches it. Every import gets the same module, so `count` is shared. In tests this means that a module-level variable can leak data from one test into another when they run in the same process. Playwright runs test files in separate worker processes, so each worker has its own copy.",
+      "explanation": "Node loads a module once and caches it. Every import gets the same module, so `count` is shared. In tests this means that a module-level variable can leak data from one test into another when they run in the same process. Playwright runs tests in worker processes. Each worker has its own copy of a module. One worker runs many test files one after another, and they share the module state. So a module-level variable can leak from one test file to the next.",
       "optionNotes": {
         "1": "Fresh copies would need separate module loads. Node caches the module after the first load.",
         "2": "The cache is per process, not per file. A second file in the same process would also see the same `count`.",

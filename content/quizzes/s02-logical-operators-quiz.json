@@ -1,0 +1,55 @@
+{
+  "id": "s02-logical-operators-quiz",
+  "lessonId": "s02-logical-operators",
+  "title": "Check yourself: &&, || and !",
+  "skills": ["javascript"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nconsole.log(true && false);\nconsole.log(true || false);\n```",
+      "options": ["true, then true", "false, then false", "false, then true", "true, then false"],
+      "answer": [2],
+      "explanation": "`&&` needs both sides to be true, and the right side is false, so the answer is false. `||` needs only one true side, so the answer is true."
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nconsole.log('' || 'guest');\nconsole.log('Mona' && 'admin');\n```",
+      "options": ["guest, then admin", "(empty), then Mona", "true, then true", "guest, then Mona"],
+      "answer": [0],
+      "explanation": "`||` gives back the first truthy value. Empty text is falsy, so it gives back 'guest'. `&&` gives back the last value when all are truthy, so it gives back 'admin'.",
+      "optionNotes": { "2": "`&&` and `||` give back one of the two values, not always true or false." }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nfunction loud() { console.log('loud ran'); return true; }\nconsole.log(false && loud());\n```",
+      "options": ["false", "loud ran, then false", "loud ran, then true", "true"],
+      "answer": [0],
+      "explanation": "The left side is false, so `&&` already knows the answer. The right side never runs. This is short-circuit."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A user sets `pageSize` to `0`. Which line keeps the 0?",
+      "options": [
+        "`const size = options.pageSize || 10;`",
+        "`const size = options.pageSize ?? 10;`",
+        "`const size = !options.pageSize;`",
+        "`const size = options.pageSize && 10;`"
+      ],
+      "answer": [1],
+      "explanation": "`??` replaces only `null` and `undefined`, so 0 stays. `||` treats 0 as missing and gives 10.",
+      "optionNotes": { "0": "This is the common trap: `||` replaces every falsy value, including 0." }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which value is truthy?",
+      "options": ["`0`", "`''` (empty text)", "`'0'` (text with one character)", "`null`"],
+      "answer": [2],
+      "explanation": "The text '0' has one character, so it is truthy. The number 0, empty text and null are falsy."
+    }
+  ]
+}

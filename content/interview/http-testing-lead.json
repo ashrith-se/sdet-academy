@@ -1,0 +1,66 @@
+{
+  "area": "http-testing",
+  "questions": [
+    {
+      "id": "iq-http-testing-011",
+      "area": "http-testing",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Plan test environments and data for a shared, unstable API",
+      "prompt": "Your API tests run against a shared staging server. Other teams change data there, and the server is sometimes down. About 10 percent of failures come from staging, not from your code. As the lead, how do you improve this? Name the trade-offs.",
+      "skills": [
+        "pw-api-testing",
+        "test-data-management",
+        "risk-test-strategy"
+      ],
+      "explanation": "A strong answer separates failures by cause before choosing a fix. It starts with cheap steps, weighs the cost of a private environment and keeps a few real checks.",
+      "keyPoints": [
+        "First measure how many failures come from staging and why, so the plan is based on data",
+        "Each test creates and owns its data, with unique values, so other teams do not matter",
+        "Add a health check at the start of the run, so \"server down\" is reported as one clear result",
+        "Consider a private environment for the pipeline, for example a container; it costs time and money to keep",
+        "Keep a few checks against shared staging, to prove the real set-up works",
+        "Agree with the other teams on test accounts and on who may change what"
+      ],
+      "modelAnswer": "I start with data. I sort the last month of failures by cause: product, test or environment. If the environment causes 10 percent, I have a clear target. The first fix is cheap. Each test creates its own data with unique values and does not read data that others may change. The second is a health check at the start. When the server is down, the report says so once, instead of 200 red tests. The third is bigger: a private environment for our pipeline, started from a container or a test database. It gives stable results, but it costs work and money, and it can drift from the real system. So I keep a small set of tests against shared staging. They prove the real setup works. I also agree with the other teams about test accounts and change times. I report the percentage of environment failures each month to show progress.",
+      "commonMistakes": [
+        "Adding retries: they hide the problem and make the run slower",
+        "Rewriting all tests to mocks: this removes the proof that the real system works",
+        "Blaming the other teams without data: this ends the talk and fixes nothing"
+      ],
+      "followUps": [
+        "How do you decide when a private environment is worth the cost?",
+        "What data would you show to the other teams?"
+      ]
+    },
+    {
+      "id": "iq-http-testing-012",
+      "area": "http-testing",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Strengthen a team rule about API assertions",
+      "prompt": "Your team standard for API tests says: \"Assert that the status is 200.\" A bug reaches users: `GET /api/orders` returns status 200 and an empty list because of a database mistake. Which change to the standard helps most?",
+      "skills": [
+        "pw-api-testing",
+        "actions-assertions-sync",
+        "enterprise-standards"
+      ],
+      "options": [
+        "Also assert the status code 201 for every call.",
+        "Assert the status, then the important parts of the body, such as the list length and key fields, and the content type header.",
+        "Check only the response time, because a slow reply means a bug.",
+        "Remove status checks, because a status can be wrong."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "A status code says only that the server answered. The body shows what the user gets. A good API test checks the status, the shape of the body, the key values and the header that says what type of data it is.",
+      "optionNotes": {
+        "0": "Different calls return different success codes. Changing the number does not look at the body.",
+        "2": "Speed is a different quality. A fast reply with wrong data still fails the user.",
+        "3": "The status is still a cheap and useful check. The fix is to add more checks, not to remove one."
+      }
+    }
+  ]
+}

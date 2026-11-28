@@ -1,0 +1,27 @@
+{
+  "id": "s21-suite-plan-practical-a11y-tag-debug",
+  "title": "Debug mission: the accessibility project that runs zero tests",
+  "kind": "debug",
+  "lessonId": "s21-suite-plan-practical",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Mystery:** the config has a project named `a11y`. It should run only the tests tagged `@a11y`. The CI run is green and takes two seconds. A teammate notices that no accessibility test ran at all.\n\nA **tag** is a word such as `@a11y` in a test title. The project setting `grep` is a pattern. A project runs only the tests whose title matches the pattern. If the pattern matches nothing, the project runs zero tests, and a green run proves nothing.\n\n**Steps**\n1. Read the project `a11y` and the test titles in the config file.\n2. Find `// 👉 YOUR TURN` and fix the project.\n3. Press Run. The academy applies your `grep` to a list of test titles, like the real runner.\n\n**When it works you will see:** three tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "a11y-compat"
+  ],
+  "hints": [
+    "Compare the tag in the test titles with the tag in the `grep` pattern. They must be spelled the same.",
+    "The titles use the tag `@a11y`. The pattern looks for something else.",
+    "A pattern is written between slashes: `/@a11y/`.",
+    "grep: /@a11y/,"
+  ],
+  "learnerFile": {
+    "js": "tag-config.js",
+    "ts": "tag-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

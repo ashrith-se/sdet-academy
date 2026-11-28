@@ -1,0 +1,108 @@
+{
+  "id": "s08-gaps-keyboard-forms-accordion-quiz",
+  "lessonId": "s08-gaps-keyboard-forms-accordion",
+  "title": "Check yourself: keyboard forms and accordions",
+  "skills": ["ui-forms-inputs", "ui-menus-widgets"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "The Forms lab is empty. A test clicks into `Full name` and presses Enter. What does the page show?",
+      "options": [
+        "Nothing happens, because Enter only works on buttons",
+        "`Form has errors. Nothing was submitted.` and the alert `Full name is required`",
+        "`Form submitted` with empty lines",
+        "`Nothing submitted yet`"
+      ],
+      "answer": [1],
+      "explanation": "Enter in a text box submits the form, like the Submit button. The page checks the rules. The name is empty, so it shows the errors.",
+      "optionNotes": {
+        "0": "In a text box, Enter submits the form. This is a normal browser rule.",
+        "2": "That text shows only when every rule passes. Here the name is missing.",
+        "3": "That text shows at the start and after Reset. The submit changed it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Focus is on `Full name`. A test presses Tab one time. Which control has focus now?",
+      "options": [
+        "Password",
+        "Email address",
+        "Nickname",
+        "Submit form"
+      ],
+      "answer": [1],
+      "explanation": "Tab moves the focus to the next control in page order. After Full name comes Email address.",
+      "optionNotes": {
+        "0": "Password is the third box. You need two Tab presses to reach it."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Focus is on `Password`. A test presses `Shift+Tab` once. What does `await expect(page.getByLabel('Email address')).toBeFocused()` do?",
+      "options": [
+        "It passes, because Shift+Tab moves the focus back one control",
+        "It fails, because Shift+Tab moves the focus forward",
+        "It always passes, because `toBeFocused()` does not look at the keyboard",
+        "It fails, because `toBeFocused()` can only check buttons"
+      ],
+      "answer": [0],
+      "explanation": "Shift+Tab goes backwards in the page order. Before Password comes Email address. `toBeFocused()` works on any control that can have focus.",
+      "optionNotes": {
+        "2": "`toBeFocused()` checks the real focus of the page. It can fail."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "The accordion question `What is a locator?` is closed. A test clicks it one time. Which check proves it is open?",
+      "options": [
+        "`toHaveAttribute('aria-expanded', 'false')`",
+        "`toHaveAttribute('aria-expanded', 'true')` and the answer text is visible",
+        "Only `toBeVisible()` on the button",
+        "`waitForTimeout(500)`"
+      ],
+      "answer": [1],
+      "explanation": "`aria-expanded` changes to `true` when the answer is open. Also check the answer text, because the panel is what the user sees.",
+      "optionNotes": {
+        "0": "`false` means closed. That is the state before the click.",
+        "2": "The button is visible both when the answer is open and when it is closed.",
+        "3": "A pause proves nothing. It only waits."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A test opens the first question and then the second question. What do you expect for the first answer?",
+      "options": [
+        "It closes, because only one answer can be open",
+        "It stays open, because this accordion lets several answers be open",
+        "It is removed from the page",
+        "It shows an error"
+      ],
+      "answer": [1],
+      "explanation": "Each button opens or closes its own panel. In this lab several answers can be open at once. Check the real behaviour of the page before you write the test.",
+      "optionNotes": {
+        "0": "Some accordions work like that. This one does not."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "multi",
+      "prompt": "Select everything that must be true after a click on `Reset form` on the Forms lab.",
+      "options": [
+        "The result text says `Nothing submitted yet`",
+        "The error alerts are empty",
+        "`Full name` has the value `Sam`",
+        "The text boxes are empty"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Reset clears the fields, the errors and the result. A box that keeps its old text is a bug.",
+      "optionNotes": {
+        "2": "Reset removes what you typed. The value must be empty."
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "area": "node-npm",
+  "questions": [
+    {
+      "id": "iq-node-npm-011",
+      "area": "node-npm",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Review a new dependency before the team adopts it",
+      "prompt": "A teammate opens a pull request that adds a small npm package to the test repository. It saves ten lines of code. As the lead, what do you check before you approve? How do you keep the team from adding packages without thinking?",
+      "skills": [
+        "npm",
+        "security-test-data",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer weighs the small gain against the real cost of owning a dependency. It checks the package, the licence and the lockfile, and it turns the review into a short written checklist.",
+      "keyPoints": [
+        "Does Node or the existing tools already do this? Fewer packages mean fewer risks",
+        "Check the package: who keeps it, when it was last updated, and whether it is widely used",
+        "Check its own dependencies and its licence",
+        "Put it in `devDependencies` if only tests need it, and commit the lockfile change",
+        "Use the approved organization registry only, and run `npm audit` in the pipeline",
+        "Write a short rule for adding packages, so the review is the same each time"
+      ],
+      "modelAnswer": "Ten saved lines is a small gain. Each package adds risk: it can have a bug, a security problem or a licence we cannot use. It also brings its own dependencies. First I ask if Node 24 or Playwright already does the job. If not, I look at the package. Is it kept up to date? Does it have many users? How many dependencies does it bring? I check that it comes from the approved registry and that the licence is allowed. A test-only tool belongs in `devDependencies`. The pull request must include the lockfile change, so everyone gets the same version. The pipeline runs `npm audit` and `npm ci`. For the team, I write a short checklist with these questions. A checklist makes the review fair and quick, and nobody feels blamed.",
+      "commonMistakes": [
+        "Approving it because it is small: small packages can still bring large trees of dependencies",
+        "Rejecting every new package: this slows the team and pushes people to copy code from the internet",
+        "Skipping the lockfile review: the lockfile decides what really gets installed"
+      ],
+      "followUps": [
+        "When would you write the ten lines yourself?",
+        "What do you do when `npm audit` reports a problem in a package you cannot change?"
+      ]
+    },
+    {
+      "id": "iq-node-npm-012",
+      "area": "node-npm",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Choose the install command for the pipeline",
+      "prompt": "Your pipeline runs `npm install`. A build passed last week and failed today with no code change. The cause was a newer minor version of a package. Which change do you make to the pipeline?",
+      "skills": [
+        "npm",
+        "ci-cd-yaml",
+        "enterprise-standards"
+      ],
+      "options": [
+        "Run `npm ci`. It installs the exact versions in `package-lock.json` and fails if `package.json` needs something that the lockfile does not list, or lists at a different version.",
+        "Run `npm install --force` so that npm ignores problems.",
+        "Delete `package-lock.json` so that npm always takes the newest versions.",
+        "Run `npm update` before the tests so that everything is current."
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "`npm ci` is made for automated runs. It installs what the lockfile says, removes any old `node_modules` folder first and stops with an error if the files disagree. Every run gets the same versions.",
+      "optionNotes": {
+        "1": "`--force` hides version problems. It does not fix the cause, which is changing versions.",
+        "2": "Without a lockfile, every run picks new versions. This makes the problem worse.",
+        "3": "`npm update` moves versions up. This is the cause of the failure, not the fix."
+      }
+    }
+  ]
+}

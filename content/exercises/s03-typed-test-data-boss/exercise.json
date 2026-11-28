@@ -1,0 +1,18 @@
+{
+  "id": "s03-typed-test-data-boss",
+  "title": "Mini boss: the order factory with a nested customer",
+  "kind": "challenge",
+  "lessonId": "s03-typed-test-data",
+  "languages": ["ts"],
+  "instructions": "**Goal:** Let a test change only the customer name of an order, without writing a whole customer.\n\nThe starter has a compiler error at the bottom: `{ name: 'Zed Test' }` is not a whole `User`. Fixing the type reveals a second mistake in how the object is built.\n\n**Steps**\n1. Change `OrderOverrides` so that `customer` is optional and is a `Partial<User>`. All other fields stay optional too.\n2. In `makeOrder`, move the `...overrides` line so the merged `customer` line comes after it.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner and zero type errors.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": ["typescript"],
+  "hints": [
+    "Take `customer` out of `Partial<Order>` with `Omit<Order, 'customer'>`, then add your own `customer` field with `&`.",
+    "The new type has two parts joined by `&`: `Partial<Omit<Order, 'customer'>>` and `{ customer?: Partial<User> }`.",
+    "Final answer: `export type OrderOverrides = Partial<Omit<Order, 'customer'>> & { customer?: Partial<User> };` and put `...overrides,` above the `customer:` line."
+  ],
+  "learnerFile": { "ts": "orders.ts" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

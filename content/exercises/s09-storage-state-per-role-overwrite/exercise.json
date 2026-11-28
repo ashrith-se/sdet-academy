@@ -1,0 +1,26 @@
+{
+  "id": "s09-storage-state-per-role-overwrite",
+  "title": "Debug mission: the admin tests run as the user",
+  "kind": "debug",
+  "lessonId": "s09-storage-state-per-role",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** after the setup step, tests for the user and tests for the admin both run as the same person. Find out why and fix it.\n\n1. Press Run. Read which test fails.\n2. Look at the file name in the `save` line. How many different names are there?\n3. At `// 👉 YOUR TURN`, give each role its own file, such as `auth/user.json` and `auth/admin.json`.\n\n**When it works you will see:** 3 tests pass and the result says **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "contexts-auth-state"
+  ],
+  "hints": [
+    "The line `save('auth/state.json', state)` uses one fixed name. The second role writes over the first.",
+    "The loop has a variable called `role`. Use it inside the file name.",
+    "Write a template string: `await save(`auth/${role}.json`, state);`"
+  ],
+  "learnerFile": {
+    "js": "save-states.js",
+    "ts": "save-states.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

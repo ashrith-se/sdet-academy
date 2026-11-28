@@ -1,0 +1,89 @@
+{
+  "id": "s12-solid-patterns-quiz",
+  "lessonId": "s12-solid-patterns",
+  "title": "Check yourself: SOLID and patterns in test code",
+  "skills": ["pom-framework"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A page class opens pages, formats prices and makes test users. Which SOLID idea does it break?",
+      "options": [
+        "Single responsibility: a class should have one reason to change",
+        "Liskov: a child must work where its parent works",
+        "Interface segregation: no unused methods",
+        "None. One big class is easier to find"
+      ],
+      "answer": [0],
+      "explanation": "The class has three jobs. A change in price format would force an edit of a page class. Give each job its own class.",
+      "optionNotes": {
+        "3": "One big class feels easy at first. Then every small change risks the other jobs."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "`ReadOnlyPage` extends `Page`. Its `fill` method throws \"not supported\". Code that works with a `Page` now crashes on a `ReadOnlyPage`. Which idea is broken?",
+      "options": [
+        "Dependency inversion",
+        "Open and closed",
+        "Liskov: the child does not keep the parent's promise",
+        "Single responsibility"
+      ],
+      "answer": [2],
+      "explanation": "A child must work everywhere its parent works. A child that throws in an inherited method breaks the promise. A better design uses a small interface that has no `fill`.",
+      "optionNotes": {
+        "3": "The class may have one job and still break the Liskov idea. These are different ideas."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which class is easier to test alone?",
+      "options": [
+        "A class that creates its own price helper inside the constructor",
+        "A class that receives its price helper as a constructor argument",
+        "A class that reads a global variable for the helper",
+        "A class that has no helper"
+      ],
+      "answer": [1],
+      "explanation": "When a helper comes from outside, a test can pass a fake one. This is dependency injection.",
+      "optionNotes": {
+        "0": "The helper is fixed inside. A test cannot swap it.",
+        "2": "A global variable is shared, so tests can change each other."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You write `new OrderBuilder().withItem('pen', 2).withCoupon('SAVE10').build()`. What must `withItem` return so the chain works?",
+      "options": [
+        "The finished order",
+        "`undefined`",
+        "`this`, the builder itself",
+        "A new text value"
+      ],
+      "answer": [2],
+      "explanation": "Each step returns the builder, so the next call has an object to work on. Only `build()` returns the finished order.",
+      "optionNotes": {
+        "0": "Then `withCoupon` would be called on an order, which has no such method."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Select every statement that is true.",
+      "options": [
+        "Adding a new locator strategy to an object, without editing the function that uses it, follows the open and closed idea.",
+        "A factory function makes a ready object, and the caller changes only what it needs.",
+        "A new pattern should be added to every class from day one.",
+        "A child class may add fields to its parent's result."
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Open and closed, factories and adding fields are all fine. Patterns are added when copying starts to hurt, not before.",
+      "optionNotes": {
+        "2": "Over-abstraction makes code harder to read. Add structure when you feel real pain from copying."
+      }
+    }
+  ]
+}

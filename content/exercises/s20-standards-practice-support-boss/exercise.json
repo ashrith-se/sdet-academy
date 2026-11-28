@@ -1,0 +1,25 @@
+{
+  "id": "s20-standards-practice-support-boss",
+  "title": "Boss challenge: owners, backups and a support rota",
+  "kind": "challenge",
+  "lessonId": "s20-standards-practice",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Goal:** write an ownership list and a four-week support rota for a small team.\n\nAn **owner** looks after a folder of tests. A **backup** takes over when the owner is away. The **support rota** says who answers questions in each week. A **support channel** is the chat place where people ask. A **reply time** is how fast you promise to answer.\n\nRead the object `team`: who can give support, and in which weeks each person is on leave.\n\n**Write `answer`:**\n1. `owners`: for each folder in `folders`, an object `{ owner, backup }`. Use names from `team`. The backup must be a different person. Nobody owns more than two folders.\n2. `supportRota`: four items `{ week, person }` for weeks 1 to 4. The person must be able to give support, must not be on leave in that week, and must not have the previous week too.\n3. `supportChannel`: a chat channel name that starts with `#`.\n4. `replyHours`: a whole number of hours between 1 and 24.\n\nThe academy checks the structure and the facts. It cannot judge if your plan is wise. Ask a teammate to read it too.\n\n**When it works you will see:** five tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "enterprise-standards"
+  ],
+  "hints": [
+    "Start with the rota. List who is free in each week: ana is on leave in week 3 and di in weeks 1 and 2. cy cannot give support yet.",
+    "A rota that works: week 1 ana, week 2 bo, week 3 di, week 4 ana. Check that no person has two weeks in a row.",
+    "Five folders and four people: give two people two folders each, and the others one. Every folder also needs a different backup.",
+    "Example for one folder: 'tests/checkout': { owner: 'ana', backup: 'bo' }. The channel can be '#test-help'."
+  ],
+  "learnerFile": {
+    "js": "ownership.js"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

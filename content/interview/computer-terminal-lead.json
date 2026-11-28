@@ -1,0 +1,66 @@
+{
+  "area": "computer-terminal",
+  "questions": [
+    {
+      "id": "iq-computer-terminal-011",
+      "area": "computer-terminal",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Shorten the time a new person needs to run the first test",
+      "prompt": "A new tester joins your team. It takes them two days to run the first test. They hit a wrong Node version, a missing environment variable and a path problem on Windows. As the lead, how do you cut this to under an hour? Say how you will know it worked.",
+      "skills": [
+        "terminal-shell",
+        "nodejs",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer treats slow setup as a team problem with a fix that can be measured. It moves the steps into the repository, adds an automatic check and tracks the time to the first passing test.",
+      "keyPoints": [
+        "Write down the steps once in a short README that was tested on a clean machine",
+        "Pin the Node version in one place, so the check is automatic",
+        "Add one check command that prints what is missing, such as the Node version and the needed variables",
+        "Give an example environment file with fake values, and keep real secrets out of the repository",
+        "Ask each new person to fix the README when a step is wrong",
+        "Measure the time to the first passing test for every new person"
+      ],
+      "modelAnswer": "Two days is a sign that the setup is in people's heads, not in the repository. First I write the steps in a short README. Then I test it myself on a clean computer, or ask a new person to follow it and tell me where they got stuck. Next I make the common mistakes visible. I add a `check` script that prints the Node version, tells which variables are missing and says what to do. I add an `.env.example` file with fake values. I pin the Node version in one file, so a wrong version shows a clear message. I keep every command working on Windows and Linux, so nobody needs a special trick. I know it worked when I measure it: the time from clone to first passing test for each new person. My goal is under one hour. I also ask each new person to fix the README in their first week. This keeps the guide true.",
+      "commonMistakes": [
+        "Sending a long chat message with steps: it is old after a month and nobody fixes it",
+        "Telling new people to ask a colleague: this does not scale and it interrupts the team",
+        "Writing the guide but never testing it on a clean machine, so hidden steps stay hidden"
+      ],
+      "followUps": [
+        "What would you put in the check script, and what would you leave out?",
+        "How do you keep the README true when the tools change?"
+      ]
+    },
+    {
+      "id": "iq-computer-terminal-012",
+      "area": "computer-terminal",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Choose a team rule for commands that must work on every operating system",
+      "prompt": "Half of your team uses Windows and half uses Linux. An npm script in the repository says `\"clean\": \"rm -rf test-results\"`. It fails on Windows. What do you decide as the lead?",
+      "skills": [
+        "terminal-shell",
+        "computer-os-files",
+        "enterprise-standards"
+      ],
+      "options": [
+        "Tell the Windows users to install a Linux layer, and keep the script as it is.",
+        "Write the clean step as a small Node script, and call it from npm. Node runs the same way on every system.",
+        "Keep one script for each system and ask people to pick the right one.",
+        "Remove the clean step. People can delete the folder by hand."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "A Node script uses the same code on Windows and Linux, for example `fs.rmSync(\"test-results\", { recursive: true, force: true })`. A shell command such as `rm -rf` exists only in some shells. A shared rule that uses Node removes the problem for everyone.",
+      "optionNotes": {
+        "0": "This forces a setup step on people and does not fix the script. Some organization computers do not allow it.",
+        "2": "Two scripts must be kept in step. One of them will soon be old, and people will pick the wrong one.",
+        "3": "The step exists for a reason, such as removing old reports. Doing it by hand will be forgotten, and the results will be wrong."
+      }
+    }
+  ]
+}

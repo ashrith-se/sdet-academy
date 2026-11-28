@@ -47,6 +47,8 @@ Here is the full workflow for the practice project. Read it from top to bottom.
            path: playwright-report/
 ```
 
+The Node version 24 is the version this course uses. A real team picks the version it runs. A matrix may test several versions on purpose, as the scale lesson shows.
+
 What each part does:
 
 | Part | Why it is there |

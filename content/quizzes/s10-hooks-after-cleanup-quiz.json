@@ -1,0 +1,83 @@
+{
+  "id": "s10-hooks-after-cleanup-quiz",
+  "lessonId": "s10-hooks-after-cleanup",
+  "title": "Check yourself: afterEach, afterAll and cleanup",
+  "skills": ["fixtures-hooks"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A file has `beforeAll`, `beforeEach`, `afterEach`, `afterAll` and two passing tests, A and B. How many times does `afterEach` run?",
+      "options": ["0", "1", "2", "4"],
+      "answer": [2],
+      "explanation": "`afterEach` runs after every test. There are two tests, so it runs twice. `afterAll` runs only one time.",
+      "optionNotes": {
+        "1": "That is the count for `afterAll` and `beforeAll`."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Test 1 places an order. Test 2 expects an empty order history. Which hook removes the order before test 2?",
+      "options": [
+        "`test.beforeAll`, because it runs first",
+        "`test.afterEach`, because it runs after every test",
+        "`test.afterAll`, because it is the cleanup hook",
+        "None. Tests cannot share data."
+      ],
+      "answer": [1],
+      "explanation": "`afterEach` runs between test 1 and test 2. `afterAll` runs only after the last test, so test 2 would still see the order. Tests do share data when the data lives in the app.",
+      "optionNotes": {
+        "3": "Tests share the app. If one test changes the app, the next test can see the change."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test ends with this cleanup line. The `expect` line before it fails.\n\n```js\nexpect(count).toBe(2);   // fails\nawait request.post('/__reset');\n```\n\nWhat happens to the cleanup line?",
+      "options": [
+        "It runs, because cleanup lines always run",
+        "It is skipped, because the failed `expect` throws an error",
+        "It runs, but only in the browser",
+        "Playwright moves it into an `afterEach` hook"
+      ],
+      "answer": [1],
+      "explanation": "A failed `expect` throws an error and the test stops there. Lines after it do not run. A hook such as `afterEach`, or a `finally` block, still runs.",
+      "optionNotes": {
+        "3": "Playwright never rewrites your code."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which of these are good places for cleanup that must run even when a test fails? Select all that apply.",
+      "options": [
+        "A `test.afterEach` hook",
+        "The last line of the test",
+        "The code after `await use(...)` in a fixture",
+        "A `finally` block"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "A hook, the code after `use` in a fixture, and a `finally` block all run after a failure. The last line of a test is skipped when an earlier line throws.",
+      "optionNotes": {
+        "1": "A failed expect stops the test before it reaches the last line."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Why can you not use the `page` fixture in `test.afterAll`?",
+      "options": [
+        "`afterAll` is too slow for a browser",
+        "A page belongs to one test, and `afterAll` does not belong to any single test",
+        "`page` only works in `beforeEach`",
+        "Playwright forbids all fixtures in hooks"
+      ],
+      "answer": [1],
+      "explanation": "A page is made for one test and closed with it. `afterAll` runs once for the whole group, so there is no single page to give it. Use `afterEach` when you need a page.",
+      "optionNotes": {
+        "3": "`afterEach` can use fixtures such as `page` and `request`."
+      }
+    }
+  ]
+}

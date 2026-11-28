@@ -100,7 +100,41 @@ await page.goto('/net-products.html');
 
 A **response** event fires when an answer arrives. Its `status()` is the number. A status from 200 to 299 means success. A status of 400 or more means an error.
 
-**Timing** means how long a call took. The Network panel shows it in the Time column. In a test, keep timing checks loose, because a busy computer is slow at random. Check that a loading message shows, and not an exact number of milliseconds.
+**Timing** means how long a call took. The Network panel shows it in the Time column. A test can read the same number. Playwright keeps it in `request.timing()`.
+
+To get a number you can predict, slow the call down with a mock. The mock below waits 400 milliseconds before it answers:
+
+```js
+await page.route('**/api/lab/net/products*', async (route) => {
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  await route.fulfill({ json: { items: [], page: 1, pages: 1, total: 0, q: '' } });
+});
+const responsePromise = page.waitForResponse('**/api/lab/net/products*');
+await page.goto('/net-products.html');
+const response = await responsePromise;
+await response.finished();                        // wait until the answer is complete
+const timing = response.request().timing();
+console.log(Math.round(timing.responseEnd));
+```
+
+Expected output: a number a little above 400, for example `411`. The number is in milliseconds. `responseEnd` counts from the start of the request (`startTime`) to the end of the answer. A value of `-1` means the browser has no number for that step. In this mocked call the steps for the network connection, such as `domainLookupStart`, are `-1`.
+
+You can also measure with events. Save `Date.now()` in the `request` event and again in the `response` event. The difference is the wait. The first way is more exact.
+
+Keep the check loose. A busy computer is slow at random. Use a limit, not an exact number:
+
+```js
+expect(timing.responseEnd).toBeGreaterThanOrEqual(400); // our mock waited 400 ms
+expect(timing.responseEnd).toBeLessThan(3000);          // a generous limit
+```
+
+The 400 here is the wait that your own mock added. It shows how to read the number. It does not measure the real speed of a server. For a real speed test, use a limit that fits your team and run it more than once.
+
+{{check:s19-network-foundations-quiz:q-gap1}}
+
+{{check:s19-network-foundations-quiz:q-gap2}}
+
+In plain English: `request.timing().responseEnd` is the time in milliseconds. Check it against a limit, not an exact number.
 
 {{check:s19-network-foundations-quiz:q2}}
 

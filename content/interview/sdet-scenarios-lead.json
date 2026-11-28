@@ -1,0 +1,69 @@
+{
+  "area": "sdet-scenarios",
+  "questions": [
+    {
+      "id": "iq-sdet-scenarios-015",
+      "area": "sdet-scenarios",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Lead a blameless review after a bug reached users",
+      "prompt": "A pricing bug reached users: a 10 percent discount was applied twice. Your suite had a test for discounts, and it stayed green. A manager asks: \"Who missed this?\" As the SDET, how do you run the review? What do you want to learn, and what do you change?",
+      "skills": [
+        "risk-test-strategy",
+        "interview-communication",
+        "flaky-diagnosis"
+      ],
+      "explanation": "A strong answer looks for the weakness in the system and not for a person. It finds why the test stayed green, proves the new test fails on the bug and sets owned actions.",
+      "keyPoints": [
+        "Aim at how the system let it happen, not at who: a blameless review gets more honest facts",
+        "Build a timeline: what changed, what the tests checked, and what the tests did not check",
+        "Ask why the test stayed green: did it use a single discount, a weak assertion, or a mock?",
+        "Ask at which level the bug should be found: unit, API or end-to-end",
+        "Add the missing test first, and watch it fail on the buggy version before you fix",
+        "Write two or three concrete actions with owners and dates"
+      ],
+      "modelAnswer": "I answer the manager kindly: the useful question is \"how did our system allow this?\" and not \"who?\". People hide facts when they fear blame. Then I build a timeline. What changed in the code? What does the discount test check? Maybe it adds one coupon only, or it asserts that the total is \"a number\", or it mocks the price service. I find out why it stayed green. Next, I ask at which level this bug belongs. A rule such as \"a discount applies once\" is best tested at the unit or API level, with several input cases, and not only in the browser. I write the missing test and run it on the buggy version to prove that it fails. Then it goes into the suite. The review ends with two or three actions, each with an owner and a date, for example a rule that tests of money use more than one example. I follow up in a month.",
+      "commonMistakes": [
+        "Naming a person: the facts then disappear and the same gap stays",
+        "Adding many tests without learning why the first one stayed green: the same weakness repeats",
+        "Fixing the bug and closing the review: the process that allowed it is not changed"
+      ],
+      "followUps": [
+        "How do you word the answer to the manager so that it is honest and calm?",
+        "How do you check that the new action really helped?"
+      ]
+    },
+    {
+      "id": "iq-sdet-scenarios-016",
+      "area": "sdet-scenarios",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Report release risk honestly with two days left",
+      "prompt": "Two days before a release, 4 of 150 tests fail. Two look like known flaky tests. One is a real defect in the checkout page, found by a test. One has not been looked at yet. The release manager asks for a clear \"go or no go\". How do you answer, and what do you give them?",
+      "skills": [
+        "risk-test-strategy",
+        "interview-communication",
+        "reporting"
+      ],
+      "explanation": "A strong answer separates proof, known risk and unknowns and gives a clear recommendation. It leaves the decision to the risk owner and never claims that a release is safe.",
+      "keyPoints": [
+        "Separate the facts: what is proven, what is a known risk, and what is not known yet",
+        "Give a clear view of the real defect: what it does for a user, how often, and a workaround",
+        "Do the quick work first: find out about the unchecked failure today, and say when you will know",
+        "Say what you recommend and why, but make clear that the decision belongs to the people who own the risk",
+        "List what was not tested, in plain words",
+        "Do not say \"safe\" or \"no problems\"; say what the evidence shows"
+      ],
+      "modelAnswer": "I do not hide behind \"it depends\". I give a recommendation, and I make the facts clear. There are four groups. One is a real defect in checkout. I describe the user effect in a sentence, how many users it may touch, and whether a workaround exists. Two are known flaky tests. I show that they passed in repeated runs, but I say that I did not find the cause. One is not yet understood. I tell the manager that I will look at it today and report by 4 pm. I list what we did not test, such as an older browser. Then I recommend: with a payment defect I would not release yet. The manager and the product owner own the risk, so the decision is theirs. I write the facts in a short message that they can show to their own managers. I never say the release is safe. I say what the evidence shows.",
+      "commonMistakes": [
+        "Saying \"go\" to please people: if checkout breaks, trust in testing is lost",
+        "Saying only \"no go\" with no facts: the manager cannot weigh the risk",
+        "Hiding the unchecked failure: it may be the worst one"
+      ],
+      "followUps": [
+        "What would change your recommendation to \"go\"?",
+        "How do you write the message so that a non-engineer understands it?"
+      ]
+    }
+  ]
+}

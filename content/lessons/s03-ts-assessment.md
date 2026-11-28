@@ -55,6 +55,19 @@ Interviews and code reviews value your reasoning, not only your code. The quiz b
 >
 > Example: "I typed the response as `unknown` and narrowed it with a guard. `any` would let a broken body reach my assertions. The guard makes the failure happen at the boundary, with a clear message."
 
+## What the academy can and cannot check
+
+The academy checks your code with hidden tests. It also checks your multiple-choice reasoning. It cannot grade a free-text explanation that you write in your own words.
+
+You can still practise explaining. Answer each prompt out loud or on paper, as if you were talking to a teammate. Then compare your answer with the code you wrote.
+
+**Explain it to a teammate: checklist**
+
+- [ ] Pick one type you wrote. Say why you chose it and not `any`.
+- [ ] Explain one place where you used `unknown` or a union, and what the compiler stops you from doing there.
+- [ ] Say what a compiler error taught you, and how you fixed the cause instead of hiding it.
+- [ ] Explain what strict mode checks, in words a new teammate would follow.
+
 ## What you just unlocked
 
 Suppose all four parts are validated and your quiz reasoning is solid. Then you have shown the TypeScript basics. These are types and inference, objects and unions, narrowing, generics and utility types, classes, configuration and strict mode, errors, and typed async code.

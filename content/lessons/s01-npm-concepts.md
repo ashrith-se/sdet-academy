@@ -1,4 +1,4 @@
-> **Mission:** By the end you can explain what npm does, read a `package.json`, and say where a dependency belongs.
+> **Mission:** By the end you can explain what npm does, read a `package.json`, and say where a dependency belongs. The academy cannot run npm or install packages for you, so this lesson uses reading and writing puzzles.
 
 ## Hook: the shopping list for a project
 

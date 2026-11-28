@@ -141,3 +141,5 @@ The end quiz has five questions.
 ## What you just unlocked
 
 You can work in frames and find out when you looked in the wrong one. Next you will handle dialogs, modals and new tabs.
+
+> **Try this:** For more practice, open the lesson `s08-gaps-tables-download-frames`. It covers: How to wait for a frame that goes away (a detached frame).

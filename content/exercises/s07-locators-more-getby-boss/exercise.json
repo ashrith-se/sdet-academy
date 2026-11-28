@@ -1,0 +1,26 @@
+{
+  "id": "s07-locators-more-getby-boss",
+  "title": "Mini boss: a custom test id and a text pattern",
+  "kind": "challenge",
+  "lessonId": "s07-locators-more-getby",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make two locators find the right things on a shop page that uses `data-qa` hooks.\n\n1. Open `order-page`. The page is shown in the comment.\n2. At `// 👉 YOUR TURN 1`, set the attribute name that `getByTestId` should read.\n3. At `// 👉 YOUR TURN 2`, use a regular expression so only `ORDER #1234` matches, in any case.\n4. Press Run.\n\n**When it works you will see:** 2 passed and the result says **validated**.\n\nStuck? Hints are free.",
+  "skills": [
+    "locators"
+  ],
+  "hints": [
+    "The page uses `data-qa=\"order-total\"`. The attribute name is `data-qa`. In a real project you set it in `playwright.config` as `use: { testIdAttribute: 'data-qa' }`.",
+    "A regular expression sits between slashes, like `/order/i`. The `i` at the end means: ignore capital letters.",
+    "`\\d+` means one or more digits. So `/order #\\d+/i` matches `ORDER #1234` but not `Order # pending`."
+  ],
+  "learnerFile": {
+    "js": "order-page.js",
+    "ts": "order-page.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "s09-storage-state-per-role-quiz",
+  "lessonId": "s09-storage-state-per-role",
+  "title": "Check yourself: one saved login for each role",
+  "skills": ["contexts-auth-state"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A setup step signs in as the user and as the admin. Both save to `auth/state.json`. What do tests for the admin do?",
+      "options": [
+        "They run as the admin, because the admin is the best role",
+        "They run as whoever saved last, because the second file replaced the first",
+        "They fail at once with an error about the file",
+        "They run as both people"
+      ],
+      "answer": [1],
+      "explanation": "Saving to the same file replaces the old content. Only the role that saved last is kept. The tests still run, so you may not notice that they test the wrong role.",
+      "optionNotes": {
+        "2": "There is no error. A file that is saved twice is simply replaced."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "One test file checks the same page for admins and for users. Which setup is the simplest?",
+      "options": [
+        "Two `test.describe` groups, each with its own `test.use({ storageState })`",
+        "One group and a login step at the start of every test",
+        "One project that lists both files",
+        "Delete the cookies in each test"
+      ],
+      "answer": [0],
+      "explanation": "`test.use` inside a group sets the state file for the tests in that group. So each group starts as its own role. A project holds one `storageState`, so it cannot list two files.",
+      "optionNotes": {
+        "2": "A project has a single `storageState` setting. Use one project for each role instead."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which statements about the academy are true? Select all that apply.",
+      "options": [
+        "The academy runs one learner file, so it cannot run a full setup project.",
+        "State files saved in an exercise are still there in the next run.",
+        "The exercise does the setup inside one file with a fixture.",
+        "The saved files are safe to commit to Git."
+      ],
+      "answer": [0, 2],
+      "explanation": "The academy runs one file in a temporary folder and deletes it after the run. So it cannot keep files between runs. A fixture can do the setup and the reuse inside that one file. State files hold session cookies, so they never go into Git.",
+      "optionNotes": {
+        "1": "The temporary folder is deleted after the run.",
+        "3": "A state file works like a password for a while. Keep it out of Git."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A saved admin file stops working after some hours. The tests land on the login page. What is the best fix?",
+      "options": [
+        "Run the setup step again to save a fresh file",
+        "Add `.first()` to the locators",
+        "Increase the test timeout",
+        "Commit the new file to Git"
+      ],
+      "answer": [0],
+      "explanation": "The session in the file has ended. Signing in again makes a new file with a valid session. A longer timeout or a different locator cannot bring back a session that has ended.",
+      "optionNotes": {
+        "3": "State files must never be committed. They hold session cookies."
+      }
+    }
+  ]
+}

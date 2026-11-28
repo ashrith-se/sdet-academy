@@ -1,0 +1,18 @@
+{
+  "id": "s02-logical-operators-debug",
+  "title": "Debug mission: the robot that ignores zero",
+  "kind": "debug",
+  "lessonId": "s02-logical-operators",
+  "languages": ["js"],
+  "instructions": "**Goal:** Fix a function so that `retries: 0` really means zero retries.\n\nA user sets `retries` to `0`. The robot still tries three times. When `retries` is missing, three is the right default.\n\n**Steps**\n1. Read `retriesFrom` and the symptom in the comment.\n2. Change the operator on the `YOUR TURN` line.\n3. Press **Run**.\n\n**When it works you will see:** a green **Validated** banner.\n\n_Stuck? Hints are free. Press **Show hint** as often as you like, nothing is lost._",
+  "skills": ["javascript"],
+  "hints": [
+    "Which values does `||` replace? Is 0 one of them?",
+    "Use the operator that replaces only `null` and `undefined`. It is written with two question marks.",
+    "Final answer: `return options.retries ?? 3;`"
+  ],
+  "learnerFile": { "js": "retries.js" },
+  "mutants": [],
+  "timeoutMs": 30000,
+  "mode": "node"
+}

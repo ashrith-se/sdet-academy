@@ -2,7 +2,9 @@
   "id": "s14-logging-breakpoints-quiz",
   "lessonId": "s14-logging-breakpoints",
   "title": "Check yourself: logging, breakpoints and developer tools",
-  "skills": ["debugging-trace"],
+  "skills": [
+    "debugging-trace"
+  ],
   "questions": [
     {
       "id": "q1",
@@ -14,7 +16,9 @@
         "console.log('after adding', price, 'total is', total)",
         "console.log('done')"
       ],
-      "answer": [2],
+      "answer": [
+        2
+      ],
       "explanation": "A label and a value together tell you what the number means and where it came from. A bare number or the word 'here' only tells you the line ran.",
       "optionNotes": {
         "0": "You see a number but not what it belongs to.",
@@ -32,7 +36,9 @@
         "The program prints line 12.",
         "The program ends with an error."
       ],
-      "answer": [0],
+      "answer": [
+        0
+      ],
       "explanation": "A breakpoint pauses the run on that line. You can read every variable and then step over, step into or continue.",
       "optionNotes": {
         "1": "Nothing is skipped. The run only waits.",
@@ -44,8 +50,15 @@
       "id": "q3",
       "type": "single",
       "prompt": "A page shows a spinner forever. Which developer tools tab shows you whether a request came back with status 500?",
-      "options": ["Elements", "Console only", "Network", "Sources"],
-      "answer": [2],
+      "options": [
+        "Elements",
+        "Console only",
+        "Network",
+        "Sources"
+      ],
+      "answer": [
+        2
+      ],
       "explanation": "The Network tab lists every request with its status. A status of 500 means the server had an error. The Console tab may also show a message, but the status is in Network.",
       "optionNotes": {
         "0": "Elements shows the HTML and CSS, not the requests.",
@@ -63,12 +76,32 @@
         "Opening developer tools on your computer",
         "Adding one more log line and hoping"
       ],
-      "answer": [1],
+      "answer": [
+        1
+      ],
       "explanation": "A trace records actions, console messages and network calls of the run that failed. The other tools only work on a run you can watch yourself.",
       "optionNotes": {
         "0": "The failure is not on your computer, so the breakpoint never sees it.",
         "2": "You would look at a different run.",
         "3": "A new log line only helps after you run again, and it may not fail again."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You put a red dot on line 12 of a test in VS Code and click the plain green triangle to run it. The test runs to the end and never stops. Why?",
+      "options": [
+        "The test has no line 12",
+        "A plain run does not use the debugger. Use \"Debug Test\" so the run stops on the red dot.",
+        "Red dots only work for failed tests",
+        "The browser must be closed first"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A breakpoint only stops a run that is started in debug mode. In the Playwright extension you right-click the green triangle and choose Debug Test.",
+      "optionNotes": {
+        "2": "A breakpoint works on any line, whether the test passes or fails."
       }
     }
   ]

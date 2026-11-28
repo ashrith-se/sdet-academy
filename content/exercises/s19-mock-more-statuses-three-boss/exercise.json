@@ -1,0 +1,19 @@
+{
+  "id": "s19-mock-more-statuses-three-boss",
+  "title": "Mini boss: 401, 409 and page 2 of 3",
+  "kind": "challenge",
+  "lessonId": "s19-mock-more-statuses",
+  "languages": ["js", "ts"],
+  "instructions": "**The task.** Finish three tests. Each test mocks a different story.\n\n**Steps**\n1. Test 1 (`// 👉 YOUR TURN 1`): the answer is 401. Write the banner text a user sees when they are not signed in.\n2. Test 2 (`// 👉 YOUR TURN 2`): change the status of the mock to the status that means \"your request clashes with what exists\".\n3. Test 3 (`// 👉 YOUR TURN 3`): after the click on Next, write two checks. The page indicator says page 2 of 3. The one product reads `Item on page 2 - $1`.\n4. Press Run.\n\n**When it works you will see:** three tests pass and the result shows **validated**. A planted bug makes Next ask for page 3. Your third test must fail on it.\n\nStuck? Hints are free.",
+  "skills": ["network-mocking"],
+  "hints": [
+    "Test 1: the text is in the lesson, in the part about 401. It starts with `You are not signed in.`",
+    "Test 2: the status for a clash is 409.",
+    "Test 3: use `toHaveText` on `page-indicator` and on `product-item`.",
+    "`await expect(page.getByTestId('page-indicator')).toHaveText('Page 2 of 3');` then `await expect(page.getByTestId('product-item')).toHaveText('Item on page 2 - $1');`"
+  ],
+  "learnerFile": { "js": "three-states.spec.js", "ts": "three-states.spec.ts" },
+  "mutants": ["net-pagination-wrong-page"],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

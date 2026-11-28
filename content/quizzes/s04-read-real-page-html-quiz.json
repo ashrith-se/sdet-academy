@@ -1,0 +1,52 @@
+{
+  "id": "s04-read-real-page-html-quiz",
+  "lessonId": "s04-read-real-page-html",
+  "title": "Check yourself: reading real HTML",
+  "skills": ["html-css-dom"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does `await response.text()` give you for a page address?",
+      "options": [
+        "The finished page with all JavaScript results",
+        "The HTML that the server sent, as text",
+        "A picture of the page",
+        "Only the page title"
+      ],
+      "answer": [1],
+      "explanation": "The server sends HTML as text. `response.text()` gives you that text. JavaScript in the page has not run, so later changes are not in it.",
+      "optionNotes": { "0": "Only a real browser runs the page JavaScript." }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Look at this HTML:\n\n```html\n<title>Sign in</title>\n<h1>Welcome back</h1>\n<button type=\"submit\">Login</button>\n```\n\nWhat is the text shown on the button?",
+      "options": ["Sign in", "Welcome back", "Login", "submit"],
+      "answer": [2],
+      "explanation": "The button text is between `<button ...>` and `</button>`. `Sign in` is the page title. `Welcome back` is the heading. `submit` is an attribute value, not text people see.",
+      "optionNotes": { "0": "That is the text of the title tag, shown on the browser tab." }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The downloaded HTML has `<tbody id=\"rows\"></tbody>`. In the browser, the table shows ten rows. Why?",
+      "options": [
+        "The server sent ten rows in a different file",
+        "JavaScript on the page added the rows after the HTML loaded",
+        "The browser invented the rows",
+        "The table is a picture"
+      ],
+      "answer": [1],
+      "explanation": "The first HTML had an empty table body. The page script filled it later. View page source shows the first HTML. The Elements tab shows the live page."
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Look at this HTML:\n\n```html\n<form id=\"f\">\n  <label for=\"email\">Email</label>\n  <input id=\"email\">\n</form>\n```\n\nWhich tag is the parent of the `<input>`?",
+      "options": ["`<label>`", "`<form>`", "`<body>`", "The input has no parent"],
+      "answer": [1],
+      "explanation": "The `<input>` sits directly inside `<form>`, so the form is its parent. The `<label>` is its sibling: it has the same parent."
+    }
+  ]
+}

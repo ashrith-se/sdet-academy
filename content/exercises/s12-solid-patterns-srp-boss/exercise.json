@@ -1,0 +1,27 @@
+{
+  "id": "s12-solid-patterns-srp-boss",
+  "title": "Boss challenge: give the shop page one job",
+  "kind": "challenge",
+  "lessonId": "s12-solid-patterns",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** refactor `ShopPage` so that it only talks to the page. It must ask a helper for all price work.\n\nRefactor means you change the code inside, and the result for the user stays the same. A page object with one job is easier to change. This is the single responsibility idea.\n\nThe starter has a helper called `PriceTools`. `ShopPage` receives it in its constructor. This is dependency injection: the class gets what it needs from outside. But two methods of `ShopPage` still do the price math by themselves.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `ShopPage`.\n2. Change `totalText` and `lineText` so that they call `this.prices`. Use `this.prices.total(items)` and `this.prices.format(cents)`.\n3. Press Run.\n\n**When it works you will see:** four tests pass. A test gives `ShopPage` a fake helper. The page must use it.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Both methods are inside `ShopPage`. Each one now builds the dollar text with its own math.",
+    "`totalText(items)` should return `this.prices.format(this.prices.total(items))`.",
+    "`lineText(item)` should return the name, a colon and a space, then `this.prices.format(item.cents * item.qty)`.",
+    "The two methods become one line each. No `toFixed` and no `reduce` stay in `ShopPage`."
+  ],
+  "learnerFile": {
+    "js": "shop-page.js",
+    "ts": "shop-page.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

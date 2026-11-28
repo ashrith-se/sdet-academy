@@ -1,0 +1,82 @@
+{
+  "lessons": [
+    {
+      "id": "s07-locators-more-getby",
+      "title": "More getBy locators: placeholder, alt text, title, text and test ids",
+      "topic": "s07-locators-user-facing",
+      "stage": 7,
+      "legacyLevel": 6,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s07-strictness-dynamic"
+      ],
+      "skills": [
+        "locators"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s07-locators-more-getby-quickwin",
+        "s07-locators-more-getby-debug",
+        "s07-locators-more-getby-boss"
+      ],
+      "quizId": "s07-locators-more-getby-quiz"
+    },
+    {
+      "id": "s10-hooks-after-cleanup",
+      "title": "Cleanup hooks: afterEach, afterAll and the order of hooks",
+      "topic": "s10-structure-hooks-tags",
+      "stage": 10,
+      "legacyLevel": 12,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s10-structure-hooks"
+      ],
+      "skills": [
+        "fixtures-hooks"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s10-hooks-after-cleanup-order",
+        "s10-hooks-after-cleanup-finally",
+        "s10-hooks-after-cleanup-boss"
+      ],
+      "quizId": "s10-hooks-after-cleanup-quiz"
+    },
+    {
+      "id": "s09-storage-state-per-role",
+      "title": "One saved login for each role",
+      "topic": "s09-auth-roles-sessions",
+      "stage": 9,
+      "legacyLevel": 10,
+      "section": "playwright-academy",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s09-auth-roles-sessions"
+      ],
+      "skills": [
+        "contexts-auth-state"
+      ],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "s09-storage-state-per-role-config",
+        "s09-storage-state-per-role-overwrite",
+        "s09-storage-state-per-role-boss"
+      ],
+      "quizId": "s09-storage-state-per-role-quiz"
+    }
+  ]
+}

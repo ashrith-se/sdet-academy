@@ -1,0 +1,28 @@
+{
+  "id": "s12-explain-your-framework-layers-quick",
+  "title": "Quick win: put each piece of code in the right layer",
+  "kind": "guided",
+  "lessonId": "s12-explain-your-framework",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** say which layer holds each piece of code.\n\nTo explain a framework, you first name its **layers**. A layer is a group of files with one job. Here are six layers and their jobs:\n- `tests`: say what the user does and what must be true.\n- `pages`: know where things are on one page.\n- `components`: parts that many pages share, such as a menu.\n- `fixtures`: give each test the tools it needs.\n- `api`: talk to the server without a browser.\n- `config`: settings such as the base address.\n\nBelow are six pieces of code, `c1` to `c6`. Each one belongs to exactly one layer.\n\n**Steps**\n1. Read each piece in `pieces`.\n2. Find `// 👉 YOUR TURN`. Replace each `'TODO'` with a layer name.\n3. Press Run.\n\n**When it works you will see:** three tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework",
+    "interview-communication"
+  ],
+  "hints": [
+    "Ask what the code does: checks a result, finds a button, talks to the server, holds a setting, is shared by many pages, or hands out a tool.",
+    "c1 checks a result, so it is in tests. c4 is a setting, so it is in config.",
+    "c2 finds a button on one page. c3 is a menu used by many pages. c5 talks to the server. c6 hands a tool to each test.",
+    "Order of the answers: tests, pages, components, config, api, fixtures."
+  ],
+  "learnerFile": {
+    "js": "layer-map.js",
+    "ts": "layer-map.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

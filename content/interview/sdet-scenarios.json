@@ -86,7 +86,7 @@
         "reporting",
         "interview-communication"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer writes a report that a stranger can repeat and act on. It has a clear title, steps, expected and actual results, evidence and a fair severity."
     },
     {
       "id": "iq-sdet-scenarios-004",
@@ -203,7 +203,7 @@
         "risk-test-strategy",
         "testing-test-design"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer picks tests by risk, starting from what changed, and covers the top risks at more than one level. It also states what was not run, so the team decides with the full picture."
     },
     {
       "id": "iq-sdet-scenarios-008",
@@ -233,7 +233,7 @@
         "interview-communication",
         "reporting"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer stays calm and goes back to the written requirement. It uses evidence, asks the product owner when the design is unclear, and talks about behaviour and users, not about people."
     },
     {
       "id": "iq-sdet-scenarios-009",
@@ -293,7 +293,7 @@
         "enterprise-standards",
         "parallel-sharding"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer measures first, then removes the biggest waste in small steps. It restores trust with a quarantine, and it reports numbers before and after instead of rewriting everything."
     },
     {
       "id": "iq-sdet-scenarios-011",
@@ -356,7 +356,7 @@
         "interview-communication",
         "enterprise-standards"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer agrees with the goal but not with the number. It shows the true cost of automation with figures, proposes a risk-based plan and offers goals that can be measured."
     },
     {
       "id": "iq-sdet-scenarios-013",
@@ -388,7 +388,7 @@
         "api-fundamentals",
         "integrated-projects"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer builds a pyramid with most checks at the unit and API levels and a few end-to-end journeys. It plans test data and the pipeline early, and it names what is left out on purpose."
     },
     {
       "id": "iq-sdet-scenarios-014",

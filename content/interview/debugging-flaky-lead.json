@@ -1,0 +1,65 @@
+{
+  "area": "debugging-flaky",
+  "questions": [
+    {
+      "id": "iq-debugging-flaky-011",
+      "area": "debugging-flaky",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Show management the cost of flaky tests and ask for time to fix them",
+      "prompt": "Your manager says there is no time to fix flaky tests, because features come first. The team opens about 30 pull requests a day. About 12 percent of runs fail only because of flaky tests. Each failed run costs 25 minutes of waiting for a rerun and 10 minutes of developer attention. How do you make the case? Use the numbers.",
+      "skills": [
+        "flaky-diagnosis",
+        "risk-test-strategy",
+        "reporting"
+      ],
+      "explanation": "A strong answer converts flakiness into hours and risk with clear arithmetic. It labels estimates, asks for a small budget and promises regular measured results.",
+      "keyPoints": [
+        "Turn the problem into time: 30 runs x 12 percent = about 3.6 failed runs a day",
+        "Each failed run costs 35 minutes, so about 126 minutes a day, which is about 2 hours",
+        "Over a week that is about 10 hours of lost time, before counting the risk of ignored real failures",
+        "Say clearly that these are estimates, and show how you measured them",
+        "Ask for a small fixed amount of time, for example one day a week, and a goal such as halving the rate",
+        "Report the numbers each month, so the manager sees the return"
+      ],
+      "modelAnswer": "Managers decide with time and risk, so I turn the problem into both. Thirty pull requests a day and 12 percent flaky failures gives about 3.6 failed runs a day. Each one costs 25 minutes of waiting and 10 minutes of attention, which is 35 minutes. So we lose about 126 minutes a day, a little over two hours. In a week that is about 10 hours. This is an estimate, and I explain where the numbers come from, for example the CI history for the last month. The cost has a second part that is harder to count. When people learn that red means \"probably flaky\", a real failure can reach users. I do not ask for a long project. I ask for a small, fixed budget, such as one day a week, and a goal: halve the rate in six weeks. Each month I report the new rate and the hours saved. If the numbers do not move, I say so.",
+      "commonMistakes": [
+        "Saying \"flaky tests are bad\" with no numbers: the manager cannot compare it with a feature",
+        "Presenting guesses as facts: if one number is wrong, the whole case is lost",
+        "Asking for a rewrite of the suite: the cost is large and the result is unclear"
+      ],
+      "followUps": [
+        "How would you measure the 12 percent in the first place?",
+        "What would you do if the manager still says no?"
+      ]
+    },
+    {
+      "id": "iq-debugging-flaky-012",
+      "area": "debugging-flaky",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Choose how the report treats a test that passes only on retry",
+      "prompt": "With `retries: 2`, a test fails once and passes on the second try. The run is green. A teammate says: \"It passed, so there is nothing to do.\" What is the best team policy?",
+      "skills": [
+        "flaky-diagnosis",
+        "reporting"
+      ],
+      "options": [
+        "Count it as a pass and move on. A green run means no problem.",
+        "Playwright reports such a test as flaky. Track the flaky list, give each test an owner and review the list on a regular day.",
+        "Remove retries from the config so that this can never happen.",
+        "Set `retries: 10` so that flaky tests always end green."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "A test that fails and then passes shows an unstable cause, such as timing or shared data. Playwright marks it as flaky in the report. Tracking and owning that list turns a hidden risk into a visible task.",
+      "optionNotes": {
+        "0": "The first failure is real information. Ignoring it lets the problem grow until retries are not enough.",
+        "2": "Retries are a safety net for rare problems on CI. Removing them makes the pipeline noisy, and it does not fix any cause.",
+        "3": "More retries hide more problems and make a failing run very slow."
+      }
+    }
+  ]
+}

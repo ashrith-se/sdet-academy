@@ -77,6 +77,41 @@ In plain English: flaky tests almost always race against something.
 
 {{check:s14-flaky-diagnosis-quiz:q2}}
 
+### Example: an unstable dependency
+
+A **dependency** is something your page needs from outside, such as a service that gives exchange rates. A real service can be slow, can be down, or can give a different answer each time. A test that calls it fails for reasons you do not control.
+
+The fix is to control the service. In Playwright you can answer the call yourself with `page.route`:
+
+```js
+await page.route('**/api/rates', (route) =>
+  route.fulfill({ json: { eur: 0.9 } }),    // always the same answer
+);
+await page.goto('https://shop.test/');
+await expect(page.locator('#rate')).toHaveText('1 USD = 0.9 EUR');
+```
+
+We ran this on a small page. The test passed every time, because the answer never changes.
+
+You can also test the bad day. Make the service fail on purpose:
+
+```js
+await page.route('**/api/rates', (route) =>
+  route.fulfill({ status: 503, body: 'down' }),
+);
+// the page should show: Rates are down
+```
+
+We ran this too, and the page showed `Rates are down`.
+
+Keep a few tests against the real service so you still know it works. Run those apart from your main suite. Mock it in all other tests.
+
+> **Analogy:** A driving test on a real road depends on the weather. A driving test on a track has the same weather every time.
+
+In plain English: if a test fails because a service outside your control is slow or down, answer the call yourself with a mock.
+
+{{check:s14-flaky-diagnosis-quiz:q6}}
+
 ## Concept 3: retries and root cause
 
 Playwright can run a failed test again. This is called a **retry**. Retries are set with `retries: 2` in the config.

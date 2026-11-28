@@ -1,0 +1,79 @@
+{
+  "lessons": [
+    {
+      "id": "s00-devtools-network-evidence",
+      "title": "DevTools evidence: reading Network rows and cookies",
+      "topic": "s00-devtools-ide",
+      "stage": 0,
+      "legacyLevel": 4,
+      "section": "getting-started",
+      "languages": ["js"],
+      "prerequisites": ["s00-devtools-ide"],
+      "skills": ["html-css-dom", "web-http"],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": ["s00-devtools-network-evidence-debug", "s00-devtools-network-evidence-boss"],
+      "quizId": "s00-devtools-network-evidence-quiz"
+    },
+    {
+      "id": "s01-exit-codes",
+      "title": "Exit codes: the number that says pass or fail",
+      "topic": "s01-node-runtime",
+      "stage": 1,
+      "legacyLevel": 1,
+      "section": "getting-started",
+      "languages": ["js"],
+      "prerequisites": ["s01-node-run"],
+      "skills": ["nodejs"],
+      "minutes": 15,
+      "depth": "hands-on",
+      "exerciseIds": ["s01-exit-codes-inverted", "s01-exit-codes-boss"],
+      "quizId": "s01-exit-codes-quiz"
+    },
+    {
+      "id": "s02-logical-operators",
+      "title": "Logical operators: &&, || and ! (and ??)",
+      "topic": "s02-values-types-variables",
+      "stage": 2,
+      "legacyLevel": 2,
+      "section": "programming-foundations",
+      "languages": ["js"],
+      "prerequisites": ["s02-strings-operators"],
+      "skills": ["javascript"],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": ["s02-logical-operators-quickwin", "s02-logical-operators-debug", "s02-logical-operators-boss"],
+      "quizId": "s02-logical-operators-quiz"
+    },
+    {
+      "id": "s03-typed-test-data",
+      "title": "Typed test data: factories with Partial overrides",
+      "topic": "s03-typed-async-test-data",
+      "stage": 3,
+      "legacyLevel": 3,
+      "section": "programming-foundations",
+      "languages": ["ts"],
+      "prerequisites": ["s03-typed-async", "s03-utility-types"],
+      "skills": ["typescript"],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": ["s03-typed-test-data-debug", "s03-typed-test-data-boss"],
+      "quizId": "s03-typed-test-data-quiz"
+    },
+    {
+      "id": "s04-read-real-page-html",
+      "title": "Read the real HTML of a practice page",
+      "topic": "s04-html-structure-forms",
+      "stage": 4,
+      "legacyLevel": 4,
+      "section": "web-foundations",
+      "languages": ["js"],
+      "prerequisites": ["s04-html-forms-semantic"],
+      "skills": ["html-css-dom"],
+      "minutes": 18,
+      "depth": "hands-on",
+      "exerciseIds": ["s04-read-real-page-html-debug", "s04-read-real-page-html-boss"],
+      "quizId": "s04-read-real-page-html-quiz"
+    }
+  ]
+}

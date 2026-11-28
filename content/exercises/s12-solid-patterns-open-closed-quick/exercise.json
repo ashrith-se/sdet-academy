@@ -1,0 +1,27 @@
+{
+  "id": "s12-solid-patterns-open-closed-quick",
+  "title": "Quick win: add a locator strategy without editing the function",
+  "kind": "guided",
+  "lessonId": "s12-solid-patterns",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** add one new locator strategy. You will not change the function that uses the strategies.\n\nA **locator strategy** is a small function. It turns a value into selector text. Here `css` keeps the value, and `text` adds `text=` in front. The function `toSelector` looks the strategy up in the `strategies` object. It never needs an edit. This is the \"open for extension, closed for edits\" idea.\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `locators`.\n2. Add a strategy named `testId`. For the value `pay` it must return `[data-testid=\"pay\"]`.\n3. Press Run.\n\n**When it works you will see:** four tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework"
+  ],
+  "hints": [
+    "Add one line inside the `strategies` object, under the `text` line.",
+    "A strategy has the shape `name: (value) => 'some text'`. Look at the `text` line.",
+    "The text needs the value inside double quotes. Use a template string: a backtick, then `[data-testid=\"`, then `${value}`, then `\"]`, then a backtick.",
+    "The full line is: testId: (value) => `[data-testid=\"${value}\"]`,"
+  ],
+  "learnerFile": {
+    "js": "locators.js",
+    "ts": "locators.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

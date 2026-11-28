@@ -1,0 +1,68 @@
+{
+  "area": "framework-design",
+  "questions": [
+    {
+      "id": "iq-framework-design-011",
+      "area": "framework-design",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Write a decision record for a framework choice",
+      "prompt": "Your team debates two options for the new framework. Option A is a small set of fixtures and page objects on top of Playwright's own test runner. Option B is a larger custom base library with its own runner settings. Two people favour each option. How do you lead the decision? What do you write down?",
+      "skills": [
+        "pom-framework",
+        "enterprise-standards",
+        "config-environments"
+      ],
+      "explanation": "A strong answer replaces opinions with needs and a short trial. It records the options, the reasons and the signs for a later review.",
+      "keyPoints": [
+        "Start with the needs: team size, test count, who will maintain it and how long it must last",
+        "List each option with its benefit, cost and risk, in plain words",
+        "Try both on one real feature for a short time, and compare reading time, size and set-up time",
+        "Make the decision with a clear owner and a date, and write who agreed",
+        "Write a short decision record: the question, the options, the choice, the reason and when to review",
+        "State what would make you change the choice, so the record can be revisited"
+      ],
+      "modelAnswer": "Opinions are strong when the needs are not written down. So I start there: how many people, how many tests, and who will keep the framework alive. Then I list both options with benefit, cost and risk, in plain words. Better still, I ask each side to build the same real feature in two days. We compare how short and readable the tests are, how long a new person needs to understand them, and how much code each option needs to maintain. After the trial, I make the call, or the team decides by an agreed rule. I write a short decision record: the question, the options, the choice, the reasons, the date, and the signs that would make us look again. This helps in a year, when a new person asks why we did it this way, and it makes the people who lost feel heard.",
+      "commonMistakes": [
+        "Choosing the option of the most senior person: the team may not support it",
+        "Debating for weeks with no trial: the facts do not change while people talk",
+        "Not writing it down: the reasons are forgotten, and the same debate comes back"
+      ],
+      "followUps": [
+        "What if the trial gives a tie?",
+        "How do you handle a person who disagrees with the final choice?"
+      ]
+    },
+    {
+      "id": "iq-framework-design-012",
+      "area": "framework-design",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Review a deep inheritance design and guide the author",
+      "prompt": "A mid-level engineer opens a pull request with four levels of page-object classes: `BasePage`, `AuthedPage`, `ShopPage` and `CartPage`. Each level adds helper methods, and some methods are overridden. The engineer is proud of the work. How do you review it? What do you suggest, and how do you say it?",
+      "skills": [
+        "pom-framework",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer starts with real praise, names the concrete cost of deep inheritance and shows composition with a small example. It keeps the next step small and kind.",
+      "keyPoints": [
+        "Start with what is good: the goal of less duplication is right",
+        "Explain the risk: a change in a parent class affects many children, and readers must open four files",
+        "Suggest composition: small components, such as a header or a cart widget, that pages use",
+        "Keep one thin base for truly shared things, or none",
+        "Show a short example of the same code with composition, so the idea is concrete",
+        "Offer to pair, and agree on a small first change instead of a full rewrite"
+      ],
+      "modelAnswer": "I begin with praise that is true: removing duplicate code is the right goal. Then I explain the cost with a simple example. If someone changes a method in `BasePage`, every page below it can break. A reader must open four files to know what `cart.open()` does. I suggest composition. We build small components, for example a header component and a cart table component. Pages use the components they need. Tests then read clearly, and a change touches one small class. I show a short sketch of one page in this style. I do not ask for a full rewrite in one pull request. Instead, I propose a small first step and offer to pair. My comments are about the code and the reader, not about the person. This keeps the mentoring kind and useful.",
+      "commonMistakes": [
+        "Saying \"inheritance is bad\": the rule is too broad, and a thin base class can be fine",
+        "Approving it to avoid conflict: the team will pay for the design for years",
+        "Demanding a full rewrite at once: this discourages people and delays the work"
+      ],
+      "followUps": [
+        "When is a base class fine?",
+        "How do you know the new design is better than the old one?"
+      ]
+    }
+  ]
+}

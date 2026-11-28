@@ -1,0 +1,25 @@
+{
+  "id": "s23-present-roi-headline-debug",
+  "title": "Debug mission: the headline that promises too much",
+  "kind": "debug",
+  "lessonId": "s23-present-roi",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Mystery:** a slide generator makes the headline for an ROI talk. A manager reads this headline and approves the work:\n\n`Saves 20 hours a month. Pays back in 4 months.`\n\nLater the manager finds out that the team spends 5 hours a month to maintain the tests. The real saving is 15 hours. The manager feels misled. A second case is worse. The tests cost more than they save, and the headline says `Pays back in null months.`\n\nAn honest headline uses the **net** hours (after maintenance) and says clearly when there is no pay back.\n\nThe required texts:\n- Normal: `Saves 15 hours a month after maintenance. Pays back in 4 months.`\n- Never pays back: `Does not pay back at this size.`\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `headline`.\n2. Fix the function so that it uses the net hours and handles `null`.\n3. Press Run.\n\n**When it works you will see:** four tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "interview-communication"
+  ],
+  "hints": [
+    "The object `r` has `savedHours`, `netHours` and `breakEvenMonths`. The headline uses the wrong one for the hours.",
+    "Check for `null` first. If `r.breakEvenMonths` is `null`, return the short text and stop.",
+    "Use `r.netHours` in the normal text.",
+    "if (r.breakEvenMonths === null) return 'Does not pay back at this size.'; Then use r.netHours."
+  ],
+  "learnerFile": {
+    "js": "headline.js"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

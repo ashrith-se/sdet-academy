@@ -1,0 +1,19 @@
+{
+  "id": "s08-gaps-keyboard-forms-accordion-tab-debug",
+  "title": "Debug mission: the Tab that stops too early",
+  "kind": "debug",
+  "lessonId": "s08-gaps-keyboard-forms-accordion",
+  "languages": ["js", "ts"],
+  "instructions": "**The mystery.** A teammate wrote a keyboard test for the Forms lab. It fails. The error says the focus is on the wrong box.\n\nThe test also presses Enter on an empty form. A planted bug in the page lets an empty `Full name` pass. Your fixed test must fail on that bug.\n\n**Steps**\n1. Press Run. Read the error. It names the element that has the focus.\n2. Look at the block marked `// 👉 YOUR TURN`. Count the Tab presses.\n3. Fix the test so the focus reaches `Password`.\n4. Press Run again.\n\n**When it works you will see:** one test passes and the result shows **validated**.\n\nStuck? Hints are free.",
+  "skills": ["ui-forms-inputs"],
+  "hints": [
+    "The error says the focus is on Email address. Look at the line before it. How many times does the test press Tab?",
+    "From Full name the order is Email address, then Password. Each Tab moves one control.",
+    "You need two Tab presses before the check on Password.",
+    "Add one more line: `await page.keyboard.press('Tab');` before the check on Password."
+  ],
+  "learnerFile": { "js": "keyboard-form.spec.js", "ts": "keyboard-form.spec.ts" },
+  "mutants": ["lab-form-required-not-enforced"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

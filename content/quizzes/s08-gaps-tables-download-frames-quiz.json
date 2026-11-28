@@ -1,0 +1,109 @@
+{
+  "id": "s08-gaps-tables-download-frames-quiz",
+  "lessonId": "s08-gaps-tables-download-frames",
+  "title": "Check yourself: pages, frames, toasts and saved files",
+  "skills": ["ui-tables-grids", "ui-file-operations", "ui-frames-iframes", "ui-advanced-elements"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "The Tables lab shows 5 of 25 people per page. A test clicks `Next page` four times. What should the page say?",
+      "options": [
+        "`Page 4 of 5`",
+        "`Page 5 of 5`, and `Next page` is disabled",
+        "`Page 5 of 5`, and `Next page` is enabled",
+        "`Page 1 of 5`"
+      ],
+      "answer": [1],
+      "explanation": "The test starts on page 1. Four clicks reach page 5. That is the last page, so `Next page` must be disabled.",
+      "optionNotes": {
+        "0": "Start from page 1. Four clicks add four, so you reach page 5.",
+        "2": "On the last page there is nowhere to go. The button must be disabled."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A page removes an iframe after a payment. Which check waits for the iframe to be gone?",
+      "options": [
+        "`await page.waitForTimeout(5000)`",
+        "`await expect(page.locator('iframe[title=\"Pay\"]')).toHaveCount(0)`",
+        "`await page.frameLocator('iframe[title=\"Pay\"]').getByRole('button').click()`",
+        "`await expect(page.locator('iframe[title=\"Pay\"]')).toBeVisible()`"
+      ],
+      "answer": [1],
+      "explanation": "A count of 0 retries until the iframe tag is gone. `waitFor({ state: 'detached' })` does the same. A sleep only guesses.",
+      "optionNotes": {
+        "0": "A sleep may be too short or too long. It does not look at the page.",
+        "2": "This tries to click inside a frame that should be gone. It waits and then fails.",
+        "3": "This checks the opposite: that the iframe shows."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The toast says `Message sent.` and hides after about 3 seconds. Which test is best?",
+      "options": [
+        "Click, then `waitForTimeout(3500)`, then check nothing",
+        "Click, check `toHaveText('Message sent.')`, then check `toBeHidden()`",
+        "Click, then check only `toBeHidden()`",
+        "Click, then check only `toBeVisible()`"
+      ],
+      "answer": [1],
+      "explanation": "The first check proves the user can read the message. The second proves it goes away. Both checks wait by themselves.",
+      "optionNotes": {
+        "2": "The toast is hidden before the click too. This check would pass even if no toast ever showed.",
+        "3": "This proves it shows. It does not prove that it goes away."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "What does `await download.saveAs(target)` do?",
+      "options": [
+        "It starts the download",
+        "It copies the downloaded file to the path `target`",
+        "It deletes the temporary file of Playwright",
+        "It checks the content of the file"
+      ],
+      "answer": [1],
+      "explanation": "`saveAs` writes a copy of the file at a path you choose. The test must still read the copy and check its content.",
+      "optionNotes": {
+        "0": "The click starts the download. `saveAs` runs after the `download` event.",
+        "3": "`saveAs` only saves. You read the file and check it yourself."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Select the safe habits for files that a test saves.",
+      "options": [
+        "Make a new empty folder with `mkdtemp` for each test",
+        "Remove the folder in a `finally` block",
+        "Save the file over an old file with the same name",
+        "Delete only the folder that the test made"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "A new folder avoids clashes. `finally` removes it even when a check fails. Only delete what you made, so you never remove someone else's files.",
+      "optionNotes": {
+        "2": "Saving over an old file can destroy data that is not yours. Use a new folder."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "A download test checks only that the file name is `report.csv`. A broken page sends a file with that name and 0 bytes. What happens?",
+      "options": [
+        "The test fails, because the file is empty",
+        "The test passes and the bug stays hidden",
+        "The test cannot run",
+        "The test fails, because `saveAs` refuses empty files"
+      ],
+      "answer": [1],
+      "explanation": "The name is right, so the check passes. Read the file and check its content. Then the empty file makes the test fail.",
+      "optionNotes": {
+        "3": "`saveAs` copies empty files without any complaint. Only your own check can fail."
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-> **Mission:** By the end you can read a version number and a range like `^1.2.3`, and explain what `package-lock.json` and `node_modules` are for.
+> **Mission:** By the end you can read a version number and a range like `^1.2.3`, and explain what `package-lock.json` and `node_modules` are for. The academy cannot run npm or install packages for you, so this lesson uses reading and writing puzzles.
 
 ## Hook: "it worked yesterday"
 

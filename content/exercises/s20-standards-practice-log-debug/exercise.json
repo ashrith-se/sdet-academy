@@ -1,0 +1,25 @@
+{
+  "id": "s20-standards-practice-log-debug",
+  "title": "Debug mission: the night failure nobody can trace",
+  "kind": "debug",
+  "lessonId": "s20-standards-practice",
+  "languages": [
+    "js"
+  ],
+  "instructions": "**Mystery:** a test failed at night. The on-call engineer opens the log and finds this one line:\n\n`2026-03-02T01:14:09Z ERROR Timeout 5000ms exceeded`\n\nThe engineer cannot tell which run, which test or which step failed. The evidence is not there. In the morning nobody can find the cause.\n\n**Observability** means you can see what happened without guessing. A good log line has the run, the test and the step. It never shows a secret.\n\nThe fix must give lines in this exact shape:\n\n`2026-03-02T01:14:09Z ERROR run=R42 test=checkout step=pay Timeout 5000ms exceeded`\n\n**Steps**\n1. Find `// 👉 YOUR TURN` in `formatLog`.\n2. Make the line contain `run=`, `test=` and `step=`, in that order, after the level.\n3. If the message contains `token=` followed by letters or digits, replace those characters with `***`. The helper `maskSecrets` is there. Use it.\n4. Press Run.\n\n**When it works you will see:** four tests pass.\n\nStuck? Hints are free.",
+  "skills": [
+    "enterprise-standards"
+  ],
+  "hints": [
+    "The entry has the fields `time`, `level`, `runId`, `test`, `step` and `message`. The current line uses only three of them.",
+    "Build the text with a template string. Put `run=${entry.runId}` after the level.",
+    "The message must go through `maskSecrets(entry.message)`, so a token never appears in the log.",
+    "return `${entry.time} ${entry.level} run=${entry.runId} test=${entry.test} step=${entry.step} ${maskSecrets(entry.message)}`;"
+  ],
+  "learnerFile": {
+    "js": "log-format.js"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

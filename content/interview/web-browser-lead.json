@@ -1,0 +1,69 @@
+{
+  "area": "web-browser",
+  "questions": [
+    {
+      "id": "iq-web-browser-011",
+      "area": "web-browser",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Set a policy for browser state and isolation in tests",
+      "prompt": "Your suite logs in once and shares the saved login state with every test. Over time, tests leave items in the cart and change settings. Other tests fail in odd ways, and only in some orders. As the lead, what policy do you set for browser state?",
+      "skills": [
+        "contexts-auth-state",
+        "web-http",
+        "flaky-diagnosis"
+      ],
+      "explanation": "A strong answer finds the root cause in shared state, not in timing. It makes isolation the default, limits saved login state to its real purpose and checks the policy with parallel runs.",
+      "keyPoints": [
+        "Each test gets a fresh browser context by default, so cookies and storage do not leak",
+        "Use a saved login state (storage state) only to skip the login screen, not to share changing data",
+        "Make each test create the data it needs and not depend on another test",
+        "Use a different account for each worker when the app stores data per user",
+        "Check the rule with a run in random order or with several workers",
+        "Keep a few tests that do the real login, to protect that path"
+      ],
+      "modelAnswer": "The root cause is shared state. Browser state includes cookies, local storage and the data the server keeps for an account. When tests share it, the result of one test depends on the tests before it. My policy has three rules. First, each test uses its own browser context, which Playwright gives by default. Second, a saved login state may be used only to skip the login screen. It must not carry cart items or settings that tests change. Third, a test creates its own data, for example through the API, and does not rely on another test. If the app stores data for the account, each worker gets its own account. I prove the rules with runs in parallel and in another order. Finally, a few tests do the real login screen, so that path stays covered.",
+      "commonMistakes": [
+        "Running all tests in one worker: the failures are hidden and the suite becomes slow",
+        "Adding clean-up steps at the end of each test: a crash skips them, so the next test is still dirty",
+        "Writing tests that depend on the order: one failure then breaks all the later tests"
+      ],
+      "followUps": [
+        "How would you find out which test leaves the dirty state?",
+        "What does the team lose if you use a new login in every test?"
+      ]
+    },
+    {
+      "id": "iq-web-browser-012",
+      "area": "web-browser",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Decide how much accessibility checking belongs in the pipeline",
+      "prompt": "A product manager asks: \"Can you add an accessibility check to the pipeline, so we know the app is accessible?\" You know that automatic tools find only some problems. How do you answer? What do you build, and what do you tell the manager it does not prove?",
+      "skills": [
+        "a11y-compat",
+        "risk-test-strategy",
+        "ci-cd-yaml"
+      ],
+      "explanation": "A strong answer starts a cheap automatic layer and states clearly what it cannot prove. It adds keyboard checks and manual review for the part that tools cannot judge.",
+      "keyPoints": [
+        "Say yes to a first step and be clear about the limit",
+        "An automatic scan finds many typical problems, such as missing labels or low contrast, quickly and on every change",
+        "It cannot judge whether the page makes sense with a screen reader or with a keyboard only",
+        "Add keyboard and role-based checks in tests for the main journeys, because they use the same locators",
+        "Plan manual checks, with a real screen reader, before big releases",
+        "Report \"no problems found by the scan\", never \"the app is accessible\""
+      ],
+      "modelAnswer": "I say yes, and I explain the limit in the same sentence. A scan runs on every pull request and finds typical problems fast, for example an image with no text alternative or a form field with no label. That is a cheap and useful first layer. But a scan cannot tell if a page is easy to use with a keyboard or a screen reader. A person must check that. So I build three things. First, an automatic scan on the main pages. Second, keyboard and role-based checks in the main journeys. If a test can find a button with `getByRole`, the button has a role and a name, which helps real users too. Third, a manual check before big releases. In my report I write \"the scan found no problems\", never \"the app is accessible\". This keeps the manager informed and protects the team from a false promise.",
+      "commonMistakes": [
+        "Promising that the scan proves accessibility: it covers only a part of the problems",
+        "Refusing because the tool is not perfect: a cheap partial check is still better than none",
+        "Running the scan once before release: problems then arrive late and cost more to fix"
+      ],
+      "followUps": [
+        "What would you do with 40 existing problems on day one of the scan?",
+        "Which pages would you scan first, and why?"
+      ]
+    }
+  ]
+}

@@ -85,7 +85,7 @@
         "pw-api-testing",
         "api-auth-test-data"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer shows that a good API refuses bad input in the right way. It names the status codes 400 or 422, 401 and 403, and it checks that the failed call created nothing."
     },
     {
       "id": "iq-api-auth-004",
@@ -171,7 +171,7 @@
         "contexts-auth-state",
         "fixtures-hooks"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer logs in once per worker, not once per test, so the suite stays fast. It also keeps secrets out of code and plans for a token that expires."
     },
     {
       "id": "iq-api-auth-007",
@@ -258,7 +258,7 @@
         "security-test-data",
         "risk-test-strategy"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer proves that a customer cannot read another customer's order, by using data from two real customers. It also checks the missing-token case, the admin case and that the refusal leaks nothing."
     },
     {
       "id": "iq-api-auth-010",
@@ -289,7 +289,7 @@
         "enterprise-standards",
         "api-auth-test-data"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer puts most checks at the fast API level and adds contract checks between services. It shares one small helper library and gives each failure an owner."
     }
   ]
 }

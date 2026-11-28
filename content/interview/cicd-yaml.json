@@ -36,7 +36,7 @@
       "competency": "Explain why a pipeline uses npm ci and not npm install",
       "prompt": "A teammate asks why the pipeline runs `npm ci` and not `npm install`. What is the best answer?",
       "options": [
-        "`npm ci` installs the exact versions in the lockfile and stops with an error if the lockfile and `package.json` do not match.",
+        "`npm ci` installs the exact versions in the lockfile and stops with an error if `package.json` needs something that the lockfile does not list, or lists at a different version.",
         "`npm ci` is only faster, so the result is the same.",
         "`npm ci` updates every package to the newest version, so the pipeline always tests the latest code.",
         "`npm ci` also downloads the Playwright browsers."
@@ -113,7 +113,7 @@
         "ci-cd-yaml",
         "reporting"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer knows that the runner is deleted after the job and that a step is skipped after a failure by default. The fix is a condition that lets the upload step run after a failed test."
     },
     {
       "id": "iq-cicd-yaml-005",
@@ -170,7 +170,7 @@
         "ci-cd-yaml",
         "parallel-sharding"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer reads the YAML closely and finds every fault: the fixed shard value, the same artifact name, the missing upload condition, the missing merge job and fail-fast. Each fault comes with its fix."
     },
     {
       "id": "iq-cicd-yaml-007",
@@ -178,7 +178,7 @@
       "band": "intermediate",
       "kind": "choice",
       "competency": "Triage a red pipeline: environment, test bug or product bug",
-      "prompt": "A pipeline run is red. The log shows 31 of 38 tests failing in the first seconds. Every error says `connect ECONNREFUSED 127.0.0.1:4320`. The 7 passing tests do not open a page. What do you check first?",
+      "prompt": "A pipeline run is red. The log shows 31 of 38 tests failing in the first seconds. Every error says `net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4320/`. The 7 passing tests do not open a page. What do you check first?",
       "options": [
         "Rewrite the 31 failing locators, because the selectors changed.",
         "Raise `retries` to 5, so the tests pass on a later try.",
@@ -259,7 +259,7 @@
         "ci-cd-yaml",
         "flaky-diagnosis"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer refuses to hide a failing exit code and looks for the cause first. It uses a time-limited quarantine with an owner, so the test still runs but does not block merges."
     },
     {
       "id": "iq-cicd-yaml-010",
@@ -319,7 +319,7 @@
         "parallel-sharding",
         "risk-test-strategy"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer matches each suite to its purpose: fast smoke tests on pull requests and the long suite on a schedule with shards. It also sets safe permissions and names the gap that a nightly run leaves."
     },
     {
       "id": "iq-cicd-yaml-012",
@@ -351,7 +351,7 @@
         "enterprise-standards",
         "interview-communication"
       ],
-      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+      "explanation": "A strong answer starts from the manager's real goal and shows the cost of hiding failures with numbers. It offers a safe plan with quarantine, required checks and weekly measures, and it promises no false results."
     }
   ]
 }

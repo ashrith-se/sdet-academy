@@ -81,7 +81,7 @@
       "skills": [
         "pom-framework"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer says a page object keeps the locators and actions of a page in one place. It also names a real warning sign, such as a huge class or hidden waits."
     },
     {
       "id": "iq-framework-design-004",
@@ -166,7 +166,7 @@
         "parallel-sharding",
         "fixtures-hooks"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer finds the root cause, which is shared fixed data, and fixes the design with a factory that makes unique data. It rejects one worker and retries because they only hide the problem."
     },
     {
       "id": "iq-framework-design-007",
@@ -254,7 +254,7 @@
         "config-environments",
         "enterprise-standards"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer gives each layer one job and shows how fixtures build page objects for the tests. It also names one trade-off, such as more layers meaning more to learn."
     },
     {
       "id": "iq-framework-design-010",
@@ -285,7 +285,7 @@
         "pom-framework",
         "config-environments"
       ],
-      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+      "explanation": "A strong answer turns a shared style into written rules that tools check on every pull request. It also covers planned upgrades, named owners and help for new people."
     }
   ]
 }

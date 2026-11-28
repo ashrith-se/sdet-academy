@@ -97,12 +97,16 @@ A test then asks for `loggedIn` and gets a request that is already logged in, wi
 
 Two things in the subtopic list this API does not offer:
 
-- **Upload and download.** The ticket API has no file endpoint and no multipart body. The file lab pages in the academy practise files in the browser.
-- **Mocking an API.** Mocking replaces a real answer with a made-up one. That is the topic of the Network lab, a later stage. Mocking is for the browser side, where you control what the page receives.
+- **Upload and download.** The ticket API has no file endpoint and no multipart body. A test cannot upload or download a file through it. A form or multipart body gets status `415`. The practice app keeps files out of this API on purpose. Files are practised in the browser, in the lesson `s08-file-operations`, on the Files lab page.
+- **Mocking an API.** Mocking replaces a real answer with a made-up one. That is the topic of the Network lab, a later stage. Mocking is for the browser side, where you control what the page receives. The lesson `s19-routing-core` teaches `page.route` and `route.fulfill`. A test of the real API does not mock. It talks to the real API.
 
 So this lesson practises these two ideas only by explaining them. The exercises run on the real ticket API.
 
 {{check:s18-api-data-workflows-quiz:q3}}
+
+{{check:s18-api-data-workflows-quiz:q-gap1}}
+
+{{check:s18-api-data-workflows-quiz:q-gap2}}
 
 In plain English: a fixture shares setup and cleanup. Config keeps addresses out of tests.
 

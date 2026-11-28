@@ -1,0 +1,88 @@
+{
+  "id": "s12-explain-your-framework-quiz",
+  "lessonId": "s12-explain-your-framework",
+  "title": "Check yourself: explain your framework",
+  "skills": ["pom-framework", "interview-communication"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Where does the code `page.getByRole('button', { name: 'Pay' })` belong?",
+      "options": [
+        "In a test, next to the check",
+        "In a page object, because it knows where a button is on one page",
+        "In the config file",
+        "In the docs folder"
+      ],
+      "answer": [1],
+      "explanation": "Knowing where things are on a page is the job of a page object. Tests then stay short and say what the user does.",
+      "optionNotes": {
+        "0": "Selectors in tests are copied into many tests. One page change then breaks all of them."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A trade-off says: \"We use page objects. It makes tests easier to read.\" What is missing?",
+      "options": [
+        "The option",
+        "The cost: what the team gives up",
+        "Nothing, it is complete",
+        "The file names"
+      ],
+      "answer": [1],
+      "explanation": "The sentence has the option and a benefit. It has no cost. Add one: it adds a layer that new teammates must learn.",
+      "optionNotes": {
+        "2": "A trade-off needs a cost. Without a cost it is a sales pitch."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The facts say the suite runs in a CI pipeline on every push. A teammate writes: \"Known limitation: the suite does not run in CI.\" What should you do?",
+      "options": [
+        "Keep it. A limitation makes the report look honest",
+        "Remove it. It is not true, so it breaks trust",
+        "Move it to the trade-off",
+        "Change the facts"
+      ],
+      "answer": [1],
+      "explanation": "A limitation must be true. Check each claim against the facts. An invented weakness is as bad as a hidden one.",
+      "optionNotes": {
+        "3": "Facts are what really happened. You do not change them to fit the text."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "The academy checks your explanation and all tests pass. What does that prove?",
+      "options": [
+        "The writing is clear and convincing",
+        "The structure and the facts are right. A person must still judge the writing",
+        "The framework has no bugs",
+        "The interviewer will approve"
+      ],
+      "answer": [1],
+      "explanation": "A test can check fields and facts. It cannot judge clarity. Read the text aloud and ask a teammate to use the rubric.",
+      "optionNotes": {
+        "0": "No test can prove that. That is why a rubric and a person are needed."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Select every part of a good written framework explanation.",
+      "options": [
+        "Layers, each with a one-sentence job",
+        "One trade-off with option, cost and reason",
+        "One known limitation with a next step",
+        "A claim that the framework has no weaknesses"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "A good explanation has layers, one honest trade-off and one real limitation. A claim of no weaknesses is never believable.",
+      "optionNotes": {
+        "3": "Every framework has weaknesses. Saying so builds trust."
+      }
+    }
+  ]
+}
