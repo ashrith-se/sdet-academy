@@ -97,3 +97,11 @@ Authors ran all new exercises through the real runner (pr-api 84/84, pr-ecom 23 
 
 ## Phase 7 (Interview Centre, Library, rounds), 2026-11-28
 Authors: all 15 round exercises through the real runner. Lead: tests/content (excluding exercises) 1339/1340 (outline.test.ts, known), web+mastery+persistence+engagement+interview+practice-app 456/456, readability 0 debt (1239 files), typecheck, lint, build clean. Real-content loader smoke: 162 questions, 4 mocks, 13 gates, 12 graduation items, 66 library entries. Not run: full unit suite, e2e, browser check of the new pages, fact-check of unrun Playwright/Git claims in question and library text.
+
+## Phase 8 (hardening), 2026-11-28 (all numbers are real runs)
+- Exercises through the real runner: node mode 1,485 of 1,485 (3 shards); Playwright mode 798 of 798 after one fix (shard 4 first run had 1 failure: p03-ecommerce-cart-checkout-debug-confirmation [ts] starter was validated by a timing race; made deterministic with a 400 ms route delay; 3 repeat runs 4/4).
+- Unit, content-guard, web, practice-app, security, interview, persistence, mastery, engagement (everything except the exercise test): 1,933 of 1,933.
+- End-to-end: 13 of 13 existing plus 6 new (tracker, projects, library, Interview Centre, attempt-before-reveal, security) = 19 of 19. Earlier in the phase 2 e2e tests failed: one hit the 240 s limit while the machine was loaded by parallel agents and passed on a quiet machine (2.4 min); one was a stale expectation of "Coming later". Both were handled (second by updating the test to the finished app).
+- Readability 0 debt over 1,339 files; typecheck, lint, build clean.
+- Audit and review: 5 independent subtopic reviewers (about 700 sub-items), 1 fact-checker (about 140 claims), 1 security reviewer with live probes. Findings and fixes are in docs/FINAL_REPORT.md.
+- Not run: nothing known skipped. A human browser review by the user is still open.

@@ -1,5 +1,17 @@
 # Project State
 
+_Last updated: 2026-11-28. ALL BUILD PHASES (0-8) ARE DONE. The sections below the line "History" are older phase notes and may contain statements that were true then; this section is the current truth._
+
+## CURRENT STATE (Phase 8 done, awaiting the user review)
+- **Built:** 238 lessons, 767 exercises, 237 quizzes, 104 planted defects in the practice app, Interview Centre (192 questions, 4 mocks, 5 round lessons, readiness gates), Knowledge Library (66 entries), Skill Mastery Tracker (7 views), 10 projects. See docs/FINAL_REPORT.md for the full list, the real test results and the honest limits.
+- **Verified in Phase 8 (real runs):** all 562 node-mode exercises (1,485 checks) and all 205 Playwright-mode exercises (798 checks) through the real runner; 1,933 unit/content/web/practice-app/security/interview tests; 19 end-to-end tests; readability 0 debt (1,339 files); typecheck, lint, build clean. An independent subtopic audit, a fact check and a security review were done and their findings fixed.
+- **Fixed in Phase 8:** about 50 thin or missing sub-items (16 new lessons, new concepts in existing lessons, 30 lead-level interview questions); 4 wrong and 3 imprecise factual claims; DNS-rebinding exposure of the loopback API (Host/Origin guard); stack-trace leaks; backup size cap; attempt-before-reveal now enforced on the server; one flaky debug starter; stale tests updated to the finished app (outline test is now stricter: no chapter may be left unbuilt).
+- **Open items for the user:** (1) a hands-on review of the finished app in a browser (npm start, http://127.0.0.1:4310); (2) optional later extensions that the plan excludes or defers: axe, BDD/Cucumber, a multi-file framework runner, real cross-browser runs; (3) some interview questions use umbrella skill ids with no mastery entry, so their revision flag never fires (low impact).
+- **Running app:** see the end of docs/FINAL_REPORT.md. Stop processes by exact PID only.
+- **How to resume:** git log --oneline; read this section; run npm start.
+
+## History (older notes)
+
 ## PHASE 7 BUILT (2026-11-28) - awaiting user review; Phase 8 (hardening and the full test run) not started
 - **Delivered:** Interview Centre (162 questions over 15 areas and 4 bands, 107 choice and open; attempt-before-reveal enforced by the server; open answers are self-rated and labelled so), 4 timed mock interviews (junior to lead; questions + a coding/debug round + a verbal explanation), 5 `iv-` round lessons (15 exercises), weak-area tracking with new questions, readiness gates r01-r13 and graduation evidence g01-g12 with exact missing evidence and a no-job-guarantee disclaimer; Knowledge Library (66 entries in 7 collections, searchable). Interview results never raise mastery or give XP; weak areas can flag a skill for revision. Totals now **220 lessons, 718 exercises, 219 quizzes**.
 - **Verified:** authors ran all 15 round exercises through the real runner; lead: content guards 1339/1340 (only the known outline test), web+mastery+persistence+engagement+interview+practice-app 456/456, readability 0 debt over 1239 files (scan now also covers interview/ and library/), typecheck, lint, build clean, real-content loaders accept 162 questions, 4 mocks, 66 library entries. NOT done: browser check of the new pages, e2e, full unit suite, fact-check pass on Playwright/Git claims in questions and library entries that authors checked from memory.

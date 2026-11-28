@@ -260,3 +260,16 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | Knowledge Library (7 collections) | Built | 66 entries, searchable |
 | AI Interview Coach (MB 6.6) | Excluded from MVP (EX 35) | no AI dependency |
 | Browser check of new pages | NOT done | Phase 8 |
+
+## S. Phase 8 (hardening, audit, security), 2026-11-28
+| Item | Status | Notes |
+|---|---|---|
+| Every inventory subtopic taught or exercised | Implemented and independently audited | 5 reviewers; about 50 thin or missing sub-items closed; remaining text-only items are listed in sections P and Q |
+| Full exercise validation | Verified | 2,283 real-runner checks, 0 failing |
+| Security (loopback, no stack traces, safe ids, runner rules) | Reviewed and fixed | DNS rebinding closed; learner code runs as the OS user (documented limit) |
+| Fact check of interview and library claims | Done | 4 wrong, 3 imprecise claims corrected |
+| Attempt before reveal | Server enforced | empty attempt gets 400 |
+| Readability across interview and library | Enforced | scan extended; 0 debt |
+| End-to-end | 19 of 19 | includes the Phase 5-7 pages |
+| Final report | docs/FINAL_REPORT.md | states limits |
+| G9 graduation evidence | Implemented | readiness.json g01-g12; shown with exact missing evidence |

@@ -5,6 +5,11 @@ test.beforeEach(async ({ page }) => {
   await page.request.post('/__reset');
   await page.request.post('/api/login', { data: { email: 'user@example.test', password: 'Password123!' } });
   await page.request.post('/api/cart', { data: { productId: 1, qty: 2 } });
+  // The shop is slow today: it places the order after a short pause. This line keeps the problem the same on every run.
+  await page.route('**/api/shop/checkout', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    await route.continue();
+  });
 });
 
 test('placing an order shows a confirmation with the right total', async ({ page }) => {
