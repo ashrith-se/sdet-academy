@@ -54,13 +54,17 @@ test('learner journey: open lesson, run real code, see real results, progress su
   // Persistence: reload; evidence must still be there (API + sqlite), via mastery page
   await page.reload();
   await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Skill Mastery' }).click();
+  // Phase 5 tracker: the "JS vs TS" tab shows both languages side by side
+  await page.getByRole('tab', { name: 'JS vs TS' }).click();
   // Debug + hint-free challenge both validated => 'advanced' for JavaScript locators (not merged with TS)
   const row = page.getByRole('row', { name: /^Locators Playwright/ });
   await expect(row).toContainText(/advanced/i, { timeout: 30_000 });
   // ...while the TypeScript column of the same skill has no evidence: JS and TS never merge
-  await page.getByLabel('Show both languages').check();
   await expect(row.getByLabel('Revision flag for locators (ts): off')).toBeVisible();
   await expect(row).toContainText(/not-started/i);
+  // the evidence behind the state is explained
+  await row.getByText('Why this state?').first().click();
+  await expect(row.getByText(/not a test of your real job skills/i).first()).toBeVisible();
 });
 
 test('API: invalid exercise id is rejected and server never executes it', async ({ request }) => {

@@ -29,7 +29,9 @@ describe('course outline (chapters)', () => {
 
   it('unbuilt chapters are explicit (planned), not hidden and not faked', () => {
     const planned = outline.stages.flatMap((s) => s.chapters).filter((c) => c.lessonIds.length === 0);
-    expect(planned.length).toBeGreaterThan(0);
+    // Phase 8: every inventory topic now has a lesson, so no chapter may be left unbuilt. If one is ever added without lessons it fails here
+    // until its phase is declared (below) and the user agrees to list it as planned.
+    expect(planned.map((c) => c.id)).toEqual([]);
     for (const c of planned) expect(c.phase).toBeGreaterThanOrEqual(3);
   });
 });

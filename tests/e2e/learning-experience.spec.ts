@@ -123,12 +123,15 @@ test('language-neutral courses (Getting Started) work on the TypeScript path too
   await expect(page.getByText(/belongs to the/i)).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Open exercise/ }).first()).toBeVisible();
 
-  // a section whose content is not built yet lists its planned chapters honestly
+  // Phase 6: the Projects section now lists the real projects with their lessons (nothing says "Coming later")
   await sidebar(page).getByRole('link', { name: 'Projects & Capstone' }).click();
-  await expect(page.getByText('Coming later')).toBeVisible();
-  // a partly built section shows its unbuilt chapters as planned
+  await expect(page.getByRole('region', { name: /Project 3: E-commerce UI automation/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: /Project 10: SDET capstone/ })).toBeVisible();
+  await expect(page.getByText('Coming later')).toHaveCount(0);
+  // CI/CD & Reporting is fully built: real lessons are listed and no chapter is shown as planned
   await sidebar(page).getByRole('link', { name: 'CI/CD & Reporting' }).click();
-  await expect(page.getByText(/Planned: Phase 6, not built yet/).first()).toBeVisible();
+  await expect(page.getByRole('region', { name: /Course: CI\/CD and YAML/ })).toBeVisible();
+  await expect(page.getByText(/Planned: Phase \d, not built yet/)).toHaveCount(0);
 });
 
 test('a lesson written for one language opens in that language by itself; a two-language lesson has its own tabs', async ({ page }) => {
