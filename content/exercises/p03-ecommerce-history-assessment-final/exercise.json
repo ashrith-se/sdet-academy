@@ -1,0 +1,35 @@
+{
+  "id": "p03-ecommerce-history-assessment-final",
+  "title": "Final assessment: the full shop journey",
+  "kind": "challenge",
+  "lessonId": "p03-ecommerce-history-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write two tests that cover the whole shop. You get no step-by-step help. Use your acceptance criteria table.\n\n**Test 1: the journey**\n1. Open `/shop/products.html` and press **Sign in as demo user**. The page must say `Signed in as user@example.test`.\n2. Choose the category gadgets. Set the price from 10 to 20. Press **Apply filters**. The page must say `2 products found`.\n3. Open the product Test Pyramid Poster. The price must be `$12.50`. Add one to the cart.\n4. Open `/shop/checkout.html`. The total must be `$17.50` (12.50 plus 5.00 shipping). Fill all five address fields and press **Place order**.\n5. The confirmation page must have an order number that starts with `SHOP-`, the status `Confirmed` and the total `$17.50`.\n6. Open `/shop/orders.html`. The history must say `1 orders` and list the order.\n\n**Test 2: the unhappy path.** Sign in, put a product in the cart, press **Place order** with an empty form. An error must show and the page must stay on checkout.\n\n**When it works you will see:** two green tests. Then five planted bugs are switched on, one at a time. Your tests must fail for every one of them.\n\nStuck? Hints are free.",
+  "skills": [
+    "integrated-projects",
+    "actions-assertions-sync",
+    "locators"
+  ],
+  "hints": [
+    "The sign-in button is getByRole('button', { name: 'Sign in as demo user' }). The page reloads after the click. Wait for the who text.",
+    "Filters: getByLabel('Category').selectOption('gadgets'), then fill 'Minimum price' and 'Maximum price', then click 'Apply filters'.",
+    "Wait with toHaveText and toHaveURL, never with a fixed sleep. For the order number use the regular expression /confirmation\\.html\\?order=SHOP-/.",
+    "Test 2 can sign in and fill the cart with page.request.post, as the lesson showed. Then open checkout, click Place order and check an error testid such as error-street."
+  ],
+  "learnerFile": {
+    "js": "shop-journey.spec.js",
+    "ts": "shop-journey.spec.ts"
+  },
+  "mutants": [
+    "shop-filter-price-ignored",
+    "shop-product-page-wrong-price",
+    "shop-address-no-validation",
+    "shop-confirmation-wrong-total",
+    "shop-history-missing-order"
+  ],
+  "timeoutMs": 150000,
+  "mode": "playwright"
+}

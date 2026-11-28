@@ -1,0 +1,29 @@
+{
+  "id": "p08-insurance-assessment-cleanup",
+  "title": "Cleanup task: no delete route, so reset",
+  "kind": "guided",
+  "lessonId": "p08-insurance-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The insurance API can create policies, documents and claims. It has no route to delete them, as in many real systems. So a test cannot clean up one item. In this academy, `POST /__reset` puts the whole **practice app** back to its start. It resets only the practice app in memory. It never touches your lesson progress or your saved code.\n\n**Goal:** write down what the app answers before and after a reset.\n\n1. Read `observe`. It creates two policies and one document, resets the app, and looks again. Do not change it.\n2. Replace each placeholder in the block marked `// 👉 YOUR TURN`.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-auth-test-data",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Pat starts with one policy and one document. The robot adds two policies and one document.",
+    "A reset logs everyone out, so the old token gives 401.",
+    "After the reset only the seed data is left, and the counters restart. The first new policy is `POL-3001` again.",
+    "The values in order are 3, 2, 401, 1, 1, 'POL-3001'."
+  ],
+  "learnerFile": {
+    "js": "insurance-cleanup.js",
+    "ts": "insurance-cleanup.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

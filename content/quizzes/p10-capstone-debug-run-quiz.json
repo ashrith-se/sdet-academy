@@ -1,0 +1,84 @@
+{
+  "id": "p10-capstone-debug-run-quiz",
+  "lessonId": "p10-capstone-debug-run",
+  "title": "Check yourself: debugging and honest run numbers",
+  "skills": ["flaky-diagnosis", "parallel-sharding", "reporting", "integrated-projects"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test waits 500 ms and then counts the items once. The server needs 3 seconds. What is the best fix?",
+      "options": [
+        "Wait 3000 ms instead of 500 ms",
+        "Use a check that keeps trying until the count is right, such as toHaveCount",
+        "Run the test twice",
+        "Remove the check"
+      ],
+      "answer": [1],
+      "explanation": "A fixed wait is a guess. It is too long on a fast day and too short on a slow day. A web-first check such as toHaveCount keeps trying until the answer is right or the time limit ends.",
+      "optionNotes": {
+        "0": "This may pass today. On a slower day 3 seconds is not enough, and on a fast day the test wastes time."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test is green. After the shop gets a planted defect, the same test is still green. What does this tell you?",
+      "options": [
+        "The shop is fine",
+        "The test is too weak and does not check the thing that broke",
+        "The planted defect is fake",
+        "The test is fast"
+      ],
+      "answer": [1],
+      "explanation": "A good test fails when the thing it protects is broken. Here the check toContainText('$12') also accepts $12.50 and $12. A full check, toHaveText('$12.50'), fails on the wrong price.",
+      "optionNotes": {
+        "0": "The defect was planted on purpose. Green on a broken shop means a blind test."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The team config uses retries: isCI ? 2 : 0. Why no retries on your own computer?",
+      "options": [
+        "Retries do not work locally",
+        "A retry hides a flaky test, and you want to see flaky tests while you work",
+        "Local computers are faster",
+        "Retries cost money"
+      ],
+      "answer": [1],
+      "explanation": "A retry runs a failed test again. If it passes the second time, the report says flaky. On your computer you want the first failure, so you can find the cause. On CI a retry keeps the team moving, and the report still marks the test as flaky.",
+      "optionNotes": {
+        "0": "Retries work everywhere. The question is whether you want them."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A report has 14 tests: 8 passed, 2 failed, 2 flaky and 2 skipped. What is the honest pass rate? Use clean passes divided by tests that ran, rounded down.",
+      "options": ["57 percent", "66 percent", "71 percent", "83 percent"],
+      "answer": [1],
+      "explanation": "Two tests were skipped, so 12 tests ran. Clean passes are 8. 8 / 12 = 66.6, rounded down to 66. Counting the flaky tests as passes gives 83 percent, which flatters the run.",
+      "optionNotes": {
+        "0": "This divides by all 14 tests. Skipped tests did not run, so they are not in the divisor.",
+        "3": "This counts the flaky tests as passes. A flaky test failed at least once, so it is not a clean pass."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You write a config with three browsers and 4 workers. What does the academy runner use when it runs your test?",
+      "options": [
+        "Three browsers and 4 workers",
+        "One Chromium browser and one worker",
+        "Firefox only",
+        "Whatever your config says"
+      ],
+      "answer": [1],
+      "explanation": "The academy runner has its own fixed config: one Chromium browser, one worker and no retries. Your config object is checked as data. Real cross-browser and parallel runs need your own machine or a CI server, and this academy does not run them.",
+      "optionNotes": {
+        "3": "The academy keeps its own config so every run is safe and the same. Your config file is not used."
+      }
+    }
+  ]
+}

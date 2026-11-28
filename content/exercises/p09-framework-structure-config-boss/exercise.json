@@ -1,0 +1,29 @@
+{
+  "id": "p09-framework-structure-config-boss",
+  "title": "Final task: load the configuration safely",
+  "kind": "challenge",
+  "lessonId": "p09-framework-structure-config",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish `loadConfig` and `describeConfig`. These two are the heart of `config/config.ts`.\n\n`loadConfig` receives an object that looks like `process.env`. It returns one `Config` object. Three places are open.\n\n**Acceptance criteria**\n1. `workers`: if `WORKERS` is not set, use 2 when `ci` is true, else 1. If it is set, it must be a whole number from 1 to 16. Otherwise throw `WORKERS must be a whole number from 1 to 16`.\n2. `password`: for the local environment the default is `Password123!`. For any other environment `TEST_PASSWORD` must be set. If it is missing or empty, throw `Missing secret TEST_PASSWORD for <environment>`.\n3. `describeConfig` returns one line: `staging https://staging.shop.example.test as user@example.test password ******** workers 2`. The real password must never appear.\n\n**When it works you will see:** eight green tests. The last test uses your config to reach the real practice app and log in.\n\nStuck? Hints are free.",
+  "skills": [
+    "config-environments",
+    "enterprise-standards",
+    "pom-framework"
+  ],
+  "hints": [
+    "Start with let workers = ci ? 2 : 1; Then change it only when env.WORKERS is set and not empty.",
+    "Check a whole number with /^\\d+$/.test(text). Then compare Number(text) with 1 and 16.",
+    "For the password: let password = env.TEST_PASSWORD; if it is empty, local gets the default and every other environment throws.",
+    "describeConfig is one template text. Write the word ******** where the password would be."
+  ],
+  "learnerFile": {
+    "js": "config.js",
+    "ts": "config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

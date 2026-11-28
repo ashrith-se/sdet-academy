@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-report-explain-final",
+  "title": "Final assessment: explain your suite and review it honestly",
+  "kind": "challenge",
+  "lessonId": "p10-capstone-report-explain",
+  "languages": ["js"],
+  "instructions": "This is the final assessment of the SDET capstone. Work alone. The starter holds the files of the project, five decisions and seven facts about the run.\n\n**Goal:** explain the architecture and review your own work honestly.\n\n1. Layers: put every file into one layer. Write one sentence for what each layer is for.\n2. Trade-offs: explain at least three decisions. Each needs an option (what you chose), a cost (what you give up) and a reason (why it is still right).\n3. Self-review: answer each of the seven items with yes, partly or no. Use the run facts as your evidence. Do not flatter the work.\n4. Explanation: write at least three short sentences for a new teammate.\n5. Press Run.\n\n**When it works you will see:** five tests pass in about one second.\n\nThe academy checks the structure and the facts. It cannot judge how clear or convincing your writing is. Read your answer aloud, and ask a teammate to review it.\n\nStuck? The hints are free.",
+  "skills": ["interview-communication", "reporting", "risk-test-strategy", "integrated-projects"],
+  "hints": [
+    "Files in the same folder belong in the same layer: tests/, helpers/, the config file and docs/. All eight files must be placed.",
+    "Example for the decision api-setup. The option is: we set up data with the API. The cost is: the set-up does not test the pages. The reason is: it is fast and stable.",
+    "In the self-review, read the run facts. Chromium only means the three-browser item is no. No CI pipeline ran it means the CI item is no. One failure is not fixed, so that item is partly.",
+    "Self-review answers in order: yes, yes, no, no, partly, yes, yes."
+  ],
+  "learnerFile": { "js": "final-assessment.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

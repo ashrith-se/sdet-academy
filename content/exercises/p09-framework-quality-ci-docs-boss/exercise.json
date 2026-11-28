@@ -1,0 +1,29 @@
+{
+  "id": "p09-framework-quality-ci-docs-boss",
+  "title": "Final task: the framework review checklist as code",
+  "kind": "challenge",
+  "lessonId": "p09-framework-quality-ci-docs",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** add four checks to the review list. Then `reviewFramework` can review any framework description.\n\nA framework review lists what is wrong. Each check has an id, a message and a rule. The rule returns true when the problem exists. Six checks are given. Four are missing.\n\n**Acceptance criteria**\nAdd these after the six given checks, in this order.\n1. `no-trace`: fails when `s.trace` is `'off'`.\n2. `hard-waits`: fails when `s.hardWaits` is more than 0.\n3. `shared-state`: fails when `s.sharedStateBetweenTests` is true.\n4. `no-ci`: fails when `s.ciFile` is false.\n\nUse the messages from the comments in the file.\n\n**When it works you will see:** six green tests. A healthy framework gives an empty list. Each problem alone gives exactly its own finding.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework",
+    "enterprise-standards",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Copy one of the six given lines. Change the id, the message and the rule.",
+    "A line looks like: { id: 'no-trace', message: '...', fails: (s) => s.trace === 'off' },",
+    "no-ci fails when something is missing, so its rule uses the not sign: !s.ciFile",
+    "Put the four new lines inside the list, after no-fixtures, in the order no-trace, hard-waits, shared-state, no-ci."
+  ],
+  "learnerFile": {
+    "js": "review.js",
+    "ts": "review.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

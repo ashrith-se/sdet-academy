@@ -1,0 +1,88 @@
+{
+  "id": "p09-framework-structure-config-quiz",
+  "lessonId": "p09-framework-structure-config",
+  "title": "Check yourself: framework plan, environments, secrets and logs",
+  "skills": ["pom-framework", "config-environments", "enterprise-standards"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Where should a test get the web address of the app?",
+      "options": [
+        "It types the address in each test.",
+        "From the config, through baseURL. The test never contains an address.",
+        "From a comment at the top of the file.",
+        "From the page object, which types it."
+      ],
+      "answer": [1],
+      "explanation": "One config holds the address. When the address changes you edit one place. Tests and page objects only use relative paths such as /shop/products.html.",
+      "optionNotes": {
+        "3": "A page object would then hold a copy of the address too."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "`getEnvironment('toString')` must throw. Why would a plain lookup such as `ENVIRONMENTS[name]` be wrong?",
+      "options": [
+        "Plain lookups are always slow.",
+        "A plain object has inherited names such as toString, so the lookup finds something that is not an environment.",
+        "Objects cannot hold addresses.",
+        "It would work. Both are the same."
+      ],
+      "answer": [1],
+      "explanation": "Every object inherits names such as toString and constructor. Object.hasOwn checks only the names you wrote in the table.",
+      "optionNotes": {
+        "3": "The hidden test for toString shows that they are not the same."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A logger hides a secret with `text.replace(secret, '********')`. The line has the secret twice. What is logged?",
+      "options": [
+        "Both copies are hidden.",
+        "Only the first copy is hidden. The second copy is visible.",
+        "Neither copy is hidden.",
+        "The logger throws an error."
+      ],
+      "answer": [1],
+      "explanation": "replace with a text changes only the first match. Use replaceAll, and skip an empty secret.",
+      "optionNotes": {
+        "0": "That is what replaceAll does."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which of these keep secrets safe? Select all that apply.",
+      "options": [
+        "Read TEST_PASSWORD from the environment.",
+        "Mask secrets in every log line.",
+        "Put the staging password in a file called notes.txt in the repository.",
+        "Use the CI secret store for the password."
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "Secrets live in the environment or the secret store. Logs mask them. A file in the repository can be read by everyone who can read the repository, and by its history.",
+      "optionNotes": {
+        "2": "Deleting the file later does not remove it from the history."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "WORKERS is set to the text '2.5'. What should loadConfig do?",
+      "options": [
+        "Round it to 3 and continue.",
+        "Use 2 and continue.",
+        "Throw an error that says WORKERS must be a whole number from 1 to 16.",
+        "Ignore it and use the default."
+      ],
+      "answer": [2],
+      "explanation": "A bad setting should stop the run at the start with a clear message. A silent guess hides the mistake until a confusing failure later.",
+      "optionNotes": {
+        "3": "The person who typed 2.5 would never learn that the value was ignored."
+      }
+    }
+  ]
+}

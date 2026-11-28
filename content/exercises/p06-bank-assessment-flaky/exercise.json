@@ -1,0 +1,31 @@
+{
+  "id": "p06-bank-assessment-flaky",
+  "title": "Failure scenario: the test that fails on the second run",
+  "kind": "debug",
+  "lessonId": "p06-bank-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A teammate wrote a robot that checks one transfer. It passed on Monday. On Tuesday it fails, and nobody changed the bank. The robot is **flaky**: sometimes it passes and sometimes it fails, with the same code.\n\n**Goal:** make the robot give the same right answer every time you run it.\n\n1. Read `run`. It sends 5000 cents ($50.00) from ACC-1001 to ACC-1002 and then checks the balance.\n2. Think about what the bank remembers after the first run. The bank keeps its data in memory until a reset.\n3. Fix the line marked `// 👉 YOUR TURN`. Do not add a reset. Make the wanted value depend on the balance the robot saw at the start.\n4. Press Run.\n\n**When it works you will see:** three tests pass in about two seconds. The hidden test runs your robot three times in a row, with no reset between the runs.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "flaky-diagnosis",
+    "integrated-projects"
+  ],
+  "hints": [
+    "The robot compares the balance to a fixed number. Look at the line after the YOUR TURN comment.",
+    "After the first run the balance is already 795000. The second run starts there, so it ends at 790000. A fixed number cannot be right twice.",
+    "The robot already stores the balance at the start in a variable called `before`. The transfer takes 5000 cents.",
+    "`const wanted: number = before - 5000;`"
+  ],
+  "learnerFile": {
+    "js": "bank-flaky.js",
+    "ts": "bank-flaky.ts"
+  },
+  "mutants": [
+    "bank-balance-not-debited"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

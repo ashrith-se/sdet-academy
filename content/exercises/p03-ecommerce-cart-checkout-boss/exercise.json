@@ -1,0 +1,33 @@
+{
+  "id": "p03-ecommerce-cart-checkout-boss",
+  "title": "Mini boss: three checks for the order API",
+  "kind": "challenge",
+  "lessonId": "p03-ecommerce-cart-checkout",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write the bodies of three API tests for checkout.\n\nThe helper `loginAndFillCart` is finished. It signs in and puts two posters in the cart.\n\n**Acceptance criteria**\n1. An empty address (`{ address: {} }`): status 422, code `VALIDATION_ERROR`, and an error under `fields.fullName`.\n2. The same `checkoutId` sent twice: the first answer is 201, the second is 200, and the order list has exactly 1 order.\n3. After checkout, read the order again with its id. The subtotal is 25, the shipping is 5 and the total is 30.\n\n**When it works you will see:** three green tests. Then three planted bugs are switched on, one at a time. Your tests must fail for each one. Empty test bodies do not.\n\nStuck? Hints are free.",
+  "skills": [
+    "integrated-projects",
+    "pw-api-testing",
+    "api-auth-test-data"
+  ],
+  "hints": [
+    "Send with: await request.post('/api/shop/checkout', { headers, data: { address: {} } });",
+    "For test 2, build one data object with a checkoutId and your address, and send it twice. Then read /api/shop/orders and check the length of orders.",
+    "For test 3, read the id from the checkout answer. Then call request.get('/api/shop/orders/' + id, { headers }) and read its JSON.",
+    "The wrong-total bug only shows when you read the order again. The first answer does not show it."
+  ],
+  "learnerFile": {
+    "js": "order-api.spec.js",
+    "ts": "order-api.spec.ts"
+  },
+  "mutants": [
+    "shop-address-no-validation",
+    "shop-checkout-double-submit",
+    "shop-confirmation-wrong-total"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

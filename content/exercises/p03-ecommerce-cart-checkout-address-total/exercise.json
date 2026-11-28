@@ -1,0 +1,31 @@
+{
+  "id": "p03-ecommerce-cart-checkout-address-total",
+  "title": "Milestone 4: checkout total, address errors and confirmation",
+  "kind": "guided",
+  "lessonId": "p03-ecommerce-cart-checkout",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish the checkout summary check. The shipping fee is left for you.\n\nThe cart holds two posters at 12.50 each. The subtotal is 25. The shop adds a shipping fee when the subtotal is under 50. Your test works out the total itself. This is an oracle: your own sum, not a number copied from the page.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Replace the second `0` with the shipping fee for a subtotal under 50. The lesson table tells you the fee.\n3. Press **Run**.\n\n**When it works you will see:** three green tests. Then two planted bugs are switched on: the address is not checked, and the confirmation total is wrong. Your file must fail for both.\n\nStuck? Hints are free.",
+  "skills": [
+    "integrated-projects",
+    "actions-assertions-sync",
+    "ui-forms-inputs"
+  ],
+  "hints": [
+    "The line is: const shipping = subtotal >= 50 ? 0 : 0; The first 0 is for big orders. Change the second one.",
+    "The fee for a subtotal under 50 is five dollars. Write the number without the dollar sign.",
+    "Write: const shipping = subtotal >= 50 ? 0 : 5;"
+  ],
+  "learnerFile": {
+    "js": "checkout.spec.js",
+    "ts": "checkout.spec.ts"
+  },
+  "mutants": [
+    "shop-address-no-validation",
+    "shop-confirmation-wrong-total"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

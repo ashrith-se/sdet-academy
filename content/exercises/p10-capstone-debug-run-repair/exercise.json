@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-debug-run-repair",
+  "title": "Debug mission: three problems hide in a red suite",
+  "kind": "debug",
+  "lessonId": "p10-capstone-debug-run",
+  "languages": ["js", "ts"],
+  "instructions": "A teammate left this suite for you. When you run it, two tests fail. The third test turns green, but it is not a good test either. Your job is to find three planted problems in the TESTS. The shop is fine.\n\n**Goal:** repair the suite so it passes on the healthy shop and also fails on a shop with a planted defect.\n\n1. Run the starter first. Read the failure messages. Each one points at one line.\n2. Test 1 is about timing. Test 2 is about finding an element. Test 3 is about what the test checks.\n3. Fix each test. Keep the three test names.\n4. Press Run.\n\n**When it works you will see:** three tests pass. The academy then runs your suite against a shop that shows the price $12 instead of $12.50. Your suite must fail there. That is how the academy knows your third test is strong enough.\n\nThe page `/shop/product.html` has these test ids: `product-name`, `product-category`, `product-price`, `product-stock`.\n\nStuck? The hints are free.",
+  "skills": ["flaky-diagnosis", "debugging-trace", "integrated-projects"],
+  "hints": [
+    "Test 1 waits a fixed 500 ms and then counts once. The server needs about 3 seconds. A fixed wait is a guess. Use a check that waits for the number to be right.",
+    "Test 2 times out because no element has the test id `product-title`. Look at the list of test ids in the instructions.",
+    "Test 3 passes, but `toContainText('$12')` also matches $12.50 and $12. A weak check lets a wrong price through. Check the whole text.",
+    "Fixes: `await expect(page.getByTestId('product-item')).toHaveCount(4);` then `'product-name'` then `toHaveText('$12.50')`."
+  ],
+  "learnerFile": { "js": "capstone-debug.spec.js", "ts": "capstone-debug.spec.ts" },
+  "mutants": ["shop-product-page-wrong-price"],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

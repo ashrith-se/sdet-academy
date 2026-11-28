@@ -1,0 +1,105 @@
+{
+  "id": "p03-ecommerce-brief-register-search-quiz",
+  "lessonId": "p03-ecommerce-brief-register-search",
+  "title": "Check yourself: project brief, registration, search and filters",
+  "skills": ["integrated-projects", "pom-framework"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Which sentence is a good acceptance criterion for the price filter?",
+      "options": [
+        "The price filter works well.",
+        "A price from 10 to 20 shows 10 products, and every price is from 10 to 20.",
+        "The filter should be fast and friendly.",
+        "Testers should check the filter."
+      ],
+      "answer": [1],
+      "explanation": "A good criterion has exact values. You can check it with a test, and you know the planted bug that must make it fail.",
+      "optionNotes": {
+        "0": "This is a wish. It does not say what to check.",
+        "2": "Fast and friendly cannot be measured here."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test reads the count text once, right after pressing Apply filters:\n\n```ts\nconst text = await page.getByTestId('result-count').textContent();\nexpect(text).toBe('10 products found');\n```\n\nWhat is the risk?",
+      "options": [
+        "The test may read the old text, because the page has not updated yet.",
+        "The test is too slow.",
+        "textContent does not work on a paragraph.",
+        "toBe cannot compare text."
+      ],
+      "answer": [0],
+      "explanation": "textContent reads once and does not wait. A web-first check such as toHaveText waits and tries again until the text matches.",
+      "optionNotes": {
+        "1": "It is not slow. The problem is that it is too early."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why do we test the price filter logic through the API first?",
+      "options": [
+        "The API gives different prices than the page.",
+        "An API test needs no browser, so it is faster and has fewer ways to fail for other reasons.",
+        "Browser tests cannot check prices.",
+        "Playwright cannot call an API."
+      ],
+      "answer": [1],
+      "explanation": "The API test checks the logic cheaply. One page test is then enough to show that the page displays the answer.",
+      "optionNotes": {
+        "3": "Playwright has the request fixture for API calls. You used it in this lesson."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Your login test uses the right password and sees the welcome text. It never tries a wrong password. A planted bug makes the shop accept any password. What happens?",
+      "options": [
+        "The test fails, because the shop is broken.",
+        "The test still passes, so it gives false confidence.",
+        "The test crashes with a timeout.",
+        "The shop refuses the right password."
+      ],
+      "answer": [1],
+      "explanation": "The right password works in a healthy shop and in the broken shop. Only a test with a wrong password can see this bug.",
+      "optionNotes": {
+        "0": "The test only looks at the happy path. It cannot see the bug."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these are good practice in this project? Select all that apply.",
+      "options": [
+        "Use synthetic data such as user@example.test.",
+        "Check that every test fails when its planted bug is switched on.",
+        "Wait with web-first assertions such as toHaveText.",
+        "Copy the expected number from the page, so the test always agrees with the page."
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Synthetic data keeps real people safe. Planted bugs prove that a test can fail. Web-first checks wait for the page. A number copied from the page cannot find a wrong number on the page.",
+      "optionNotes": {
+        "3": "Work out the expected value yourself. That is the oracle idea from Stage 5."
+      }
+    },
+    {
+      "id": "q6",
+      "type": "single",
+      "prompt": "You call the products API with maxPrice=abc. What should a good shop answer?",
+      "options": [
+        "Status 200 and an empty list.",
+        "Status 500 and a stack trace.",
+        "Status 400 with a clear message that says maxPrice must be a number.",
+        "Status 200 and all 24 products."
+      ],
+      "answer": [2],
+      "explanation": "A bad value from the user is the user's mistake, so the answer is 400 with a clear message. A good test checks the status and the message.",
+      "optionNotes": {
+        "3": "Showing everything hides the mistake. The user would never learn that the price was not used."
+      }
+    }
+  ]
+}

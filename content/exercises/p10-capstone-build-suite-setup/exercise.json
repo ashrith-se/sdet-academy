@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-build-suite-setup",
+  "title": "Milestone 3: set up data and clean up with the API",
+  "kind": "guided",
+  "lessonId": "p10-capstone-build-suite",
+  "languages": ["js", "ts"],
+  "instructions": "A good test makes its own data and cleans up. This robot does both with the shop API. It resets the shop, logs in, fills the cart, checks the checkout, and resets again at the end.\n\n**Goal:** write down what a healthy shop answers for seven checks.\n\n1. Read `observe`. It sends the requests. Do not change it.\n2. The cart holds 2 x \"Test Pyramid Poster\" at $12.50. Shipping is $5.00 when the subtotal is under $50.00.\n3. Replace each `0` in the block marked `// 👉 YOUR TURN`. Money is in dollars.\n4. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. Three planted shop defects must also be caught: a checkout that accepts an empty address, a confirmation total that is wrong, and a history that loses the order.\n\nStuck? The hints are free.",
+  "skills": ["pw-api-testing", "test-data-management", "integrated-projects"],
+  "hints": [
+    "Subtotal is 2 x 12.50 = 25. That is under 50, so shipping is 5. The total is 25 + 5.",
+    "Status codes: 201 means created. 422 means the input is invalid. Money is a plain number such as 30.",
+    "After one checkout the history holds 1 order. After the reset it holds 0.",
+    "The values in order are 5, 30, 422, 201, 30, 1, 0."
+  ],
+  "learnerFile": { "js": "shop-setup.js", "ts": "shop-setup.ts" },
+  "mutants": ["shop-address-no-validation", "shop-confirmation-wrong-total", "shop-history-missing-order"],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

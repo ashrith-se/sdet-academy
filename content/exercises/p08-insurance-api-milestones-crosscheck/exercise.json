@@ -1,0 +1,32 @@
+{
+  "id": "p08-insurance-api-milestones-crosscheck",
+  "title": "Milestone 4: upload in the page, prove it with the API",
+  "kind": "challenge",
+  "lessonId": "p08-insurance-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "This time the person works in the page, and the API checks the result. A page can say \"Uploaded\" and still be wrong. The API list shows what the server really stored. The upload is a dummy: the server gets only the name and the size.\n\n**Goal:** finish the three texts that the page and the API must show.\n\n1. Read the test. It signs in with the form and uploads three dummy files: a good one, an `.exe` file and a file that is one byte too large.\n2. Find the block marked `// 👉 YOUR TURN`. The page uses exact texts. Replace the three placeholders.\n3. Press Run.\n\n**When it works you will see:** one test passes in about 20 to 40 seconds. A server that accepts an `.exe` file, or a file over 100 KB, makes it fail.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "contexts-auth-state",
+    "integrated-projects"
+  ],
+  "hints": [
+    "The success text shows the name and the size: `Uploaded receipt.pdf (2048 bytes)`.",
+    "The error text for the `.exe` file is the rule in words. It names the two allowed file types.",
+    "Only the good upload is stored. The list holds the seed document `window-photo.png` first, then `receipt.pdf`. The names are in a list of texts.",
+    "`'Uploaded receipt.pdf (2048 bytes)'`, `'Only .pdf and .png files are accepted'`, `['window-photo.png', 'receipt.pdf']`"
+  ],
+  "learnerFile": {
+    "js": "insurance-cross-check.spec.js",
+    "ts": "insurance-cross-check.spec.ts"
+  },
+  "mutants": [
+    "ins-upload-accepts-exe",
+    "ins-upload-accepts-large-file"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

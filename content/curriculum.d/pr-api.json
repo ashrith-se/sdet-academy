@@ -1,0 +1,121 @@
+{
+  "lessons": [
+    {
+      "id": "p06-bank-api-milestones",
+      "title": "Project 6, part 1: Practice Bank milestones",
+      "topic": "s18-api-projects",
+      "stage": 18,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s18-api-projects", "s18-api-auth-authz"],
+      "skills": ["pw-api-testing", "integrated-projects"],
+      "minutes": 28,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p06-bank-api-milestones-login",
+        "p06-bank-api-milestones-transfer",
+        "p06-bank-api-milestones-history",
+        "p06-bank-api-milestones-crosscheck"
+      ],
+      "quizId": "p06-bank-api-milestones-quiz"
+    },
+    {
+      "id": "p06-bank-assessment",
+      "title": "Project 6, part 2: failure scenario, cleanup and final assessment",
+      "topic": "s18-api-projects",
+      "stage": 18,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": ["js", "ts"],
+      "prerequisites": ["p06-bank-api-milestones"],
+      "skills": ["pw-api-testing", "integrated-projects"],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p06-bank-assessment-flaky",
+        "p06-bank-assessment-cleanup",
+        "p06-bank-assessment-rules"
+      ],
+      "quizId": "p06-bank-assessment-quiz"
+    },
+    {
+      "id": "p07-crm-api-milestones",
+      "title": "Project 7, part 1: Mini CRM milestones",
+      "topic": "s18-api-projects",
+      "stage": 18,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s18-api-projects", "s18-api-assertions-validation"],
+      "skills": ["pw-api-testing", "integrated-projects"],
+      "minutes": 28,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p07-crm-api-milestones-roles",
+        "p07-crm-api-milestones-create",
+        "p07-crm-api-milestones-search",
+        "p07-crm-api-milestones-crosscheck"
+      ],
+      "quizId": "p07-crm-api-milestones-quiz"
+    },
+    {
+      "id": "p07-crm-assessment",
+      "title": "Project 7, part 2: failure scenario, cleanup and final assessment",
+      "topic": "s18-api-projects",
+      "stage": 18,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": ["js", "ts"],
+      "prerequisites": ["p07-crm-api-milestones"],
+      "skills": ["pw-api-testing", "integrated-projects"],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p07-crm-assessment-rerun",
+        "p07-crm-assessment-cleanup",
+        "p07-crm-assessment-rules"
+      ],
+      "quizId": "p07-crm-assessment-quiz"
+    },
+    {
+      "id": "p08-insurance-api-milestones",
+      "title": "Project 8, part 1: Practice Insurance milestones",
+      "topic": "s18-api-projects",
+      "stage": 18,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s18-api-projects", "s18-api-data-workflows"],
+      "skills": ["pw-api-testing", "integrated-projects"],
+      "minutes": 28,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p08-insurance-api-milestones-onboarding",
+        "p08-insurance-api-milestones-documents",
+        "p08-insurance-api-milestones-status",
+        "p08-insurance-api-milestones-crosscheck"
+      ],
+      "quizId": "p08-insurance-api-milestones-quiz"
+    },
+    {
+      "id": "p08-insurance-assessment",
+      "title": "Project 8, part 2: failure scenario, cleanup and final assessment",
+      "topic": "s18-api-projects",
+      "stage": 18,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": ["js", "ts"],
+      "prerequisites": ["p08-insurance-api-milestones"],
+      "skills": ["pw-api-testing", "integrated-projects"],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p08-insurance-assessment-skip",
+        "p08-insurance-assessment-cleanup",
+        "p08-insurance-assessment-rules"
+      ],
+      "quizId": "p08-insurance-assessment-quiz"
+    }
+  ]
+}

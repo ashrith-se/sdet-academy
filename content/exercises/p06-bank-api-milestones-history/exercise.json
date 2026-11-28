@@ -1,0 +1,30 @@
+{
+  "id": "p06-bank-api-milestones-history",
+  "title": "Milestone 3: read the account history",
+  "kind": "guided",
+  "lessonId": "p06-bank-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The history of an account lists every credit (money in) and debit (money out). The bank shows the **newest row first** and gives five rows per page.\n\n**Goal:** write down what a healthy history answers for account ACC-1001.\n\n1. Read `observe`. It reads page 1, page 3, a credit-only list and a bad page. Do not change it.\n2. Find the block marked `// 👉 YOUR TURN`. Replace each placeholder.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. A bank that lists the oldest row first makes the second test fail.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "integrated-projects"
+  ],
+  "hints": [
+    "The seed data has 12 rows for ACC-1001. The lesson says there are 4 credits and 8 debits.",
+    "Five rows fit on a page. Page 1 and page 2 are full. Page 3 holds what is left.",
+    "The newest row is the gift of 2026-02-28. Write the date as text in the form year-month-day. Page 0 is bad input, so the status is 400.",
+    "The values in order are 12, 5, '2026-02-28', 2, 4, 400."
+  ],
+  "learnerFile": {
+    "js": "bank-history.js",
+    "ts": "bank-history.ts"
+  },
+  "mutants": [
+    "bank-history-wrong-order"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

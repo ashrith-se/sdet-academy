@@ -4,7 +4,7 @@ _Generated from `content/inventory/*.json` by `npm run curriculum:doc`. Do not e
 
 This is the curriculum baseline. Every topic required by the Master Brief (MB), the Expansion (EX) and the Execution Prompt (EP) is listed here with its build phase. A topic is only "done" when a lesson attached to it exists at the stated depth; the **Built** column reflects the real lessons in `content/curriculum.json`.
 
-**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 122. Topics not yet built: 1.
+**Totals:** 123 topics, 50 skills, 10 projects. Topics with a built lesson: 123. Topics not yet built: 0.
 
 ## Phase map
 
@@ -749,7 +749,7 @@ Section: `framework-engineering` · Build phase: 3 · Source: EX §16
 
 ### s12-framework-structure: Framework structure, utilities, logging, standards and documentation
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: s12-framework-structure (hands-on), s12-framework-standards (hands-on)
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 15 · Built: p09-framework-structure-config (hands-on), p09-framework-fixtures-pom-api (hands-on), p09-framework-quality-ci-docs (hands-on), s12-framework-structure (hands-on), s12-framework-standards (hands-on)
 - Skills: pom-framework, config-environments · Sources: EX §16, MB L15
 - Subtopics: Project folder structure; Fixtures and dependency management; Reusable utilities; Logging and error handling; Custom assertions; API service classes; Test organisation, naming and coding standards; ESLint and Prettier; Secrets and configuration separation; Documentation and onboarding; Practical outcome: small reusable framework
 - Practice and assessment: Build a small framework from a starter workspace; validated by running its suite and mutants
@@ -763,7 +763,7 @@ Section: `framework-engineering` · Build phase: 3 · Source: EX §16
 
 ### s12-ecommerce-ui-project: E-commerce UI automation project (Playwright)
 
-- Phase 6 · target depth: hands-on · tracks: both · original levels: 21 · Built: not built
+- Phase 6 · target depth: hands-on · tracks: both · original levels: 21 · Built: p03-ecommerce-brief-register-search (hands-on), p03-ecommerce-cart-checkout (hands-on), p03-ecommerce-history-assessment (hands-on)
 - Skills: integrated-projects, pom-framework · Sources: EX §28, MB L21
 - Subtopics: Registration, login, search, filters, product, cart, checkout, address, order confirmation and history; Rebuilds the Shop Inspector checks with Playwright, fixtures and page objects
 - Practice and assessment: Project 3: requirements, milestones, starter tests, failure scenarios and a final independent assessment
@@ -829,7 +829,7 @@ Section: `debugging-reliability` · Build phase: 3 · Source: EX §18
 
 ### s14-flaky-diagnosis: Flaky tests, root cause and the Bug Simulator catalogue
 
-- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: s14-flaky-diagnosis (hands-on), s14-bugsim-code (hands-on), s14-bugsim-setup (hands-on)
+- Phase 3 · target depth: hands-on · tracks: both · original levels: 14 · Built: p10-capstone-debug-run (hands-on), s14-flaky-diagnosis (hands-on), s14-bugsim-code (hands-on), s14-bugsim-setup (hands-on)
 - Skills: flaky-diagnosis, debugging-trace · Sources: EX §18, MB L14, MB §6.8, MB §5.4
 - Subtopics: Reproduce failures; product versus test versus environment defects; Flakiness causes: missing awaits, bad locators, races, shared data, fixed sleeps, unstable dependencies; Retry analysis and root-cause analysis; Failure triage; Authored defect catalogue: missing await, incorrect locator, weak assertion, fixed sleep, wrong timeout, wrong fixture scope, shared data in parallel, wrong API endpoint/payload
 - Practice and assessment: One broken-test exercise per defect type; track independent solve versus hint usage
@@ -954,7 +954,7 @@ Section: `api-testing` · Build phase: 4 · Source: EX §22
 
 ### s18-api-projects: API projects on local synthetic APIs
 
-- Phase 4 · target depth: hands-on · tracks: both · original levels: 13, 21 · Built: s18-api-projects (hands-on)
+- Phase 4 · target depth: hands-on · tracks: both · original levels: 13, 21 · Built: p06-bank-api-milestones (hands-on), p06-bank-assessment (hands-on), p07-crm-api-milestones (hands-on), p07-crm-assessment (hands-on), p08-insurance-api-milestones (hands-on), p08-insurance-assessment (hands-on), s18-api-projects (hands-on)
 - Skills: pw-api-testing, integrated-projects · Sources: EX §22, EX §28
 - Subtopics: Registration and login; Product catalogue and search; Cart and order workflow; Banking-style accounts and simulated transfers; CRM CRUD; Insurance-style policy and claim workflow
 - Practice and assessment: Project 4 API testing; banking/CRM/insurance APIs may be depth-marked if time-boxed
@@ -1013,7 +1013,7 @@ Section: `testing-foundations` · Build phase: 6 · Source: EX §24
 
 ### s20-test-strategy: Test strategy, test doubles and automation ROI
 
-- Phase 6 · target depth: hands-on · tracks: shared · original levels: 19, 20 · Built: s20-test-pyramid-doubles (hands-on), s20-risk-strategy-roi (hands-on)
+- Phase 6 · target depth: hands-on · tracks: shared · original levels: 19, 20 · Built: p10-capstone-requirements-strategy (hands-on), p10-capstone-build-suite (hands-on), p10-capstone-report-explain (hands-on), s20-test-pyramid-doubles (hands-on), s20-risk-strategy-roi (hands-on)
 - Skills: risk-test-strategy · Sources: EX §24
 - Subtopics: Unit, component, integration, contract and end-to-end boundaries; API test strategy and service dependencies; Test doubles: mock, stub, fake; What to mock versus test against a real local service; Data and state management; Risk-based coverage and test selection; Test maintenance cost and automation ROI; Code review and readable tests
 - Practice and assessment: Write a risk-based test strategy for a supplied app; rubric assessed

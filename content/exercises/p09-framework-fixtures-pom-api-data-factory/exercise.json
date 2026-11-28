@@ -1,0 +1,29 @@
+{
+  "id": "p09-framework-fixtures-pom-api-data-factory",
+  "title": "Milestone 2: a data factory",
+  "kind": "guided",
+  "lessonId": "p09-framework-fixtures-pom-api",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make `makeUser` give every user a different email.\n\nA data factory builds test data with good defaults. A test passes only the values it cares about. This is ONE file of the framework: `data/factories.ts`.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Build the email from the `counter`: `user1@example.test`, then `user2@example.test`, and so on.\n3. Press **Run**.\n\n**When it works you will see:** six green tests. The last one sends your `makeAddress` to the real practice shop. Then the planted bug \"address is not checked\" is switched on. The test must fail for it.\n\nStuck? Hints are free.",
+  "skills": [
+    "test-data-management",
+    "pom-framework"
+  ],
+  "hints": [
+    "Only the email line changes.",
+    "Use a template text with a placeholder: `user${counter}@example.test` (written with backticks).",
+    "Write: email: `user${counter}@example.test`,"
+  ],
+  "learnerFile": {
+    "js": "factories.js",
+    "ts": "factories.ts"
+  },
+  "mutants": [
+    "shop-address-no-validation"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

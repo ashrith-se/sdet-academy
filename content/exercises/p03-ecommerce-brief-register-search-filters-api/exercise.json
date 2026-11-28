@@ -1,0 +1,30 @@
+{
+  "id": "p03-ecommerce-brief-register-search-filters-api",
+  "title": "Milestone 2: check search and filters through the API",
+  "kind": "guided",
+  "lessonId": "p03-ecommerce-brief-register-search",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish the price filter check. The other three checks are already written.\n\nAn API check talks to the shop without a browser. It is fast, so it is a good first layer of your project. The API address is `/api/shop/products`. It accepts a query text such as `minPrice=10&maxPrice=20`.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Write the query text: minPrice 10, maxPrice 20 and pageSize 50. Join the parts with `&`.\n3. Press **Run**.\n\n**When it works you will see:** four green tests. Then two planted bugs are switched on, one at a time: the filter is ignored, and the price sort is reversed. Your file must fail for both.\n\nStuck? Hints are free.",
+  "skills": [
+    "integrated-projects",
+    "pw-api-testing"
+  ],
+  "hints": [
+    "The query is one text. The three parts are joined with the & sign.",
+    "The shape is name=value&name=value&name=value.",
+    "The query is 'minPrice=10&maxPrice=20&pageSize=50'."
+  ],
+  "learnerFile": {
+    "js": "filters.spec.js",
+    "ts": "filters.spec.ts"
+  },
+  "mutants": [
+    "shop-filter-price-ignored",
+    "shop-sort-price-reversed"
+  ],
+  "timeoutMs": 90000,
+  "mode": "playwright"
+}

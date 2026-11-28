@@ -1,0 +1,30 @@
+{
+  "id": "p09-framework-fixtures-pom-api-pom-fixtures",
+  "title": "Milestone 3: a component, a page object and a fixture in one file",
+  "kind": "guided",
+  "lessonId": "p09-framework-fixtures-pom-api",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish one fixture. Three short tests use a component and a page object.\n\nA real framework has separate files for each part. The runner allows ONE learner file per exercise. So the component (`ProductCard`), the page object (`ProductsPage`) and the fixture sit together here. This is a small model of the structure. It is not a full framework.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN` in the fixture `productsPage`.\n2. Open the page with `products.open()`, then give `products` to the test with `use`.\n3. Press **Run**.\n\n**When it works you will see:** three green tests. Then two planted bugs are switched on: the price filter is ignored, and the price sort is reversed. Your file must fail for both.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework",
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "A fixture must call use(). If it does not, Playwright reports that the fixture never gave its value.",
+    "Two lines are needed: one that opens the page and one that calls use.",
+    "await products.open(); then await use(products);"
+  ],
+  "learnerFile": {
+    "js": "products-framework.spec.js",
+    "ts": "products-framework.spec.ts"
+  },
+  "mutants": [
+    "shop-filter-price-ignored",
+    "shop-sort-price-reversed"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

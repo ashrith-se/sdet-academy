@@ -1,0 +1,63 @@
+{
+  "id": "p07-crm-assessment-quiz",
+  "lessonId": "p07-crm-assessment",
+  "title": "Check yourself: CRM failure scenarios and assessment",
+  "skills": ["pw-api-testing", "integrated-projects"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test creates a customer with a fixed email. It passes once and then fails with 409. What is the most likely cause?",
+      "options": ["The CRM has a bug that rejects good emails", "The first run left its customer behind, so the email is already used", "The network is slow", "The password changed"],
+      "answer": [1],
+      "explanation": "The CRM keeps its data in memory. The customer from the first run is still there, so the second create hits the duplicate rule. Clean up in a `finally` block.",
+      "optionNotes": {
+        "0": "The 409 means the rule works. The test is the problem."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test deleted seed customer 3 and made two customers. Then it calls `POST /api/crm/cleanup`. How many customers does the list have?",
+      "options": ["35", "36", "34", "33"],
+      "answer": [2],
+      "explanation": "The cleanup removes the two new customers. It does not bring back customer 3. So 35 - 1 = 34. Only the reset brings customer 3 back.",
+      "optionNotes": {
+        "0": "That is the number after a reset, not after a cleanup."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which items belong on the review checklist of the CRM project? Select all that apply.",
+      "options": ["Each role is tested with the same action", "A test that creates data cleans up in a `finally` block", "The list checks include a page past the end", "A fixed email is used in every test run without cleanup"],
+      "answer": [0, 1, 2],
+      "explanation": "The first three make tests complete and repeatable. A fixed email without cleanup makes the second run fail.",
+      "optionNotes": {
+        "3": "That is the cause of the failure scenario in this lesson."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A PUT request replaces customer 1 and sends no phone. What is the phone of customer 1 afterwards?",
+      "options": ["The old phone, because PUT keeps missing fields", "Empty text, because PUT replaces the whole customer", "null, because the CRM deletes the customer", "The request is refused with 422"],
+      "answer": [1],
+      "explanation": "PUT is a full replace. A field that you leave out becomes empty. PATCH is the method that changes only the fields you send.",
+      "optionNotes": {
+        "0": "That is how PATCH works, not PUT."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A viewer calls `PUT /api/crm/customers/1` with a good body. What should a healthy CRM answer?",
+      "options": ["200", "401", "403", "404"],
+      "answer": [2],
+      "explanation": "A viewer is logged in but may only read. The wrong role gives 403.",
+      "optionNotes": {
+        "1": "401 would mean the viewer is not logged in."
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-report-explain-limits",
+  "title": "Milestone 6: write the honest limits and gaps",
+  "kind": "guided",
+  "lessonId": "p10-capstone-report-explain",
+  "languages": ["js"],
+  "instructions": "Every test run has limits. A good report says them out loud. Then nobody is surprised later.\n\n**Goal:** write the limits section so it matches the facts of the run.\n\n1. Read the three lists in the starter. They are the risk areas, the skipped tests and some facts about the environment.\n2. `gaps`: write one entry for each risk area that no test covered. Say what we do not know and how to close the gap.\n3. `skipped`: write one entry for each test that was planned but skipped. Give the reason.\n4. `environmentLimits`: list the ids of the facts that are TRUE limits of this run. Two or more facts describe things that did not happen.\n5. Press Run.\n\n**When it works you will see:** four tests pass in about one second.\n\nThe academy checks that your lists match the facts and that you wrote full sentences. It cannot judge how clear your sentences are. Ask a teammate.\n\nStuck? The hints are free.",
+  "skills": ["reporting", "risk-test-strategy", "integrated-projects"],
+  "hints": [
+    "Look at `testsRun` in `riskAreas`. An area with 0 tests is a gap.",
+    "A gap entry has three parts: the area id, what is not known, and the next step. Example next step: add one API test.",
+    "A skipped test is also a gap. The only one in the list is r11.",
+    "environmentLimits is ['e1', 'e2', 'e4', 'e6']. e3 and e5 say things that did not happen."
+  ],
+  "learnerFile": { "js": "known-limits.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

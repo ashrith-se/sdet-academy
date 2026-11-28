@@ -1,0 +1,31 @@
+{
+  "id": "p07-crm-assessment-cleanup",
+  "title": "Cleanup task: cleanup is not the same as reset",
+  "kind": "guided",
+  "lessonId": "p07-crm-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The CRM has two ways to clean up. The **cleanup** route removes the customers that tests made, which are the ids above 35. It does not bring back a seed customer that someone deleted. The **reset** (`POST /__reset`) puts the whole practice app back to its start. The reset affects only the practice app in memory. It never touches your lesson progress or your saved code.\n\n**Goal:** write down what the CRM answers before and after each kind of cleanup.\n\n1. Read `observe`. It makes two customers, deletes seed customer 3, cleans up, and then resets. Do not change it.\n2. Replace each placeholder in the block marked `// 👉 YOUR TURN`.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. A cleanup that leaves one customer behind makes the second test fail.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-auth-test-data",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Start with 35 customers. Two were added and one was deleted.",
+    "The cleanup removes only the two new customers. Customer 3 was a seed customer, so it stays deleted.",
+    "Only the reset brings customer 3 back. After the reset the list has the 35 seed customers again.",
+    "The values in order are 36, 403, 2, 34, 404, 35, 200."
+  ],
+  "learnerFile": {
+    "js": "crm-cleanup.js",
+    "ts": "crm-cleanup.ts"
+  },
+  "mutants": [
+    "crm-cleanup-leaves-data"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

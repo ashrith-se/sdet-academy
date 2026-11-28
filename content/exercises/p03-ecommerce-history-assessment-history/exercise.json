@@ -1,0 +1,29 @@
+{
+  "id": "p03-ecommerce-history-assessment-history",
+  "title": "Milestone 5: order history",
+  "kind": "guided",
+  "lessonId": "p03-ecommerce-history-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish the order history checks. One expected text is left for you.\n\nSetup does not use the browser forms. It signs in and places orders with API calls, so each test starts fast. Then the test opens the history page and checks what a customer sees.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Replace `'TODO'` with the count text for two orders. The first test shows the shape for zero orders.\n3. Press **Run**.\n\n**When it works you will see:** four green tests. Then the planted bug \"newest order missing from the history\" is switched on. Your file must fail for it.\n\nStuck? Hints are free.",
+  "skills": [
+    "integrated-projects",
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Only expectedCount changes.",
+    "The first test expects '0 orders'. The number is the only part that changes.",
+    "Write const expectedCount = '2 orders';"
+  ],
+  "learnerFile": {
+    "js": "history.spec.js",
+    "ts": "history.spec.ts"
+  },
+  "mutants": [
+    "shop-history-missing-order"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

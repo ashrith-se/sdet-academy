@@ -1,0 +1,185 @@
+{
+  "lessons": [
+    {
+      "id": "p03-ecommerce-brief-register-search",
+      "title": "Project 3, part 1: brief, register, log in, search and filters",
+      "topic": "s12-ecommerce-ui-project",
+      "stage": 12,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s05-mini-project-shop-inspector",
+        "s07-assertions-core",
+        "s12-pom-basics"
+      ],
+      "skills": [
+        "integrated-projects",
+        "pom-framework"
+      ],
+      "minutes": 28,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p03-ecommerce-brief-register-search-register-login",
+        "p03-ecommerce-brief-register-search-filters-api",
+        "p03-ecommerce-brief-register-search-debug-filter-ui",
+        "p03-ecommerce-brief-register-search-boss"
+      ],
+      "quizId": "p03-ecommerce-brief-register-search-quiz"
+    },
+    {
+      "id": "p03-ecommerce-cart-checkout",
+      "title": "Project 3, part 2: product, cart, checkout and confirmation",
+      "topic": "s12-ecommerce-ui-project",
+      "stage": 12,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "p03-ecommerce-brief-register-search"
+      ],
+      "skills": [
+        "integrated-projects",
+        "pom-framework"
+      ],
+      "minutes": 28,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p03-ecommerce-cart-checkout-product-cart",
+        "p03-ecommerce-cart-checkout-address-total",
+        "p03-ecommerce-cart-checkout-debug-confirmation",
+        "p03-ecommerce-cart-checkout-boss"
+      ],
+      "quizId": "p03-ecommerce-cart-checkout-quiz"
+    },
+    {
+      "id": "p03-ecommerce-history-assessment",
+      "title": "Project 3, part 3: order history, fixtures, page objects and the final assessment",
+      "topic": "s12-ecommerce-ui-project",
+      "stage": 12,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "p03-ecommerce-cart-checkout",
+        "s11-fixtures-practical"
+      ],
+      "skills": [
+        "integrated-projects",
+        "pom-framework",
+        "fixtures-hooks"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p03-ecommerce-history-assessment-history",
+        "p03-ecommerce-history-assessment-debug-inspector",
+        "p03-ecommerce-history-assessment-fixtures-pom",
+        "p03-ecommerce-history-assessment-final"
+      ],
+      "quizId": "p03-ecommerce-history-assessment-quiz"
+    },
+    {
+      "id": "p09-framework-structure-config",
+      "title": "Project 9, part 1: framework plan, configuration, environments and safe logs",
+      "topic": "s12-framework-structure",
+      "stage": 12,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "s12-framework-structure",
+        "s12-framework-standards"
+      ],
+      "skills": [
+        "pom-framework",
+        "config-environments",
+        "enterprise-standards"
+      ],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p09-framework-structure-config-env-table",
+        "p09-framework-structure-config-debug-secret-leak",
+        "p09-framework-structure-config-boss"
+      ],
+      "quizId": "p09-framework-structure-config-quiz"
+    },
+    {
+      "id": "p09-framework-fixtures-pom-api",
+      "title": "Project 9, part 2: data factories, API helpers, page objects and fixtures",
+      "topic": "s12-framework-structure",
+      "stage": 12,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "p09-framework-structure-config",
+        "s12-components-composition",
+        "s11-fixtures-practical"
+      ],
+      "skills": [
+        "pom-framework",
+        "fixtures-hooks",
+        "test-data-management",
+        "enterprise-standards"
+      ],
+      "minutes": 28,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p09-framework-fixtures-pom-api-data-factory",
+        "p09-framework-fixtures-pom-api-pom-fixtures",
+        "p09-framework-fixtures-pom-api-debug-api-client",
+        "p09-framework-fixtures-pom-api-boss"
+      ],
+      "quizId": "p09-framework-fixtures-pom-api-quiz"
+    },
+    {
+      "id": "p09-framework-quality-ci-docs",
+      "title": "Project 9, part 3: reports, traces, parallel runs, CI and documentation",
+      "topic": "s12-framework-structure",
+      "stage": 12,
+      "legacyLevel": 21,
+      "section": "projects",
+      "languages": [
+        "js",
+        "ts"
+      ],
+      "prerequisites": [
+        "p09-framework-fixtures-pom-api",
+        "s10-parallel-retries-timeouts",
+        "s10-config-projects"
+      ],
+      "skills": [
+        "pom-framework",
+        "ci-cd-yaml",
+        "reporting",
+        "enterprise-standards"
+      ],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p09-framework-quality-ci-docs-playwright-config",
+        "p09-framework-quality-ci-docs-debug-workflow",
+        "p09-framework-quality-ci-docs-readme",
+        "p09-framework-quality-ci-docs-boss"
+      ],
+      "quizId": "p09-framework-quality-ci-docs-quiz"
+    }
+  ]
+}

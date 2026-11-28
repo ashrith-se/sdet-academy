@@ -1,0 +1,79 @@
+{
+  "lessons": [
+    {
+      "id": "p10-capstone-requirements-strategy",
+      "title": "Capstone, part 1: requirements, risks and test strategy",
+      "topic": "s20-test-strategy",
+      "stage": 20,
+      "legacyLevel": 20,
+      "section": "projects",
+      "languages": ["js"],
+      "prerequisites": ["s20-risk-strategy-roi", "p03-ecommerce-history-assessment"],
+      "skills": ["risk-test-strategy", "integrated-projects"],
+      "minutes": 25,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p10-capstone-requirements-strategy-criteria",
+        "p10-capstone-requirements-strategy-risks",
+        "p10-capstone-requirements-strategy-plan"
+      ],
+      "quizId": "p10-capstone-requirements-strategy-quiz"
+    },
+    {
+      "id": "p10-capstone-build-suite",
+      "title": "Capstone, part 2: build the suite (UI, API and network mock)",
+      "topic": "s20-test-strategy",
+      "stage": 20,
+      "legacyLevel": 20,
+      "section": "projects",
+      "languages": ["js", "ts"],
+      "prerequisites": ["p10-capstone-requirements-strategy", "s19-mock-scenarios", "p03-ecommerce-cart-checkout"],
+      "skills": ["pw-api-testing", "network-mocking", "test-data-management", "integrated-projects"],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p10-capstone-build-suite-setup",
+        "p10-capstone-build-suite-suite"
+      ],
+      "quizId": "p10-capstone-build-suite-quiz"
+    },
+    {
+      "id": "p10-capstone-debug-run",
+      "title": "Capstone, part 3: debug the suite and run it in parallel",
+      "topic": "s14-flaky-diagnosis",
+      "stage": 14,
+      "legacyLevel": 14,
+      "section": "projects",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s14-flaky-diagnosis", "s10-parallel-retries-timeouts"],
+      "skills": ["flaky-diagnosis", "parallel-sharding", "reporting", "integrated-projects"],
+      "minutes": 28,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p10-capstone-debug-run-config",
+        "p10-capstone-debug-run-repair",
+        "p10-capstone-debug-run-numbers"
+      ],
+      "quizId": "p10-capstone-debug-run-quiz"
+    },
+    {
+      "id": "p10-capstone-report-explain",
+      "title": "Capstone, part 4: report, limits, architecture and final assessment",
+      "topic": "s20-test-strategy",
+      "stage": 20,
+      "legacyLevel": 20,
+      "section": "projects",
+      "languages": ["js"],
+      "prerequisites": ["p10-capstone-build-suite", "p10-capstone-debug-run", "s15-reporters"],
+      "skills": ["reporting", "interview-communication", "risk-test-strategy", "integrated-projects"],
+      "minutes": 30,
+      "depth": "hands-on",
+      "exerciseIds": [
+        "p10-capstone-report-explain-summary",
+        "p10-capstone-report-explain-limits",
+        "p10-capstone-report-explain-final"
+      ],
+      "quizId": "p10-capstone-report-explain-quiz"
+    }
+  ]
+}

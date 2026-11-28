@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-build-suite-suite",
+  "title": "Boss challenge: one suite with a UI test, an API test and a network mock",
+  "kind": "challenge",
+  "lessonId": "p10-capstone-build-suite",
+  "languages": ["js", "ts"],
+  "instructions": "Build a small test suite for Checkout v1. The academy runs ONE learner file for each exercise, so all three tests live in this one file.\n\n**Goal:** finish the seven places marked `// 👉 YOUR TURN`.\n\n1. Test 1 (UI): the API sets up a signed-in user with 2 x $12.50 in the cart. The page must show the right total. The confirmation page must show the same total.\n2. Test 2 (API): an empty address must be refused. A good order must appear in the history.\n3. Test 3 (mock): `page.route` makes the product list fail with status 500. The page must show the error banner and a Retry button.\n4. Clean-up: after every test the practice app goes back to its start.\n5. Press Run.\n\n**When it works you will see:** three tests pass. This exercise is slow: expect about 1 to 3 minutes. The suite also runs against four planted defects. They are a wrong confirmation total, an empty address that is accepted, a history that loses the order, and an error that is hidden. A hidden check also looks for leftover orders after your suite.\n\nStuck? The hints are free.",
+  "skills": ["pw-api-testing", "network-mocking", "test-data-management", "integrated-projects"],
+  "hints": [
+    "For the clean-up, use `await request.post('/__reset')` in afterEach. The totals on the pages are text with a dollar sign and two decimals.",
+    "2 x $12.50 = $25.00. Shipping is $5.00 because the subtotal is under $50.00. The page shows $30.00. The empty address gives status 422. One order is in the history.",
+    "For the mock, the route handler needs one line: `await route.fulfill({ status: 500, json: { error: 'Planted failure' } });`. The banner text is `Error 500: Could not load products.`.",
+    "Values in order: the reset call, '$30.00', '$30.00', 422, 1, the route.fulfill line, 'Error 500: Could not load products.'."
+  ],
+  "learnerFile": { "js": "capstone-suite.spec.js", "ts": "capstone-suite.spec.ts" },
+  "mutants": ["shop-confirmation-wrong-total", "shop-address-no-validation", "shop-history-missing-order", "net-error-not-shown"],
+  "timeoutMs": 240000,
+  "mode": "playwright"
+}

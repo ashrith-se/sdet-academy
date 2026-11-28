@@ -1,0 +1,85 @@
+{
+  "id": "p03-ecommerce-cart-checkout-quiz",
+  "lessonId": "p03-ecommerce-cart-checkout",
+  "title": "Check yourself: product, cart, checkout and confirmation",
+  "skills": ["integrated-projects", "pom-framework"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "The cart has 3 items that cost 10.00, 12.00 and 8.00. Shipping is 5.00 when the subtotal is under 50.00. What total should your test expect?",
+      "options": ["30.00", "35.00", "25.00", "40.00"],
+      "answer": [1],
+      "explanation": "The subtotal is 10 + 12 + 8 = 30. That is under 50, so shipping is 5. The total is 35. You work this out yourself. You do not copy it from the page.",
+      "optionNotes": {
+        "0": "This is the subtotal. You forgot shipping.",
+        "2": "Check the sum again: 10 + 12 + 8 is 30."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Which test catches the bug 'the confirmation total is one dollar too high'?",
+      "options": [
+        "expect(total).toBeTruthy()",
+        "expect(url).toContain('confirmation')",
+        "await expect(page.getByTestId('order-total')).toHaveText('$30.00') after an order of 25.00 plus 5.00 shipping",
+        "await expect(page.getByRole('heading', { name: 'Order confirmation' })).toBeVisible()"
+      ],
+      "answer": [2],
+      "explanation": "Only the check with the worked-out total can see a wrong total. The other checks pass when the number is wrong.",
+      "optionNotes": {
+        "0": "Any text is truthy, even a wrong total.",
+        "3": "The heading is there whatever the total says."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Why do the tests sign in with page.request.post('/api/login', ...) and not with the login form?",
+      "options": [
+        "The form cannot be tested.",
+        "It is faster, and the cookie is shared with the page, so the test starts already signed in.",
+        "The API is more secure than the form.",
+        "Playwright does not allow form logins."
+      ],
+      "answer": [1],
+      "explanation": "Login is not the thing under test here. A fast setup keeps the test short and focused. Login itself has its own tests in lesson 1.",
+      "optionNotes": {
+        "0": "Lesson 1 tested the form."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A customer double-clicks Place order. Both requests carry the same checkoutId. What should the shop do?",
+      "options": [
+        "Make two orders and charge twice.",
+        "Make one order and answer the second request with the same order, status 200.",
+        "Refuse both requests.",
+        "Make one order and answer the second request with an error."
+      ],
+      "answer": [1],
+      "explanation": "The same checkoutId means the same purchase. The shop returns the first order again. The customer has one order, and the second click does no harm.",
+      "optionNotes": {
+        "3": "An error for the second click would confuse a customer who did nothing wrong."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these make a checkout test strong? Select all that apply.",
+      "options": [
+        "It also tries an empty address and expects errors.",
+        "It resets the shop before each test.",
+        "It reads the order again from the server and checks the total.",
+        "It waits with a fixed pause of five seconds."
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "The unhappy path, a clean start and an independent check make a test strong. A fixed pause is slow and still can fail on a slow day. Use a web-first check instead.",
+      "optionNotes": {
+        "3": "Use toHaveURL or toHaveText. They wait only as long as needed."
+      }
+    }
+  ]
+}

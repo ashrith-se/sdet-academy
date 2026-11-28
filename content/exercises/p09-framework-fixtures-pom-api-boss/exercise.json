@@ -1,0 +1,34 @@
+{
+  "id": "p09-framework-fixtures-pom-api-boss",
+  "title": "Final task: the ShopApi service class",
+  "kind": "challenge",
+  "lessonId": "p09-framework-fixtures-pom-api",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** write three methods of the `ShopApi` service class: `checkout`, `orders` and `order`.\n\nA service class is the one place that knows the API. Tests call `api.checkout(address)`. They never write a URL. The methods `call`, `login` and `addToCart` are finished. `call` returns `{ status, body }`.\n\n**Acceptance criteria**\n1. `checkout(address, checkoutId?)` sends `POST /api/shop/checkout` with the body `{ checkoutId, address }`.\n2. `orders()` sends `GET /api/shop/orders`.\n3. `order(id)` sends `GET /api/shop/orders/<id>`.\n\n**When it works you will see:** six green tests against the real practice shop. Then four planted bugs are switched on, one at a time. The hidden tests use your class to find each one.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework",
+    "pw-api-testing",
+    "enterprise-standards"
+  ],
+  "hints": [
+    "Each method is one line. It returns this.call(...).",
+    "checkout: return this.call('POST', '/api/shop/checkout', { checkoutId, address });",
+    "orders: return this.call('GET', '/api/shop/orders');",
+    "order: return this.call('GET', '/api/shop/orders/' + encodeURIComponent(id));"
+  ],
+  "learnerFile": {
+    "js": "shop-api.js",
+    "ts": "shop-api.ts"
+  },
+  "mutants": [
+    "shop-address-no-validation",
+    "shop-checkout-double-submit",
+    "shop-confirmation-wrong-total",
+    "shop-history-missing-order"
+  ],
+  "timeoutMs": 90000,
+  "mode": "node"
+}

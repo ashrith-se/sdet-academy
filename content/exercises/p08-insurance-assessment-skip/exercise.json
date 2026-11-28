@@ -1,0 +1,31 @@
+{
+  "id": "p08-insurance-assessment-skip",
+  "title": "Failure scenario: the test that is wrong, not the app",
+  "kind": "debug",
+  "lessonId": "p08-insurance-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A teammate says: \"The insurance app is broken. My robot cannot approve claim CLM-1001. It gets status 409.\" The teammate is wrong. A failing test does not always mean a bug in the app. Sometimes the test is wrong.\n\n**Goal:** find out why the app answers 409, and fix the robot. Do not change the app.\n\n1. Read `run`. It sends the statuses in the list `steps`, one after the other, and then reads the claim.\n2. Remember the claim flow from the lesson: `submitted`, then `in-review`, then `approved` or `rejected`.\n3. Fix the list in the line marked `// 👉 YOUR TURN`.\n4. Press Run.\n\n**When it works you will see:** three tests pass in about two seconds. The hidden test also checks that the app refuses a skipped review. A broken app that allows the skip makes it fail.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "debugging-trace",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Status 409 means a state conflict. Claim CLM-1001 starts as `submitted`. Read the flow again.",
+    "The app is right to refuse `submitted` to `approved`. The claim must be reviewed first.",
+    "The list needs two moves, in order. The review comes first.",
+    "`const steps: string[] = ['in-review', 'approved'];`"
+  ],
+  "learnerFile": {
+    "js": "insurance-skip.js",
+    "ts": "insurance-skip.ts"
+  },
+  "mutants": [
+    "ins-status-skips-review"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

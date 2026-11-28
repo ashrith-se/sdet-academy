@@ -1,0 +1,33 @@
+{
+  "id": "p07-crm-api-milestones-roles",
+  "title": "Milestone 1: three roles, three sets of rights",
+  "kind": "guided",
+  "lessonId": "p07-crm-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The Mini CRM has three roles. A **viewer** may only read. A **sales** person may read, create and edit. A **manager** may do everything, and only a manager may delete. All customers are made up.\n\n**Goal:** write down what a healthy CRM must answer for seven role checks.\n\n1. Read `observe`. It logs in as each role and tries one action. Do not change it.\n2. Find the block marked `// 👉 YOUR TURN`. Replace each `0` with the right status code.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. Three planted defects must also be caught: a viewer who can edit, a sales person who can delete, and a delete that ignores `confirm=true`.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-auth-test-data",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Wrong password and no login are both 401. A role that is not allowed is 403.",
+    "A delete needs two things: the manager role and `confirm=true`. With no confirm the CRM answers 400 and does nothing. A good delete answers 204.",
+    "204 means success with no body. Reading the deleted customer afterwards gives 404.",
+    "The values in order are 401, 401, 403, 403, 400, 204, 404."
+  ],
+  "learnerFile": {
+    "js": "crm-roles.js",
+    "ts": "crm-roles.ts"
+  },
+  "mutants": [
+    "crm-viewer-can-edit",
+    "crm-delete-no-confirm-role",
+    "crm-delete-confirm-ignored"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

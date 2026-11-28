@@ -1,0 +1,88 @@
+{
+  "id": "p10-capstone-build-suite-quiz",
+  "lessonId": "p10-capstone-build-suite",
+  "title": "Check yourself: building the combined suite",
+  "skills": ["pw-api-testing", "network-mocking", "integrated-projects"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A UI test needs a signed-in user with items in the cart. What is the best way to set that up?",
+      "options": [
+        "Click through the login page and the shop pages in every test",
+        "Use the API to log in and fill the cart, then test the page you care about",
+        "Skip the set-up and hope the cart is full",
+        "Write the same set-up in a loop"
+      ],
+      "answer": [1],
+      "explanation": "The API is faster and breaks less often than clicking. The UI test then checks only the page you care about. One separate test should still check the login page itself.",
+      "optionNotes": {
+        "0": "This works, but a login page change then breaks every test. It also makes the suite slow."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Why does the academy run your suite against a shop with a planted defect?",
+      "options": [
+        "To make the run longer",
+        "To prove that a test passes on a healthy app and fails on a broken app",
+        "To test the practice app",
+        "To count your tests"
+      ],
+      "answer": [1],
+      "explanation": "A test that passes on a broken app protects nothing. When the suite fails on each planted defect, you know the checks really look at the right things.",
+      "optionNotes": {
+        "2": "The practice app is not the target of the check. Your test is."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test uses page.route to answer the product request with status 500. The page shows the error banner. What did the test prove?",
+      "options": [
+        "The real server fails in the same way",
+        "The page handles a 500 answer well",
+        "The server is fast",
+        "The network is safe"
+      ],
+      "answer": [1],
+      "explanation": "A mock replaces the server for one request. So the test proves how the page reacts to a 500 answer. It does not prove that the real server can fail in this way. That is why a mock test is a good partner for an API test, not a replacement.",
+      "optionNotes": {
+        "0": "The mock never calls the real server, so it says nothing about the real server."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Why does the suite reset the practice app after every test?",
+      "options": [
+        "So the next test does not see leftover orders",
+        "So the browser closes",
+        "So the tests run faster",
+        "So the reports look nicer"
+      ],
+      "answer": [0],
+      "explanation": "A test that leaves an order behind can break the next test. For example the history count would be 2, not 1. A clean-up step keeps each test independent. A real organization usually has no reset call, so there you clean up with test accounts and delete calls.",
+      "optionNotes": {
+        "2": "A reset costs a little time. The reason is a safe start, not speed."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Which line makes the products request answer with status 500 and a small JSON body?",
+      "options": [
+        "await route.abort();",
+        "await route.continue();",
+        "await route.fulfill({ status: 500, json: { error: 'Planted failure' } });",
+        "await page.goto('/500');"
+      ],
+      "answer": [2],
+      "explanation": "The method route.fulfill sends an answer that you write, so the server is not called. A call to route.abort makes a network failure, and the page shows a different message. A call to route.continue sends the request to the real server.",
+      "optionNotes": {
+        "0": "An abort looks like a broken network, not like an HTTP 500 answer. The banner text would be different."
+      }
+    }
+  ]
+}

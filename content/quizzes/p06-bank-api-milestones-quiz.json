@@ -1,0 +1,64 @@
+{
+  "id": "p06-bank-api-milestones-quiz",
+  "lessonId": "p06-bank-api-milestones",
+  "title": "Check yourself: the Practice Bank milestones",
+  "skills": ["pw-api-testing", "integrated-projects"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Casey is logged in as a customer and asks for account ACC-2001, which belongs to Robin. What should a healthy bank answer?",
+      "options": ["401, because Casey is not logged in", "403, because it is not Casey's data", "404, because the account does not exist", "200, because customers share accounts"],
+      "answer": [1],
+      "explanation": "Casey is logged in, so 401 is wrong. The account exists, so 404 is wrong. The bank must say 403: you are known, but you may not see this.",
+      "optionNotes": {
+        "0": "401 means the bank does not know who you are. Casey has a valid token.",
+        "2": "The account exists. A good bank still refuses, with 403, so nobody can guess which numbers exist."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test creates a transfer of 5000 cents and reads the sender balance at once, before any confirm. What should it show?",
+      "options": ["The start balance minus 5000", "The start balance plus 5000", "The start balance, because nothing has moved yet", "Zero"],
+      "answer": [2],
+      "explanation": "Create only writes the transfer with status pending. The money moves when the transfer is confirmed.",
+      "optionNotes": {
+        "0": "That is the balance after confirm. A bank that moves money on create has the planted defect bank-confirm-skipped."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The history of ACC-1001 has 12 rows and the page size is 5. What does `?page=3` return?",
+      "options": ["5 rows", "0 rows and an error", "2 rows", "12 rows"],
+      "answer": [2],
+      "explanation": "Pages hold 5, 5 and 2 rows. Page 3 has the last 2 rows. The total is still 12.",
+      "optionNotes": {
+        "1": "A page past the end is an empty list. Only a bad number such as page=0 gives 400."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "Which checks belong in a good test of one confirmed transfer? Select all that apply.",
+      "options": ["The status of the confirm call", "The new balance of the sender", "The new balance of the receiver", "The colour of the Confirm button"],
+      "answer": [0, 1, 2],
+      "explanation": "A good test checks the status and the money on both sides. The colour of a button is not a rule of the transfer.",
+      "optionNotes": {
+        "3": "Colours are design, not a rule of the bank. They do not prove that the money moved."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Why does the cross-check use `page.request` for the API calls?",
+      "options": ["It is faster than a normal request", "It shares the login cookie with the page, so the browser is logged in too", "It skips the bank rules", "It gives money to the account"],
+      "answer": [1],
+      "explanation": "`page.request` uses the same cookies as the page. After an API login, the page is already logged in, so the test does not need to fill in the login form.",
+      "optionNotes": {
+        "2": "The API checks every rule the same way, whoever calls it."
+      }
+    }
+  ]
+}

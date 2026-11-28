@@ -1,0 +1,33 @@
+{
+  "id": "p08-insurance-api-milestones-documents",
+  "title": "Milestone 2: upload rules and claim limits",
+  "kind": "guided",
+  "lessonId": "p08-insurance-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A customer uploads a **dummy document** and sends a **claim**. The upload is a dummy: only the file name and the size are sent. The file content is never sent or stored. The claim must not be higher than the **cover**, which is the largest amount the policy pays. All money is fake.\n\n**Goal:** write down what a healthy insurance app answers for uploads and claims.\n\n1. Read `observe`. It uploads five files and sends five claims. Do not change it.\n2. Find the block marked `// 👉 YOUR TURN`. Replace each placeholder. The rules are in the comment above the block.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. Three planted defects must also be caught: an `.exe` file that is accepted, a file that is too large, and a claim above the cover.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-fundamentals",
+    "integrated-projects"
+  ],
+  "hints": [
+    "The file type rule ignores letter case, so PHOTO.PNG is fine: 201. The edge is the exact largest size: 102400 bytes is allowed.",
+    "The error codes are in capital letters with underscores. A wrong type is `UNSUPPORTED_FILE_TYPE`. A file that is too large is `FILE_TOO_LARGE`.",
+    "A claim of exactly the cover is allowed. One cent more gives `CLAIM_OVER_COVER`. A claim for another customer's policy has the wrong owner: 403.",
+    "The values in order are 201, 'UNSUPPORTED_FILE_TYPE', 201, 'FILE_TOO_LARGE', 201, 'CLAIM_OVER_COVER', 403."
+  ],
+  "learnerFile": {
+    "js": "insurance-documents.js",
+    "ts": "insurance-documents.ts"
+  },
+  "mutants": [
+    "ins-upload-accepts-exe",
+    "ins-upload-accepts-large-file",
+    "ins-claim-over-cover-accepted"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

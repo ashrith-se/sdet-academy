@@ -1,0 +1,32 @@
+{
+  "id": "p06-bank-api-milestones-crosscheck",
+  "title": "Milestone 4: make it with the API, check it in the pages",
+  "kind": "challenge",
+  "lessonId": "p06-bank-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A good project test checks one fact in two places. Here the API makes a transfer. The bank pages must then show the same result.\n\n**Goal:** finish the three checks in the pages.\n\n1. Read the test. It logs in with the API, creates a transfer of $50.00, and confirms it. It also checks the new balance in the API answer.\n2. Find the block marked `// 👉 YOUR TURN`. The pages show dollars, not cents. Replace the three placeholders.\n3. Press Run.\n\n**When it works you will see:** one test passes in about 20 to 40 seconds. A bank that forgets to take the money, or that lists the oldest row first, makes it fail.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "contexts-auth-state",
+    "integrated-projects"
+  ],
+  "hints": [
+    "The API says 795000 cents. A page shows dollars with a dollar sign, a comma and two decimals.",
+    "The seed history has 12 rows. The new transfer adds one. The total text has the form `13 transactions`.",
+    "The first row of the history is the newest. You gave this transfer the note `Cross-check`, so that text is in the row.",
+    "`'$7,950.00'`, `'13 transactions'`, `'Cross-check'`"
+  ],
+  "learnerFile": {
+    "js": "bank-cross-check.spec.js",
+    "ts": "bank-cross-check.spec.ts"
+  },
+  "mutants": [
+    "bank-balance-not-debited",
+    "bank-history-wrong-order"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

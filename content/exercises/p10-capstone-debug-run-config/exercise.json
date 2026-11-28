@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-debug-run-config",
+  "title": "Milestone 4: a config for three browsers and parallel runs",
+  "kind": "guided",
+  "lessonId": "p10-capstone-debug-run",
+  "languages": ["js"],
+  "instructions": "A Playwright config is an object with settings. Here you build the config object for the capstone. You also say honestly what the academy itself runs.\n\n**Goal:** finish `makeConfig` and `academyRuns`.\n\n1. Read the team plan in the comments of the starter.\n2. Add the projects `firefox` and `webkit`. Copy the `chromium` line and change both names.\n3. Set `fullyParallel`, `workers` and `retries`. The function gets `isCI`. On CI use 4 workers and 2 retries. On your computer use 1 worker and no retries.\n4. Fill `academyRuns` with what the academy runner really uses.\n5. Press Run.\n\n**When it works you will see:** five tests pass in about one second.\n\nThis exercise builds a config object and checks it. The academy does not run your config. It does not start three browsers.\n\nStuck? The hints are free.",
+  "skills": ["parallel-sharding", "config-environments", "integrated-projects"],
+  "hints": [
+    "Each project is one line: { name: 'firefox', use: { browserName: 'firefox' } }. Add one for webkit too.",
+    "fullyParallel is a boolean. The plan says tests in one file may run at the same time, so it is true.",
+    "Use a condition: `workers: isCI ? 4 : 1` and `retries: isCI ? 2 : 0`.",
+    "academyRuns is { browsers: ['chromium'], workers: 1, retries: 0 }. The lesson explains that the academy runner always uses one Chromium browser."
+  ],
+  "learnerFile": { "js": "capstone-config.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

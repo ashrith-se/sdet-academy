@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-report-explain-summary",
+  "title": "Milestone 5: write the report summary from the run data",
+  "kind": "guided",
+  "lessonId": "p10-capstone-report-explain",
+  "languages": ["js"],
+  "instructions": "A report summary is only useful when its numbers are true. The starter holds the data of the capstone run: eleven tests in five risk areas.\n\n**Goal:** write the summary object so every number equals the run data.\n\n1. Read `runData` and the two rules at the end of the data. The rules say how to colour an area and when to hold a release.\n2. Fill the totals: total, passed, failed, flaky and skipped. A flaky test is not a pass.\n3. Give each area a colour: `green`, `yellow` or `red`.\n4. List the ids of the failed tests and write the release advice.\n5. Press Run.\n\n**When it works you will see:** four tests pass in about one second.\n\nThe academy checks that your numbers match the data. It cannot judge how well you explain them to a manager. Practise that with a teammate.\n\nStuck? The hints are free.",
+  "skills": ["reporting", "interview-communication", "integrated-projects"],
+  "hints": [
+    "Count the outcomes in the list: eight passed, one failed, one flaky and one skipped. They add up to 11.",
+    "For each area, look at its rows. Any failed row makes it red. With no failed row, a flaky or skipped row makes it yellow.",
+    "shipping-total has a flaky row, so it is yellow. double-submit has a failed row, so it is red. address-validation has a skipped row, so it is yellow.",
+    "double-submit has the score 15, which is 12 or more, and it is red. So the release advice is 'hold'."
+  ],
+  "learnerFile": { "js": "report-summary.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

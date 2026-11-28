@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-requirements-strategy-plan",
+  "title": "Boss challenge: a 30-minute risk-based test plan for checkout",
+  "kind": "challenge",
+  "lessonId": "p10-capstone-requirements-strategy",
+  "languages": ["js"],
+  "instructions": "**Goal:** choose the tests for Checkout v1 inside a budget of 30 minutes. Then name what you did not cover.\n\nThe starter lists the risk areas with their scores. It also lists twelve candidate tests. Each test has a level, its minutes, the areas it covers and the requirements it covers. Fill in the object `plan`.\n\n**Rules the checks use**\n1. `selected`: the total time is at most 30 minutes. Every area with a score of 12 or more is covered. The top area is tested at two different levels. End-to-end tests (level `e2e`) take at most 60 percent of the time.\n2. `minutesUsed`: the sum of your minutes.\n3. `knownGaps`: one `{ areaId, reason }` for each area that no selected test covers. List only areas that are really uncovered.\n4. `uncoveredRequirements`: the ids from R1 to R8 that none of your tests covers.\n5. `assumptions`: at least two full sentences.\n\nThe academy checks the structure and the facts. It cannot judge how well you write. Ask a teammate to read your plan too.\n\n**When it works you will see:** seven tests pass in about one second.\n\nStuck? The hints are free.",
+  "skills": ["risk-test-strategy", "integrated-projects"],
+  "hints": [
+    "The areas with a score of 12 or more are shipping-total, double-submit, confirmation-total and address-validation. Cover those first, with the cheapest tests.",
+    "The top area needs two levels. Take t-total-api (api) and t-total-ui (e2e). The e2e test also covers place-order.",
+    "A set that works: t-total-api, t-total-ui, t-double-api, t-confirm-api, t-address-api. Add the minutes yourself.",
+    "The gaps are the areas with no selected test: error-message and order-history. They belong to R8 and R7."
+  ],
+  "learnerFile": { "js": "test-plan.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

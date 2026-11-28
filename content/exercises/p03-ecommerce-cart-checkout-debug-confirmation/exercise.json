@@ -1,0 +1,31 @@
+{
+  "id": "p03-ecommerce-cart-checkout-debug-confirmation",
+  "title": "Failure scenario: a confirmation test that proves nothing",
+  "kind": "debug",
+  "lessonId": "p03-ecommerce-cart-checkout",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** repair a test that fails, and make it strong enough to catch a wrong total.\n\nThe test places an order and then checks the confirmation page. When you press Run, it fails. The message shows that the address bar still has the checkout page, not the confirmation page.\n\n**Steps**\n1. Press **Run** and read the failure. Ask: when does the test read the address bar?\n2. Fix the first problem. The page needs a moment to move to the next address.\n3. Look at the last check. It says only that the total exists. Make it check the real total: 25.00 plus 5.00 shipping.\n\n**When it works you will see:** one green test. Then the planted bug \"confirmation total is one dollar too high\" is switched on. The fixed test must fail for it.\n\nStuck? Hints are free.",
+  "skills": [
+    "integrated-projects",
+    "actions-assertions-sync",
+    "flaky-diagnosis"
+  ],
+  "hints": [
+    "expect(page.url()) reads the address once, right away. The page has not moved yet. Use a check that waits: await expect(page).toHaveURL(...).",
+    "toHaveURL accepts a regular expression such as /confirmation\\.html/.",
+    "A check such as toBeTruthy passes for any text, even a wrong total. Compare with the real total instead.",
+    "await expect(page.getByTestId('order-total')).toHaveText('$30.00');"
+  ],
+  "learnerFile": {
+    "js": "confirmation.spec.js",
+    "ts": "confirmation.spec.ts"
+  },
+  "mutants": [
+    "shop-confirmation-wrong-total"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

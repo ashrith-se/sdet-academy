@@ -1,0 +1,32 @@
+{
+  "id": "p08-insurance-api-milestones-onboarding",
+  "title": "Milestone 1: start a policy, test the age edges",
+  "kind": "guided",
+  "lessonId": "p08-insurance-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "To start a policy, a person gives a name, a date of birth, an email and a product. The rule says the person must be 18 to 70 years old. Both ends are included. The most important tests are at the **edges**: the last day that is allowed and the first day that is not. The money is fake.\n\n**Goal:** write down what a healthy insurance app answers at the edges.\n\n1. Read `observe`. It starts policies for people born on the edge days. \"Today\" is fixed at 2026-03-02. Do not change `observe`.\n2. Find the block marked `// 👉 YOUR TURN`. Replace each placeholder.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. A planted defect that rejects exactly 18 or exactly 70 makes the second test fail. So does a wrong price for people aged 50 or more.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-fundamentals",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Born 2008-03-02 turns 18 on 2026-03-02, which is today. Exactly 18 is allowed, so the policy is created: 201.",
+    "One day later (2008-03-03) the person is still 17. One day earlier than 1955-03-03 is 71 years. Too young and too old are bad input: 422.",
+    "The price of the home policy is 12000 cents. For 50 and older add 25 percent: 12000 x 1.25. An adjuster has the wrong role.",
+    "The values in order are 201, 422, 201, 422, 12000, 15000, 403."
+  ],
+  "learnerFile": {
+    "js": "insurance-onboarding.js",
+    "ts": "insurance-onboarding.ts"
+  },
+  "mutants": [
+    "ins-age-rule-off-by-one",
+    "ins-policy-premium-wrong"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

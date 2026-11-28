@@ -1,0 +1,31 @@
+{
+  "id": "p06-bank-api-milestones-login",
+  "title": "Milestone 1: who may see which accounts?",
+  "kind": "guided",
+  "lessonId": "p06-bank-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The Practice Bank has two kinds of people: **customers** and an **auditor**. Each kind may do different things. Your robot logs in as each person and records what the bank answers. The money is fake.\n\n**Goal:** write down what a healthy bank must answer to six questions.\n\n1. Read the function `observe`. It sends the real requests. Do not change it.\n2. Find the block marked `// 👉 YOUR TURN`. It lists six expected values. Use the table in the lesson.\n3. Replace each `0` with the right number.\n4. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. If you guess wrong, the message tells you which answer to check again.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-auth-test-data",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Four of the six values are status codes. A status code is a number such as 200 or 401. The lesson table lists them.",
+    "A wrong password gives 401. A request with no login also gives 401. A role that is not allowed gives 403.",
+    "Casey Customer has two accounts: ACC-1001 and ACC-1002. Another customer's account gives 403, and so does the auditor on the accounts list.",
+    "The values in order are 200, 401, 401, 2, 403, 403."
+  ],
+  "learnerFile": {
+    "js": "bank-login.js",
+    "ts": "bank-login.ts"
+  },
+  "mutants": [
+    "bank-other-customer-account-visible"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,102 @@
+{
+  "id": "p07-crm-api-milestones-quiz",
+  "lessonId": "p07-crm-api-milestones",
+  "title": "Check yourself: the Mini CRM milestones",
+  "skills": [
+    "pw-api-testing",
+    "integrated-projects"
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A sales person calls `DELETE /api/crm/customers/3?confirm=true`. What should a healthy CRM answer?",
+      "options": [
+        "204, because confirm=true is present",
+        "400, because delete needs a body",
+        "403, because only a manager may delete",
+        "401, because sales is not a real role"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A delete needs the manager role and confirm=true. The sales person has the wrong role, so the answer is 403, even with confirm=true.",
+      "optionNotes": {
+        "0": "confirm=true is only the second key. The role check comes first."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A customer with the email `dup.test@example.test` exists. A test creates another customer with `DUP.TEST@example.test`. What should happen?",
+      "options": [
+        "201, because the letters are different",
+        "409, because email is unique without letter case",
+        "422, because capital letters are not allowed",
+        "200, the old customer is replaced"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Emails are compared without letter case. The second customer clashes with the first one, which is a state conflict: 409.",
+      "optionNotes": {
+        "2": "Capital letters are allowed in an email. The problem is that the email is already used."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "The CRM has 35 customers. What does `GET /api/crm/customers?page=5` return?",
+      "options": [
+        "An error 404",
+        "An empty list with total 35",
+        "The last 5 customers",
+        "An empty list with total 0"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Pages hold 10, 10, 10 and 5 customers. Page 5 does not exist, so `items` is empty. The `total` still counts all matches, so it stays 35.",
+      "optionNotes": {
+        "0": "A page past the end is not an error. It is an empty list."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Which test catches a CRM whose search cares about letter case?",
+      "options": [
+        "Search `ava` and expect 4 customers",
+        "Search `AVA` and expect the same 4 customers",
+        "Search `zzz` and expect an empty list",
+        "Read the list and expect status 200"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The defect shows only when the search text has other letter case than the data. AVA in capital letters finds nobody in the broken CRM. The lower-case search `ava` also works in the broken CRM, because the emails hold ava in lower case.",
+      "optionNotes": {
+        "0": "This search works in the broken CRM too, so it cannot catch the defect.",
+        "2": "A search with no match gives an empty list in both CRMs."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "The page shows `1 customers found` after a search with one result. What should your test do?",
+      "options": [
+        "Expect `1 customer found`, because that is correct English",
+        "Expect the exact text that the app shows today, and report the wording as a note",
+        "Skip the check",
+        "Change the app"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A test checks the real behaviour. The real text is `1 customers found`. If the wording looks wrong, write a note for the team. Do not change the expectation to guess.",
+      "optionNotes": {
+        "0": "That text is never shown by this app, so the test would fail on a healthy CRM."
+      }
+    }
+  ]
+}

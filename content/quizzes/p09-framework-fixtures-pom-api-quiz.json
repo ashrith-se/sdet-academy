@@ -1,0 +1,88 @@
+{
+  "id": "p09-framework-fixtures-pom-api-quiz",
+  "lessonId": "p09-framework-fixtures-pom-api",
+  "title": "Check yourself: factories, API clients, page objects and fixtures",
+  "skills": ["pom-framework", "fixtures-hooks", "test-data-management", "enterprise-standards"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "An API client reads `res.json()` and returns it. It never looks at `res.ok`. A test logs in with a wrong password. What happens?",
+      "options": [
+        "The client throws an error at once.",
+        "The client returns the error body as if it were a normal answer, and the test fails later with an unrelated message.",
+        "The shop accepts the wrong password.",
+        "The test is skipped."
+      ],
+      "answer": [1],
+      "explanation": "Without a status check, a failure looks like data. The token is undefined, and the next call fails with a confusing message. Throw an ApiError at the point of failure.",
+      "optionNotes": {
+        "0": "That is the behaviour you want, but this client does not do it."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Why do the hidden tests for ShopApi use `call` that returns `{ status, body }` and does not throw on 422?",
+      "options": [
+        "Because 422 is a success.",
+        "So that a test can check the failure answer on purpose, for example that an empty address gives status 422.",
+        "Because throwing is not allowed in classes.",
+        "Because the body is never JSON."
+      ],
+      "answer": [1],
+      "explanation": "A negative test expects a failure and wants to read it. A service class for tests often returns the status. A separate client can throw. Both designs are valid when they are used on purpose.",
+      "optionNotes": {
+        "0": "422 means the shop refused the data. A test expects that in an unhappy path."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which part of a framework should hold `getByRole('button', { name: 'Place order' })`?",
+      "options": [
+        "Every test that needs it.",
+        "The page object for the checkout page.",
+        "The config file.",
+        "The logger."
+      ],
+      "answer": [1],
+      "explanation": "A page object keeps locators in one place. When the button text changes, you edit one file.",
+      "optionNotes": {
+        "0": "Then a label change breaks many tests."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "What makes a data factory safe? Select all that apply.",
+      "options": [
+        "Unique values come from a counter.",
+        "It uses the synthetic domain example.test.",
+        "Overrides are spread last, so a test can change any field.",
+        "It always returns the same email, so tests agree with each other."
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Unique values avoid clashes. A synthetic domain keeps real people safe. Overrides give tests control. The same email for every call causes clashes when tests run together.",
+      "optionNotes": {
+        "3": "Two tests that run together would fight over the same user."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "A fixture is `productsPage: async ({ page }, use) => { ... }`. What must the fixture do for the test to get a page object?",
+      "options": [
+        "Return the page object with return.",
+        "Call await use(pageObject).",
+        "Write the page object to a file.",
+        "Nothing. Playwright builds it by itself."
+      ],
+      "answer": [1],
+      "explanation": "use hands the value to the test. If a fixture never calls use, Playwright reports that the fixture did not provide a value.",
+      "optionNotes": {
+        "0": "A fixture does not return its value. It passes the value to use."
+      }
+    }
+  ]
+}

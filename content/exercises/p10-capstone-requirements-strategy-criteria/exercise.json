@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-requirements-strategy-criteria",
+  "title": "Milestone 1: turn a requirement into testable criteria",
+  "kind": "guided",
+  "lessonId": "p10-capstone-requirements-strategy",
+  "languages": ["js"],
+  "instructions": "The shop team gave you a one-page requirement for Checkout v1. It is in the starter file as a list. A test can only say yes or no. So each requirement must have a clear rule that a test can check.\n\n**Goal:** find the requirements that no test can check, ask about them, and work out four examples.\n\n1. Read the ten requirements in `requirement`. Do not change them.\n2. Part 1: list the ids of the two requirements that have no number or rule. Use the form `['R3', 'R4']`.\n3. Part 2: write one question for the product owner for each of those two. Ask for a number or a rule. End each question with a question mark.\n4. Part 3: fill in the shipping and the total for the four examples. Part 4: write `true` or `false` for the three postcodes.\n5. Press Run.\n\n**When it works you will see:** four tests pass in about one second.\n\nThe academy checks the list, the numbers and the shape of your questions. It cannot judge how well you write. Ask a teammate to read your questions too.\n\nStuck? The hints are free.",
+  "skills": ["risk-test-strategy", "integrated-projects"],
+  "hints": [
+    "Read each requirement and ask: could a test answer yes or no? Words like fast, easy and secure have no number, so a test cannot decide.",
+    "The two vague requirements are the last two in the list. A good question is for example: how many seconds may this take?",
+    "R2 says shipping is $5.00 when the subtotal is UNDER $50.00. Exactly $50.00 is not under, so it is free. Total = subtotal + shipping.",
+    "Not testable: R9 and R10. Examples: 5 and 30, then 0 and 54, then 0 and 50, then 5 and 54.99. Postcodes: false, true, false (TE1 has 3 characters; the star is not allowed)."
+  ],
+  "learnerFile": { "js": "requirements.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

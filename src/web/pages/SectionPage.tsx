@@ -47,6 +47,7 @@ export function SectionPage() {
   }
   if (!lessons.data || !progress.data || !outline.data) return <Loading />;
   const P = progress.data;
+  if (dataSection === 'projects') return <ProjectsSection section={section} lessons={lessons.data} P={P} language={language} />;
   const builtInSection = stages.reduce((n, s) => n + s.chapters.reduce((m, c) => m + c.lessonIds.length, 0), 0);
 
   if (stages.length === 0 || builtInSection === 0) {
@@ -127,6 +128,64 @@ export function SectionPage() {
         shownStages.map((st) => (
           <CourseStage key={st.stage} stage={st} byId={byId} P={P} language={language} visible={lessonVisible} filtersActive={filtersActive} />
         ))
+      )}
+    </>
+  );
+}
+
+// Projects have no stage of their own: they are lessons whose id starts with p03-, p06- ... p10- (plus the Phase 2 Shop Inspector mini-project).
+const PROJECTS: { prefix: string; title: string; about: string }[] = [
+  { prefix: 'mini', title: 'Shop Inspector (first project)', about: 'A small test robot for the practice shop, using only beginner skills.' },
+  { prefix: 'p03-', title: 'Project 3: E-commerce UI automation', about: 'Sign up, search, cart, checkout and order history with Playwright.' },
+  { prefix: 'p06-', title: 'Project 6: Banking-style workflow (fake money)', about: 'Accounts, transfers, history and an audit log. API and UI checks.' },
+  { prefix: 'p07-', title: 'Project 7: CRM', about: 'Customers with search, filters, pages, roles and data clean-up.' },
+  { prefix: 'p08-', title: 'Project 8: Insurance-style workflow', about: 'Onboarding, dummy upload, claims, status tracking and audit history.' },
+  { prefix: 'p09-', title: 'Project 9: Enterprise Playwright framework', about: 'Config, fixtures, page objects, API helpers, CI example and documentation.' },
+  { prefix: 'p10-', title: 'Project 10: SDET capstone', about: 'Strategy, a combined suite, debugging, a report and an architecture explanation.' },
+];
+
+function ProjectsSection(props: { section: { label: string; hint: string }; lessons: LessonMeta[]; P: ProgressData; language: 'js' | 'ts' }) {
+  const { section, lessons, P, language } = props;
+  const groups = PROJECTS.map((p) => ({
+    ...p,
+    items: lessons.filter((l) => (p.prefix === 'mini' ? (l.topic ?? '').includes('mini-project') : l.id.startsWith(p.prefix)) && lessonLanguage(l, language) !== null),
+  })).filter((g) => g.items.length > 0);
+  return (
+    <>
+      <PageHeader title={section.label} subtitle={section.hint} />
+      {groups.length === 0 ? (
+        <Empty title="Coming later">No project lessons exist yet.</Empty>
+      ) : (
+        groups.map((g) => {
+          const done = g.items.filter((l) => lessonStatus(l, P, language) === 'complete').length;
+          return (
+            <section key={g.prefix} className="card mb-5" aria-label={g.title}>
+              <div className="flex flex-wrap items-baseline gap-3">
+                <h2 className="text-lg font-bold">{g.title}</h2>
+                <span className="text-sm text-muted ml-auto">{done} of {g.items.length} lessons complete</span>
+              </div>
+              <p className="text-sm text-muted mb-2">{g.about}</p>
+              <ol className="space-y-2">
+                {g.items.map((l, i) => (
+                  <li key={l.id} className="flex items-start justify-between gap-4 border-t border-line pt-2 first:border-t-0 first:pt-0">
+                    <div className="min-w-0">
+                      <Link className="font-semibold hover:underline" to={`/lesson/${l.id}`}>
+                        <span className="text-muted font-normal">{i + 1}.</span> {l.title}
+                      </Link>
+                      <p className="text-sm text-muted">
+                        {l.minutes} min - {l.exerciseIds.length} exercise{l.exerciseIds.length === 1 ? '' : 's'}
+                      </p>
+                    </div>
+                    <div className="flex flex-col items-end gap-1 shrink-0">
+                      <DepthBadge depth={l.depth} />
+                      <StatusBadge status={lessonStatus(l, P, language)} />
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          );
+        })
       )}
     </>
   );

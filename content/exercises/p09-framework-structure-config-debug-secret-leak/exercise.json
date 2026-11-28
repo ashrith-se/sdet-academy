@@ -1,0 +1,29 @@
+{
+  "id": "p09-framework-structure-config-debug-secret-leak",
+  "title": "Failure scenario: the password in the log",
+  "kind": "debug",
+  "lessonId": "p09-framework-structure-config",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix the logger so that secrets never appear in log lines.\n\nA teammate opened the CI log of a test run. The test password was in it, in plain text. The logger calls `maskSecrets` on every line, so the bug is inside `maskSecrets`.\n\n**Steps**\n1. Press **Run** and read the failures. Compare the expected line with the line you got.\n2. Read `maskSecrets`. Think about what happens when the same secret appears twice, and when a secret is an empty text.\n3. Fix the function. Treat each secret as plain text, not as a pattern.\n\n**When it works you will see:** seven green tests.\n\nStuck? Hints are free.",
+  "skills": [
+    "enterprise-standards",
+    "debugging-trace",
+    "config-environments"
+  ],
+  "hints": [
+    "The failing test with three copies of abc123 shows that only the first copy is hidden.",
+    "String.replace with a text changes only the first match. Use replaceAll instead.",
+    "An empty secret makes replaceAll put stars between every letter. Skip empty secrets with continue.",
+    "Inside the loop write: if (secret === '') continue; out = out.replaceAll(secret, '********');"
+  ],
+  "learnerFile": {
+    "js": "logger.js",
+    "ts": "logger.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

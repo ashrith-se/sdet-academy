@@ -1,0 +1,63 @@
+{
+  "id": "p08-insurance-assessment-quiz",
+  "lessonId": "p08-insurance-assessment",
+  "title": "Check yourself: insurance failure scenarios and assessment",
+  "skills": ["pw-api-testing", "integrated-projects"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A robot sets a new claim straight to `approved` and gets 409. The flow requires a review first. Who is wrong?",
+      "options": ["The app, because it should allow approved", "The test, because it skips the review", "Nobody, 409 is a random answer", "The network"],
+      "answer": [1],
+      "explanation": "The requirement says submitted, then in-review, then approved. The app follows it. The test sends a move that the flow does not allow, so the test must change.",
+      "optionNotes": {
+        "0": "Read the requirement first. The app does what the requirement says."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The insurance API has no delete route. How does a test get a clean start in the academy?",
+      "options": ["It calls DELETE on every policy", "It calls `POST /__reset` at the start of the test", "It does nothing, old data never matters", "It changes the lesson progress"],
+      "answer": [1],
+      "explanation": "The reset restores the practice app in memory: seed data, counters and logins. It never changes your lesson progress or your saved code.",
+      "optionNotes": {
+        "2": "Old data changes counts and ids, so tests would fail on the second run."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which items belong on the review checklist of the insurance project? Select all that apply.",
+      "options": ["Edges: exactly 18, one day under, exactly 70, one day over", "Every allowed and every refused move of the claim flow", "A customer cannot read the claims of another customer", "The history check ignores the actor"],
+      "answer": [0, 1, 2],
+      "explanation": "The first three cover the edges, the flow and privacy. A history check must name the actor, so the last item is wrong.",
+      "optionNotes": {
+        "3": "The actor is the whole point of an audit trail."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A claim is `approved`. The adjuster tries to set it to `rejected`. What should a healthy app answer?",
+      "options": ["200, a decision may change", "409, because approved is final", "403, the adjuster has the wrong role", "404, the claim is gone"],
+      "answer": [1],
+      "explanation": "Approved and rejected are final states. No move leaves them, so the answer is 409 and the list of allowed moves is empty.",
+      "optionNotes": {
+        "2": "The adjuster is the right role. The problem is the move."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "Pat lists his claims. A healthy app returns only CLM-1001. A planted defect also returns CLM-2001. Which check catches it?",
+      "options": ["The status of the list call is 200", "The list holds exactly the claims of Pat", "The list is not empty", "The list is sorted"],
+      "answer": [1],
+      "explanation": "The status is 200 in both apps, and the list is not empty and sorted in both. Only a check on exactly which claims are listed finds the leak.",
+      "optionNotes": {
+        "0": "Both apps answer 200. A status check cannot see the leak."
+      }
+    }
+  ]
+}

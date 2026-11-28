@@ -1,0 +1,63 @@
+{
+  "id": "p06-bank-assessment-quiz",
+  "lessonId": "p06-bank-assessment",
+  "title": "Check yourself: bank failure scenarios and assessment",
+  "skills": ["pw-api-testing", "integrated-projects"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A test expects the balance 795000 after a transfer. It passes the first time and fails the second time. What is the best fix?",
+      "options": ["Run the test only once", "Change the fixed number to 790000", "Read the balance at the start and expect that number minus 5000", "Make the transfer smaller"],
+      "answer": [2],
+      "explanation": "A fixed number describes one moment. A value computed from the start works on every run, even when the bank keeps old data.",
+      "optionNotes": {
+        "1": "Then the test fails on the first run and on the third run. A fixed number is the problem."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does `POST /__reset` change in the academy?",
+      "options": ["Your lesson progress and mastery", "Your saved code", "The practice app in memory: accounts, transfers, audit log and logins", "The computer clock"],
+      "answer": [2],
+      "explanation": "The reset puts the practice app back to its start. It never reads or changes your progress, your saved code or your mastery.",
+      "optionNotes": {
+        "0": "Your progress is kept somewhere else. The reset cannot touch it."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "multi",
+      "prompt": "Which items belong on the review checklist of the bank project? Select all that apply.",
+      "options": ["Every requirement has a check", "Each check fails on a planted defect", "Edges are tested: the exact limit and one cent over", "A test passes because it has no assertions"],
+      "answer": [0, 1, 2],
+      "explanation": "A test without assertions passes on every bank, so it proves nothing. The other three items make a project test trustworthy.",
+      "optionNotes": {
+        "3": "A check that cannot fail is worth nothing."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A customer sends a transfer of exactly 5000.00 as the first transfer of the day. The daily limit is 5000.00. What does a healthy bank answer?",
+      "options": ["409 DAILY_LIMIT_EXCEEDED", "201, because exactly the limit is allowed", "422, because the amount is too high", "403, because customers may not send so much"],
+      "answer": [1],
+      "explanation": "The rule refuses amounts over the limit. Exactly the limit is not over it, so the transfer is created. One more cent is refused.",
+      "optionNotes": {
+        "0": "That is the answer for 5000.01 or for a second transfer after the limit is used up."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "The auditor sends `POST /api/bank/audit`. What does a healthy bank answer?",
+      "options": ["201, the entry is added", "403, because the auditor has the wrong role", "405, because the audit log is read only", "404, because the route does not exist"],
+      "answer": [2],
+      "explanation": "The audit log may only be read. A write method is not allowed on it, so the answer is 405 with the header Allow: GET.",
+      "optionNotes": {
+        "1": "The auditor is the one role that may read the log. The problem is the method, not the role."
+      }
+    }
+  ]
+}

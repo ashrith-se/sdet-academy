@@ -1,0 +1,27 @@
+{
+  "id": "p09-framework-quality-ci-docs-readme",
+  "title": "Milestone 5: write the Run section of the README",
+  "kind": "guided",
+  "lessonId": "p09-framework-quality-ci-docs",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** replace the TODO section of the README with real instructions.\n\nA README is how a new teammate starts. The academy checks the README by its structure: headings, code blocks and names. It cannot judge your writing style, but a missing command fails.\n\nCode blocks in this file use three tildes (`~~~`) because a backtick would end the JavaScript text.\n\n**Steps**\n1. Find the section `## Run the tests`.\n2. Replace the TODO text with a short sentence and three code blocks: run all tests, run one file, open the HTML report.\n3. Press **Run**.\n\n**When it works you will see:** six green tests.\n\nStuck? Hints are free.",
+  "skills": [
+    "enterprise-standards",
+    "pom-framework"
+  ],
+  "hints": [
+    "A code block starts with ~~~bash on its own line and ends with ~~~ on its own line.",
+    "The three commands are npx playwright test, npx playwright test tests/login.spec.ts and npx playwright show-report.",
+    "Write each command on its own line between two ~~~ lines. Put one sentence before each block."
+  ],
+  "learnerFile": {
+    "js": "readme.js",
+    "ts": "readme.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

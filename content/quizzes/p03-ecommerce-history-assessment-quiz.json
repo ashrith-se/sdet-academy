@@ -1,0 +1,88 @@
+{
+  "id": "p03-ecommerce-history-assessment-quiz",
+  "lessonId": "p03-ecommerce-history-assessment",
+  "title": "Check yourself: history, inspector, fixtures and the final assessment",
+  "skills": ["integrated-projects", "pom-framework", "fixtures-hooks"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Your search test checks only that `q=mug` returns at least one product. A planted bug makes the shop ignore the word and return all 24 products. What happens?",
+      "options": [
+        "The test fails, because 24 is too many.",
+        "The test passes, because 24 is at least one.",
+        "The test crashes.",
+        "The test is skipped."
+      ],
+      "answer": [1],
+      "explanation": "At least one is true for 24 products. A strong check says that every result contains the word. Then the bug makes the test fail.",
+      "optionNotes": {
+        "0": "The check never says how many is too many."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "The bug 'the newest order is missing from the history' is on. Your test places ONE order and checks that the history says '1 orders'. What happens?",
+      "options": [
+        "The test passes. The shop shows 0 orders, but it is the order list that is wrong.",
+        "The test fails, because the history says 0 orders.",
+        "The test fails, because the order id is different.",
+        "The test cannot run."
+      ],
+      "answer": [1],
+      "explanation": "With one order, the missing newest order makes the list empty. The page says 0 orders, so the check for 1 fails. That is the right outcome: the test catches the bug.",
+      "optionNotes": {
+        "0": "The page would say 0 orders, not 1 orders, so the check fails."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "What does a page object hold?",
+      "options": [
+        "The expected results of every test.",
+        "The locators and the actions for one page. The test keeps the checks.",
+        "The data for the whole database.",
+        "The CI settings."
+      ],
+      "answer": [1],
+      "explanation": "A page object says where things are and how to act on them. The test decides what must be true.",
+      "optionNotes": {
+        "0": "Expected results belong in the test, so a reader sees them next to the action."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A fixture is written like this:\n\n```ts\ncheckoutPage: async ({ page, shopApi }, use) => {\n  await shopApi.addToCart(1, 2);\n  const checkout = new CheckoutPage(page);\n  await checkout.open();\n  await use(checkout);\n},\n```\n\nWhen does `shopApi.addToCart(1, 2)` run?",
+      "options": [
+        "After the test finishes.",
+        "Before the test body, when the test asks for checkoutPage.",
+        "Only once for the whole file.",
+        "Never. It is only a description."
+      ],
+      "answer": [1],
+      "explanation": "Code before `use` is setup. It runs before the test body for each test that asks for the fixture. Code after `use` would be cleanup.",
+      "optionNotes": {
+        "0": "That is where code after use would run."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which items belong on the review checklist for an end-to-end project? Select all that apply.",
+      "options": [
+        "Every requirement has a test.",
+        "Each test was seen to fail for its planted bug.",
+        "Totals come from your own sums.",
+        "The test count is as high as possible, even with copied tests."
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Coverage of requirements, proof that tests can fail and an independent oracle make a project trustworthy. More copies of the same weak test add nothing.",
+      "optionNotes": {
+        "3": "Count means little. Copies of a weak test are still weak."
+      }
+    }
+  ]
+}

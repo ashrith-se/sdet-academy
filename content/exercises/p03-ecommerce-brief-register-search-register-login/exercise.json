@@ -1,0 +1,32 @@
+{
+  "id": "p03-ecommerce-brief-register-search-register-login",
+  "title": "Milestone 1: register and log in",
+  "kind": "guided",
+  "lessonId": "p03-ecommerce-brief-register-search",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish a test file with four checks for registration and login. One line is left for you.\n\nThe file has a happy path and an unhappy path for each form. The sign-up form must refuse an empty form. The login form must refuse a wrong password.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Replace `'TODO'` with the exact text of the first error on the empty sign-up form.\n3. Press **Run**. If the text is wrong, the failure message shows what the page really says.\n\n**When it works you will see:** four green tests. The academy then switches on three planted bugs, one at a time. Your tests must fail for each one.\n\nStuck? Hints are free.",
+  "skills": [
+    "integrated-projects",
+    "actions-assertions-sync"
+  ],
+  "hints": [
+    "Only one line changes: the value of firstError.",
+    "The page shows the first error from the name field. It is a short sentence that starts with the word Name.",
+    "Run once with TODO. Playwright prints the text it received. Copy that text.",
+    "The text is: Name is required. Write it as const firstError = 'Name is required';"
+  ],
+  "learnerFile": {
+    "js": "register-login.spec.js",
+    "ts": "register-login.spec.ts"
+  },
+  "mutants": [
+    "signup-no-validation",
+    "login-accepts-any-password",
+    "login-no-success-message"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "p07-crm-api-milestones-crosscheck",
+  "title": "Milestone 4: make it with the API, find it in the page",
+  "kind": "challenge",
+  "lessonId": "p07-crm-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The API is the fast way to make data. The page is what a person sees. This test uses both. It makes a customer with the API, then checks the list, the search and the cleanup button in the page.\n\n**Goal:** finish the three texts that the page must show.\n\n1. Read the test. It signs in as the manager with the API and creates the customer Zed Quill. The seed has 35 customers.\n2. Find the block marked `// 👉 YOUR TURN`. The page writes counts like `35 customers found`. Replace the three placeholders.\n3. Press Run.\n\n**When it works you will see:** one test passes in about 20 to 40 seconds. A wrong total, a search that cares about letter case, or a cleanup that leaves data behind makes it fail.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "contexts-auth-state",
+    "integrated-projects"
+  ],
+  "hints": [
+    "After the API made one customer, the count is 36. The text has the form `36 customers found`.",
+    "The search finds one customer. The page does not change the word for one, so the text is `1 customers found`.",
+    "The cleanup button removes the customers that were made after the seed. Here that is one customer, and the message starts with the number.",
+    "`'36 customers found'`, `'1 customers found'`, `'1 test customers removed.'`"
+  ],
+  "learnerFile": {
+    "js": "crm-cross-check.spec.js",
+    "ts": "crm-cross-check.spec.ts"
+  },
+  "mutants": [
+    "crm-count-wrong",
+    "crm-search-case-sensitive",
+    "crm-cleanup-leaves-data"
+  ],
+  "timeoutMs": 180000,
+  "mode": "playwright"
+}

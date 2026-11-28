@@ -1,0 +1,33 @@
+{
+  "id": "p03-ecommerce-history-assessment-debug-inspector",
+  "title": "Failure scenario: the Shop Inspector that says \"all good\"",
+  "kind": "debug",
+  "lessonId": "p03-ecommerce-history-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make three weak tests strong. Each one must fail when its feature is broken.\n\nYou rebuilt the Shop Inspector from Stage 5 with Playwright. All three tests are green on a healthy shop. A green test is only worth something if it turns red when the shop is broken.\n\n**Steps**\n1. Press **Run**. The tests pass, but the result says that planted bugs were not caught. That is your symptom.\n2. For each test, ask: what would a bug look like? Then add a check that would fail.\n3. Login: also try a wrong password. Search: every result must match the word, and a word with no match gives an empty list. Cart: work out the right count and total yourself.\n\n**When it works you will see:** three green tests. Then three planted bugs are switched on, one at a time. Your file must fail for each one.\n\nStuck? Hints are free.",
+  "skills": [
+    "integrated-projects",
+    "testing-test-design",
+    "pw-api-testing"
+  ],
+  "hints": [
+    "Login: a test that only logs in with the right password cannot see a shop that accepts any password. Add a second request with a wrong password.",
+    "A wrong password must give status 401.",
+    "Search: loop over body.items and check that every name contains mug. Also check that q=zzz-no-such-product gives an empty list.",
+    "Cart: you added 2 posters and 1 mug. The count is 2 + 1 = 3. The total is 2 x 12.50 + 9.99 = 34.99. Check both with toBe."
+  ],
+  "learnerFile": {
+    "js": "inspector.spec.js",
+    "ts": "inspector.spec.ts"
+  },
+  "mutants": [
+    "login-accepts-any-password",
+    "shop-search-ignored",
+    "cart-count-wrong"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "p07-crm-api-milestones-search",
+  "title": "Milestone 3: search, filters and pages",
+  "kind": "guided",
+  "lessonId": "p07-crm-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "The customer list has search, filters and pages. A **filter** keeps only the customers that match, for example country GB. A **page** shows 10 customers at a time. The answer also has `total`, which counts all matches before paging.\n\n**Goal:** write down what a healthy list answers.\n\n1. Read `observe`. It reads the list in eight ways. Do not change it.\n2. Find the block marked `// 👉 YOUR TURN`. Replace each placeholder. The lesson tells you the seed numbers.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. Four planted defects must also be caught. One search cares about letter case. One page skips a customer. One filter is ignored. One total is too high by one.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-fundamentals",
+    "integrated-projects"
+  ],
+  "hints": [
+    "The seed has 35 customers. Seven of them live in each of five countries. Ten customers fit on a page.",
+    "A search ignores letter case. AVA must find the same customers as ava.",
+    "Page 4 holds what is left after three full pages: 35 - 30. A page past the end is not an error. It has no customers.",
+    "The values in order are 35, 1, 4, 7, 5, 0, 400."
+  ],
+  "learnerFile": {
+    "js": "crm-search.js",
+    "ts": "crm-search.ts"
+  },
+  "mutants": [
+    "crm-search-case-sensitive",
+    "crm-pagination-off-by-one",
+    "crm-filter-ignores-country",
+    "crm-count-wrong"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

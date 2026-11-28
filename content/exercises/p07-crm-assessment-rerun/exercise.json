@@ -1,0 +1,31 @@
+{
+  "id": "p07-crm-assessment-rerun",
+  "title": "Failure scenario: the customer that cannot be created twice",
+  "kind": "debug",
+  "lessonId": "p07-crm-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A teammate wrote a robot that creates the customer Rerun Test. It passes on the first run. On the second run it fails, and the error says the email is already used. The CRM is not broken. The robot leaves its data behind.\n\n**Goal:** make the robot clean up after itself, so it passes on every run.\n\n1. Read `run`. It creates a customer, reads the total, and then has a `finally` block. A `finally` block runs even when something fails.\n2. Find the line marked `// 👉 YOUR TURN` in the `finally` block. It is a comment now.\n3. Replace the comment with one line that calls the cleanup route. It needs the `token`.\n4. Press Run.\n\n**When it works you will see:** three tests pass in about three seconds. The hidden test runs your robot three times with no reset, and then checks that the list is back to 35 customers.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "flaky-diagnosis",
+    "integrated-projects"
+  ],
+  "hints": [
+    "The route is `POST /api/crm/cleanup`. It removes every customer with an id above 35.",
+    "The helper `call` takes the base address, the method, the path, a body and a token. The path does not start with `/api/crm`, because the helper adds it.",
+    "There is no body for this request, so pass `undefined` in that place.",
+    "`await call(base, 'POST', '/cleanup', undefined, token);`"
+  ],
+  "learnerFile": {
+    "js": "crm-rerun.js",
+    "ts": "crm-rerun.ts"
+  },
+  "mutants": [
+    "crm-cleanup-leaves-data"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

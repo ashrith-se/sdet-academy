@@ -1,0 +1,63 @@
+{
+  "id": "p08-insurance-api-milestones-quiz",
+  "lessonId": "p08-insurance-api-milestones",
+  "title": "Check yourself: the Practice Insurance milestones",
+  "skills": ["pw-api-testing", "integrated-projects"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "Today is 2026-03-02. The age rule is 18 to 70, both ends included. A person was born on 2008-03-03. What should happen?",
+      "options": ["201, the person is 18", "422, the person is still 17", "403, the person is a child", "409, the policy already exists"],
+      "answer": [1],
+      "explanation": "The 18th birthday is on 2026-03-03, so the person is 17 on 2026-03-02. Bad input is 422. Born on 2008-03-02 is exactly 18 and is allowed.",
+      "optionNotes": {
+        "0": "Count again: the 18th birthday is tomorrow, not today."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "An upload has the name `PHOTO.PNG` and 102400 bytes. The rules say `.pdf` or `.png` in any letter case, and at most 102400 bytes. What should happen?",
+      "options": ["422 UNSUPPORTED_FILE_TYPE", "422 FILE_TOO_LARGE", "201, both edges are allowed", "403"],
+      "answer": [2],
+      "explanation": "The extension check ignores letter case, and 102400 bytes is exactly the largest size that is allowed. One byte more would be refused.",
+      "optionNotes": {
+        "1": "Only 102401 bytes or more is too large."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A claim is `submitted`. The adjuster sets the status to `approved` at once. What should a healthy app answer?",
+      "options": ["200, the adjuster may do anything", "403, the adjuster has the wrong role", "409 INVALID_TRANSITION, with allowed: in-review", "422, approved is not a status"],
+      "answer": [2],
+      "explanation": "The flow is submitted, then in-review, then approved or rejected. The move is not allowed from the current state, so the answer is 409. The answer lists the moves that are allowed.",
+      "optionNotes": {
+        "1": "The adjuster is the right role. The problem is the move."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "multi",
+      "prompt": "What does a good claim-history check look at? Select all that apply.",
+      "options": ["Who made each change (the actor)", "The old and the new status", "The note of the change", "The colour of the status badge"],
+      "answer": [0, 1, 2],
+      "explanation": "A history is useful only when it says who did what and why. The colour of a badge is design and not part of the history.",
+      "optionNotes": {
+        "3": "Design is not a rule of the history."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "The page says `Uploaded receipt.pdf (2048 bytes)`. Why should the test also call `GET /api/insurance/documents`?",
+      "options": ["Because pages never work", "To check what the server really stored", "To upload the file a second time", "To log out"],
+      "answer": [1],
+      "explanation": "A page can show a success text while the server stored nothing, or stored something wrong. The API list shows the real state.",
+      "optionNotes": {
+        "0": "Pages usually work. The point is to check one fact in two places."
+      }
+    }
+  ]
+}

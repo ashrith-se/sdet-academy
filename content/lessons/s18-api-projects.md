@@ -1,10 +1,10 @@
-> **Mission:** By the end you can test a small API project from start to end: sign-up and login, search, cart and order, and a ticket CRUD.
+> **Mission:** By the end you can test a small API project from start to end: sign-up and login, search, cart and order. You also know the three bigger API projects that come next: a bank, a CRM and an insurance workflow.
 
 **Time:** about 20 minutes. **Needs:** `s18-api-ui-integration`.
 
 ## Hook
 
-A team ships a shop API. Each endpoint has a unit test. Nobody tests the whole trip: sign up, log in, search, fill the cart, place an order. On launch day the cart count is off by one, and the order total does not match the cart. Project tests follow the trip a real customer takes. This lesson gives you three small projects. They run on the practice API.
+A team ships a shop API. Each endpoint has a unit test. Nobody tests the whole trip: sign up, log in, search, fill the cart, place an order. On launch day the cart count is off by one, and the order total does not match the cart. Project tests follow the trip a real customer takes. This lesson gives you three small projects. They run on the practice API. At the end you meet three bigger projects with their own lessons.
 
 ## Code you will see
 
@@ -107,18 +107,31 @@ Follow the whole shopping trip. The test must catch an off-by-one cart count and
 
 {{exercise:s18-api-projects-order}}
 
-## Concept 4: CRM CRUD, and the projects this academy cannot offer
+## Concept 4: the three bigger API projects
 
-**CRM CRUD.** A CRM (customer relationship manager) keeps records about customers or cases. The ticket API plays this role. Its CRUD project is the full chain from `s18-api-data-workflows`: create, read, patch, put, delete and a 404 at the end, with cleanup. If you want a project test for your portfolio, reuse that chain and add the rules from `s18-api-assertions-validation` (paging, filters, 422 and 409) and the matrix from `s18-api-auth-authz`.
+The three projects above are small. The academy also has three larger API projects. Each one has a brief, made-up data, a local app, milestones, a failure scenario, a cleanup task, a final assessment and a review checklist. Each one has two lessons. All money is fake and all people are made up.
 
-**Banking-style accounts and transfers, and insurance-style policies and claims.** This academy has **no API** for them. That is a real limit. It is marked "coming later". The exercises of this lesson do not cover them. You can still plan them. These ideas come from the lessons you have already finished:
+| Project | The local app | Lessons to open |
+|---|---|---|
+| Project 6: a bank | Practice Bank: fake accounts, login, roles, beneficiaries, transfers in two steps, history, audit log | `p06-bank-api-milestones`, then `p06-bank-assessment` |
+| Project 7: a CRM | Mini CRM: customer create, read, edit and delete, search, filters, pages, roles, cleanup | `p07-crm-api-milestones`, then `p07-crm-assessment` |
+| Project 8: insurance | Practice Insurance: onboarding, policy details, dummy document upload, claims, status flow, audit history | `p08-insurance-api-milestones`, then `p08-insurance-assessment` |
 
-- A transfer is not idempotent. Use an idempotency key so that a retry does not move money twice.
-- Boundaries: transfer 0, a negative amount, exactly the whole balance, one cent more than the balance.
-- Roles: a customer sees only their own accounts, an agent sees more.
+**CRM CRUD.** A CRM (customer relationship manager) keeps records about customers or cases. CRUD means create, read, update and delete. The ticket API from `s18-api-data-workflows` is a small CRUD example. The chain there is create, read, patch, put, delete and a 404 at the end, with cleanup. Project 7 is the full CRM version, with roles and a search.
+
+**Banking-style accounts and transfers.** These ideas come from the lessons you have already finished, and Project 6 lets you practise them:
+
+- A transfer has two steps in the Practice Bank. You create it, then you confirm it. A second confirm gives 409, so a retry cannot move money twice.
+- Boundaries: a negative amount, exactly the daily limit, and one cent more than the limit.
+- Roles: a customer sees only their own accounts, and an auditor only reads.
+
+**Insurance-style policies and claims.** Project 8 practises these ideas:
+
 - A claim moves through states, and some moves are not allowed. Test each allowed and each refused move.
+- Edge values: exactly 18 years old, one day under, and a file of exactly the largest size.
+- A history records who changed each claim.
 
-When a banking or insurance API exists in the academy, it will get its own exercises. Until then, treat this list as a plan, not as practised skill.
+Start with the bank if you like money rules, with the CRM if you like search and lists, or with insurance if you like workflows. They are independent.
 
 {{check:s18-api-projects-quiz:q4}}
 
@@ -130,4 +143,4 @@ The end quiz has five questions.
 
 ## What you just unlocked
 
-You can test a small API project from the first request to the last, and you can plan projects that need an API you do not have yet. This finishes the API Testing Academy.
+You can test a small API project from the first request to the last. You also know where the three bigger projects are: the bank, the CRM and the insurance workflow. Open them one after the other when you are ready.

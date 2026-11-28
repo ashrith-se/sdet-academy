@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-debug-run-numbers",
+  "title": "Boss challenge: read the report and tell the honest numbers",
+  "kind": "challenge",
+  "lessonId": "p10-capstone-debug-run",
+  "languages": ["js"],
+  "instructions": "A team ran their suite in two browsers with up to 2 retries. The starter holds the test report as data. Your manager asks: \"How did the run go?\" You must answer with honest numbers.\n\n**Goal:** fill the object `answer` from the report.\n\n1. Read how the report works in the first comments of the starter. A test with status `flaky` failed first and then passed on a retry.\n2. Count the tests in each group. A flaky test is not a clean pass.\n3. Count the retries. Work out the pass rate with the formula in the comments.\n4. Write the verdict and the ids of the failed and flaky tests.\n5. Press Run.\n\n**When it works you will see:** four tests pass in about one second.\n\nYou may count by hand or write code. The checks only look at the values.\n\nStuck? The hints are free.",
+  "skills": ["reporting", "flaky-diagnosis", "integrated-projects"],
+  "hints": [
+    "Count by the field `status`: expected, unexpected, flaky and skipped. The four groups add up to the total of 14.",
+    "A retry is any entry in `results` with `retry` above 0. A test that failed twice and then passed has 2 retries.",
+    "Pass rate = passed / (total - skipped) x 100, rounded down. A flaky test is not in `passed`.",
+    "total 14, passed 8, failed 2, flaky 2, skipped 2, retriesUsed 7, passRatePercent 66, verdict 'red'."
+  ],
+  "learnerFile": { "js": "report-numbers.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

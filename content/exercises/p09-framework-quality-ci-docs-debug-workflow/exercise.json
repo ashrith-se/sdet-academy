@@ -1,0 +1,29 @@
+{
+  "id": "p09-framework-quality-ci-docs-debug-workflow",
+  "title": "Failure scenario: five problems in a CI workflow",
+  "kind": "debug",
+  "lessonId": "p09-framework-quality-ci-docs",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** fix five problems in a GitHub Actions workflow for the framework. The workflow is a YAML text inside a file.\n\nA teammate says: \"CI is slow to fail, hides its report, and prints a password.\" The academy never runs this workflow on a real build server. It reads the YAML with a parser and checks the result.\n\nIn this file a secret reference is written with a backslash: `\\${{ secrets.NAME }}`. The backslash is not part of the YAML.\n\n**Steps**\n1. Press **Run** and read the failures.\n2. Install packages with the command that follows the lockfile.\n3. Install the browser BEFORE the tests run.\n4. Read the password from the secret store.\n5. Upload the report even when tests fail.\n6. Give the job a time limit.\n\n**When it works you will see:** six green tests.\n\nStuck? Hints are free.",
+  "skills": [
+    "ci-cd-yaml",
+    "enterprise-standards",
+    "reporting"
+  ],
+  "hints": [
+    "The lockfile command is npm ci. The step that installs the browser must come before npx playwright test.",
+    "The secret reference is \\${{ secrets.TEST_PASSWORD }} written after TEST_PASSWORD:",
+    "The upload step needs a line: if: \\${{ !cancelled() }} at the same indentation as uses and with.",
+    "Add timeout-minutes: 20 under runs-on, at the same indentation."
+  ],
+  "learnerFile": {
+    "js": "workflow.js",
+    "ts": "workflow.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

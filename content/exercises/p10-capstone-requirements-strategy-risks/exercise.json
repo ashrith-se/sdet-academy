@@ -1,0 +1,19 @@
+{
+  "id": "p10-capstone-requirements-strategy-risks",
+  "title": "Milestone 2: score the risks of checkout",
+  "kind": "guided",
+  "lessonId": "p10-capstone-requirements-strategy",
+  "languages": ["js"],
+  "instructions": "A risk is something that can go wrong. You score it with two numbers. Likelihood says how likely a defect is. Impact says how bad it is. Both go from 1 to 5.\n\n**Goal:** score seven checkout risks and find the ones that must be tested.\n\n1. Read `areas`. Each area has a likelihood and an impact. Do not change them.\n2. Part 1: in `scores`, write likelihood x impact for each area.\n3. Part 2: in `answer.top3`, write the three highest areas, highest first. When two scores are equal, the higher impact goes first.\n4. Part 3: in `answer.mustTest`, write every area with a score of 12 or more.\n5. Press Run.\n\n**When it works you will see:** three tests pass in about one second.\n\nStuck? The hints are free.",
+  "skills": ["risk-test-strategy", "integrated-projects"],
+  "hints": [
+    "Score = likelihood x impact. For shipping-total that is 4 x 5.",
+    "The scores are 20, 15, 12, 12, 10, 9 and 6, in the order of the list.",
+    "Two areas have the score 12: confirmation-total (impact 4) and address-validation (impact 3). The higher impact goes first.",
+    "top3 is shipping-total, double-submit, confirmation-total. mustTest has those three plus address-validation."
+  ],
+  "learnerFile": { "js": "risk-scores.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

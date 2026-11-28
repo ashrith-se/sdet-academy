@@ -1,0 +1,35 @@
+{
+  "id": "p06-bank-assessment-rules",
+  "title": "Final assessment: do the bank rules hold?",
+  "kind": "challenge",
+  "lessonId": "p06-bank-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "This is the final test of the Practice Bank project. There is no table to copy from. Use what you learned in the milestones and the rules of the bank. The money is fake.\n\n**Goal:** write down what a healthy bank answers for ten rule checks.\n\n1. Read `observe`. It sends the requests and reads the audit log. Do not change it.\n2. The rules: the daily limit is 5000.00 per customer, and exactly 5000.00 is allowed. Amounts must be above zero. You cannot send money to the same account. The auditor may only read. The audit log records who confirmed a transfer, and nobody may write to it.\n3. Replace each placeholder in the block marked `// 👉 YOUR TURN`.\n4. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. Five planted bank defects must also be caught, so a lucky guess is not enough.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-auth-test-data",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Status codes: bad input is 422. A state conflict, such as a limit, is 409. A wrong role is 403. A method that is not allowed is 405.",
+    "The limit check is \"more than the limit\". 500000 cents is not more than 500000. After that, even 1 cent is over the limit.",
+    "The error codes are in capital letters with underscores: `SAME_ACCOUNT` and `DAILY_LIMIT_EXCEEDED`. The actor in the audit entry is the customer email.",
+    "The values in order are 409, 422, 'SAME_ACCOUNT', 403, 201, 'DAILY_LIMIT_EXCEEDED', 1, 'cust@example.test', 403, 405."
+  ],
+  "learnerFile": {
+    "js": "bank-rules.js",
+    "ts": "bank-rules.ts"
+  },
+  "mutants": [
+    "bank-transfer-ignores-limit",
+    "bank-negative-amount-accepted",
+    "bank-same-account-allowed",
+    "bank-auditor-can-transfer",
+    "bank-audit-missing-entry"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "p07-crm-assessment-rules",
+  "title": "Final assessment: do the CRM rules hold?",
+  "kind": "challenge",
+  "lessonId": "p07-crm-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "This is the final test of the CRM project. There is no table to copy from. Use the milestones and the rules of the CRM. All customers are made up.\n\n**Goal:** write down what a healthy CRM answers for eleven rule checks.\n\n1. Read `observe`. It sends the requests. Do not change it.\n2. The rules: lists are sorted by id and a page starts after the customers of the earlier pages. A filter keeps only customers that match all filters. You may sort only by real columns. A viewer may only read. Only a manager may delete, and only with `confirm=true`. An email is unique, whatever the letter case. An edit with PUT replaces the whole customer.\n3. Replace each placeholder in the block marked `// 👉 YOUR TURN`.\n4. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. Six planted defects must also be caught.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-auth-test-data",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Page 2 with five customers per page starts at the sixth customer. Customers are sorted by id.",
+    "Wrong role is 403. A refused or unknown thing is 400 for bad query text and 404 for a customer that does not exist. A taken email is 409.",
+    "PUT replaces the whole customer. The edit has no phone, so the phone becomes empty text, not the old number.",
+    "The values in order are 6, 2, 400, 403, 200, '', 404, 403, 400, 200, 409."
+  ],
+  "learnerFile": {
+    "js": "crm-rules.js",
+    "ts": "crm-rules.ts"
+  },
+  "mutants": [
+    "crm-filter-ignores-country",
+    "crm-pagination-off-by-one",
+    "crm-delete-confirm-ignored",
+    "crm-delete-no-confirm-role",
+    "crm-duplicate-email-allowed",
+    "crm-viewer-can-edit"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

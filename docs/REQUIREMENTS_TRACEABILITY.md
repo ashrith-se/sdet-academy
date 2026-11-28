@@ -235,3 +235,14 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 - Subtopics taught as lesson text and quiz questions without a running exercise: file chooser event, date-picker min/max and arrows, nested tables, virtualised list, context menu, carousel/stepper/breadcrumbs, lazy section "not loaded" state, debounce counting, feature-flag and chained-call mocks, `ws.connectToServer`, `route.continue` with changed headers, `context.route`, form/multipart bodies, basic-auth `httpCredentials`, token expiry, JSON Schema libraries.
 - Multi-file API and network project frameworks stay in Phase 6.
 - Contract corrections found by the Stage 19 author (kept in the lessons): HAR needs `updateContent: 'embed'`; an empty-state check needs `toBeVisible()`; Playwright adds CORS headers to mocked cross-origin answers.
+
+## Q. Phase 6 (CI/CD, Stages 20-23, projects), built 2026-11-28
+| Item | Status | Notes |
+|---|---|---|
+| Stage 16 CI/CD and YAML | Built, hands-on (5) and content (3) | YAML parsed with the yaml package; no real pipeline runs |
+| Stages 20, 23 | Built, hands-on | rubric tasks are checklist-scored (planted problems, numbers, ordering), not judged |
+| Stage 21 accessibility, compatibility, i18n, visual | Built, hands-on | Chromium only; real toHaveScreenshot baselines and axe are taught, not run |
+| Stage 21 security, Stage 22 performance | Built, content depth | no exercises (kept honest) |
+| Projects 3, 6, 7, 8, 9, 10 | Built, hands-on | milestone exercises, one learner file each; banking and insurance deferral from Phase 4 is closed |
+| BDD/Cucumber | Excluded (user decision, Phase 2) | recorded |
+| G9 graduation evidence | Partial | g09 and g11 now have content; g10 (mock interviews) and g12 are Phase 7 |

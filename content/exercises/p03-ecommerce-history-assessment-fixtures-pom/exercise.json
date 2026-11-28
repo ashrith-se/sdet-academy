@@ -1,0 +1,32 @@
+{
+  "id": "p03-ecommerce-history-assessment-fixtures-pom",
+  "title": "Milestone 6: a small framework in one file (API helper, page object, fixtures)",
+  "kind": "guided",
+  "lessonId": "p03-ecommerce-history-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish one fixture. Then three short tests use an API helper and a page object.\n\nA real framework keeps these parts in separate files. The academy runs one file at a time, so the helper, the page object and the fixtures sit together here. This is a small model of a framework. It is not a full one.\n\nThe fixture `checkoutPage` is unfinished. It must prepare the shop, and then give the page object to the test.\n\n**Steps**\n1. Find the `// 👉 YOUR TURN` comment in the fixture `checkoutPage`.\n2. Add 2 of product 1 to the cart with `shopApi.addToCart`. Create the page object, call its `open()` and give it to the test with `use`.\n3. Press **Run**.\n\n**When it works you will see:** three green tests. Then two planted bugs are switched on. Your file must fail for both.\n\nStuck? Hints are free.",
+  "skills": [
+    "integrated-projects",
+    "pom-framework",
+    "fixtures-hooks"
+  ],
+  "hints": [
+    "You need three things in the fixture: add to the cart, open the page, then call use.",
+    "The helper method is addToCart(productId, qty). The first number is the product, the second is the quantity.",
+    "Create the page object first: const checkout = new CheckoutPage(page); then await checkout.open();",
+    "Finish with: await use(checkout);"
+  ],
+  "learnerFile": {
+    "js": "checkout-framework.spec.js",
+    "ts": "checkout-framework.spec.ts"
+  },
+  "mutants": [
+    "shop-address-no-validation",
+    "shop-confirmation-wrong-total"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

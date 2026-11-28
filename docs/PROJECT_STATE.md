@@ -1,5 +1,14 @@
 # Project State
 
+## PHASE 6 BUILT (2026-11-28) - awaiting user review; Phase 7 not started
+- **Delivered in Phase 6:** Stage 16 CI/CD (8 lessons), Stages 20-23 (16 lessons), Projects: p03 e-commerce (3), p06 bank (2), p07 CRM (2), p08 insurance (2), p09 framework (3), p10 capstone (4) = 16 project lessons, 67 exercises. Totals now **215 lessons, 703 exercises, 214 quizzes**. The banking and insurance APIs deferred from Phase 4 are built; `s18-api-projects` text and quiz q4 rewritten.
+- **Practice app:** now 104 planted defects. New apps: Quality lab, bank, insurance, CRM, shop extensions (contracts in docs/LAB_CONTRACT_{QUALITY,BANK,INSURANCE,CRM,SHOP_EXT}.md).
+- **UI:** Projects & Capstone menu entry now lists the projects (SectionPage ProjectsSection). Project lessons have ids p03-..p10- (guard exempts them from the separate debug-mission rule).
+- **KNOWN RED TEST (waiting on the user):** tests/content/outline.test.ts "unbuilt chapters are explicit (planned)" asserts at least one planned chapter; there are now none. Proposed fix: remove only that `toBeGreaterThan(0)` line. The assistant was blocked from editing it and did not work around the block.
+- **Verified:** authors ran every new exercise through the real runner (all passed); lead: content guards 1303/1304 (the outline test above), practice-app 247/247, web 74/74, readability 0 debt, typecheck and lint clean. NOT run: full unit suite, e2e, lead re-run of the new Playwright exercises (user: test after the full build).
+- **Honest limits:** one learner file per exercise, so projects are built milestone by milestone, not as a multi-file repo; Chromium only; no real CI; rubric-style tasks are checklist-scored (structure and facts), they cannot judge writing.
+- **Next:** Phase 7 (Interview Centre: question bank, mock interviews, readiness gates, Knowledge Library, final assessments), then Phase 8 hardening and the full test run.
+
 ## STAGES 20-23 BUILT (2026-11-28, Phase 6 part 2)
 - **Delivered:** 16 lessons, 39 exercises, 16 quizzes. Totals now **199 lessons, 648 exercises, 198 quizzes**. Stage 20: 5 lessons (4 hands-on, 1 content). Stage 21: accessibility 2, compatibility/i18n/visual 3 (all hands-on, JS+TS), security 2 (content). Stage 22: 2 (content). Stage 23: 2 hands-on.
 - **Practice app grew first:** Quality lab (`src/practice-app/labs/quality-lab.ts`, contract `docs/LAB_CONTRACT_QUALITY.md`): a11y-form, i18n, responsive, visual pages with 12 new mutants (69 in total).

@@ -1,0 +1,28 @@
+{
+  "id": "p09-framework-quality-ci-docs-playwright-config",
+  "title": "Milestone 4: the framework configuration for CI and for you",
+  "kind": "guided",
+  "lessonId": "p09-framework-quality-ci-docs",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish the `retries` setting. The rest of the configuration is written.\n\nA framework needs different settings on a build server (CI) and on your own computer. The function `buildConfig(isCi, baseURL)` returns the same plain object that you would give to `defineConfig`. This is ONE file: `playwright.config.ts`.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Write `retries` so that it is 2 when `isCi` is true and 0 when it is false.\n3. Press **Run**.\n\n**When it works you will see:** six green tests. They check retries, workers, reporters, the trace setting and that Playwright accepts the object.\n\nStuck? Hints are free.",
+  "skills": [
+    "config-environments",
+    "parallel-sharding",
+    "debugging-trace"
+  ],
+  "hints": [
+    "Use the question-mark form: a condition, a value for true, a value for false.",
+    "The workers line right below uses the same form: isCi ? 2 : undefined.",
+    "Write: retries: isCi ? 2 : 0,"
+  ],
+  "learnerFile": {
+    "js": "playwright-config.js",
+    "ts": "playwright-config.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

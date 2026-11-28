@@ -1,0 +1,33 @@
+{
+  "id": "p08-insurance-api-milestones-status",
+  "title": "Milestone 3: the claim flow and its history",
+  "kind": "guided",
+  "lessonId": "p08-insurance-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A claim moves through **states**: `submitted`, then `in-review`, then `approved` or `rejected`. Some moves are not allowed. Only the adjuster may change the state. Every change goes into a **history**, which is a list of who did what and when. A history like this is also called an audit trail.\n\n**Goal:** write down what a healthy insurance app answers when claim CLM-1001 moves through its states.\n\n1. Read `observe`. It tries five moves and then reads the history and the audit log. Do not change it.\n2. Find the block marked `// 👉 YOUR TURN`. Replace each placeholder.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. Three planted defects must also be caught: a claim that skips the review, a customer who can approve, and a history that forgets who made the change.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-auth-test-data",
+    "integrated-projects"
+  ],
+  "hints": [
+    "`submitted` may only go to `in-review`. A move that is not allowed is a state conflict: 409. A customer has the wrong role: 403.",
+    "The second move is `in-review` to `approved`. After the claim is approved, it is final, so another move is 409.",
+    "The history row records the actor, which is the email of the person who made the change. The adjuster made the last change. Only the adjuster may read the audit log.",
+    "The values in order are 409, 403, 200, 'approved', 409, 'adjuster@example.test', 403."
+  ],
+  "learnerFile": {
+    "js": "insurance-status.js",
+    "ts": "insurance-status.ts"
+  },
+  "mutants": [
+    "ins-status-skips-review",
+    "ins-customer-can-approve",
+    "ins-audit-missing-actor"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

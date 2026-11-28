@@ -1,0 +1,28 @@
+{
+  "id": "p09-framework-structure-config-env-table",
+  "title": "Milestone 1: the environments file",
+  "kind": "guided",
+  "lessonId": "p09-framework-structure-config",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** finish `getEnvironment`. It returns the settings for one environment, or a clear error.\n\nThis is ONE file of the framework: `config/environments.ts`. The academy runs one file at a time. Hidden tests import your file and check what it does.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. If `wanted` is not a key of `ENVIRONMENTS`, throw an `Error`. The message is: `Unknown environment \"prod\". Choose one of: local, staging, production.` Use the wanted name in place of prod. Build the list from the table keys.\n3. Otherwise return the table entry for `wanted`.\n4. Press **Run**.\n\n**When it works you will see:** five green tests. One of them uses names such as `toString`. Those are not environments, so they must throw.\n\nStuck? Hints are free.",
+  "skills": [
+    "config-environments",
+    "pom-framework"
+  ],
+  "hints": [
+    "You need an if statement and a return. The function has no loops.",
+    "Check the key with Object.hasOwn(ENVIRONMENTS, wanted). A plain lookup finds names such as toString by mistake.",
+    "Throw with: throw new Error(`Unknown environment \"${wanted}\". Choose one of: ${Object.keys(ENVIRONMENTS).join(', ')}.`);",
+    "After the if, write: return ENVIRONMENTS[wanted as EnvName]; In the JavaScript file leave out the as EnvName part."
+  ],
+  "learnerFile": {
+    "js": "environments.js",
+    "ts": "environments.ts"
+  },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "p08-insurance-assessment-rules",
+  "title": "Final assessment: do the insurance rules hold?",
+  "kind": "challenge",
+  "lessonId": "p08-insurance-assessment",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "This is the final test of the insurance project. There is no table to copy from. Use the milestones and the rules. All people and money are made up.\n\n**Goal:** write down what a healthy insurance app answers for fourteen rule checks.\n\n1. Read `observe`. It sends the requests. Do not change it.\n2. The rules: the age must be 18 to 70, both ends included, on 2026-03-02. People aged 50 or more pay 25 percent more. Only `.pdf` and `.png` files up to 102400 bytes are accepted. A claim may not be higher than the cover and may link only to a document that exists. A customer sees only his or her own claims. Only the adjuster changes the status, and only along the flow. The audit log names the actor, and only the adjuster reads it.\n3. Replace each placeholder in the block marked `// 👉 YOUR TURN`.\n4. Press Run.\n\n**When it works you will see:** two tests pass in about three seconds. Nine planted defects must also be caught, so every rule matters.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-auth-test-data",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Bad input is 422. A role or owner that is not allowed is 403. A move that the flow does not allow is 409.",
+    "Born 1955-03-02 is already 71. A home policy for age 50 or more costs 12000 x 1.25 cents. The error codes are in capital letters with underscores.",
+    "Pat has one claim in the seed data: CLM-1001. The robot did not send a successful new claim. The last audit entry is the status change of the adjuster.",
+    "The values in order are 201, 422, 15000, 'UNSUPPORTED_FILE_TYPE', 'FILE_TOO_LARGE', 'CLAIM_OVER_COVER', 422, ['CLM-1001'], 403, 403, 409, 409, 'adjuster@example.test', 403."
+  ],
+  "learnerFile": {
+    "js": "insurance-rules.js",
+    "ts": "insurance-rules.ts"
+  },
+  "mutants": [
+    "ins-age-rule-off-by-one",
+    "ins-upload-accepts-exe",
+    "ins-upload-accepts-large-file",
+    "ins-claim-over-cover-accepted",
+    "ins-status-skips-review",
+    "ins-audit-missing-actor",
+    "ins-customer-can-approve",
+    "ins-policy-premium-wrong",
+    "ins-claim-visible-to-other-customer"
+  ],
+  "timeoutMs": 90000,
+  "mode": "node"
+}

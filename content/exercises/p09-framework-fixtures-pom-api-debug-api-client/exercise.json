@@ -1,0 +1,31 @@
+{
+  "id": "p09-framework-fixtures-pom-api-debug-api-client",
+  "title": "Failure scenario: the API client that hides errors",
+  "kind": "debug",
+  "lessonId": "p09-framework-fixtures-pom-api",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** make the API client report failures.\n\nA teammate says: \"My test logged in with a wrong password, and nothing went wrong.\" The client reads the JSON of every answer. It never looks at the status. So a failure looks like a success.\n\n**Steps**\n1. Press **Run** and read the failures.\n2. In `send`, check `res.ok` after you read the JSON.\n3. If it is not ok, throw an `ApiError` (the class is already in the file). Use the status, the path and a clear message.\n\n**When it works you will see:** four green tests. Then the planted bug \"any password is accepted\" is switched on. Your client lets the hidden test see it, so the test fails for the bug.\n\nStuck? Hints are free.",
+  "skills": [
+    "pom-framework",
+    "enterprise-standards",
+    "pw-api-testing"
+  ],
+  "hints": [
+    "The fix is in send(). Right now it returns res.json() at once.",
+    "Read the body first: const data = await res.json(); then check if (!res.ok).",
+    "The message must look like: GET /api/shop/products/999 failed with status 404: Product not found",
+    "throw new ApiError(res.status, path, `${method} ${path} failed with status ${res.status}: ${data.error ?? 'no message'}`);"
+  ],
+  "learnerFile": {
+    "js": "api-client.js",
+    "ts": "api-client.ts"
+  },
+  "mutants": [
+    "login-accepts-any-password"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

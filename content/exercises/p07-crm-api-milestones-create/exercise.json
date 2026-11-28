@@ -1,0 +1,32 @@
+{
+  "id": "p07-crm-api-milestones-create",
+  "title": "Milestone 2: create, edit and refuse bad customers",
+  "kind": "guided",
+  "lessonId": "p07-crm-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A CRM must keep its data clean. It refuses a customer with no name, a bad email, a bad phone, or an email that another customer already has.\n\n**Goal:** write down what a healthy CRM answers when you create and edit customers.\n\n1. Read `observe`. It creates a customer, repeats it, sends bad fields, and edits. Do not change it.\n2. Find the block marked `// 👉 YOUR TURN`. Replace each placeholder.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. A CRM that accepts the same email twice, or a phone like `abc`, makes the second test fail.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-fundamentals",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Create answers 201. Bad input answers 422. An email that is already used answers 409, even if the letters have another case.",
+    "The seed has 35 customers, so the first new id is the next number.",
+    "The error body has a `fields` object. Its keys are the names of the wrong fields, in the order name, email. Write them as one text joined with a comma and no space.",
+    "The values in order are 201, 36, 409, 409, 422, 'name,email', 409."
+  ],
+  "learnerFile": {
+    "js": "crm-create.js",
+    "ts": "crm-create.ts"
+  },
+  "mutants": [
+    "crm-duplicate-email-allowed",
+    "crm-phone-no-validation"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "p03-ecommerce-brief-register-search-debug-filter-ui",
+  "title": "Failure scenario: the filter test that fails (and is weak)",
+  "kind": "debug",
+  "lessonId": "p03-ecommerce-brief-register-search",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "**Goal:** repair a broken test so that it passes, and so that it still fails when the price filter is broken.\n\nA teammate wrote this test in a hurry. When you press Run, it fails with a timeout. The message names a label that Playwright cannot find.\n\n**Steps**\n1. Press **Run** and read the failure. Find the label that is missing.\n2. Open the page `/shop/products.html` in your own browser tab if you want. Read the real label text.\n3. Fix the test. Then ask: does the last check wait for the page to update? It must.\n\n**When it works you will see:** one green test. The academy then switches on the planted bug \"price filter ignored\". The fixed test must fail for it.\n\nStuck? Hints are free.",
+  "skills": [
+    "integrated-projects",
+    "debugging-trace"
+  ],
+  "hints": [
+    "The failure says it cannot find a label named 'Min price'. Look at the real labels on the page.",
+    "The labels are 'Minimum price' and 'Maximum price'. Fix both lines.",
+    "After the fixes the test may still be unsafe. It reads the count text once, right after the click. The page may not have updated yet.",
+    "Use a check that waits: await expect(page.getByTestId('result-count')).toHaveText('10 products found');"
+  ],
+  "learnerFile": {
+    "js": "filter-ui.spec.js",
+    "ts": "filter-ui.spec.ts"
+  },
+  "mutants": [
+    "shop-filter-price-ignored"
+  ],
+  "timeoutMs": 120000,
+  "mode": "playwright"
+}

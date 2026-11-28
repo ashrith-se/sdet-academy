@@ -91,3 +91,6 @@ Real runs: 52/52 Stage 16 exercise checks through the real runner (`-t "s16-"`, 
 
 ## Stages 20-23 (Phase 6 part 2), built 2026-11-28
 Real runs by authors through the real runner: s20/s23 36/36, a11y 24/24, compat 36/36. Lead runs: tests/content guards 1208/1208, practice-app 169/169, web+engagement+mastery+persistence 150/150, readability 0 debt, typecheck and lint clean. Not run: full unit suite, e2e, lead re-run of the Playwright-mode exercises.
+
+## Phase 6 projects and apps, 2026-11-28
+Authors ran all new exercises through the real runner (pr-api 84/84, pr-ecom 23 exercises JS+TS, pr-cap 11 exercises). Lead: tests/content guards 1303/1304 (outline.test.ts fails: it expects a planned chapter and none remain; fix awaits the user), practice-app 247/247, web 74/74, readability 0 debt, typecheck and lint clean. Not run: full unit suite, e2e, lead re-run of Playwright exercises.

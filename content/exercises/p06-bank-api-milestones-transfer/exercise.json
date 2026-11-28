@@ -1,0 +1,32 @@
+{
+  "id": "p06-bank-api-milestones-transfer",
+  "title": "Milestone 2: create, then confirm a transfer",
+  "kind": "guided",
+  "lessonId": "p06-bank-api-milestones",
+  "languages": [
+    "js",
+    "ts"
+  ],
+  "instructions": "A transfer in the Practice Bank has two steps. First you **create** it. Nothing moves yet, and the status is `pending`. Then you **confirm** it. Now the money moves. The money is fake.\n\n**Goal:** write down what a healthy bank must answer at each step.\n\n1. Read `observe`. It adds a beneficiary, creates a transfer of 5000 cents ($50.00), confirms it, and reads the balances. Do not change it.\n2. Find the block marked `// 👉 YOUR TURN`. Replace each `0` and each `'TODO'`.\n3. Press Run.\n\n**When it works you will see:** two tests pass in about two seconds. If a value is wrong, the message names it.\n\nStuck? The hints are free.",
+  "skills": [
+    "pw-api-testing",
+    "api-auth-test-data",
+    "integrated-projects"
+  ],
+  "hints": [
+    "Money is in cents. 5000 cents is $50.00. The sender starts with 800000 cents.",
+    "After create, nothing has moved. After confirm, the sender has 5000 cents less and the receiver has 5000 cents more.",
+    "A receiver that is not yours and not in your beneficiary list gives 422. A second confirm gives 409 because it is already confirmed.",
+    "The values in order are 422, 'pending', 800000, 795000, 1505000, 409."
+  ],
+  "learnerFile": {
+    "js": "bank-transfer.js",
+    "ts": "bank-transfer.ts"
+  },
+  "mutants": [
+    "bank-confirm-skipped",
+    "bank-balance-not-debited"
+  ],
+  "timeoutMs": 60000,
+  "mode": "node"
+}
