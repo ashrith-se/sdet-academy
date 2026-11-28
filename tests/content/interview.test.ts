@@ -21,10 +21,12 @@ describe('real interview and library content', () => {
     const r = checkInterviewContent(CONTENT, known.skills, known.lessons);
     expect(r.problems).toEqual([]);
   });
-  it('has one file per known area, named after the area', () => {
+  it('every question file belongs to a known area (<area>.json or <area>-<word>.json), and every area has a base file', () => {
     const dir = path.join(CONTENT, 'interview');
     const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'mocks.json' && f !== 'readiness.json') : [];
-    for (const f of files) expect((INTERVIEW_AREAS as readonly string[]).includes(f.replace(/\.json$/, ''))).toBe(true);
+    const areas = INTERVIEW_AREAS as readonly string[];
+    for (const f of files) expect(areas.some((a) => f === `${a}.json` || (f.startsWith(`${a}-`) && /^[a-z0-9]+\.json$/.test(f.slice(a.length + 1)))), `${f} is not named after a known area`).toBe(true);
+    for (const a of areas) expect(files.includes(`${a}.json`), `area ${a} has no base file`).toBe(true);
   });
   it('loads through the server loaders without error', () => {
     const iv = loadInterview(CONTENT, known);

@@ -76,10 +76,12 @@ describe('open questions: reveal then rate', () => {
     expect(answers()[0]).toMatchObject({ result: 'self-partial', attemptedBeforeReveal: true });
     expect((await post(`${h.base}/interview/questions/${id}/rate`, { rating: 'good' })).status).toBe(400); // one rating per reveal
   });
-  it('remembers an empty attempt', async () => {
-    await post(`${h.base}/interview/questions/${id}/reveal`, { attempt: '   ' });
-    await post(`${h.base}/interview/questions/${id}/rate`, { rating: 'missed' });
-    expect(answers()[0]).toMatchObject({ result: 'self-missed', attemptedBeforeReveal: false });
+  it('refuses to reveal the model answer for an empty attempt, and then refuses to rate', async () => {
+    const r = await post(`${h.base}/interview/questions/${id}/reveal`, { attempt: '   ' });
+    expect(r.status).toBe(400);
+    expect(JSON.stringify(r.body ?? {})).not.toContain('modelAnswer');
+    expect((await post(`${h.base}/interview/questions/${id}/rate`, { rating: 'missed' })).status).toBe(400);
+    expect(answers()).toHaveLength(0);
   });
   it('rejects wrong kinds and bad bodies', async () => {
     expect((await post(`${h.base}/interview/questions/iq-js-async-001/reveal`, { attempt: 'x' })).status).toBe(400);

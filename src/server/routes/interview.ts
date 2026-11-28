@@ -80,7 +80,9 @@ export function interviewRouter(deps: InterviewDeps): express.Router {
     if (q.kind !== 'open') return bad(res, 'Only open questions can be revealed. Choice questions use check.');
     const p = RevealBody.safeParse(req.body);
     if (!p.success) return bad(res, 'Send { attempt: string }', p.error.issues);
-    revealed.set(q.id, { attempted: p.data.attempt.trim().length > 0 });
+    // Attempt before reveal is enforced here, not only in the UI: an empty attempt gets no model answer.
+    if (p.data.attempt.trim().length === 0) return bad(res, 'Write your own answer first. The model answer is shown after you try.');
+    revealed.set(q.id, { attempted: true });
     res.json({
       keyPoints: q.keyPoints,
       modelAnswer: q.modelAnswer,

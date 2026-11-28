@@ -50,7 +50,8 @@ export function checkInterviewContent(root: string, knownSkills: Set<string>, kn
         problems.push(`${f}: ${p.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
         continue;
       }
-      if (p.data.area !== f.replace(/\.json$/, '')) problems.push(`${f}: file name must equal its area (${p.data.area})`);
+      // an area may have extra files named <area>-<word>.json (for example js-async-lead.json)
+      if (f.replace(/(-[a-z0-9]+)?\.json$/, '') !== p.data.area && f.replace(/\.json$/, '') !== p.data.area) problems.push(`${f}: file name must be <area>.json or <area>-<word>.json (${p.data.area})`);
       for (const q of p.data.questions) {
         questions++;
         if (q.area !== p.data.area) problems.push(`${q.id}: area ${q.area} differs from file area ${p.data.area}`);
