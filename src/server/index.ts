@@ -17,6 +17,7 @@ import { interviewRouter, libraryRouter, readinessRouter } from './routes/interv
 import { evaluateReadiness } from './interview/readiness.js';
 import { computeMastery } from './mastery/engine.js';
 import { weakSkills } from './interview/logic.js';
+import { jsonErrorHandler, localOnly } from './security.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ID = /^[a-z0-9-]+$/;
@@ -57,7 +58,11 @@ export async function startServer(opts: StartOptions = {}) {
 
   const app = express();
   app.disable('x-powered-by');
-  app.use(express.json({ limit: '200kb' }));
+  app.set('env', 'production'); // no stack traces in error pages
+  app.use(localOnly); // refuse DNS-rebinding and cross-site requests before anything else runs
+  // Small bodies for everything except the backup route, which has its own larger (but still capped) parser in routes/progress.ts.
+  const smallJson = express.json({ limit: '200kb' });
+  app.use((req, res, next) => (req.path === '/api/backup' ? next() : smallJson(req, res, next)));
 
   app.get('/api/health', (_req, res) => {
     const a = runner.availability();
@@ -140,6 +145,7 @@ export async function startServer(opts: StartOptions = {}) {
       app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(dist, 'index.html')));
     }
   }
+  app.use(jsonErrorHandler);
 
   const server = await new Promise<import('node:http').Server>((resolve, reject) => {
     const s = app.listen(opts.port ?? PORTS.api, HOST, () => resolve(s));

@@ -41,7 +41,8 @@ export function sanitizeHref(href: string): string | null {
   // eslint-disable-next-line no-control-regex
   const compact = h.replace(/[\u0000- \u007f-\u009f]/g, '');
   if (/^(https?:|mailto:)/i.test(compact)) return h;
-  if (/^(#|\/(?!\/)|\.\.?\/)/.test(compact)) return h;
+  if (/^\/[\\/]/.test(compact)) return null; // '//host' and '/\host' are protocol-relative links in browsers
+  if (/^(#|\/|\.\.?\/)/.test(compact)) return h;
   if (/^[a-z][a-z0-9+.-]*:/i.test(compact)) return null; // javascript:, data:, vbscript:, ...
   if (compact.startsWith('//')) return null;
   return h;

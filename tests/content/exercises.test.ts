@@ -28,7 +28,12 @@ describe('content integrity', () => {
     expect(content.curriculum.lessons.length).toBeGreaterThan(0);
   });
 
-  for (const ex of content.exercises) {
+  // Optional filters for very long runs (nothing is relaxed): ACADEMY_EXERCISE_MODE=node|playwright, ACADEMY_EXERCISE_SHARD=<index>/<count> (index 0-based).
+  const modeFilter = process.env.ACADEMY_EXERCISE_MODE;
+  const [shardIndex, shardCount] = (process.env.ACADEMY_EXERCISE_SHARD ?? '0/1').split('/').map(Number) as [number, number];
+  for (const [exIndex, ex] of content.exercises.entries()) {
+    if (modeFilter && ex.mode !== modeFilter) continue;
+    if (exIndex % shardCount !== shardIndex) continue;
     for (const lang of ex.languages) {
       it(`${ex.id} [${lang}]: reference solution is validated`, async () => {
         const code = content.solution(ex.id, lang)!;

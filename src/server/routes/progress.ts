@@ -19,7 +19,7 @@ const ConfirmBody = z.object({ confirm: z.literal(true) });
 export function progressRouter(deps: ProgressDeps): express.Router {
   const { store } = deps;
   const r = express.Router();
-  r.use(express.json({ limit: '20mb' }));
+  r.use(express.json({ limit: '5mb' })); // the global 200 kb parser skips /api/backup, so this is the real (still capped) limit
 
   const bad = (res: express.Response, msg: string, details?: unknown) => res.status(400).json({ error: msg, details });
 

@@ -8,6 +8,7 @@ import type { AddressInfo } from 'node:net';
 import { MUTANTS, activeMutants } from './mutants.js';
 import { PRODUCTS } from './products.js';
 import { LABS } from './labs/index.js';
+import { localHostOnly } from '../server/security.js';
 
 const USERS: Record<string, { password: string; role: 'user' | 'admin' }> = {
   'user@example.test': { password: 'Password123!', role: 'user' },
@@ -39,6 +40,7 @@ export async function startPracticeApp(
 
   const app = express();
   app.disable('x-powered-by');
+  app.use(localHostOnly); // DNS-rebinding protection: only answer requests addressed to 127.0.0.1 or localhost
   app.use(express.json({ limit: '50kb' }));
   app.use((_req, res, next) => {
     res.setHeader('Cache-Control', 'no-store');
