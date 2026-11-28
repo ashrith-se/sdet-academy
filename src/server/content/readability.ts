@@ -97,6 +97,38 @@ export function collectLearnerTexts(contentDir: string): Map<string, string> {
       out.set(`quizzes/${f}`, text);
     }
   }
+  // Phase 7: the Interview Centre question bank and the Knowledge Library are learner-facing too.
+  const ivDir = path.join(contentDir, 'interview');
+  if (fs.existsSync(ivDir)) {
+    for (const f of fs.readdirSync(ivDir)) {
+      if (!f.endsWith('.json') || f === 'readiness.json') continue;
+      const j = JSON.parse(read(path.join(ivDir, f))) as {
+        questions?: {
+          competency?: string; prompt?: string; options?: string[]; explanation?: string; optionNotes?: Record<string, string>;
+          keyPoints?: string[]; modelAnswer?: string; commonMistakes?: string[]; followUps?: string[];
+        }[];
+        mocks?: { title?: string; verbal?: { prompt?: string; keyPoints?: string[] } }[];
+      };
+      const parts: string[] = [];
+      for (const q of j.questions ?? []) {
+        parts.push(q.competency ?? '', q.prompt ?? '', ...(q.options ?? []).map((o) => `${o}.`), q.explanation ?? '', ...Object.values(q.optionNotes ?? {}));
+        parts.push(...(q.keyPoints ?? []).map((k) => `${k}.`), q.modelAnswer ?? '', ...(q.commonMistakes ?? []), ...(q.followUps ?? []));
+      }
+      for (const m of j.mocks ?? []) parts.push(m.title ?? '', m.verbal?.prompt ?? '', ...(m.verbal?.keyPoints ?? []).map((k) => `${k}.`));
+      out.set(`interview/${f}`, parts.join('\n\n'));
+    }
+  }
+  const libDir = path.join(contentDir, 'library');
+  if (fs.existsSync(libDir)) {
+    for (const c of fs.readdirSync(libDir, { withFileTypes: true })) {
+      if (!c.isDirectory()) continue;
+      for (const f of fs.readdirSync(path.join(libDir, c.name))) {
+        if (!f.endsWith('.md')) continue;
+        const text = read(path.join(libDir, c.name, f)).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+        out.set(`library/${c.name}/${f}`, text);
+      }
+    }
+  }
   return out;
 }
 

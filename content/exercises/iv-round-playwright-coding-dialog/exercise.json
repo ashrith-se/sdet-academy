@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-playwright-coding-dialog",
+  "title": "Round task 3 (boss): the help dialog with the keyboard",
+  "kind": "challenge",
+  "lessonId": "iv-round-playwright-coding",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** finish a test that uses the help dialog with the keyboard only, and checks three things.\n\nThe comments in the file list the three things. The set-up lines are written for you.\n\n**Steps**\n1. At `// 👉 YOUR TURN 1`, write one line that expects the `Close` button inside `dialog` to have focus.\n2. At `// 👉 YOUR TURN 2`, write two lines: press Escape, then expect `dialog` to be hidden.\n3. At `// 👉 YOUR TURN 3`, write one line that expects `opener` to have focus.\n4. Press **Run**.\n\n**When it works you will see:** two green tests. This exercise is slow: expect about 1 to 2 minutes. Then the academy turns on a planted defect: the dialog ignores Escape and does not give focus back. Your file must fail for it.\n\nGive yourself 12 minutes. Say the three keyboard rules out loud before you type. Stuck? Hints are free.",
+  "skills": ["actions-assertions-sync", "a11y-compat", "interview-communication"],
+  "hints": [
+    "A locator has a matching check: `await expect(locator).toBeFocused()`. For the Close button, start from `dialog.getByRole('button', { name: 'Close' })`.",
+    "To press a key, use `await page.keyboard.press('Escape')`. To check the dialog is gone, use `await expect(dialog).toBeHidden()`.",
+    "The check for the last step is `await expect(opener).toBeFocused()`.",
+    "await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused(); then await page.keyboard.press('Escape'); await expect(dialog).toBeHidden(); then await expect(opener).toBeFocused();"
+  ],
+  "learnerFile": { "js": "dialog.spec.js", "ts": "dialog.spec.ts" },
+  "mutants": ["q-a11y-focus-trap-broken"],
+  "timeoutMs": 160000,
+  "mode": "playwright"
+}

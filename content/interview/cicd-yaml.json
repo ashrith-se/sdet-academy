@@ -1,0 +1,357 @@
+{
+  "area": "cicd-yaml",
+  "questions": [
+    {
+      "id": "iq-cicd-yaml-001",
+      "area": "cicd-yaml",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Read a workflow file and find a step that hides failed tests",
+      "prompt": "A team sees a green tick on every pull request. Yet a user finds a bug that a test should have caught. The log shows 3 failed tests. Here is the workflow:\n\n```yaml\nname: Playwright tests\non:\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npx playwright test || true\n```\n\nWhy is the pipeline green?",
+      "options": [
+        "Playwright always ends with exit code 0 on a CI machine.",
+        "`|| true` makes the step end with exit code 0, even when tests fail.",
+        "`npm ci` removes the failed tests before they run.",
+        "`runs-on: ubuntu-latest` skips tests that fail."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "`npx playwright test` ends with a non-zero exit code when a test fails. `|| true` means: if the command fails, run `true`, which always succeeds. So the step ends with 0 and the job stays green. Remove `|| true` so the exit code can fail the step.",
+      "optionNotes": {
+        "0": "Playwright ends with a non-zero exit code when a test fails, on any machine. That is how a pipeline learns about the failure.",
+        "2": "`npm ci` only installs packages from the lockfile. It does not choose or remove tests.",
+        "3": "`runs-on` only names the kind of machine. It has no effect on which tests run."
+      },
+      "skills": [
+        "ci-cd-yaml"
+      ]
+    },
+    {
+      "id": "iq-cicd-yaml-002",
+      "area": "cicd-yaml",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Explain why a pipeline uses npm ci and not npm install",
+      "prompt": "A teammate asks why the pipeline runs `npm ci` and not `npm install`. What is the best answer?",
+      "options": [
+        "`npm ci` installs the exact versions in the lockfile and stops with an error if the lockfile and `package.json` do not match.",
+        "`npm ci` is only faster, so the result is the same.",
+        "`npm ci` updates every package to the newest version, so the pipeline always tests the latest code.",
+        "`npm ci` also downloads the Playwright browsers."
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "The lockfile (`package-lock.json`) lists the exact version of every package. `npm ci` installs exactly those versions. It fails when the lockfile is out of date. So every run uses the same packages.",
+      "optionNotes": {
+        "1": "Speed is not the main reason. The main reason is a repeatable install. `npm install` can change the lockfile, so two runs may differ.",
+        "2": "This is the opposite. `npm ci` does not update anything. It follows the lockfile.",
+        "3": "Browsers need a separate step, such as `npx playwright install --with-deps chromium`."
+      },
+      "skills": [
+        "ci-cd-yaml",
+        "npm"
+      ]
+    },
+    {
+      "id": "iq-cicd-yaml-003",
+      "area": "cicd-yaml",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Name the setup steps a Playwright job needs on an empty runner",
+      "prompt": "A new GitHub Actions runner is an empty machine. It has no code and no browser. Select ALL the steps the basic Playwright pipeline needs BEFORE it runs `npx playwright test`.",
+      "options": [
+        "`actions/checkout@v4`, to copy the repository onto the runner",
+        "`actions/setup-node@v4`, to get the Node.js version you ask for",
+        "Delete `package-lock.json`, so the install is fresh",
+        "`npm ci`, to install the packages from the lockfile",
+        "`npx playwright install --with-deps chromium`, to get a browser"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "multi": true,
+      "explanation": "Checkout gives the runner your code. Setup-node gives the Node.js version you choose. `npm ci` installs the packages. The install command gives Playwright a browser and the system packages it needs on Linux. Deleting the lockfile is never a setup step.",
+      "optionNotes": {
+        "2": "The lockfile is what makes runs repeatable. Without it, each run may install different versions and fail for new reasons."
+      },
+      "skills": [
+        "ci-cd-yaml",
+        "pw-setup"
+      ]
+    },
+    {
+      "id": "iq-cicd-yaml-004",
+      "area": "cicd-yaml",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain artifacts and why the report step must also run after a failure",
+      "prompt": "A test failed in the pipeline last night. You open the run in the morning and cannot find the HTML report. The workflow has this step at the end of the job:\n\n```yaml\n      - uses: actions/upload-artifact@v4\n        with:\n          name: playwright-report\n          path: playwright-report/\n```\n\nWhat is an artifact, and why is the report missing?",
+      "keyPoints": [
+        "An artifact is a file or folder that a job saves so people can download it after the job ends",
+        "The runner is deleted when the job ends, so files must be uploaded to survive",
+        "By default a step runs only when the earlier steps passed",
+        "The test step failed, so the upload step was skipped",
+        "Fix: add `if: ${{ !cancelled() }}` so the step runs after a pass and after a failure"
+      ],
+      "modelAnswer": "An artifact is a file or folder that a job saves. People can download it after the job ends. The runner is deleted at the end, so a report on the runner is lost unless you upload it. By default, a step runs only if the earlier steps passed. The test step failed, so the upload step was skipped. I would add `if: ${{ !cancelled() }}` to the upload step. Then it runs after a pass and after a failure, and the report is saved when I need it most.",
+      "commonMistakes": [
+        "Adding `|| true` to the test step so the upload runs. This hides the failure, so the pipeline is green and nobody looks at the report.",
+        "Saying the report is lost because of a Playwright bug. The cause is the default step condition in the workflow."
+      ],
+      "followUps": [
+        "Why would you add `retention-days` to the upload step?",
+        "Two shards upload a report with the same artifact name. What happens with `upload-artifact@v4`?"
+      ],
+      "skills": [
+        "ci-cd-yaml",
+        "reporting"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-cicd-yaml-005",
+      "area": "cicd-yaml",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Read a cron schedule and find why it never runs",
+      "prompt": "A team wants a nightly run every weekday at 02:30 UTC. They wrote this, and the run never starts:\n\n```yaml\non:\n  schedule:\n    - cron: '2 30 * * 1-5'\n  workflow_dispatch:\n```\n\nWhat is wrong, and what is the fix?",
+      "options": [
+        "Schedules must use local time, so `02:30` needs a time zone name.",
+        "A schedule works only on a pull request, so `schedule` must go under `pull_request`.",
+        "`workflow_dispatch` blocks the schedule, so remove it.",
+        "The fields are minute, then hour. `2 30` means minute 2 of hour 30, and there is no hour 30. Use `30 2 * * 1-5`."
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "The five cron fields are minute, hour, day of month, month and day of week. Times are in UTC. The text `30 2 * * 1-5` means minute 30, hour 2, any day of the month, any month, Monday to Friday.",
+      "optionNotes": {
+        "0": "Cron times in GitHub Actions are in UTC, so no time zone name is needed.",
+        "1": "A schedule is its own trigger under `on`. It does not need a pull request.",
+        "2": "`workflow_dispatch` only adds a Run button for a person. It does not block the schedule."
+      },
+      "skills": [
+        "ci-cd-yaml"
+      ]
+    },
+    {
+      "id": "iq-cicd-yaml-006",
+      "area": "cicd-yaml",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Review a sharded workflow and find several faults",
+      "prompt": "A teammate made a pull request to split the suite in 4 parts. Review this job. List the problems and say how to fix each one.\n\n```yaml\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        shard: [1, 2, 3, 4]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n          cache: npm\n      - run: npm ci\n      - run: npx playwright install --with-deps chromium\n      - run: npx playwright test --shard=1/4 --reporter=blob\n      - uses: actions/upload-artifact@v4\n        with:\n          name: blob-report\n          path: blob-report/\n```",
+      "keyPoints": [
+        "The command uses `--shard=1/4` in every job, so all four jobs run the same part and three quarters of the tests never run",
+        "Fix: read the matrix value with `--shard=${{ matrix.shard }}/4`",
+        "All four jobs upload an artifact with the same name; `upload-artifact@v4` does not allow this, so use a different name such as `blob-report-${{ matrix.shard }}`",
+        "The upload step has no `if: ${{ !cancelled() }}`, so a failed shard saves nothing",
+        "There is no merge job with `needs: [test]` to join the blob reports into one report",
+        "`fail-fast` is true by default, so one failed shard cancels the others; set `fail-fast: false` to see every failure"
+      ],
+      "modelAnswer": "The biggest problem is the command. Every job runs `--shard=1/4`, so only the first quarter of the tests runs. The job is fast and green, but three quarters of the suite is never run. I would use `--shard=${{ matrix.shard }}/4`. Next, all four jobs upload the same artifact name, and version 4 does not allow that. I would add the shard number to the name. The upload step also needs `if: ${{ !cancelled() }}`, or a failed shard saves no report. I would add `fail-fast: false` so one failure does not cancel the other shards. Last, I would add a merge job with `needs: [test]` that downloads all the blobs and runs `npx playwright merge-reports`.",
+      "commonMistakes": [
+        "Approving because the run is green and fast. Speed without a count of the tests that ran proves nothing.",
+        "Only fixing the shard number. Without unique artifact names the upload fails, and without a merge job there is no single report."
+      ],
+      "followUps": [
+        "How would you prove that all tests ran across the four shards?",
+        "How many shards would you start with for a 24 minute suite, and what limits the gain?"
+      ],
+      "skills": [
+        "ci-cd-yaml",
+        "parallel-sharding"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-cicd-yaml-007",
+      "area": "cicd-yaml",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Triage a red pipeline: environment, test bug or product bug",
+      "prompt": "A pipeline run is red. The log shows 31 of 38 tests failing in the first seconds. Every error says `connect ECONNREFUSED 127.0.0.1:4320`. The 7 passing tests do not open a page. What do you check first?",
+      "options": [
+        "Rewrite the 31 failing locators, because the selectors changed.",
+        "Raise `retries` to 5, so the tests pass on a later try.",
+        "Check the environment: was the app server started in the job, and is the base URL and port right?",
+        "Mark the 31 tests as flaky and skip them."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "Many tests failing at the start with a connection error points to the environment. Nothing is listening on that port. The app was probably not started, or it uses another port. Reading the log first and then deciding the owner is the triage order.",
+      "optionNotes": {
+        "0": "A wrong locator gives a timeout or a not-found error on a page that opened. Here the page never opened.",
+        "1": "Retries cannot start a server. All attempts get the same connection error, and the run only gets slower.",
+        "3": "These tests are not flaky. They fail every time for one clear reason, and skipping them would hide the real problem."
+      },
+      "skills": [
+        "ci-cd-yaml",
+        "flaky-diagnosis"
+      ]
+    },
+    {
+      "id": "iq-cicd-yaml-008",
+      "area": "cicd-yaml",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Judge which secret-handling statements are true",
+      "prompt": "A job needs a token to call an API. Select ALL the true statements about secrets in GitHub Actions.",
+      "options": [
+        "It is fine to type the token in the YAML file when the repository is private.",
+        "GitHub hides the exact secret text in logs, and shows `***` instead.",
+        "Workflows that start from a pull request from a fork do not receive repository secrets.",
+        "An encoded copy of a secret is also hidden in the logs.",
+        "An environment such as `staging` can have its own secrets and can ask a person to approve a job."
+      ],
+      "answer": [
+        1,
+        2,
+        4
+      ],
+      "multi": true,
+      "explanation": "Secrets are stored in the repository settings, and the workflow holds only the name, such as `${{ secrets.API_TOKEN }}`. Masking works only for the exact text. Fork pull requests get no secrets. An environment has its own secrets and can need approval.",
+      "optionNotes": {
+        "0": "A private repository can become shared later, and Git keeps old content in its history after you delete the line. A token in the file is never safe.",
+        "3": "Masking works only on the exact text. A changed copy, such as an encoded one, is not hidden."
+      },
+      "skills": [
+        "ci-cd-yaml",
+        "security-test-data"
+      ]
+    },
+    {
+      "id": "iq-cicd-yaml-009",
+      "area": "cicd-yaml",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Decide what to do with a flaky test in a pipeline",
+      "prompt": "A checkout test fails about 1 run in 10 on CI. It passes on your computer. The team wants to add `continue-on-error: true` to the test step, so the pipeline stops blocking merges. The Playwright config already has `retries: process.env.CI ? 2 : 0`. What do you recommend?",
+      "keyPoints": [
+        "Do not hide the exit code: `continue-on-error: true` or `|| true` makes the pipeline stop protecting the team",
+        "Retries help with one bad moment, but they hide a cause; a test that passes on retry is reported as flaky, so read that list",
+        "Find the cause first: read the log, open the trace artifact, compare a failing run with a passing run, and look for timing or shared data",
+        "If a fix needs time, quarantine the one test with an owner, a ticket, a reason and a review date of 14 days at most",
+        "The quarantined test still runs, so you can see when it recovers, and it does not block merges",
+        "Track the flaky rate and report it so the problem stays visible"
+      ],
+      "modelAnswer": "I would not add `continue-on-error`. It hides the exit code, so a real failure could pass too. First I would find the cause. I would open the trace from a failing run and compare it with a passing run. I would look for timing problems and shared test data. Two retries on CI are fine for one bad moment, but they only keep the run green. If the fix will take time, I would quarantine only this test. It gets an owner, a ticket, a reason and a review date. It still runs, but it does not block merges. I would track the flaky rate every week.",
+      "commonMistakes": [
+        "Raising retries until the test passes. The cause stays, the run gets slower, and other tests may start to fail the same way.",
+        "Deleting the test. The risk it covers (checkout) is high, so the team loses protection where it matters.",
+        "Quarantining without an owner or a date. A quarantine with no date becomes a place where tests are forgotten."
+      ],
+      "followUps": [
+        "The trace shows the Pay button was clicked before a price update finished. What fix do you write?",
+        "How do you decide when a quarantined test may return to the blocking run?"
+      ],
+      "skills": [
+        "ci-cd-yaml",
+        "flaky-diagnosis"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-cicd-yaml-010",
+      "area": "cicd-yaml",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Use shard arithmetic to choose a number of jobs",
+      "prompt": "Scenario: a suite takes 24 minutes on one machine. Each job also needs 2 minutes to install packages and the browser. The team wants every run to finish in 6 minutes or less. Assume the tests split evenly and ignore the time of the merge job. What is the smallest number of shards that meets the goal?",
+      "options": [
+        "4 shards, because 24 divided by 4 is 6",
+        "6 shards",
+        "5 shards",
+        "12 shards"
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "Time per job is 24 divided by the shards, plus 2 minutes of install. With 4 shards: 6 + 2 = 8 minutes. With 5 shards: 4.8 + 2 = 6.8 minutes. With 6 shards: 4 + 2 = 6 minutes. 12 shards give 4 minutes but use twice the machines, so 6 is the smallest that meets the goal.",
+      "optionNotes": {
+        "0": "This forgets the install time. Each job pays 2 minutes before any test runs, so 4 shards take about 8 minutes.",
+        "2": "5 shards give about 6.8 minutes, which is still over the goal.",
+        "3": "12 shards also meet the goal, but the question asks for the smallest number. Each extra shard pays the install time again and gives less gain."
+      },
+      "skills": [
+        "parallel-sharding",
+        "ci-cd-yaml"
+      ]
+    },
+    {
+      "id": "iq-cicd-yaml-011",
+      "area": "cicd-yaml",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Design separate pipelines for pull requests and a nightly run",
+      "prompt": "Your suite has 40 smoke tests (6 minutes) and 400 full regression tests (70 minutes). Developers open about 30 pull requests a day. Design how the suites run in GitHub Actions. Say what you put in each workflow and why.",
+      "keyPoints": [
+        "Pull requests run a fast, high-risk set (smoke) so feedback comes in minutes",
+        "The long regression suite runs on a schedule (for example nightly) with `cron` and `workflow_dispatch` for a manual start, and is split with shards",
+        "Both use `npm ci`, `cache: npm`, a report upload with `if: ${{ !cancelled() }}` and `retention-days`",
+        "Safe settings: `permissions: contents: read`, `timeout-minutes`, secrets by name, and an `environment` for nightly secrets",
+        "The pull request run is a required check, with no hidden exit code",
+        "Name the gap: tests that do not run on a pull request can find a bug a day late, so a nightly failure needs an owner and a morning check"
+      ],
+      "modelAnswer": "For pull requests I would run only the 40 smoke tests, so developers get an answer in about 6 minutes or less. This run is a required check. The 400 full tests run every night with a `schedule` and also with `workflow_dispatch`, so a person can start them by hand. I would split the nightly run in shards and merge the blob reports. Both workflows use `npm ci`, `cache: npm`, and upload the report even after a failure. Both have `permissions: contents: read` and a `timeout-minutes`. The cost of this design is that a bug may wait until the next morning, so someone must own the nightly result.",
+      "commonMistakes": [
+        "Running all 400 tests on every pull request. A 70 minute wait makes developers merge without waiting, or stop trusting the check.",
+        "Running only smoke tests and never the full suite. The risk of regressions grows with no one looking.",
+        "Forgetting a timeout. A stuck job can run for hours and use the quota."
+      ],
+      "followUps": [
+        "Which 40 tests would you choose for the smoke set, and how do you know the choice is still right in 6 months?",
+        "A nightly run fails 3 nights in a row. Who gets the message, and what do they do first?"
+      ],
+      "skills": [
+        "ci-cd-yaml",
+        "parallel-sharding",
+        "risk-test-strategy"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-cicd-yaml-012",
+      "area": "cicd-yaml",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Lead a team away from a pipeline that hides failures",
+      "prompt": "You join as the SDET lead. The repository has `continue-on-error: true` on the test step. The release manager says: \"A red build blocks the release, so we need it green.\" Over the last month, 9 of 30 runs had real failures, and 2 reached users. How do you handle this in the first month?",
+      "keyPoints": [
+        "Start with the manager's real goal: fewer blocked releases and fewer user bugs; show the 2 escaped bugs as the cost of a hidden failure",
+        "Remove the hiding in a plan, not in one day: first measure the failures by cause (product, test, environment)",
+        "Offer a safe alternative for noise: quarantine named flaky tests with an owner, a ticket and a date; they still run but do not block",
+        "Make the checks a required rule in the repository, so a red result stops the merge and nobody can bypass it silently",
+        "Agree a few numbers to report each week: pass rate, flaky rate, time to fix, and known gaps",
+        "Do not promise zero red builds; promise that every red build has a reason and an owner"
+      ],
+      "modelAnswer": "I would start from the manager's goal. They want fewer blocked releases. A hidden failure does not remove the bug. It moves the bug to the users, and 2 of them reached users last month. In week one I would sort the 9 failed runs by cause: product, test or environment. For the test and environment causes, I would fix them or quarantine the single test with an owner, a ticket and a date. Then I would remove `continue-on-error` and make the check required before merge. I would report four numbers each week. I would not promise a green pipeline. I would promise that each red run has a reason and an owner.",
+      "commonMistakes": [
+        "Removing the line and saying nothing. The pipeline turns red often, people get blamed, and the line returns within a week.",
+        "Arguing about right and wrong. The manager cares about release dates, so the answer must use release numbers.",
+        "Quarantining many tests at once. A large quarantine hides the same risk in a different place."
+      ],
+      "followUps": [
+        "The manager still refuses. What evidence would you collect over the next two weeks?",
+        "Which one number would you put on a wall chart for the team, and why?"
+      ],
+      "skills": [
+        "ci-cd-yaml",
+        "enterprise-standards",
+        "interview-communication"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    }
+  ]
+}

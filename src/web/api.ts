@@ -15,6 +15,23 @@ import type {
 import type { EngagementSummary } from '../shared/engagement.js';
 import type { Outline } from '../shared/outline.js';
 import type { ProgressData } from './progress.js';
+import type { InterviewSummary, PublicQuestion } from '../server/interview/logic.js';
+import type { ReadinessReport } from '../server/interview/readiness.js';
+
+export type { InterviewSummary, PublicQuestion, ReadinessReport };
+export type SelfRating = 'good' | 'partial' | 'missed';
+export interface QuestionList { total: number; bankSize: number; counts: Record<string, number>; questions: PublicQuestion[] }
+export interface ChoiceResult { correct: boolean; correctAnswer: number[]; explanation: string; optionNotes: Record<string, string> }
+export interface RevealResult { keyPoints: string[]; modelAnswer: string; commonMistakes: string[]; followUps: string[]; attemptedBeforeReveal: boolean }
+export interface MockListItem { id: string; band: string; title: string; minutes: number; questionCount: number; roundLessonId: string }
+export interface MockRun { mockId: string; title: string; band: string; startedAt: string; deadlineSec: number; questions: PublicQuestion[]; roundLessonId: string; verbal: { prompt: string; keyPoints: string[] } }
+export interface MockComplete {
+  recorded: boolean; mockId: string; band: string; durationSec: number; timedOut: boolean;
+  questions: { answered: number; correct: number; total: number }; roundAttempted: boolean; verbal: { pointsChecked: number; pointsTotal: number };
+  results: { questionId: string; kind: 'choice' | 'open'; correct?: boolean; correctAnswer?: number[]; explanation: string; selfRating?: string }[];
+  selfRatedNote: string;
+}
+export interface LibraryIndexData { total: number; collections: { id: string; label: string; entries: { id: string; title: string; tags: string[]; collection: string; text?: string }[] }[] }
 
 export type ApiErrorKind = 'network' | 'http';
 
@@ -121,6 +138,18 @@ export const api = {
   backup: () => request<unknown>('/backup'),
   importBackup: (data: unknown, confirm: boolean) =>
     request<unknown>('/backup', { method: 'POST', json: { ...(data as object), confirm } }),
+  interviewQuestions: (area?: string, band?: string) => request<QuestionList>('/interview/questions', { query: { area, band } }),
+  checkChoice: (id: string, answer: number[]) => request<ChoiceResult>(`/interview/questions/${encodeURIComponent(id)}/check`, { method: 'POST', json: { answer } }),
+  revealOpen: (id: string, attempt: string) => request<RevealResult>(`/interview/questions/${encodeURIComponent(id)}/reveal`, { method: 'POST', json: { attempt } }),
+  rateOpen: (id: string, rating: SelfRating) => request<{ recorded: boolean; result: string }>(`/interview/questions/${encodeURIComponent(id)}/rate`, { method: 'POST', json: { rating } }),
+  interviewSummary: () => request<InterviewSummary>('/interview/summary'),
+  mocks: () => request<{ mocks: MockListItem[] }>('/interview/mocks'),
+  startMock: (id: string) => request<MockRun>(`/interview/mocks/${encodeURIComponent(id)}/start`, { method: 'POST', json: {} }),
+  completeMock: (id: string, body: { durationSec: number; timedOut: boolean; answers: { questionId: string; answer?: number[]; rating?: SelfRating }[]; roundAttempted: boolean; verbalChecked: number }) =>
+    request<MockComplete>(`/interview/mocks/${encodeURIComponent(id)}/complete`, { method: 'POST', json: body }),
+  readiness: () => request<ReadinessReport>('/readiness'),
+  library: (withText = false) => request<LibraryIndexData>('/library', { query: { text: withText ? '1' : undefined } }),
+  libraryEntry: (id: string) => request<{ meta: { id: string; title: string; tags: string[]; collection: string }; markdown: string }>(`/library/${encodeURIComponent(id)}`),
   reset: () => request<void>('/progress/reset', { method: 'POST', json: { confirm: true } }),
 };
 

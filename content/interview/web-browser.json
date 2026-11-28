@@ -1,0 +1,278 @@
+{
+  "area": "web-browser",
+  "questions": [
+    {
+      "id": "iq-web-browser-001",
+      "area": "web-browser",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Read the parts of a URL and know what the browser sends",
+      "prompt": "A tester opens this address:\n\n`https://shop.example.com:8443/cart?item=7#top`\n\nThe browser sends a request. The first line of the request looks like `GET <something> HTTP/1.1`. Which parts of the address appear in that `<something>`? Select all that apply.",
+      "options": [
+        "The path: `/cart`",
+        "The query: `item=7`",
+        "The fragment: `top`",
+        "The port: `8443`"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "multi": true,
+      "explanation": "The first line carries the path and the query: `GET /cart?item=7 HTTP/1.1`. The host and port travel in a separate `Host` header. The fragment stays in the browser.",
+      "optionNotes": {
+        "2": "The fragment (after `#`) is used only by the browser, for example to scroll to a part of the page. It is never sent to the server, so a test cannot check it from the server side.",
+        "3": "The port is part of the `Host` header (`shop.example.com:8443`), not of the first line."
+      },
+      "skills": [
+        "web-http",
+        "html-css-dom"
+      ]
+    },
+    {
+      "id": "iq-web-browser-002",
+      "area": "web-browser",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Predict what a DOM query returns",
+      "prompt": "A page has this HTML:\n\n```html\n<ul>\n  <li class=\"item\">Apple</li>\n  <li class=\"item\">Pear</li>\n</ul>\n```\n\nIn the browser console you run:\n\n```js\ndocument.querySelector('.item').textContent\n```\n\nWhat is the result?",
+      "options": [
+        "`\"Pear\"`",
+        "`\"Apple\"`",
+        "`\"ApplePear\"`",
+        "`null`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`querySelector` returns only the first element that matches. The first `.item` is the Apple item. To get all of them you would use `querySelectorAll`.",
+      "optionNotes": {
+        "0": "`querySelector` does not return the last match. It stops at the first match in document order.",
+        "2": "Joining the text of all matches would need a loop over `querySelectorAll`. A single `querySelector` call returns one element.",
+        "3": "`null` is returned only when nothing matches. Here two elements match."
+      },
+      "skills": [
+        "html-css-dom"
+      ]
+    },
+    {
+      "id": "iq-web-browser-003",
+      "area": "web-browser",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain the difference between page source and the live DOM",
+      "prompt": "You use \"View page source\" and do not see a button. Then you open DevTools, Elements, and you do see the button. How can this happen? Which one should a Playwright test trust, and why?",
+      "keyPoints": [
+        "Page source is the text the server sent",
+        "The DOM is the live tree the browser builds, and JavaScript can change it",
+        "Script can add the button after the page loads",
+        "A test works with the live DOM, as the user sees it",
+        "The test must allow time for the button to appear, using a retrying check"
+      ],
+      "modelAnswer": "The page source is the plain text the server sent. The DOM is the live tree that the browser builds from that text. JavaScript can change the DOM after the page loads, for example by adding a button. So the button is in the DOM but not in the source. A Playwright test works with the live DOM, because that is what the user sees. The button may appear a moment later, so the test should use a locator and a retrying assertion such as `toBeVisible`.",
+      "commonMistakes": [
+        "Saying the source is wrong. It is correct. It only shows the first version of the page.",
+        "Fetching the page text and searching it for the button. This never sees the content that JavaScript adds."
+      ],
+      "followUps": [
+        "What can you see in the Network tab that explains where the button data came from?"
+      ],
+      "skills": [
+        "html-css-dom",
+        "web-http"
+      ],
+      "explanation": "The page source is the plain text the server sent. The DOM is the live tree that the browser builds from that text."
+    },
+    {
+      "id": "iq-web-browser-004",
+      "area": "web-browser",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Know which browser storage is sent with every request",
+      "prompt": "A shop site keeps a login session. Which browser storage is sent to the server automatically with each request to that site?",
+      "options": [
+        "`localStorage`",
+        "`sessionStorage`",
+        "A cookie",
+        "`IndexedDB`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The browser attaches matching cookies to each request. The other storages hold data for page scripts. They are sent only if the script puts the data into a request.",
+      "optionNotes": {
+        "0": "`localStorage` is read by JavaScript on the page. The browser does not add it to requests.",
+        "1": "`sessionStorage` also stays in the browser. It is cleared when the tab closes.",
+        "3": "`IndexedDB` is a larger database for page scripts. It is not sent automatically."
+      },
+      "skills": [
+        "web-http",
+        "html-css-dom"
+      ]
+    },
+    {
+      "id": "iq-web-browser-005",
+      "area": "web-browser",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Predict the order of event handlers (bubbling and stopPropagation)",
+      "prompt": "A page has this code:\n\n```html\n<div id=\"outer\"><button id=\"inner\">Go</button></div>\n<script>\n  document.getElementById('outer').addEventListener('click', () => console.log('outer'));\n  document.getElementById('inner').addEventListener('click', (e) => {\n    e.stopPropagation();\n    console.log('inner');\n  });\n</script>\n```\n\nA user clicks the button once. What is printed?",
+      "options": [
+        "`outer`, then `inner`",
+        "`inner`, then `outer`",
+        "`outer`",
+        "`inner`"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "A click event starts at the button and then bubbles up to its parents. The button handler calls `stopPropagation`, so the event never reaches `outer`. Only `inner` prints.",
+      "optionNotes": {
+        "0": "Handlers on the button run before handlers on its parents in the bubbling phase. This order would also be wrong without `stopPropagation`.",
+        "1": "This is the order you would see if `stopPropagation` were missing. That call stops the event from going up.",
+        "2": "The click happened on the button, so the button handler does run."
+      },
+      "skills": [
+        "html-css-dom"
+      ]
+    },
+    {
+      "id": "iq-web-browser-006",
+      "area": "web-browser",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Explain what happens from typing a URL to a visible page, and where tests can fail",
+      "prompt": "Describe the main steps from typing a URL to seeing a working page. For three of the steps, say what could make a UI test fail.",
+      "keyPoints": [
+        "The browser finds the server address (DNS) and opens a connection",
+        "It sends an HTTP request and gets a response with HTML",
+        "It reads the HTML and then loads CSS, scripts, images",
+        "JavaScript can call APIs and change the page after the first load",
+        "Failures: server down or slow, an API returns an error, content appears late"
+      ],
+      "modelAnswer": "First the browser turns the host name into an address and opens a connection. It sends an HTTP request and gets HTML back. It reads the HTML and asks for CSS, scripts and images. Then the scripts run. They often call APIs and add content to the page. A test can fail if the server is down, if an API call returns an error, or if the content appears after the test already checked. For the last problem the test should wait for the visible state it needs, not for a fixed time.",
+      "commonMistakes": [
+        "Saying the page is ready when the first HTML arrives. Scripts may still be adding content.",
+        "Fixing late content with a long fixed sleep. It slows every run and still fails on a slow day."
+      ],
+      "followUps": [
+        "Which DevTools tab shows you each request and how long it took?"
+      ],
+      "skills": [
+        "web-http",
+        "html-css-dom"
+      ],
+      "explanation": "First the browser turns the host name into an address and opens a connection. It sends an HTTP request and gets HTML back."
+    },
+    {
+      "id": "iq-web-browser-007",
+      "area": "web-browser",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Explain why a selector cannot reach into shadow DOM",
+      "prompt": "A page has a custom element with an open shadow root:\n\n```html\n<my-card>\n  #shadow-root (open)\n    <button id=\"buy\">Buy</button>\n</my-card>\n```\n\nIn the console, `document.querySelector('#buy')` returns `null`, but the button is on the screen. What is the reason?",
+      "options": [
+        "The button is inside a shadow tree. A query from `document` does not look inside it.",
+        "The page has not finished loading, so the button does not exist yet.",
+        "An `id` must be unique in the whole web, so `#buy` is not allowed.",
+        "`querySelector` can only find elements that are links."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "A shadow root keeps its own small tree apart from the main document. Plain `document.querySelector` stays in the main tree. Playwright CSS and role locators do look inside open shadow roots.",
+      "optionNotes": {
+        "1": "The button is visible on the screen, so it already exists. Loading time is not the cause.",
+        "2": "An `id` only has to be unique inside its own page or tree. Duplicates would not make `querySelector` return `null` anyway.",
+        "3": "`querySelector` works for any element type."
+      },
+      "skills": [
+        "html-css-dom",
+        "ui-advanced-elements"
+      ]
+    },
+    {
+      "id": "iq-web-browser-008",
+      "area": "web-browser",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Choose a reliable fix for a viewport-related CI failure",
+      "prompt": "A test clicks the link `Orders`. It passes on a laptop. In CI it fails because the link is hidden. The site shows a menu icon on narrow screens and hides the links. The CI browser window is smaller than the laptop window. What is the best long-term fix?",
+      "options": [
+        "Use `click({ force: true })` so the click works even when the link is hidden.",
+        "Raise the test timeout from 30 seconds to 90 seconds.",
+        "Set the viewport size in the Playwright config so every run uses the same size. Write separate, planned tests for the narrow layout.",
+        "Add `await page.waitForTimeout(5000)` before the click."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "The failure is not about time. The two machines show two different layouts. A fixed viewport makes every run the same. The narrow layout is real, so it gets its own tests.",
+      "optionNotes": {
+        "0": "A forced click skips the checks that tell you the link is usable. It can hide a real defect and may click nothing.",
+        "1": "More time does not change the layout. The link stays hidden.",
+        "3": "Waiting does not make a narrow screen wider. It only slows the test."
+      },
+      "skills": [
+        "html-css-dom",
+        "flaky-diagnosis"
+      ]
+    },
+    {
+      "id": "iq-web-browser-009",
+      "area": "web-browser",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Explain browser state and why tests need isolation",
+      "prompt": "Two tests use the same site. Test B passes alone but fails after test A. Test A logs in and adds an item to a cart. Explain how browser state can cause this, and how you would stop it.",
+      "keyPoints": [
+        "Cookies, localStorage and sessionStorage keep state between page loads",
+        "If tests share one browser profile, state leaks from one test to the next",
+        "A fresh browser context per test starts with empty storage",
+        "Share a login on purpose, with saved state, not by accident",
+        "Make each test create its own data so order does not matter"
+      ],
+      "modelAnswer": "The site keeps state in cookies and in browser storage. If test B starts with the cookie that test A created, it begins in a different state. The cart may already hold an item. The fix is isolation. Each test should get its own fresh browser context, which starts with empty storage. If many tests need a logged-in user, save the login state once and load it on purpose. Each test should also create the data it needs, so the order of tests does not matter.",
+      "commonMistakes": [
+        "Running tests in a fixed order to make them pass. This hides the link between tests and breaks when tests run in parallel.",
+        "Cleaning state by hand at the end of test A. If test A fails early, the clean-up may not run."
+      ],
+      "followUps": [
+        "When is it fine for tests to share a saved login state?"
+      ],
+      "skills": [
+        "web-http",
+        "contexts-auth-state"
+      ],
+      "explanation": "The site keeps state in cookies and in browser storage. If test B starts with the cookie that test A created, it begins in a different state."
+    },
+    {
+      "id": "iq-web-browser-010",
+      "area": "web-browser",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Plan browser and screen-size coverage with limited time",
+      "prompt": "Your team has 300 UI tests. A full run in three browsers and two screen sizes takes too long. How do you decide which tests run where? Explain the trade-offs.",
+      "keyPoints": [
+        "Start from risk: what do users really use, and where do browsers differ",
+        "Run most tests in one main browser, on a fixed viewport",
+        "Run a small smoke set in the other browsers and in the narrow layout",
+        "Use layout-specific tests only for features that change with size",
+        "Use real usage data and past defects to adjust the plan, and review it often"
+      ],
+      "modelAnswer": "I start from risk. Most defects in business rules appear in every browser, so I run the full suite in one main browser on one fixed screen size. Browser differences are most likely in layout, forms, file handling and new browser features. So I run a smaller set of tests in the other browsers. I add planned tests for the narrow layout where the page changes, such as menus. I use usage data and past defects to choose the set. I review the plan every few months. The trade-off is speed against coverage, and I say clearly what is not covered.",
+      "commonMistakes": [
+        "Running everything everywhere. The run is slow, people stop waiting for it, and flaky failures multiply.",
+        "Choosing only by habit. Without usage data and defect history the plan can miss the browser that real users use."
+      ],
+      "followUps": [
+        "How would you report to the team what the smaller set does not cover?"
+      ],
+      "skills": [
+        "risk-test-strategy",
+        "a11y-compat"
+      ],
+      "explanation": "I start from risk. Most defects in business rules appear in every browser, so I run the full suite in one main browser on one fixed screen size."
+    }
+  ]
+}

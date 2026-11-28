@@ -1,0 +1,297 @@
+{
+  "area": "node-npm",
+  "questions": [
+    {
+      "id": "iq-node-npm-001",
+      "area": "node-npm",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Explain how npm scripts find local tools",
+      "prompt": "A project has this in `package.json`:\n\n```json\n\"scripts\": { \"test\": \"playwright test\" }\n```\n\nPlaywright is installed only inside the project, in `node_modules`. It is not installed globally. You run `npm test` and it works. Typing `playwright test` in a plain terminal gives a \"not recognized\" error. Why does the script work?",
+      "options": [
+        "npm downloads Playwright again each time you run the script.",
+        "npm looks up the command in the global folder first, and your computer has a hidden global copy.",
+        "When npm runs a script, it adds the project's `node_modules/.bin` folder to PATH for that run.",
+        "The word `test` is a special word that always runs Playwright."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "Installed packages place small launcher files in `node_modules/.bin`. While a script runs, npm puts that folder at the front of PATH. So local tools are found without a global install. This also means every person uses the version listed in the project.",
+      "optionNotes": {
+        "0": "npm does not download anything when it runs a script. The files are already in `node_modules`.",
+        "1": "The error in a plain terminal shows that there is no global copy.",
+        "3": "`test` is only a name. Its meaning comes from the text in `scripts`."
+      },
+      "skills": [
+        "npm",
+        "nodejs"
+      ]
+    },
+    {
+      "id": "iq-node-npm-002",
+      "area": "node-npm",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Read a version range",
+      "prompt": "A project lists a package as `\"^1.63.0\"`. A version has three numbers: major, minor and patch. The `^` sign allows changes that keep the major number the same. Select ALL versions that `npm install` may choose for this range.",
+      "options": [
+        "1.63.5",
+        "1.70.0",
+        "2.0.0",
+        "1.62.9"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "multi": true,
+      "explanation": "The range `^1.63.0` means any version from 1.63.0 up to, but not including, 2.0.0. So 1.63.5 and 1.70.0 fit. 2.0.0 has a new major number, which may break things. 1.62.9 is lower than 1.63.0.",
+      "optionNotes": {
+        "2": "A new major number can bring changes that break old code. `^` does not allow it.",
+        "3": "1.62.9 is lower than the starting version 1.63.0, so it is outside the range."
+      },
+      "skills": [
+        "npm"
+      ]
+    },
+    {
+      "id": "iq-node-npm-003",
+      "area": "node-npm",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Predict what a Node script receives as arguments",
+      "prompt": "File `script.js` contains this one line:\n\n```js\nconsole.log(process.argv.slice(2));\n```\n\nYou run `node script.js a \"b c\"`. (`process.argv` is the list of command words. The first two items are always the path of Node and the path of the script.) What does it print?",
+      "options": [
+        "`[ 'a', 'b', 'c' ]`",
+        "`[ 'a', 'b c' ]`",
+        "`[ 'script.js', 'a', 'b c' ]`",
+        "`[ 'node', 'script.js', 'a', 'b c' ]`"
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "`slice(2)` removes the first two items, which are Node and the script. The quotes keep `b c` together as one argument. So the result is `a` and `b c`.",
+      "optionNotes": {
+        "0": "The quotes in the command stop the shell from splitting at the space.",
+        "2": "The script name is the second item. `slice(2)` removes it.",
+        "3": "These are the first two items, which `slice(2)` removes. Also, the first item is the full path of Node, not the word `node`."
+      },
+      "skills": [
+        "nodejs",
+        "terminal-shell"
+      ]
+    },
+    {
+      "id": "iq-node-npm-004",
+      "area": "node-npm",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain what package.json and package-lock.json do",
+      "prompt": "Explain what `package.json` and `package-lock.json` are for. Which of them do you commit to Git? Which folder do you not commit, and why?",
+      "keyPoints": [
+        "`package.json` lists the project's name, scripts, and the packages it needs, often as version ranges.",
+        "`package-lock.json` records the exact version that was installed for every package, including packages that other packages need.",
+        "Commit both files, so everyone and the build server install the same versions.",
+        "Do not commit `node_modules`. It is large and can be rebuilt from the two files.",
+        "`node_modules` can also hold files that are specific to one operating system."
+      ],
+      "modelAnswer": "`package.json` describes the project. It has the scripts and the list of packages the project needs, often with version ranges. `package-lock.json` records the exact version of every package that was installed, also the packages that other packages need. I commit both files. Then every person and the build server can install the same versions. I do not commit `node_modules`. It is very large, and it can be rebuilt from the two files at any time. Some of its files also depend on the operating system.",
+      "commonMistakes": [
+        "Adding `package-lock.json` to `.gitignore`. Then each install can pick different versions, and a test can pass on one machine and fail on another.",
+        "Committing `node_modules` to be safe. It makes the repository huge and makes merge conflicts hard to read."
+      ],
+      "followUps": [
+        "What happens to the lock file when you run `npm install some-package`?",
+        "Why does the academy pin `@playwright/test` to one exact version?"
+      ],
+      "skills": [
+        "npm"
+      ],
+      "explanation": "json` describes the project. It has the scripts and the list of packages the project needs, often with version ranges."
+    },
+    {
+      "id": "iq-node-npm-005",
+      "area": "node-npm",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Choose between npm install and npm ci in a build",
+      "prompt": "Your build server must install packages before it runs the tests. The goal is a repeatable result: the same versions every run, and a clear failure if the lock file is out of date. Which command do you choose, and why?",
+      "options": [
+        "`npm install`, because it always fixes problems in the lock file by itself.",
+        "`npm update`, because it keeps all packages as new as possible.",
+        "`npm install --force`, because it ignores errors and never stops the build.",
+        "`npm ci`, because it installs exactly what the lock file says and fails if `package.json` and the lock file disagree."
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "`npm ci` starts from a clean `node_modules`, installs the exact versions from the lock file, and stops with an error if the lock file does not match `package.json`. It never changes the lock file. That is what a repeatable build needs.",
+      "optionNotes": {
+        "0": "`npm install` may change the lock file and may pick newer versions inside the ranges. A build that edits its own inputs is not repeatable.",
+        "1": "`npm update` moves to newer versions on purpose. A new version can break tests with no change in your code.",
+        "2": "`--force` hides problems. A hidden problem shows up later and is harder to find."
+      },
+      "skills": [
+        "npm",
+        "ci-cd-yaml"
+      ]
+    },
+    {
+      "id": "iq-node-npm-006",
+      "area": "node-npm",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Predict shared state between imports of one module",
+      "prompt": "File `state.mjs` is below. File `main.mjs` imports `inc` twice from it, under two names, and then prints the results.\n\n```js\n// state.mjs\nlet count = 0;\nexport function inc() { return ++count; }\n\n// main.mjs\nimport { inc } from './state.mjs';\nimport { inc as inc2 } from './state.mjs';\nconsole.log(inc(), inc2());\n```\n\nWhat does `node main.mjs` print, and what does it teach about test code?",
+      "options": [
+        "`1 2`. Node loads the module once and shares it. A module-level variable is shared state inside one process.",
+        "`1 1`. Each import gets its own fresh copy of the module.",
+        "`1 2`, but only because both imports are in the same file. Another file would get its own copy.",
+        "It prints an error, because a module cannot be imported twice."
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "Node loads a module once and caches it. Every import gets the same module, so `count` is shared. In tests this means that a module-level variable can leak data from one test into another when they run in the same process. Playwright runs test files in separate worker processes, so each worker has its own copy.",
+      "optionNotes": {
+        "1": "Fresh copies would need separate module loads. Node caches the module after the first load.",
+        "2": "The cache is per process, not per file. A second file in the same process would also see the same `count`.",
+        "3": "Importing the same module twice is allowed. The second import just returns the cached module."
+      },
+      "skills": [
+        "nodejs",
+        "javascript"
+      ]
+    },
+    {
+      "id": "iq-node-npm-007",
+      "area": "node-npm",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Diagnose a missing package that only fails in the build",
+      "prompt": "A test run works on your laptop. On the build server it stops with `Error: Cannot find module 'dotenv'`. The code imports `dotenv`. Describe the possible causes and how you would find the real one.",
+      "keyPoints": [
+        "Check whether `dotenv` is listed in `package.json`. It may work locally only because it exists in `node_modules` by accident.",
+        "A package can be present on your laptop because another package needs it, or because it was installed before and never saved.",
+        "Check whether the package is under `devDependencies` while the build installs without them (for example `npm ci --omit=dev`).",
+        "Check that `package-lock.json` is committed and matches `package.json`.",
+        "Reproduce it: delete `node_modules`, run `npm ci`, and run the tests again.",
+        "Fix the declaration (`npm install dotenv`), commit both files, and keep the clean install in CI."
+      ],
+      "modelAnswer": "First I check if `dotenv` is in `package.json`. If it is not, then my laptop has it only by accident, for example because another package needs it. The build server installs only what is declared, so it fails. I also check if it is listed under `devDependencies` while the build installs without those. Then I reproduce the problem: I delete `node_modules`, run `npm ci`, and run the tests. If it fails the same way, I install the package properly with `npm install dotenv`. I commit `package.json` and the lock file. A clean install in CI then catches such problems early.",
+      "commonMistakes": [
+        "Running `npm install dotenv` only on the build server. The fix disappears with the next fresh build, and the repository still lacks the entry.",
+        "Committing `node_modules` to make the build pass. This hides the missing declaration and makes the repository large.",
+        "Guessing that the build server has a broken npm. A clean install on your laptop usually shows the same error."
+      ],
+      "followUps": [
+        "Which kind of dependency is right for a package the tests need at run time?",
+        "How does a lock file help to find this kind of problem?"
+      ],
+      "skills": [
+        "npm",
+        "nodejs",
+        "debugging-trace"
+      ],
+      "explanation": "json`. If it is not, then my laptop has it only by accident, for example because another package needs it."
+    },
+    {
+      "id": "iq-node-npm-008",
+      "area": "node-npm",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Handle a security warning in a test tool's dependency",
+      "prompt": "`npm audit` reports a weakness in a package that your test tool needs. This package is not in your `package.json`, so it is a dependency of a dependency. The package is used only while tests run. The tool's authors have not released a fix. What is the best next step?",
+      "options": [
+        "Run `npm audit fix --force` in CI, so the warning goes away at once.",
+        "Ignore all audit reports, because test tools never reach production.",
+        "Judge the real risk: when is the weak code reached, and with what input? If a patched version exists, test it with `overrides` in `package.json` and run the whole suite. Write down the decision and a review date.",
+        "Delete the test tool and write your own, so you have no dependency risk."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "A good engineer asks whether the weak code can be reached, and with whose data. Test-only code that never handles input from outsiders has a lower risk. If a patched version exists, `overrides` can force it, but you must run the suite, because a forced version can break the tool. Writing down the decision and a date keeps the exception from being forgotten.",
+      "optionNotes": {
+        "0": "`--force` may install versions with breaking changes. Doing it in CI also changes the install on the fly, so the build is no longer repeatable.",
+        "1": "Test machines often hold secrets and have network access. A weakness there can still do harm.",
+        "3": "A home-made tool has its own unknown weaknesses and costs a lot to maintain. This swaps a known risk for an unknown one."
+      },
+      "skills": [
+        "npm",
+        "security-test-data",
+        "enterprise-standards"
+      ]
+    },
+    {
+      "id": "iq-node-npm-009",
+      "area": "node-npm",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Keep the Node version the same for all people and CI",
+      "prompt": "Two developers and the build server use three different Node versions. Some tests give different results, and one person sees warnings that others do not. How do you make the Node version the same everywhere, and how do you make sure the rule is enforced and not just written down?",
+      "keyPoints": [
+        "Choose one version line (for example the current Long Term Support line) and record it in the repository.",
+        "Use `.nvmrc` (or a similar file) so tools can switch to the right version, and the `engines` field in `package.json`.",
+        "The `engines` field only warns by default. Set `engine-strict=true` in `.npmrc` to make installs fail on a wrong version.",
+        "In CI, read the version from the same file (for example `node-version-file` in the setup step) so there is one source of truth.",
+        "Upgrade the version in one pull request, with the full suite run on it.",
+        "Say why: different versions have different built-in behaviour, and a failure may come from the version and not from the code."
+      ],
+      "modelAnswer": "I write the chosen version once in the repository, in `.nvmrc`, and I add an `engines` field in `package.json`. By default `engines` only prints a warning, so I also set `engine-strict=true` in `.npmrc`, which makes the install fail on a wrong version. The CI setup step reads the version from `.nvmrc`, so the file is the only source of truth. When we want a new version, one pull request changes the file, and the whole suite runs on it. This matters because Node versions differ in built-in features and warnings. A test failure can then come from the version and not from the code.",
+      "commonMistakes": [
+        "Writing the version in the README only. Nothing checks it, so people forget it.",
+        "Pinning the version in CI but not locally. Developers then see different results than the build server.",
+        "Setting `engines` and thinking it blocks the install. Without `engine-strict` it only warns."
+      ],
+      "followUps": [
+        "What would you check first if a test fails only on the newest Node version?",
+        "When is a container image a better way to fix the version?"
+      ],
+      "skills": [
+        "nodejs",
+        "npm",
+        "ci-cd-yaml"
+      ],
+      "explanation": "json`. npmrc`, which makes the install fail on a wrong version."
+    },
+    {
+      "id": "iq-node-npm-010",
+      "area": "node-npm",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Plan how a team upgrades a core test dependency",
+      "prompt": "Your team has about 300 Playwright tests. A new Playwright release comes out. Describe how you decide when and how to upgrade, how you limit the risk, and what you do if the upgrade goes badly.",
+      "keyPoints": [
+        "Pin the version exactly, so an upgrade is a decision, not an accident.",
+        "Read the release notes for breaking changes and for new browser versions.",
+        "Make the upgrade one dedicated pull request, so a failure can be traced to it and reverted easily.",
+        "Check that the browsers the new version needs are available, especially on organization machines with limited downloads.",
+        "Run the full suite more than once. Compare the failure and flaky rate with the earlier baseline.",
+        "Keep a way back: revert the one pull request. Agree a regular upgrade rhythm so changes stay small."
+      ],
+      "modelAnswer": "I pin the version exactly, so nothing changes by accident. When a release comes out, I read the notes for breaking changes and for the browser versions it needs. I check that those browsers can be installed on our machines. I make the upgrade one separate pull request. I run the full suite several times and compare failures and flaky tests with our normal numbers. If results get worse, I revert that one pull request and look at the reasons before trying again. We upgrade on a regular schedule, so each step is small and easy to review. Large jumps after a long delay are much harder.",
+      "commonMistakes": [
+        "Using a range such as `^` for the test framework. A new release then arrives with no review, and tests fail with no change in your code.",
+        "Mixing the upgrade with other changes. When tests fail, nobody can tell which change caused it.",
+        "Never upgrading. Old versions miss browser fixes and make the later jump bigger and riskier."
+      ],
+      "followUps": [
+        "How would you decide whether it is a real regression or a flaky test, using the comparison?",
+        "What would make you delay an upgrade by a month?"
+      ],
+      "skills": [
+        "npm",
+        "pw-setup",
+        "enterprise-standards"
+      ],
+      "explanation": "I pin the version exactly, so nothing changes by accident. When a release comes out, I read the notes for breaking changes and for the browser versions it needs."
+    }
+  ]
+}

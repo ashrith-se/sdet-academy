@@ -142,8 +142,92 @@ export const EvidenceEvent = z.discriminatedUnion('type', [
   z.object({ type: z.literal('attempt'), attempt: AttemptRecord }),
   z.object({ type: z.literal('quiz'), quizId: z.string(), scorePct: z.number().min(0).max(100), skills: z.array(z.string()) }),
   z.object({ type: z.literal('lesson-complete'), lessonId: z.string(), language: SkillLanguage }),
+  // Phase 7: Interview Centre. Practice evidence only: it never creates mastery by itself.
+  z.object({
+    type: z.literal('interview-answer'),
+    questionId: z.string(),
+    area: z.string(),
+    band: z.string(),
+    skills: z.array(z.string()),
+    // choice questions are auto-marked ('correct'|'incorrect'); open questions are SELF-rated after the learner reveals the model answer
+    result: z.enum(['correct', 'incorrect', 'self-good', 'self-partial', 'self-missed']),
+    attemptedBeforeReveal: z.boolean(),
+  }),
+  z.object({
+    type: z.literal('mock-interview'),
+    mockId: z.string(),
+    band: z.string(),
+    durationSec: z.number().int().min(0),
+    timedOut: z.boolean(),
+    questions: z.object({ answered: z.number().int().min(0), correct: z.number().int().min(0), total: z.number().int().min(0) }),
+    roundAttempted: z.boolean(),
+    verbal: z.object({ pointsChecked: z.number().int().min(0), pointsTotal: z.number().int().min(0) }),
+  }),
 ]);
 export type EvidenceEvent = z.infer<typeof EvidenceEvent>;
+
+/* ---------- Interview Centre and Knowledge Library content (Phase 7) ---------- */
+export const InterviewBand = z.enum(['junior', 'intermediate', 'senior', 'lead']);
+export type InterviewBand = z.infer<typeof InterviewBand>;
+export const INTERVIEW_AREAS = [
+  'computer-terminal', 'node-npm', 'js-async', 'typescript', 'web-browser', 'http-testing', 'git', 'playwright-ui',
+  'api-auth', 'network-mocking', 'framework-design', 'debugging-flaky', 'cicd-yaml', 'sdet-scenarios', 'architecture-communication',
+] as const;
+export const InterviewArea = z.enum(INTERVIEW_AREAS);
+export type InterviewArea = z.infer<typeof InterviewArea>;
+export const InterviewQuestion = z
+  .object({
+    id: z.string().regex(/^iq-[a-z0-9-]+$/),
+    area: InterviewArea,
+    band: InterviewBand,
+    kind: z.enum(['choice', 'open']),
+    competency: z.string().min(5), // what this question assesses (shown to the learner)
+    prompt: z.string().min(10), // markdown
+    skills: z.array(z.string()).min(1), // ids from content/inventory/skills.json
+    // choice (auto-marked)
+    options: z.array(z.string()).min(2).optional(),
+    answer: z.array(z.number().int().min(0)).min(1).optional(),
+    multi: z.boolean().optional(),
+    explanation: z.string().min(10), // why the right answer is right
+    optionNotes: z.record(z.string(), z.string()).optional(), // why a tempting wrong option fails
+    // open (attempt first, then reveal; the learner self-rates against keyPoints)
+    keyPoints: z.array(z.string()).min(2).max(8).optional(),
+    modelAnswer: z.string().optional(),
+    commonMistakes: z.array(z.string()).optional(), // why common wrong approaches fail
+    followUps: z.array(z.string()).optional(),
+  })
+  .superRefine((q, ctx) => {
+    if (q.kind === 'choice') {
+      if (!q.options || !q.answer) ctx.addIssue({ code: 'custom', message: 'choice question needs options and answer' });
+      else if (q.answer.some((a) => a >= q.options!.length)) ctx.addIssue({ code: 'custom', message: 'answer index out of range' });
+      else if (!q.multi && q.answer.length !== 1) ctx.addIssue({ code: 'custom', message: 'single choice needs exactly one answer' });
+    } else if (!q.keyPoints || !q.modelAnswer) ctx.addIssue({ code: 'custom', message: 'open question needs keyPoints and modelAnswer' });
+  });
+export type InterviewQuestion = z.infer<typeof InterviewQuestion>;
+export const InterviewFile = z.object({ area: InterviewArea, questions: z.array(InterviewQuestion).min(1) });
+export type InterviewFile = z.infer<typeof InterviewFile>;
+export const MockDef = z.object({
+  id: z.string().regex(/^mock-[a-z0-9-]+$/),
+  band: InterviewBand,
+  title: z.string(),
+  minutes: z.number().int().positive(),
+  questionCount: z.number().int().min(1),
+  roundLessonId: z.string(), // a coding/debug round lesson (id starts with iv-)
+  verbal: z.object({ prompt: z.string(), keyPoints: z.array(z.string()).min(3) }),
+});
+export type MockDef = z.infer<typeof MockDef>;
+export const LIBRARY_COLLECTIONS = [
+  'quick-references', 'locator-guide', 'assertion-guide', 'cli-cheat-sheet', 'common-errors', 'framework-patterns', 'interview-notes',
+] as const;
+export const LibraryCollection = z.enum(LIBRARY_COLLECTIONS);
+export type LibraryCollection = z.infer<typeof LibraryCollection>;
+export const LibraryMeta = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  collection: LibraryCollection,
+  title: z.string().min(3),
+  tags: z.array(z.string()),
+});
+export type LibraryMeta = z.infer<typeof LibraryMeta>;
 
 export const SkillStatus = z.object({
   skillId: z.string(),

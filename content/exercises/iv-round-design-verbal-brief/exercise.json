@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-design-verbal-brief",
+  "title": "Round task 3 (boss): a design answer you could say out loud",
+  "kind": "challenge",
+  "lessonId": "iv-round-design-verbal",
+  "languages": ["js"],
+  "instructions": "**Goal:** write a short test design for a gift card at checkout, in a form that you could also say out loud. You have 25 minutes of test time. The data is made up.\n\nThe starter lists five risk areas and eight candidate tests. Fill in the object `answer`.\n\n**Fill in these parts**\n1. `selected` and `totalMinutes`: the tests you run and their total time. Follow the rules in the comments.\n2. `mocked` and `realLocal`: what you fake and what you test for real. The facts are in the comments at the top.\n3. `dataPlan`: one sentence for set-up, one for clean-up.\n4. `tradeOffs`: at least two choices. Give each a benefit and a cost.\n5. `knownGaps`: every area with no selected test, with a reason.\n6. `outline`: your spoken answer in five sections, in order, adding up to 5 minutes.\n7. `opening`: your first sentence, 30 words or fewer, with the number of tests and the total minutes.\n\n**When it works you will see:** all checks green.\n\n**What the academy cannot do:** it checks the structure, the facts, the numbers and the order. It cannot judge how clear your words are or how well you speak. Say your answer out loud in 5 minutes, record it if you can, and ask a friend to listen.\n\nGive yourself 25 minutes. Stuck? Hints are free.",
+  "skills": ["risk-test-strategy", "interview-communication", "test-data-management"],
+  "hints": [
+    "Risk score = likelihood x impact. balance-rules is 20, card-limit-rule is 12, provider-outage is 10, expiry is 9, page-messages is 8. Cover the scores of 10 or more.",
+    "Pick the cheap tests first: t-balance-unit, t-balance-api, t-limit-api, t-outage-api. Add the minutes. Then see if a fifth test fits in 25 minutes and 6 flaky percent.",
+    "The outline sections are context, risks, approach, trade-offs, limits. Use 1 minute each. The opening may be: I chose N tests that take M minutes.",
+    "selected: t-balance-unit, t-balance-api, t-limit-api, t-outage-api, t-expiry-api. totalMinutes: 20. The only uncovered area is page-messages."
+  ],
+  "learnerFile": { "js": "brief.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

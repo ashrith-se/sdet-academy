@@ -1,0 +1,88 @@
+{
+  "id": "iv-round-design-verbal-quiz",
+  "lessonId": "iv-round-design-verbal",
+  "title": "Check yourself: the design and verbal round",
+  "skills": ["risk-test-strategy", "interview-communication"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A feature calls an outside payment organization. The organization is slow and charges money for each call. What do you do in your automated tests?",
+      "options": [
+        "Call the real organization in every test, to be as real as possible.",
+        "Fake the outside organization, and test our own server for real.",
+        "Fake our own server as well, so nothing can go wrong.",
+        "Do not test the feature at all."
+      ],
+      "answer": [1],
+      "explanation": "An outside service is not in your control. It costs money, it can be slow, and it can fail for reasons unrelated to your code. A fake makes tests fast, free and the same on every run. Your own server should stay real, or you test nothing.",
+      "optionNotes": {
+        "2": "If you fake your own server, the test only tests the fake."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "Three selected tests take 4, 5 and 12 minutes. The 12-minute test is end to end. The rule is: end-to-end tests take half of the minutes or less. Does the plan follow the rule?",
+      "options": [
+        "Yes, because only one test is end to end.",
+        "No, because 12 is more than half of 21.",
+        "Yes, because 12 is less than 21.",
+        "It cannot be known."
+      ],
+      "answer": [1],
+      "explanation": "The total is 4 + 5 + 12 = 21 minutes. Half of 21 is 10.5. The end-to-end test takes 12 minutes, which is more than 10.5. Add a quick test or swap the slow one.",
+      "optionNotes": {
+        "0": "The rule is about minutes, not about the number of tests."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which sentence is an honest claim about a test plan?",
+      "options": [
+        "This plan finds every bug in the gift card feature.",
+        "This plan gives us 100 percent coverage.",
+        "This plan covers the money rules and the card limit. It does not cover the words on the page.",
+        "With this plan, no customer will ever see a defect."
+      ],
+      "answer": [2],
+      "explanation": "No plan can promise every bug. An honest claim says what is covered and what is not. This also shows the interviewer that you know where the risk is.",
+      "optionNotes": {
+        "1": "Coverage numbers measure which lines ran. They do not prove that the checks are good."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "You must explain your design in about 5 minutes. Which order is the best?",
+      "options": [
+        "Approach, limits, context, risks, trade-offs.",
+        "Context, risks, approach, trade-offs, limits.",
+        "Trade-offs, context, limits, approach, risks.",
+        "Limits, approach, risks, context, trade-offs."
+      ],
+      "answer": [1],
+      "explanation": "First say what the feature is. Then say what can go wrong. Then say what you will do about it. Then say what you gave up. Last, say what you do not cover. Each step builds on the one before.",
+      "optionNotes": {
+        "0": "The listener does not know the feature yet, so the approach has nothing to attach to."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "The academy checks your design answer. Which part can it check, and which part can it not check?",
+      "options": [
+        "It can check how clear your voice is.",
+        "It can check the numbers, the facts and the order. It cannot judge how well you explain.",
+        "It can judge your confidence.",
+        "It can check nothing."
+      ],
+      "answer": [1],
+      "explanation": "A program can add up minutes, compare ids and check an order. It cannot hear you or judge your wording. For that you need to say the answer out loud, record it or ask a person to listen.",
+      "optionNotes": {
+        "3": "It does check the numbers and the structure. That is a real, but small, part of the round."
+      }
+    }
+  ]
+}

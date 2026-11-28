@@ -1,0 +1,284 @@
+{
+  "area": "http-testing",
+  "questions": [
+    {
+      "id": "iq-http-testing-001",
+      "area": "http-testing",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Choose the right status code for a result",
+      "prompt": "A client sends `POST /api/items` with a new item. The server saves it and creates a new record. Which status code best describes this result?",
+      "options": [
+        "`200 OK` only, because every success is 200",
+        "`201 Created`",
+        "`204 No Content`",
+        "`404 Not Found`"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`201 Created` says that a new resource now exists. Many APIs also return the new item and its address. A test should check for 201 when the contract says so.",
+      "optionNotes": {
+        "0": "200 means the request worked, but it does not say a new record was made. A test that accepts any 2xx code can miss a change in the contract.",
+        "2": "204 means success with no body. It fits a delete better than a create that returns the new item.",
+        "3": "404 means the address was not found. The request worked, so this is not an error case."
+      },
+      "skills": [
+        "web-http",
+        "api-fundamentals"
+      ]
+    },
+    {
+      "id": "iq-http-testing-002",
+      "area": "http-testing",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Predict how fetch reports errors",
+      "prompt": "This code runs on Node 24:\n\n```js\nconst res = await fetch('http://127.0.0.1:4320/api/missing');\nconsole.log(res.ok, res.status);\n```\n\nThe server answers `404` with a short error body. Which statements are true? Select all that apply.",
+      "options": [
+        "`fetch` throws an error because the status is 404.",
+        "`res.ok` is `false`.",
+        "`res.status` is `404`.",
+        "If nothing listens on that port at all, `await fetch(...)` rejects with an error."
+      ],
+      "answer": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "A 404 is still a complete HTTP answer, so `fetch` returns a response. `ok` is true only for status 200 to 299. If no connection can be made, there is no answer, and `fetch` rejects.",
+      "optionNotes": {
+        "0": "`fetch` does not throw for 4xx or 5xx. Your test must check `res.ok` or `res.status` itself."
+      },
+      "skills": [
+        "web-http",
+        "api-fundamentals",
+        "javascript"
+      ],
+      "multi": true
+    },
+    {
+      "id": "iq-http-testing-003",
+      "area": "http-testing",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain 401 and 403 with an example",
+      "prompt": "An API can return `401 Unauthorized` or `403 Forbidden`. Explain what each one means. Give one example for each from a shop API.",
+      "keyPoints": [
+        "401: the server does not know who you are, or your login is missing or invalid",
+        "403: the server knows who you are, but you are not allowed to do this",
+        "Example 401: a request for orders with no token",
+        "Example 403: a normal customer tries an admin action",
+        "A good test checks both cases"
+      ],
+      "modelAnswer": "A 401 answer means the server does not know who is asking. The login is missing, wrong or expired. For example, a request for `/api/orders` with no token gets 401. A 403 answer means the server knows who you are, but you may not do this. For example, a normal customer who calls an admin action gets 403. A test should check both. First send no token and expect 401. Then send a customer token to an admin route and expect 403.",
+      "commonMistakes": [
+        "Treating them as the same code. They point to different fixes: sign in again, or ask for more rights.",
+        "Only testing the successful login. Access rules are a common place for defects."
+      ],
+      "followUps": [
+        "Why might a server return 404 instead of 403 for another user's record?"
+      ],
+      "skills": [
+        "web-http",
+        "api-auth-test-data"
+      ],
+      "explanation": "A 401 answer means the server does not know who is asking. The login is missing, wrong or expired."
+    },
+    {
+      "id": "iq-http-testing-004",
+      "area": "http-testing",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Name the header that describes the body",
+      "prompt": "A client sends a JSON body in a POST request. Which request header tells the server that the body is JSON?",
+      "options": [
+        "`Accept: application/json`",
+        "`Authorization: Bearer ...`",
+        "`Cache-Control: no-store`",
+        "`Content-Type: application/json`"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "`Content-Type` describes the body that you send. The server uses it to choose how to read the body.",
+      "optionNotes": {
+        "0": "`Accept` says what kind of answer the client wants back. It does not describe the request body.",
+        "1": "`Authorization` carries login proof. It says nothing about the body format.",
+        "2": "`Cache-Control` is about storing copies of responses. It is not about the body type."
+      },
+      "skills": [
+        "web-http",
+        "api-fundamentals"
+      ]
+    },
+    {
+      "id": "iq-http-testing-005",
+      "area": "http-testing",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Find the bug in an API test",
+      "prompt": "This Playwright API test always fails, even when the server returns 201:\n\n```js\nconst res = await request.post('/api/items', { data: { name: 'Pen' } });\nexpect(res.status).toBe(201);\n```\n\nWhat is the bug?",
+      "options": [
+        "`data` must be named `body` in Playwright.",
+        "`201` must be written as the string `'201'`.",
+        "`status` is a method. The test compares a function to 201. It should call `res.status()`.",
+        "`request.post` cannot send JSON."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "In Playwright, the response has a method `status()`. Without the brackets you get the function itself, and a function is never equal to the number 201.",
+      "optionNotes": {
+        "0": "Playwright uses `data` for a JSON body. A different name would send no body, not break the status check.",
+        "1": "`status()` returns a number. A string would not match it.",
+        "3": "`request.post` with `data` sends JSON and sets the content type for you."
+      },
+      "skills": [
+        "pw-api-testing",
+        "api-fundamentals"
+      ]
+    },
+    {
+      "id": "iq-http-testing-006",
+      "area": "http-testing",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Design negative tests for one API endpoint",
+      "prompt": "You test `POST /api/orders`. It needs a login token and a body with `productId` and `quantity`. List the negative tests you would write. For each, give the status code you expect and why the test matters.",
+      "keyPoints": [
+        "No token or a bad token: 401",
+        "A valid token without the right to do this: 403",
+        "Missing or wrong-type field in the body: 400 or 422, as the contract says",
+        "Quantity at the edges: zero, negative, very large",
+        "Unknown product id: usually 404 or 400, as the contract says",
+        "Check the error body is clear and shows no private details"
+      ],
+      "modelAnswer": "I would write one test for each rule that can be broken. With no token I expect 401. With a token that has no right to order I expect 403. If `productId` is missing or has the wrong type I expect 400 or 422, as the written contract says. For `quantity` I try zero, a negative number and a very large number. For an unknown product I expect the code the contract names. In each test I also check that the error body is clear and does not show server details. These tests matter because the user interface often blocks bad input, so only an API test reaches these paths.",
+      "commonMistakes": [
+        "Only checking that the status is not 200. Many different errors would pass, including a crash with status 500.",
+        "Guessing the codes. The contract should decide whether a bad body is 400 or 422."
+      ],
+      "followUps": [
+        "How would you keep these tests from changing real data?"
+      ],
+      "skills": [
+        "pw-api-testing",
+        "api-fundamentals",
+        "testing-test-design"
+      ],
+      "explanation": "I would write one test for each rule that can be broken. With no token I expect 401."
+    },
+    {
+      "id": "iq-http-testing-007",
+      "area": "http-testing",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Decide whether a response is a defect by using the contract",
+      "prompt": "A test calls `DELETE /api/items/5` two times in a row. The first call returns `204`. The second returns `404`. A teammate says the second answer is a defect. What is the best response?",
+      "options": [
+        "Check the written API contract. Both `204` and `404` can be valid for a second delete, so the test should assert what the contract says.",
+        "It is always a defect. A delete must return the same code every time.",
+        "It is never a defect. A test should not check the second call.",
+        "Change the test to accept any status from 200 to 499."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "The item is already gone after the first call. Some APIs answer 204 again and some answer 404. Both are common. The contract decides which one is correct, and the test should check that one.",
+      "optionNotes": {
+        "1": "Nothing requires the same code each time. The resource no longer exists, so 404 is a normal answer.",
+        "2": "The second call is a useful test. It shows how the API handles a repeated request.",
+        "3": "A wide range would pass for almost any result, so the test would find nothing."
+      },
+      "skills": [
+        "web-http",
+        "api-fundamentals"
+      ]
+    },
+    {
+      "id": "iq-http-testing-008",
+      "area": "http-testing",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Make API assertions stable when the data changes",
+      "prompt": "A test creates an item and compares the whole response to a saved text:\n\n```js\nexpect(await res.json()).toEqual({ id: 41, name: 'Pen', createdAt: '2026-11-27T10:00:00Z' });\n```\n\nIt fails on every new run, because `id` and `createdAt` change. What is the best change?",
+      "options": [
+        "Reset the database before every run so the id is always 41, and freeze the clock.",
+        "Wrap the call in a retry loop until it passes.",
+        "Delete the assertion and only check that the status is 201.",
+        "Check the fixed fields exactly and the generated fields by type, for example `toMatchObject({ name: 'Pen', id: expect.any(Number) })`."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "The test cares that the name is right and that an id and a time were made. It does not need exact values for those. `toMatchObject` with `expect.any` checks the shape and ignores the exact value.",
+      "optionNotes": {
+        "0": "This couples the test to hidden database state and to the clock. It is slow and breaks when tests run in parallel.",
+        "1": "A retry cannot make a changing value stay the same. The test would just fail more slowly.",
+        "2": "This throws away useful checks. A wrong name or a missing id would pass."
+      },
+      "skills": [
+        "pw-api-testing",
+        "api-fundamentals"
+      ]
+    },
+    {
+      "id": "iq-http-testing-009",
+      "area": "http-testing",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Decide what to test at API level and what at UI level",
+      "prompt": "Your suite has many slow UI tests. Many of them only check business rules, such as price totals and discounts. How would you decide what to move to API tests? What stays in the UI?",
+      "keyPoints": [
+        "Business rules that do not depend on the screen can be tested through the API",
+        "API tests are faster and fail for fewer reasons",
+        "Keep a few UI tests for the main user journeys",
+        "Use API calls to set up data for UI tests",
+        "Keep one check that the UI shows what the API returns"
+      ],
+      "modelAnswer": "I ask one question for each test: does the screen matter for this check? A discount rule does not need a browser. I can test it by sending requests to the API with many inputs. Those tests are fast and fail for fewer reasons. I keep a small set of UI tests for the main user journeys and for things only a browser can show, such as layout and keyboard use. I also use API calls to create test data for UI tests, so they skip long setup clicks. At least one UI test checks that the screen shows what the API returns.",
+      "commonMistakes": [
+        "Moving all tests to the API. Then nobody checks that users can really click through the product.",
+        "Keeping everything in the UI because it feels more real. The suite becomes slow and flaky."
+      ],
+      "followUps": [
+        "What risk do you take if the API test and the UI use different rules?"
+      ],
+      "skills": [
+        "pw-api-testing",
+        "risk-test-strategy"
+      ],
+      "explanation": "I ask one question for each test: does the screen matter for this check? A discount rule does not need a browser. I can test it by sending requests to the API with many inputs."
+    },
+    {
+      "id": "iq-http-testing-010",
+      "area": "http-testing",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Catch breaking API changes before release",
+      "prompt": "A backend team renames a response field from `total` to `grandTotal`. The web app and your tests break on release day. What practices would you put in place so the team finds this before release?",
+      "keyPoints": [
+        "Write the API contract down in one shared place",
+        "Check responses against a schema in tests",
+        "Run contract checks in the pull request, before merge",
+        "Agree how breaking changes are announced and versioned",
+        "Add new fields first and remove old ones later"
+      ],
+      "modelAnswer": "I would start with one written contract that both teams use, such as an OpenAPI file. Tests would check real responses against the field names and types in that contract. These checks would run in the pull request, before the change is merged. The team would agree a rule for breaking changes: announce them, version them, and keep the old field for a time while the new one is added. Then the rename shows up as a failing check on the pull request. It does not show up on release day. I would also ask consumers, such as the web team, to say which fields they use.",
+      "commonMistakes": [
+        "Relying on the UI tests to find it. They fail late, and the message does not point to the renamed field.",
+        "Blaming one team. The cause is a missing shared process, not one person."
+      ],
+      "followUps": [
+        "Who should own the contract file, and how do changes to it get reviewed?"
+      ],
+      "skills": [
+        "pw-api-testing",
+        "enterprise-standards",
+        "api-fundamentals"
+      ],
+      "explanation": "I would start with one written contract that both teams use, such as an OpenAPI file. Tests would check real responses against the field names and types in that contract."
+    }
+  ]
+}

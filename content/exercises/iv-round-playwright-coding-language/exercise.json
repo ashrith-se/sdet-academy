@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-playwright-coding-language",
+  "title": "Round task 2: two tests that never fail",
+  "kind": "debug",
+  "lessonId": "iv-round-playwright-coding",
+  "languages": ["js", "ts"],
+  "instructions": "A teammate wrote two tests for the language page of the practice Internationalisation lab. Both are green. A reviewer says: \"These tests would stay green even if the page were wrong.\"\n\n**Goal:** make both tests fail when the page is wrong, and pass when the page is right.\n\n**Steps**\n1. Read both tests. Ask what each one would still accept if the page had a defect.\n2. Find `// 👉 YOUR TURN 1`. Check the text of the button, not only that it is there.\n3. Find `// 👉 YOUR TURN 2`. Keep the language check, and add a check for the direction.\n4. Press **Run**.\n\n**When it works you will see:** two green tests. This exercise is slow: expect about 1 to 2 minutes. Then the academy turns on two planted defects: an English button on the German page, and an Arabic page with no direction. Your file must fail for both.\n\nGive yourself 10 minutes. Say out loud what each old line would still accept. Stuck? Hints are free.",
+  "skills": ["actions-assertions-sync", "visual-regression-i18n", "debugging-trace"],
+  "hints": [
+    "`toBeVisible()` is true for a button with ANY text. A good check names the text you expect.",
+    "Use `toHaveText('...')` on the button. For the direction, use `toHaveAttribute('dir', '...')` on the `html` element.",
+    "The German text is `In den Warenkorb`. The value of dir for right to left is `rtl`.",
+    "await expect(page.getByTestId('add-to-cart')).toHaveText('In den Warenkorb'); and await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');"
+  ],
+  "learnerFile": { "js": "language.spec.js", "ts": "language.spec.ts" },
+  "mutants": ["q-i18n-hardcoded-english", "q-i18n-no-rtl"],
+  "timeoutMs": 160000,
+  "mode": "playwright"
+}

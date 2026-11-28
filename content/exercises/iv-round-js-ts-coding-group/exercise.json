@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-js-ts-coding-group",
+  "title": "Round task 1: count the orders for each status",
+  "kind": "guided",
+  "lessonId": "iv-round-js-ts-coding",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** finish a small helper that counts orders for each status. A test often needs a helper like this to check a report.\n\nThe function already loops over the orders. One line is left for you.\n\n**Steps**\n1. Find the line marked `// 👉 YOUR TURN`.\n2. Replace the line `counts[order.status] = 0;` so it adds 1 to the count of that status.\n3. A status you meet for the first time has no count yet. Treat it as 0.\n4. Press **Run**.\n\n**When it works you will see:** five green checks in about one second.\n\nGive yourself 5 minutes. Say your plan out loud first. Stuck? Hints are free.",
+  "skills": ["javascript", "typescript", "interview-communication"],
+  "hints": [
+    "Only the line after the YOUR TURN comment changes.",
+    "You need the old count plus 1. When there is no old count, the old count is 0.",
+    "The operator `??` gives the right side when the left side is undefined. `(counts[order.status] ?? 0)` is the old count.",
+    "counts[order.status] = (counts[order.status] ?? 0) + 1;"
+  ],
+  "learnerFile": { "js": "order-helpers.js", "ts": "order-helpers.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

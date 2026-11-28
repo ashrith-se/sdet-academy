@@ -24,6 +24,8 @@ export type MasteryInput = {
   events: StoredEvent[];
   revisionFlags: RevisionFlagInput;
   now: Date;
+  /** Optional: skill ids whose interview score is weak. Only flags revision; it never changes a state or gives mastery. */
+  interviewWeakSkills?: Set<string>;
 };
 
 const DAY = 86_400_000;
@@ -105,9 +107,11 @@ export function computeMastery(input: MasteryInput, config: Partial<MasteryConfi
     }
 
     const manualFlag = manual.has(`${skill.id}|${lang}`);
+    const interviewWeak = input.interviewWeakSkills?.has(skill.id) === true;
     const stale = state !== 'not-started' && last !== null && input.now.getTime() - Date.parse(last) > cfg.staleDays * DAY;
     if (stale) reason += ` Revision suggested: last practised more than ${cfg.staleDays} days ago.`;
     if (manualFlag) reason += ' Flagged for revision by you.';
+    if (interviewWeak) reason += ' Revision suggested: your interview practice on this skill scored below 60%. Interview answers never change this state.';
 
     // What is still missing for the next state (plain words, no "objective competence" claim).
     const needs: string[] = [];
@@ -125,7 +129,7 @@ export function computeMastery(input: MasteryInput, config: Partial<MasteryConfi
       state,
       reason,
       lastPracticedAt: last,
-      revisionFlag: manualFlag || stale,
+      revisionFlag: manualFlag || stale || interviewWeak,
       stale,
       next,
       evidence: { viewed, quizBestPct: quizBest, attempts, validatedPasses, challengePassed: challengePass, challengeHintFree, debugPassed: debugPass },

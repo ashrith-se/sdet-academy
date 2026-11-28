@@ -1,0 +1,295 @@
+{
+  "area": "api-auth",
+  "questions": [
+    {
+      "id": "iq-api-auth-001",
+      "area": "api-auth",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Pick the right status code for a missing item",
+      "prompt": "A test calls `GET /api/orders/999999`. No order has that id. The API follows normal HTTP rules. Which status code should the API return?",
+      "options": [
+        "200 OK, with an empty body",
+        "401 Unauthorized",
+        "404 Not Found",
+        "500 Internal Server Error"
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "404 means the server understood the request, but the thing you asked for does not exist. A missing order is exactly that case.",
+      "optionNotes": {
+        "0": "200 tells the caller the request worked. A test that accepts 200 here would hide a real defect.",
+        "1": "401 is about identity. It means the server does not know who you are. The question says nothing about login.",
+        "3": "500 means the server broke. A missing id is a normal case that the server should handle without breaking."
+      },
+      "skills": [
+        "api-fundamentals",
+        "web-http"
+      ]
+    },
+    {
+      "id": "iq-api-auth-002",
+      "area": "api-auth",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Explain the difference between authentication and authorization",
+      "prompt": "Ana logs in. Her token is valid. She then sends `DELETE /api/users/7`, which is another person's account. Only admins may delete accounts. Ana is not an admin. Which status code fits best?",
+      "options": [
+        "401 Unauthorized",
+        "400 Bad Request",
+        "404 Not Found",
+        "403 Forbidden"
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "Authentication asks who you are. Authorization asks what you may do. The server knows who Ana is, but she may not do this action. That is 403.",
+      "optionNotes": {
+        "0": "401 means the server could not confirm who the caller is, for example a missing or expired token. Ana's token is valid.",
+        "1": "400 means the request itself is badly formed. Here the request is fine. The permission is missing.",
+        "2": "Some systems return 404 to hide that an account exists. That is a design choice, not the standard answer to a permission failure."
+      },
+      "skills": [
+        "api-auth-test-data",
+        "web-http"
+      ]
+    },
+    {
+      "id": "iq-api-auth-003",
+      "area": "api-auth",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain why negative API tests matter",
+      "prompt": "Your team has API tests only for the happy path. Explain what a negative test is. Give three examples for a `POST /api/orders` endpoint, and say why they matter.",
+      "keyPoints": [
+        "A negative test sends bad or forbidden input and expects a clear refusal.",
+        "Example: a missing required field should return 400 or 422.",
+        "Example: a call without a token should return 401.",
+        "Example: a user without permission should return 403.",
+        "The test also checks that nothing was created by the failed call.",
+        "These tests protect users from data damage and security holes."
+      ],
+      "modelAnswer": "A negative test sends input that the API should refuse. It then checks that the API refuses in the right way. For `POST /api/orders`, I would send a body with no items and expect 400 or 422. I would send the call with no token and expect 401. I would send a valid token from a user with no right to order and expect 403. After each call, I would also check that no order was created. These tests matter because real users and attackers send bad input. If the API accepts it, data can be damaged or exposed.",
+      "commonMistakes": [
+        "Only checking the status code. A 400 reply is useless if the order was still saved, so also check that nothing changed.",
+        "Testing only one kind of bad input. Missing fields, wrong types and missing permission fail in different code paths."
+      ],
+      "followUps": [
+        "How would you check that a failed call created nothing?",
+        "Why can 400 and 422 both be correct for invalid input?"
+      ],
+      "skills": [
+        "pw-api-testing",
+        "api-auth-test-data"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-api-auth-004",
+      "area": "api-auth",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Predict how APIRequestContext handles an error status",
+      "prompt": "The API returns 404 for id 999999. What happens when this test runs?\n\n```ts\nimport { test, expect } from '@playwright/test';\n\ntest('item exists', async ({ request }) => {\n  const res = await request.get('/api/items/999999');\n  expect(res.ok()).toBeTruthy();\n});\n```",
+      "options": [
+        "The test fails at the `expect` line, because `ok()` is false for a 404 reply.",
+        "`request.get` throws an error as soon as it sees the 404 reply.",
+        "The test passes, because a reply arrived from the server.",
+        "Playwright retries the call until the server returns 200."
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "By default the request object does not throw on 4xx or 5xx replies. It gives you the response. `ok()` is true only for statuses 200 to 299, so the assertion fails.",
+      "optionNotes": {
+        "1": "It only throws when `failOnStatusCode` is set to true, or when the network fails. The default is false.",
+        "2": "A reply arriving is not the same as success. `ok()` looks at the status code.",
+        "3": "Playwright does not retry API calls by itself. Retries in the config rerun whole tests, not single calls."
+      },
+      "skills": [
+        "pw-api-testing"
+      ]
+    },
+    {
+      "id": "iq-api-auth-005",
+      "area": "api-auth",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Find a missing await in an API test",
+      "prompt": "The login endpoint works. A real token is returned. Yet this test fails. Why?\n\n```ts\ntest('login gives token', async ({ request }) => {\n  const res = await request.post('/api/login', {\n    data: { user: 'ana', password: 'demo-pass' },\n  });\n  const body = res.json();\n  expect(body.token).toBeDefined();\n});\n```",
+      "options": [
+        "The option must be named `body`, not `data`, so the server gets nothing.",
+        "`res.json()` returns a promise. Without `await`, `body.token` is read from the promise and is undefined.",
+        "`toBeDefined` cannot check strings, so the assertion always fails.",
+        "`post` needs a `form` option for any login call."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "`json()` is asynchronous. It returns a promise. A promise has no `token` property, so the value is undefined. The fix is `const body = await res.json();`.",
+      "optionNotes": {
+        "0": "In Playwright, `data` is the correct option for a JSON body. It is the right name.",
+        "2": "`toBeDefined` works for any value. It only fails for undefined.",
+        "3": "`form` sends form-encoded data. A JSON login can use `data`. The failure here is not about the body format."
+      },
+      "skills": [
+        "pw-api-testing",
+        "actions-assertions-sync"
+      ]
+    },
+    {
+      "id": "iq-api-auth-006",
+      "area": "api-auth",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Handle tokens safely and efficiently in a test suite",
+      "prompt": "Your API needs a bearer token. 200 tests need it. Describe how you get and share the token so that the suite is fast and safe.",
+      "keyPoints": [
+        "Log in through the API once per worker, not once per test.",
+        "Use a worker-scoped fixture, or a setup step that saves the token.",
+        "Pass the token with `extraHTTPHeaders` on a request context.",
+        "Read the password and token from environment variables. Never write them in code or commit them.",
+        "Plan for expiry: fetch a new token when a call returns 401."
+      ],
+      "modelAnswer": "I would not log in inside every test. That is slow and adds many failure points. I would write a fixture with worker scope that calls the login endpoint once. It would then create a request context with an `Authorization: Bearer` header set in `extraHTTPHeaders`. Tests ask for that fixture and call the API. The user name and password come from environment variables, never from the code. If a token can expire during a long run, the fixture should fetch a new one when it sees a 401 reply.",
+      "commonMistakes": [
+        "Copying a real token into the test file. It leaks in version control and expires later.",
+        "Logging in before every test. It multiplies load and makes failures hard to trace.",
+        "Using a test-scope fixture for the token. The login then runs for every test, which removes the speed gain."
+      ],
+      "followUps": [
+        "Why must a worker-scoped fixture not use the `page` fixture?",
+        "How would you test that an expired token is refused?"
+      ],
+      "skills": [
+        "api-auth-test-data",
+        "contexts-auth-state",
+        "fixtures-hooks"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-api-auth-007",
+      "area": "api-auth",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Choose what a contract check should verify",
+      "prompt": "You write a contract check for `GET /api/products/1`. A contract check confirms the shape of a reply, not its exact values. Which checks belong in it? Select all that apply.",
+      "options": [
+        "Every required field is present.",
+        "The `id` field has the exact value 1042, taken from today's data.",
+        "The `price` field is a number, not a string.",
+        "The `Content-Type` header says the body is JSON."
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "multi": true,
+      "explanation": "A contract is the agreement about shape: which fields exist, their types and the format. Values that change with data are not part of the shape.",
+      "optionNotes": {
+        "1": "An exact value from today's data breaks when the data changes. Use it only when the test itself created that data and controls the value."
+      },
+      "skills": [
+        "pw-api-testing",
+        "api-fundamentals"
+      ]
+    },
+    {
+      "id": "iq-api-auth-008",
+      "area": "api-auth",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Design token handling for a long suite",
+      "prompt": "Your suite takes 40 minutes. Tokens expire after 30 minutes. Tests after minute 30 fail with 401. Which design is best?",
+      "options": [
+        "Copy a long-lived token from a real person's account into the config file.",
+        "Raise the test timeout to 60 minutes.",
+        "Use a fixture that logs in with a dedicated test user. When a call returns 401, it fetches a new token once and repeats the call.",
+        "Turn authentication off in the test environment."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "The fixture keeps the real login flow, uses a test-only account, and handles expiry in one place. The tests stay simple.",
+      "optionNotes": {
+        "0": "A real person's token is a security risk. It can leak and gives test code real power. It will also expire or be revoked.",
+        "1": "The test timeout limits how long one test may run. It does not make an expired token valid again.",
+        "3": "Without authentication, the tests no longer check real behaviour. Auth defects would reach production."
+      },
+      "skills": [
+        "api-auth-test-data",
+        "security-test-data"
+      ]
+    },
+    {
+      "id": "iq-api-auth-009",
+      "area": "api-auth",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Test authorization across roles and owners",
+      "prompt": "A shop API has the roles `customer` and `admin`. Customers may read only their own orders. Describe how you test authorization for `GET /api/orders/:id`.",
+      "keyPoints": [
+        "Create data for two different customers with test fixtures.",
+        "Customer A can read A's order: expect 200.",
+        "Customer A reading B's order must be refused: expect 403 or 404, never 200.",
+        "A call with no token must return 401.",
+        "Admin can read any order.",
+        "Check the refused reply does not leak order details in its body."
+      ],
+      "modelAnswer": "I need two customers and one admin, each with a token, and one order per customer. I create them in a fixture through the API. Then I run a table of cases. Customer A reading A's order gives 200. Customer A reading B's order must not give 200. The team must decide between 403 and 404, and the test follows that decision. No token gives 401. An admin reading any order gives 200. For the refused cases I also check that the body does not contain the other customer's data. This catches the common defect where the server checks the login but not the owner.",
+      "commonMistakes": [
+        "Testing only with one user. The owner check cannot fail when only one owner exists.",
+        "Checking only the status code. A refusal that still returns the order in the body is a data leak."
+      ],
+      "followUps": [
+        "Why do some teams prefer 404 over 403 here?",
+        "How would you keep this table of cases easy to extend?"
+      ],
+      "skills": [
+        "api-auth-test-data",
+        "security-test-data",
+        "risk-test-strategy"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-api-auth-010",
+      "area": "api-auth",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Plan an API test strategy for many services",
+      "prompt": "Your organization has 40 small services. Each team writes its own tests, and quality is uneven. As the test lead, how do you plan API testing across them? Cover what to test where, how to share setup, and how to keep secrets safe.",
+      "keyPoints": [
+        "Put most checks at the API level: fast, stable, close to the logic.",
+        "Use contract checks so a service change that breaks a consumer is found early.",
+        "Share one small library for tokens, data factories and clean-up.",
+        "Keep secrets in the CI secret store, with test-only accounts. Never commit them.",
+        "Keep a small number of end-to-end tests across services.",
+        "Track results and failures per service, and agree who owns each failure."
+      ],
+      "modelAnswer": "I would keep most checks at the API level, because they are fast and stable. Each service owns its own tests. I would ask every team for contract checks on the replies that other teams use, so a breaking change shows up in the pull request. I would build one small shared package for login, data factories and clean-up, so teams do not each invent their own. Secrets live in the CI secret store, and tests use dedicated test accounts with the least access needed. I would keep a few end-to-end tests for the most important journeys. Finally, I would show results per service and make sure every failing test has an owner.",
+      "commonMistakes": [
+        "Forcing every team to copy one huge framework. It slows teams down and they work around it.",
+        "Relying on end-to-end tests for coverage. They are slow and give weak signals about which service broke."
+      ],
+      "followUps": [
+        "How would you introduce this to a team that has no API tests?",
+        "What would you measure to know it works?"
+      ],
+      "skills": [
+        "risk-test-strategy",
+        "enterprise-standards",
+        "api-auth-test-data"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "area": "playwright-ui",
+  "questions": [
+    {
+      "id": "iq-playwright-ui-001",
+      "area": "playwright-ui",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Choose the better locator",
+      "prompt": "A page has a button with the text `Submit order`. Which locator is the best choice for a test?",
+      "options": [
+        "`page.locator('div > div:nth-child(3) > button')`",
+        "`page.locator('.btn-primary')`",
+        "`page.getByRole('button', { name: 'Submit order' })`",
+        "`page.locator('//button')`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A role and a name describe what the user sees and does. This locator keeps working when the layout or the CSS classes change. It also checks that the element is really a button with that name.",
+      "optionNotes": {
+        "0": "It depends on the exact page structure. Any new wrapper or reordered element breaks it.",
+        "1": "CSS classes exist for styling. They change often and many buttons can share one class.",
+        "3": "It matches every button on the page. Playwright would stop with a strict mode error if there is more than one."
+      },
+      "skills": [
+        "locators"
+      ]
+    },
+    {
+      "id": "iq-playwright-ui-002",
+      "area": "playwright-ui",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Predict what happens when a locator matches more than one element",
+      "prompt": "A page has two buttons: `Add` and `Add to cart`. A test runs:\n\n```js\nawait page.getByRole('button', { name: 'Add' }).click();\n```\n\nWhat happens?",
+      "options": [
+        "It clicks the first button, `Add`.",
+        "It clicks the button with the exact name `Add`, because the match is exact by default.",
+        "It clicks both buttons one after the other.",
+        "It fails with a strict mode violation, because the name `Add` also matches `Add to cart`."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "By default the name match is not exact. It ignores case and accepts text that contains the name. Two buttons match. A locator action needs exactly one element, so Playwright reports an error. Use `exact: true` to match only `Add`.",
+      "optionNotes": {
+        "0": "Playwright does not guess. It would hide mistakes if it picked the first match.",
+        "1": "The default name match is a case-insensitive substring match. Only `exact: true` makes it exact.",
+        "2": "A single `click()` acts on one element."
+      },
+      "skills": [
+        "locators",
+        "actions-assertions-sync"
+      ]
+    },
+    {
+      "id": "iq-playwright-ui-003",
+      "area": "playwright-ui",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain auto-waiting and why fixed sleeps are a poor choice",
+      "prompt": "A teammate adds `await page.waitForTimeout(3000)` before each click \"to be safe\". Explain what Playwright already does before a click. Explain why the fixed wait is a poor choice.",
+      "keyPoints": [
+        "Before a click, Playwright waits until the element is visible, stable, enabled and able to receive the click",
+        "It retries until the timeout, then fails with a clear message",
+        "A fixed wait always costs the full time, even when the page is ready",
+        "A fixed wait can still be too short on a slow day",
+        "Use a retrying assertion for the state you need"
+      ],
+      "modelAnswer": "Before a click, Playwright runs checks on the element. It must be visible and enabled. It must stop moving. Nothing may cover it. Playwright keeps checking until the element is ready or the timeout ends. A fixed wait of three seconds costs three seconds every time, even if the page was ready after 100 milliseconds. On a slow machine, three seconds may still be too short, and the test fails. A better way is to rely on auto-waiting and use a retrying assertion, such as `expect(locator).toBeVisible()`, for the state that matters.",
+      "commonMistakes": [
+        "Raising the sleep when a test fails. The suite gets slower and the problem comes back on a slower day.",
+        "Believing there is no waiting at all. Locator actions and `expect` assertions wait and retry on their own."
+      ],
+      "followUps": [
+        "Which kind of statement in a test does not retry by itself?"
+      ],
+      "skills": [
+        "actions-assertions-sync"
+      ],
+      "explanation": "Before a click, Playwright runs checks on the element. It must be visible and enabled."
+    },
+    {
+      "id": "iq-playwright-ui-004",
+      "area": "playwright-ui",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Find the bug in an assertion",
+      "prompt": "This test is sometimes red, even though the page shows `Saved` a moment later:\n\n```js\nawait page.getByRole('button', { name: 'Save' }).click();\nconst msg = page.getByTestId('message');\nexpect(await msg.textContent()).toBe('Saved');\n```\n\nWhat is the problem, and what is the fix?",
+      "options": [
+        "`textContent()` reads the text once and does not retry. Use `await expect(msg).toHaveText('Saved')`.",
+        "`getByTestId` cannot find a message. Use `page.locator('div')`.",
+        "`toBe` only works with numbers. Use `toEqual`.",
+        "The click happens too early. Add `waitForTimeout(500)` after it."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`textContent()` reads the text one time, at once. If the message appears a little later, the read is too early. `expect(locator).toHaveText(...)` is a web-first assertion. It reads again and again until the text matches or the time runs out.",
+      "optionNotes": {
+        "1": "`getByTestId` is a good choice here. A broad `div` locator would match many elements.",
+        "2": "`toBe` works for strings too. Changing it to `toEqual` would not add any waiting.",
+        "3": "A fixed sleep may pass on one run and fail on another. A retrying assertion waits exactly as long as needed."
+      },
+      "skills": [
+        "actions-assertions-sync",
+        "flaky-diagnosis"
+      ]
+    },
+    {
+      "id": "iq-playwright-ui-005",
+      "area": "playwright-ui",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Know which assertions retry",
+      "prompt": "Which of these assertions retry until they pass or the time runs out? Select all that apply.",
+      "options": [
+        "`await expect(page.getByRole('alert')).toBeVisible();`",
+        "`expect(await page.getByRole('alert').isVisible()).toBe(true);`",
+        "`await expect(page.getByRole('alert')).toHaveText('Saved');`",
+        "`expect(await page.getByRole('alert').innerText()).toBe('Saved');`"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "An assertion that is called as `expect(locator)` is a web-first assertion, and it retries. In the other two lines the page value is read once, and then a plain check runs on that single value.",
+      "optionNotes": {
+        "1": "`isVisible()` answers right now and returns. `toBe(true)` then checks that one value.",
+        "3": "`innerText()` reads the text once. The retry logic is not part of `toBe`."
+      },
+      "skills": [
+        "actions-assertions-sync"
+      ],
+      "multi": true
+    },
+    {
+      "id": "iq-playwright-ui-006",
+      "area": "playwright-ui",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Find an element inside an iframe",
+      "prompt": "The button `Save nickname` is visible on the page, but this line times out:\n\n```js\nawait page.getByRole('button', { name: 'Save nickname' }).click();\n```\n\nThe button is inside `<iframe title=\"Profile frame\">`. What is the correct fix?",
+      "options": [
+        "Add `{ force: true }` to the click.",
+        "Start from the frame: `page.frameLocator('iframe[title=\"Profile frame\"]').getByRole('button', { name: 'Save nickname' }).click()`.",
+        "Raise the timeout to 120 seconds.",
+        "Use `page.locator('button')` because it searches all frames."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "A locator from `page` searches only the main frame. A frame is a separate small page. `frameLocator` points inside it. After that you use normal locators.",
+      "optionNotes": {
+        "0": "`force` skips checks, but the element is still not found, because the search is in the wrong place.",
+        "2": "More time cannot help. The button will never appear in the main frame.",
+        "3": "A plain locator does not search inside child frames."
+      },
+      "skills": [
+        "ui-frames-iframes",
+        "frames-popups-windows",
+        "locators"
+      ]
+    },
+    {
+      "id": "iq-playwright-ui-007",
+      "area": "playwright-ui",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Test a browser dialog correctly",
+      "prompt": "Clicking `Delete` on a page runs `confirm('Delete this item?')`. If the user accepts, the page shows `Item deleted`. Explain how you write a Playwright test for the accept case. Why does the order of your lines matter?",
+      "keyPoints": [
+        "A confirm dialog is a browser dialog, and it pauses the page",
+        "Register a handler with page.once('dialog', ...) before the click",
+        "In the handler call dialog.accept()",
+        "Without a handler, Playwright dismisses the dialog automatically",
+        "After the click, assert that Item deleted is visible",
+        "Also test the cancel case"
+      ],
+      "modelAnswer": "A confirm dialog pauses the page until someone answers it. In Playwright I register a handler first: `page.once('dialog', dialog => dialog.accept())`. Then I click `Delete`. The order matters because the dialog opens during the click. If there is no handler, Playwright dismisses the dialog on its own, which means Cancel, and the item is not deleted. After the click I use `expect(page.getByText('Item deleted')).toBeVisible()`. I would write a second test that calls `dialog.dismiss()` and checks that the item is still there.",
+      "commonMistakes": [
+        "Adding the handler after the click. The dialog has already been dismissed by then.",
+        "Mixing this up with an HTML modal made from page elements. A modal is a normal element and you test it with normal locators."
+      ],
+      "followUps": [
+        "How can you check the text of the dialog message?"
+      ],
+      "skills": [
+        "ui-dialogs-modals-tabs",
+        "frames-popups-windows"
+      ],
+      "explanation": "A confirm dialog pauses the page until someone answers it. In Playwright I register a handler first: `page.once('dialog', dialog => dialog.accept())`."
+    },
+    {
+      "id": "iq-playwright-ui-008",
+      "area": "playwright-ui",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Upload a file in a test",
+      "prompt": "A form has `<label for=\"resume\">Resume</label><input type=\"file\" id=\"resume\">`. Which line is the best way to attach `tests/data/cv.pdf`?",
+      "options": [
+        "`await page.getByLabel('Resume').fill('tests/data/cv.pdf');`",
+        "`await page.getByLabel('Resume').click();` and then type the path with the keyboard",
+        "`await page.getByLabel('Resume').setInputFiles('tests/data/cv.pdf');`",
+        "`await page.getByLabel('Resume').check('tests/data/cv.pdf');`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "`setInputFiles` sets the files on a file input without opening the system file window. It works the same on every computer. The path must exist when the test runs.",
+      "optionNotes": {
+        "0": "`fill` is for text fields. A file input does not accept typed text.",
+        "1": "A click opens the system file picker. A test cannot type into that window.",
+        "3": "`check` is for checkboxes and radio buttons, and it does not take a file path."
+      },
+      "skills": [
+        "ui-file-operations",
+        "file-operations",
+        "actions-assertions-sync"
+      ]
+    },
+    {
+      "id": "iq-playwright-ui-009",
+      "area": "playwright-ui",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Explain how Playwright handles shadow DOM",
+      "prompt": "A page uses a custom element with an open shadow root. Inside it is a button `Buy`. A teammate says Playwright cannot reach it. Is that right? Explain what works, what does not, and how you would write the locator.",
+      "keyPoints": [
+        "Playwright CSS and role-based locators go through open shadow roots by default",
+        "So page.getByRole('button', { name: 'Buy' }) works as usual",
+        "XPath does not go into shadow roots",
+        "Closed shadow roots are not supported by locators",
+        "A plain document.querySelector in the console does not look inside"
+      ],
+      "modelAnswer": "The teammate is not right for an open shadow root. Playwright's CSS selectors and its locators such as `getByRole` and `getByText` look inside open shadow roots by default. So `page.getByRole('button', { name: 'Buy' })` works as it does on any page. XPath does not enter shadow roots, so I would avoid it here. Closed shadow roots are not supported by locators. In that case I would ask the developers for a test hook. A plain `document.querySelector` in the console does not look inside, which may be why it looked impossible.",
+      "commonMistakes": [
+        "Writing long selectors that try to step through the shadow root by hand. Plain locators already do it.",
+        "Using XPath. It stops at the shadow boundary."
+      ],
+      "followUps": [
+        "Why is a role-based locator better than a CSS class here?"
+      ],
+      "skills": [
+        "ui-advanced-elements",
+        "locators"
+      ],
+      "explanation": "The teammate is not right for an open shadow root. Playwright's CSS selectors and its locators such as `getByRole` and `getByText` look inside open shadow roots by default."
+    },
+    {
+      "id": "iq-playwright-ui-010",
+      "area": "playwright-ui",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Fix a flaky test at the cause",
+      "prompt": "A test clicks `Pay`, and sometimes the click does nothing in CI. The code is:\n\n```js\nawait page.getByRole('button', { name: 'Checkout' }).click();\nawait page.waitForTimeout(2000);\nawait page.getByRole('button', { name: 'Pay' }).click();\n```\n\nThe `Pay` button is disabled until a shipping price loads. What is the best change?",
+      "options": [
+        "Raise the wait to 5000 milliseconds.",
+        "Remove the fixed wait. Assert the ready state with `await expect(page.getByRole('button', { name: 'Pay' })).toBeEnabled();` and then click.",
+        "Turn on test retries and accept the flakiness.",
+        "Click with `force: true` so the disabled state is ignored."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "The real signal is that the button becomes enabled. A retrying assertion waits for exactly that signal, and it is fast when the page is fast. The test then says what it is waiting for, so a reader understands it.",
+      "optionNotes": {
+        "0": "It only moves the problem. A slower day will still exceed 5 seconds, and every run now takes longer.",
+        "2": "Retries hide the symptom. The suite is slower and the team learns to ignore failures.",
+        "3": "A forced click on a disabled button does not pay anything. It would produce a false result."
+      },
+      "skills": [
+        "flaky-diagnosis",
+        "actions-assertions-sync"
+      ]
+    },
+    {
+      "id": "iq-playwright-ui-011",
+      "area": "playwright-ui",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Set a locator standard for a team",
+      "prompt": "Your team has tests that use long CSS paths, `nth()` and text copied from the page. Many break after small design changes. What locator standard would you propose? How would you introduce it without stopping other work?",
+      "keyPoints": [
+        "Prefer roles and accessible names, then labels, then test ids",
+        "Use test ids by agreement with developers when no good role or label exists",
+        "Avoid position-based and structure-based selectors",
+        "Put locators in one place, such as page objects",
+        "Add the rule to the review checklist and fix old tests when they are touched",
+        "Good locators often also improve accessibility"
+      ],
+      "modelAnswer": "I would propose an order. First use role and name. Then use labels or visible text. Use a test id only when nothing better exists, and agree the ids with the developers. I would avoid long CSS paths and `nth()`, because they break when the layout changes. I would keep locators in one place, such as page objects, so a change is fixed once. To introduce it, I would write the rule on one page and add it to the review checklist. Old tests are not rewritten all at once. They are fixed when someone touches them. A bonus is that role locators point out accessibility problems.",
+      "commonMistakes": [
+        "Banning test ids completely. Some elements have no role or name, and a test id is then the stable choice.",
+        "Rewriting all tests in one large change. It blocks other work and hides new defects."
+      ],
+      "followUps": [
+        "How do you handle a page where many elements share the same role and name?"
+      ],
+      "skills": [
+        "locators",
+        "pom-framework",
+        "enterprise-standards"
+      ],
+      "explanation": "I would propose an order. First use role and name."
+    },
+    {
+      "id": "iq-playwright-ui-012",
+      "area": "playwright-ui",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Reduce flaky UI tests across a team",
+      "prompt": "About 8 percent of CI runs fail because of flaky UI tests. People re-run the pipeline and ignore red builds. As the lead, what is your plan for the next two months?",
+      "keyPoints": [
+        "Measure first: which tests fail, how often, and why",
+        "Keep evidence: trace on first retry, screenshots, logs",
+        "Quarantine a repeatedly flaky test with an owner and a deadline, not silently",
+        "Fix by cause: waits, shared data, order dependence, environment",
+        "Add team rules and review checks, such as no fixed sleeps",
+        "Track the flaky rate and share it"
+      ],
+      "modelAnswer": "I start by measuring. I list which tests fail on retry, how often, and what the traces show. I set the config to keep a trace on the first retry, so each failure has evidence. A test that keeps failing is moved to a quarantine list. It has an owner and a deadline, so it is not forgotten, and it no longer blocks the team. Then we fix causes in groups, such as fixed waits, shared data between tests and slow environments. I add review rules, for example no fixed sleeps. I track the flaky rate each week and share it. The goal is that a red build means a real problem again.",
+      "commonMistakes": [
+        "Raising retries for every test. This hides the problem and slows the pipeline.",
+        "Deleting flaky tests. The risk they covered is then not covered at all."
+      ],
+      "followUps": [
+        "What number would you use to say that the plan worked?"
+      ],
+      "skills": [
+        "flaky-diagnosis",
+        "debugging-trace",
+        "enterprise-standards"
+      ],
+      "explanation": "I start by measuring. I list which tests fail on retry, how often, and what the traces show."
+    }
+  ]
+}

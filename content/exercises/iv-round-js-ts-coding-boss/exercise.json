@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-js-ts-coding-boss",
+  "title": "Round task 3 (boss): write a retry helper",
+  "kind": "challenge",
+  "lessonId": "iv-round-js-ts-coding",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** finish `retry(task, attempts)`. It runs a step that sometimes fails, and tries again.\n\nThe rules are written in the comments at the top of the file. The check for `attempts` is already done.\n\n**Steps**\n1. Write a loop that runs up to `attempts` times.\n2. In the loop: wait for `task()` and return its answer.\n3. If `task()` throws, remember the error and try again.\n4. After the loop, throw the last error.\n5. Press **Run**.\n\n**When it works you will see:** six green checks in about one second. Hidden checks look at the number of runs, the order of the runs and which error is thrown.\n\nGive yourself 12 minutes. Talk through the loop before you type it. Stuck? Hints are free.",
+  "skills": ["javascript", "typescript", "interview-communication"],
+  "hints": [
+    "A `for` loop counts the runs. A `try` block holds the call. A `catch` block saves the error.",
+    "Inside the loop write `try { return await task(); } catch (error) { lastError = error; }`.",
+    "The word `await` is needed inside the `return`. Without it a failed task escapes the `try` block.",
+    "for (let run = 1; run <= attempts; run++) { try { return await task(); } catch (error) { lastError = error; } } then after the loop: throw lastError;"
+  ],
+  "learnerFile": { "js": "retry.js", "ts": "retry.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

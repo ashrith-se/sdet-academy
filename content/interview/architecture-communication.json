@@ -1,0 +1,417 @@
+{
+  "area": "architecture-communication",
+  "questions": [
+    {
+      "id": "iq-architecture-communication-001",
+      "area": "architecture-communication",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Explain what a page object does and what it costs",
+      "prompt": "A new teammate asks: \"What is a page object, and why do we use it?\" Which answer is the best?",
+      "options": [
+        "It is a class that runs the test and decides if it passed.",
+        "It is a page of the product written in JSON, so tests can read it.",
+        "It keeps the locators and actions of one page in one file. When the page changes, you fix one file and not 40 tests. The cost is one more layer to learn.",
+        "It makes the tests run faster, because the page loads only once."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "A page object puts the locators and actions of one page in one place. A change in the page needs a change in one file. A good answer also names the cost: one more layer to learn, and a bad page object can hide what the test does.",
+      "optionNotes": {
+        "0": "The test, with its assertions, decides if it passed. The page object only holds locators and actions.",
+        "1": "A page object is code, not data about the page.",
+        "3": "A page object has no effect on speed. Its value is easier maintenance."
+      },
+      "skills": [
+        "pom-framework"
+      ]
+    },
+    {
+      "id": "iq-architecture-communication-002",
+      "area": "architecture-communication",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Decide where settings and secrets belong in a framework",
+      "prompt": "A test file has these lines near the top:\n\n```ts\nconst baseUrl = 'http://127.0.0.1:4320';\nconst password = 'Sup3rSecret!';\n```\n\nThe tests also run on a second environment with another URL. What is the best change?",
+      "options": [
+        "Keep both lines, and copy the file for the second environment.",
+        "Move the URL to the Playwright config or an environment variable, and read the password from an environment variable. Never keep a password in the repository.",
+        "Move both lines to a shared helper file in the repository.",
+        "Encode the password with base64, so it is hidden."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "Settings that change between environments belong in the config or in environment variables. A password must never be in the repository, because Git keeps it in the history. On a CI system it comes from the secret store.",
+      "optionNotes": {
+        "0": "Copying files makes two things to fix every time, and the password stays in the repository.",
+        "2": "A helper file in the repository is still in the repository, and everyone who can read the repository can read the password.",
+        "3": "Encoding is not hiding. Anyone can decode it, and it stays in the Git history."
+      },
+      "skills": [
+        "config-environments",
+        "security-test-data"
+      ]
+    },
+    {
+      "id": "iq-architecture-communication-003",
+      "area": "architecture-communication",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain a test framework in plain words to a non-technical person",
+      "prompt": "A friend who works in sales asks: \"What is a test framework? What do you build at work?\" Give a short answer in plain words, with one example.",
+      "keyPoints": [
+        "A framework is a shared set of folders, rules and helpers for writing tests",
+        "It makes tests faster to write, easier to read and easier to fix",
+        "Give one concrete example, such as one place that holds how to log in",
+        "It saves reports so people can see what failed and why"
+      ],
+      "modelAnswer": "A test framework is a shared toolbox for tests. It has folders, rules and helpers, so every test is written the same way. For example, the steps to log in are written once. All tests use them. If the login page changes, we fix one place. The framework also saves a report after each run, so people can see what failed and why. It lets a team write and fix tests faster.",
+      "commonMistakes": [
+        "Using words the listener does not know, such as fixtures or selectors. The answer should use words from daily life.",
+        "Saying only 'it is a tool that runs tests'. This leaves out the rules and the sharing, which are the main value."
+      ],
+      "followUps": [
+        "How would you explain the same idea to a new tester on your team?",
+        "What is one thing a framework does NOT do for you?"
+      ],
+      "skills": [
+        "interview-communication",
+        "pom-framework"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-architecture-communication-004",
+      "area": "architecture-communication",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Choose a clear test name from the team standard",
+      "prompt": "The team standard says a test name has the area, a colon, and what the user does and sees. Which name follows the standard?",
+      "options": [
+        "checkout: pays with a valid card and sees the order number",
+        "test1",
+        "checkout works",
+        "Test for the checkout page created by Sam on Monday"
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "The name `checkout: pays with a valid card and sees the order number` has the area (checkout), the action (pays with a valid card) and the result (sees the order number). When it fails in a report, the reader knows what broke.",
+      "optionNotes": {
+        "1": "It says nothing about the area or the result. A report with test1, test2 and test3 helps nobody.",
+        "2": "It has the area but no action or result. 'Works' does not say what the test checks.",
+        "3": "It names a person and a day. These details do not describe the behaviour."
+      },
+      "skills": [
+        "enterprise-standards"
+      ]
+    },
+    {
+      "id": "iq-architecture-communication-005",
+      "area": "architecture-communication",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Review a pull request that repeats a slow login in every test",
+      "prompt": "Scenario: this is the description of a pull request from a teammate.\n\n> Adds 40 tests for the account area. Each test starts with `await loginPage.login(user)` through the page. Each login takes 4 seconds. Total run time is up from 3 to 6 minutes.\n\nWhat is the best review comment?",
+      "options": [
+        "Approve. A slower run is the price of good tests.",
+        "Ask for the tests to be merged into one long test, so there is one login.",
+        "Suggest `test.skip` on 20 of the tests to save time.",
+        "Suggest logging in once in a setup step and reusing the saved login state, such as Playwright's storage state. Keep one test that checks the real login page."
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "Logging in through the page 40 times wastes about 160 seconds and adds nothing: only one test needs to check the login page itself. A setup step can save the login state, and the other tests can reuse it.",
+      "optionNotes": {
+        "0": "The waste is large and has a clear fix. A review is the place to say so.",
+        "1": "One long test has many reasons to fail, and one early failure hides the rest. It also makes the failure hard to read.",
+        "2": "Skipping tests removes protection to save time that a better design can save."
+      },
+      "skills": [
+        "fixtures-hooks",
+        "contexts-auth-state",
+        "enterprise-standards"
+      ]
+    },
+    {
+      "id": "iq-architecture-communication-006",
+      "area": "architecture-communication",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Explain a design trade-off to a manager",
+      "prompt": "Your manager asks: \"Why are we spending two weeks moving all locators into page objects? The tests work today.\" Give an answer with the benefit, the cost and a case where you would not do it.",
+      "keyPoints": [
+        "What: the locators and actions for each page move into one file",
+        "Benefit: when a page changes, you fix one file, not many tests; tests become easier to read",
+        "Cost: two weeks of work now, and one more layer for new people to learn",
+        "Risk: a bad page object can hide what a test does, so keep assertions in the tests",
+        "When not to use it: a tiny suite with a few tests, or a short-lived script",
+        "Give a number or a measure, for example how many tests changed the last time the page changed"
+      ],
+      "modelAnswer": "Today, a change to the login page means we edit many test files. A page object puts the locators in one file, so we edit one place. The benefit is less repair time and tests that are easier to read. The cost is two weeks now and one more layer for new people. A bad page object can also hide what a test does, so we keep the assertions in the tests. I would not do this for a tiny suite or a short script. For us, last month 14 tests broke from one page change. I propose to start with the two pages that change most and measure the repair time again.",
+      "commonMistakes": [
+        "Answering with only a pattern name. A manager needs the benefit and the cost in time and risk.",
+        "Promising it will fix flaky tests. Page objects help maintenance, not timing problems.",
+        "Skipping the cost. A manager who finds the cost later stops trusting the plan."
+      ],
+      "followUps": [
+        "How would you show that the change was worth it after one month?",
+        "The manager says: 'Do half of it.' What do you choose to do first?"
+      ],
+      "skills": [
+        "pom-framework",
+        "interview-communication"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-architecture-communication-007",
+      "area": "architecture-communication",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Choose the rules of a quality gate before merge",
+      "prompt": "The team wants a quality gate for the test repository. A gate is a set of rules that every change must pass before it is merged. Select ALL the rules that belong in the gate.",
+      "options": [
+        "All tests pass.",
+        "Lint is clean. Lint is a tool that finds style and safety problems.",
+        "At least one approval from a person who is not the author.",
+        "The author approves their own change when no one is free.",
+        "No secret is found in the change."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multi": true,
+      "explanation": "A gate checks every important point and a change must pass all of them. Passing tests, clean lint, a review by another person and a secret scan each find a different problem. A review by the author is not a second look.",
+      "optionNotes": {
+        "3": "The value of a review is a second person who can find mistakes the author cannot see. Self-approval removes that value."
+      },
+      "skills": [
+        "enterprise-standards",
+        "ci-cd-yaml"
+      ]
+    },
+    {
+      "id": "iq-architecture-communication-008",
+      "area": "architecture-communication",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Review a teammate's pull request with clear, kind comments",
+      "prompt": "A new teammate opens a pull request with 12 new tests for the account page. You have 20 minutes to review. Say what you check, and how you write your comments and your decision.",
+      "keyPoints": [
+        "Check that each test can fail: a real assertion on a real result",
+        "Check waits (no fixed pauses), independent data and no secrets in the code",
+        "Check names, folders and standards, such as the naming rule",
+        "Mark each comment: blocking (must fix), suggestion, question or praise",
+        "Comment on the code, not on the person, and suggest a fix",
+        "Finish with a clear decision: approve, or request changes with the list of blocking items"
+      ],
+      "modelAnswer": "First I check that each test can fail. It needs a real assertion on a real result. Next I look for fixed waits, shared data and secrets in the code. Then I check names and folders against our standard. I mark each comment as blocking, a suggestion, a question or praise. I suggest a fix in the comment and I talk about the code and not the person. I also write what is good, because people repeat what is praised. At the end I write a clear decision. If a blocking item exists, I request changes and list it. If not, I approve.",
+      "commonMistakes": [
+        "Only checking style. A test with no real assertion passes the style check and protects nothing.",
+        "Marking everything as blocking. The author cannot tell what matters, and the review takes days.",
+        "Writing 'this is bad'. It gives no reason or fix and may hurt a new teammate."
+      ],
+      "followUps": [
+        "One test passes every time, even when you break the page. What do you write in the review?",
+        "How do you review a very large pull request in a short time?"
+      ],
+      "skills": [
+        "enterprise-standards",
+        "interview-communication"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-architecture-communication-009",
+      "area": "architecture-communication",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Manage dependency versions for a stable framework",
+      "prompt": "Scenario: a pull request changes `package.json` like this:\n\n```json\n{\n  \"devDependencies\": {\n    \"@playwright/test\": \"latest\"\n  }\n}\n```\n\nThe description says: \"This way we always have the newest version.\" What is the best review answer?",
+      "options": [
+        "Approve. New versions give new features and fewer bugs.",
+        "Ask for `*`, because it is shorter and does the same.",
+        "Ask for a fixed version with a committed lockfile. Upgrade on purpose in a small pull request, with the tests running, and check that the browsers match the version.",
+        "Ask to delete the lockfile, so every machine installs fresh."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "`latest` changes without warning. A new run may use a new version with no review, and failures appear with no change in your code. Playwright also needs browsers that match its version. A fixed version plus the lockfile gives the same install every time. An upgrade is a small, planned change.",
+      "optionNotes": {
+        "0": "A new version can change behaviour or need other browsers. An unplanned change makes a red pipeline with no code change, which is hard to explain.",
+        "1": "`*` accepts any version, so it is the same problem written in another way.",
+        "3": "The lockfile is what keeps installs the same. Deleting it makes the problem worse."
+      },
+      "skills": [
+        "enterprise-standards",
+        "npm",
+        "config-environments"
+      ]
+    },
+    {
+      "id": "iq-architecture-communication-010",
+      "area": "architecture-communication",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Explain run time and its options to a manager with numbers",
+      "prompt": "Scenario: a manager writes: \"The test run takes 40 minutes. Developers complain. Can you make it 10?\" You have these numbers. The run takes 40 minutes in total. 60 percent of the time goes to 120 tests that log in through the page. 15 percent goes to fixed pauses. The run uses 1 worker. How do you answer?",
+      "keyPoints": [
+        "Show where the time goes, with the numbers you have (60 percent logins, 15 percent pauses, 1 worker)",
+        "Offer options in order of cost: reuse saved login state, replace pauses with real waits, add workers, then shards",
+        "Give an estimate for each option and say it is an estimate until measured",
+        "Name the costs and risks, such as more machines, more shared-data care and the work to change tests",
+        "Propose a first step and a date to measure again; do not promise 10 minutes before you measure",
+        "Say what will not change, such as the slowest single test"
+      ],
+      "modelAnswer": "I would start with where the 40 minutes go. 60 percent is logins through the page and 15 percent is fixed pauses. The first change is to log in once and reuse the saved state. That could remove a large part of the 24 minutes. Next I replace the pauses with real waits. Then I use more workers, and shards if needed, which cost more machines and need independent data. I would say these are estimates until I measure. I propose to do the first two changes this sprint and report the new run time. I cannot promise 10 minutes yet.",
+      "commonMistakes": [
+        "Promising 10 minutes at once. If it takes 15, trust is lost, even though the work was good.",
+        "Only adding shards. This hides the waste and costs more machines for the same slow tests.",
+        "Giving a talk about frameworks. The manager needs a number, a cost and a date."
+      ],
+      "followUps": [
+        "After the first change the run is 28 minutes. What do you report?",
+        "More workers make some tests flaky. What do you check?"
+      ],
+      "skills": [
+        "parallel-sharding",
+        "interview-communication",
+        "reporting"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-architecture-communication-011",
+      "area": "architecture-communication",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Handle a test with no owner using ownership rules",
+      "prompt": "Scenario: a test in the `shared/` folder fails about once a week. Nobody owns the folder. Each week someone re-runs the pipeline until it is green. What is the best first action?",
+      "options": [
+        "Delete the test, because nobody needs it.",
+        "Find the author from the Git history. Name an owner, for example in a `CODEOWNERS` file. Open a ticket with the failure evidence and set a date to fix or remove the test.",
+        "Keep re-running it. It always passes in the end.",
+        "Add `|| true` to the test step so it never blocks anyone."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "Without an owner, a broken test waits for weeks. Each folder needs a named owner who reviews changes and fixes flaky tests. A ticket and a date turn a weekly annoyance into a decision: fix it or remove it with a reason.",
+      "optionNotes": {
+        "0": "The test may cover a real risk. Delete only after someone decides it is not needed.",
+        "2": "Re-running hides the problem. The cost is paid every week by a different person.",
+        "3": "This hides every failure in the whole test step, not only this test."
+      },
+      "skills": [
+        "enterprise-standards",
+        "flaky-diagnosis"
+      ]
+    },
+    {
+      "id": "iq-architecture-communication-012",
+      "area": "architecture-communication",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Present a framework design and its trade-offs to a director",
+      "prompt": "You have 5 minutes with a director who is not an engineer. Your framework has fixtures, page objects, a config per environment, a pipeline with shards and a report. Explain the design and its trade-offs. What do you say, in what order?",
+      "keyPoints": [
+        "Start with the goal in business words: fast, trusted feedback on the risks that matter",
+        "Describe the parts in a few plain sentences (shared setup, one place per page, settings per environment, a pipeline, a report)",
+        "Give one number for the result, such as run time, flaky rate or bugs found before release",
+        "Name the trade-offs: more layers to learn, machines cost money, upkeep time every month",
+        "Say the known gaps and what you recommend next",
+        "Leave time for questions and do not promise zero bugs"
+      ],
+      "modelAnswer": "I would start with the goal. We want fast and trusted feedback on the parts of the product that make money or hold data. Then I describe the framework in simple parts. There is one shared setup for login and one place for each page. There is one settings file for each environment. A pipeline runs on each change, and we can read a report. I give one result: the run time went from 40 to 18 minutes and the flaky rate is 2 percent. I name the costs. New people must learn the layers, extra machines cost money, and upkeep takes time every month. Then I list the known gaps and what I recommend next. I do not promise that no bugs will reach users.",
+      "commonMistakes": [
+        "Listing tool names. The director does not decide on tools; they decide on cost, risk and time.",
+        "Presenting only benefits. A director who finds a cost later stops trusting the next report.",
+        "Using a pass percentage with no gaps. This hides the risk in untested areas."
+      ],
+      "followUps": [
+        "The director asks: 'What is the biggest risk to this plan?' What do you answer?",
+        "How would the same talk change for a group of developers?"
+      ],
+      "skills": [
+        "interview-communication",
+        "pom-framework",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-architecture-communication-013",
+      "area": "architecture-communication",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Set shared standards for three teams without slowing them down",
+      "prompt": "Three product teams will share one Playwright framework. Each team wants its own way to name tests and pick tools. You are the lead. How do you set standards, ownership and support, and how do you keep the teams from feeling blocked?",
+      "keyPoints": [
+        "Write a short set of standards: naming, folders, a review rule, quality gates, pinned versions with a lockfile and secrets in a store",
+        "Keep the core small and shared, and let teams choose in areas that do not hurt others",
+        "Give each folder a named owner (for example with a `CODEOWNERS` file) and a place to ask for help",
+        "Make it easy to follow: templates, a README, and a goal that a new person runs the first test in 30 minutes",
+        "Check the rules with automation (lint, gates), not with meetings",
+        "Review the standards each quarter and change them with team input; measure with onboarding time, flaky rate and review time"
+      ],
+      "modelAnswer": "I would write a short set of standards that all teams need: test names, folders, a review rule, quality gates, fixed versions with a lockfile and secrets in a store. I keep the shared core small. Teams are free to choose in places where their choice does not hurt others. Each folder has a named owner and a place to ask for help. I make the rules easy to follow with templates and a README, with the goal that a new person runs a first test in 30 minutes. I check the rules with lint and gates, not with meetings. Each quarter I ask the teams what slows them down and I change the rules with them. I watch onboarding time, flaky rate and review time.",
+      "commonMistakes": [
+        "Writing a long rulebook. Nobody reads it, and the rules are not followed.",
+        "Giving no choice at all. Teams then work around the framework or leave it.",
+        "Having rules with no owner. When a rule fails, nobody decides, and the rule is ignored."
+      ],
+      "followUps": [
+        "One team keeps breaking the naming rule. What do you do first?",
+        "How do you decide that a rule should be removed?"
+      ],
+      "skills": [
+        "enterprise-standards",
+        "interview-communication",
+        "pom-framework"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-architecture-communication-014",
+      "area": "architecture-communication",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Respond to a senior engineer who disagrees with a review",
+      "prompt": "Scenario: you left a blocking comment on a senior developer's test pull request: \"This test has no real assertion and cannot fail.\" They answer: \"It has run green for 6 months. Approve it.\" What is the best reply?",
+      "options": [
+        "\"Green for 6 months only shows it has not failed. Here is a one-line change in the page that this test would still pass. I suggest we add a real assertion. Can we agree on that?\"",
+        "\"I am the reviewer, so my decision is final.\"",
+        "\"Fine, I approve. You know the code better than I do.\"",
+        "\"Your test is bad. Please learn how to write assertions.\""
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "A good reply keeps to evidence and the code. It shows that a green result is not proof, by giving a change that the test would still pass. It then proposes a fix and asks for agreement. It is firm about the blocking item and polite to the person.",
+      "optionNotes": {
+        "1": "This uses rank instead of reasons. The developer learns nothing and may bypass the review next time.",
+        "2": "Approving a test that cannot fail removes a gate and sets a bad example. A senior title does not change the facts.",
+        "3": "This is about the person and gives no evidence or fix. A review comments on the code."
+      },
+      "skills": [
+        "enterprise-standards",
+        "interview-communication"
+      ]
+    }
+  ]
+}

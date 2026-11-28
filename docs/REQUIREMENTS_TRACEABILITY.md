@@ -246,3 +246,17 @@ _Last updated: 2026-11-22, after the curriculum completeness audit (end of Phase
 | Projects 3, 6, 7, 8, 9, 10 | Built, hands-on | milestone exercises, one learner file each; banking and insurance deferral from Phase 4 is closed |
 | BDD/Cucumber | Excluded (user decision, Phase 2) | recorded |
 | G9 graduation evidence | Partial | g09 and g11 now have content; g10 (mock interviews) and g12 are Phase 7 |
+
+## R. Phase 7 (Interview Centre, Knowledge Library, readiness), built 2026-11-28
+| Item | Status | Notes |
+|---|---|---|
+| Question bank by band and competency (EX s29) | Built | 162 questions, 15 areas; competency shown per question |
+| Attempt before reveal | Implemented, server-enforced | public payload has no answers; open answers need an attempt |
+| Coding and reasoning tasks reusing the runner | Built | 5 iv- round lessons, 15 exercises |
+| Why common wrong approaches fail | Built | optionNotes and commonMistakes |
+| Performance tracking, new questions for weak areas | Built | summary and weak areas; revision flag for skills with real mastery entries |
+| Timed mock interviews (coding, debugging, design, verbal) | Built | 4 mocks; verbal and design parts are self-checked and labelled |
+| Readiness gates r01-r13, graduation g01-g12 | Built | exact missing evidence shown; no job guarantee |
+| Knowledge Library (7 collections) | Built | 66 entries, searchable |
+| AI Interview Coach (MB 6.6) | Excluded from MVP (EX 35) | no AI dependency |
+| Browser check of new pages | NOT done | Phase 8 |

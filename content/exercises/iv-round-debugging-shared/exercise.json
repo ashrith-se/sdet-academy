@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-debugging-shared",
+  "title": "Round task 2: tests that break each other",
+  "kind": "debug",
+  "lessonId": "iv-round-debugging",
+  "languages": ["js"],
+  "instructions": "Two sign-up tests share one store. On their own they look fine. Run them twice, or in the other order, and one of them fails with `Email already used`.\n\n**Goal:** make both tests pass in any order and on every run.\n\n**Steps**\n1. Read both tests. Find the data they share.\n2. Find `// 👉 YOUR TURN 1` and `// 👉 YOUR TURN 2`. Each test makes its own email.\n3. Replace the fixed email with a new email for each test. The file already has a helper called `uniqueEmail`.\n4. Press **Run**.\n\n**When it works you will see:** five green checks. The checks run your tests twice, in reverse order, and look for a shared email.\n\nGive yourself 8 minutes. Say why the second run fails before you fix it. Stuck? Hints are free.",
+  "skills": ["flaky-diagnosis", "test-data-management", "debugging-trace"],
+  "hints": [
+    "Both tests use the email sam@example.test. The store keeps every email until the process ends.",
+    "A test should make its own data. The helper `uniqueEmail('some-prefix')` gives an email that nobody else gets.",
+    "Use a different prefix in each test, for example 'reg' and 'dup'. Write `const email = uniqueEmail('reg');`.",
+    "Test 1: const email = uniqueEmail('reg');  Test 2: const email = uniqueEmail('dup');"
+  ],
+  "learnerFile": { "js": "signup-tests.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

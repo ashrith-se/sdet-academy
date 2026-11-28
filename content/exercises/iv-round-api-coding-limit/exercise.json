@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-api-coding-limit",
+  "title": "Round task 1: does the bank enforce the daily limit?",
+  "kind": "guided",
+  "lessonId": "iv-round-api-coding",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** finish two API checks for the daily limit of the Practice Bank. The money is fake.\n\nThe rule: a customer may send 5000.00 (500000 cents) each day. Exactly 5000.00 is allowed. One cent more is refused.\n\nThe function `run` already logs in and sends the transfers. Three values are left for you.\n\n**Steps**\n1. At `// 👉 YOUR TURN 1`, write the status for a state conflict.\n2. At `// 👉 YOUR TURN 2`, write the error code for the limit rule. It is in capital letters with underscores.\n3. At `// 👉 YOUR TURN 3`, write the status for \"created\".\n4. Press **Run**.\n\n**When it works you will see:** three green tests in about two seconds. Then the academy runs your checks on a bank that forgets the limit. They must fail there.\n\nGive yourself 8 minutes. Stuck? Hints are free.",
+  "skills": ["pw-api-testing", "api-auth-test-data", "interview-communication"],
+  "hints": [
+    "Bad input is 422. A state conflict, such as a limit, is 409. Created is 201.",
+    "The error code is the rule name in capital letters, with underscores between the words: daily, limit, exceeded.",
+    "The three values in order are 409, 'DAILY_LIMIT_EXCEEDED' and 201.",
+    "assert.equal(over.status, 409, ...); assert.equal(over.body.code, 'DAILY_LIMIT_EXCEEDED', ...); assert.equal(exact.status, 201, ...);"
+  ],
+  "learnerFile": { "js": "limit-check.js", "ts": "limit-check.ts" },
+  "mutants": ["bank-transfer-ignores-limit"],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

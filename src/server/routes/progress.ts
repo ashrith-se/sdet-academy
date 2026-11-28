@@ -4,6 +4,7 @@ import { EvidenceEvent, SkillLanguage } from '../../shared/schemas.js';
 import type { ExerciseDef, LessonMeta, Skill } from '../../shared/schemas.js';
 import { BackupSchema, type Store } from '../persistence/index.js';
 import { computeMastery } from '../mastery/engine.js';
+import { weakSkills } from '../interview/logic.js';
 
 export type ProgressDeps = {
   store: Store;
@@ -32,14 +33,16 @@ export function progressRouter(deps: ProgressDeps): express.Router {
   });
 
   r.get('/mastery', (_req, res) => {
+    const events = store.listEvents();
     res.json(
       computeMastery({
         skills: deps.getSkills(),
         lessons: deps.getLessons(),
         exercises: deps.getExercises(),
-        events: store.listEvents(),
+        events,
         revisionFlags: store.getRevisionFlags(),
         now: new Date(),
+        interviewWeakSkills: weakSkills(events),
       }),
     );
   });

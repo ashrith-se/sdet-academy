@@ -1,0 +1,64 @@
+{
+  "lessons": [
+    {
+      "id": "iv-round-js-ts-coding",
+      "title": "Interview round: small coding tasks in JavaScript and TypeScript",
+      "topic": "s20-test-strategy",
+      "stage": 20, "legacyLevel": 24, "section": "interview-centre",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s02-async-await", "s03-typed-async"],
+      "skills": ["javascript", "typescript", "interview-communication"],
+      "minutes": 30, "depth": "hands-on",
+      "exerciseIds": ["iv-round-js-ts-coding-group", "iv-round-js-ts-coding-debug", "iv-round-js-ts-coding-boss"],
+      "quizId": "iv-round-js-ts-coding-quiz"
+    },
+    {
+      "id": "iv-round-playwright-coding",
+      "title": "Interview round: write a Playwright test against a page",
+      "topic": "s20-test-strategy",
+      "stage": 20, "legacyLevel": 24, "section": "interview-centre",
+      "languages": ["js", "ts"],
+      "prerequisites": ["s07-assertions-core", "s07-locator-best-practices"],
+      "skills": ["locators", "actions-assertions-sync", "interview-communication"],
+      "minutes": 40, "depth": "hands-on",
+      "exerciseIds": ["iv-round-playwright-coding-signup", "iv-round-playwright-coding-language", "iv-round-playwright-coding-dialog"],
+      "quizId": "iv-round-playwright-coding-quiz"
+    },
+    {
+      "id": "iv-round-api-coding",
+      "title": "Interview round: write API checks for a bank",
+      "topic": "s20-test-strategy",
+      "stage": 20, "legacyLevel": 24, "section": "interview-centre",
+      "languages": ["js", "ts"],
+      "prerequisites": ["p06-bank-api-milestones", "s18-api-assertions-validation"],
+      "skills": ["pw-api-testing", "api-auth-test-data", "interview-communication"],
+      "minutes": 35, "depth": "hands-on",
+      "exerciseIds": ["iv-round-api-coding-limit", "iv-round-api-coding-weak", "iv-round-api-coding-rules"],
+      "quizId": "iv-round-api-coding-quiz"
+    },
+    {
+      "id": "iv-round-debugging",
+      "title": "Interview round: find and fix broken test code",
+      "topic": "s20-test-strategy",
+      "stage": 20, "legacyLevel": 24, "section": "interview-centre",
+      "languages": ["js"],
+      "prerequisites": ["s14-bugsim-code", "s14-bugsim-setup", "s14-flaky-diagnosis"],
+      "skills": ["debugging-trace", "flaky-diagnosis", "interview-communication"],
+      "minutes": 35, "depth": "hands-on",
+      "exerciseIds": ["iv-round-debugging-await", "iv-round-debugging-shared", "iv-round-debugging-boss"],
+      "quizId": "iv-round-debugging-quiz"
+    },
+    {
+      "id": "iv-round-design-verbal",
+      "title": "Interview round: design a test strategy and explain it",
+      "topic": "s20-test-strategy",
+      "stage": 20, "legacyLevel": 24, "section": "interview-centre",
+      "languages": ["js"],
+      "prerequisites": ["s20-risk-strategy-roi", "s20-test-pyramid-doubles"],
+      "skills": ["risk-test-strategy", "interview-communication", "test-data-management"],
+      "minutes": 40, "depth": "hands-on",
+      "exerciseIds": ["iv-round-design-verbal-levels", "iv-round-design-verbal-plan", "iv-round-design-verbal-brief"],
+      "quizId": "iv-round-design-verbal-quiz"
+    }
+  ]
+}

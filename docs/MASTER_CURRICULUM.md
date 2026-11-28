@@ -1013,7 +1013,7 @@ Section: `testing-foundations` · Build phase: 6 · Source: EX §24
 
 ### s20-test-strategy: Test strategy, test doubles and automation ROI
 
-- Phase 6 · target depth: hands-on · tracks: shared · original levels: 19, 20 · Built: p10-capstone-requirements-strategy (hands-on), p10-capstone-build-suite (hands-on), p10-capstone-report-explain (hands-on), s20-test-pyramid-doubles (hands-on), s20-risk-strategy-roi (hands-on)
+- Phase 6 · target depth: hands-on · tracks: shared · original levels: 19, 20 · Built: p10-capstone-requirements-strategy (hands-on), p10-capstone-build-suite (hands-on), p10-capstone-report-explain (hands-on), s20-test-pyramid-doubles (hands-on), s20-risk-strategy-roi (hands-on), iv-round-js-ts-coding (hands-on), iv-round-playwright-coding (hands-on), iv-round-api-coding (hands-on), iv-round-debugging (hands-on), iv-round-design-verbal (hands-on)
 - Skills: risk-test-strategy · Sources: EX §24
 - Subtopics: Unit, component, integration, contract and end-to-end boundaries; API test strategy and service dependencies; Test doubles: mock, stub, fake; What to mock versus test against a real local service; Data and state management; Risk-based coverage and test selection; Test maintenance cost and automation ROI; Code review and readable tests
 - Practice and assessment: Write a risk-based test strategy for a supplied app; rubric assessed

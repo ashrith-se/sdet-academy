@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-debugging-await",
+  "title": "Round task 1: the balance that is not there",
+  "kind": "guided",
+  "lessonId": "iv-round-debugging",
+  "languages": ["js"],
+  "instructions": "**Goal:** fix a robot that makes one transfer and then reads the new balance.\n\nRun the starter first. It stops with this error: `Cannot read properties of undefined (reading 'balanceCents')`. Read it. It is a clue.\n\n**Steps**\n1. Run the starter and read the error.\n2. Find the line under `// 👉 YOUR TURN`. Compare it with the line above it.\n3. Add the one missing word.\n4. Press **Run**.\n\n**When it works you will see:** two green checks. Then the academy runs your robot on a bank that does not take the money. The balance is then wrong, so the checks must fail there.\n\nGive yourself 5 minutes. Say what you see before you fix it. Stuck? Hints are free.",
+  "skills": ["debugging-trace", "flaky-diagnosis", "interview-communication"],
+  "hints": [
+    "`call(...)` is an async function. It gives back a Promise, an answer that arrives later.",
+    "Look at the lines above. They all have a word in front of `call` that this line does not have.",
+    "The word is `await`.",
+    "const account = await call(base, 'GET', '/accounts/ACC-1001', undefined, token);"
+  ],
+  "learnerFile": { "js": "balance.js" },
+  "mutants": ["bank-balance-not-debited"],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

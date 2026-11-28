@@ -1,0 +1,292 @@
+{
+  "area": "js-async",
+  "questions": [
+    {
+      "id": "iq-js-async-001",
+      "area": "js-async",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Predict the order of output with timers and promises",
+      "prompt": "What does this code print, in order?\n\n```js\nconsole.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');\n```",
+      "options": [
+        "A, B, C, D",
+        "A, D, B, C",
+        "A, D, C, B",
+        "D, A, C, B"
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "The normal lines run first, in order: A, then D. When they finish, JavaScript runs the small promise jobs (C) before it runs timer jobs (B). A timer with 0 ms still waits for its turn after the promise jobs.",
+      "optionNotes": {
+        "0": "Code does not run in the order it is written when some of it is delayed. Both B and C wait until the current lines are finished.",
+        "1": "This is a common guess: a timer of 0 ms sounds fastest. Promise jobs run before timer jobs, so C comes before B.",
+        "3": "`console.log('A')` is the first line, and nothing delays it. The output starts with A."
+      },
+      "skills": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "iq-js-async-002",
+      "area": "js-async",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Recognise a missing await",
+      "prompt": "What does this code print?\n\n```js\nasync function getName() {\n  return 'Ana';\n}\n\nconst name = getName();\nconsole.log(typeof name, name === 'Ana');\n```",
+      "options": [
+        "`string true`",
+        "`object false`",
+        "`undefined false`",
+        "`string false`"
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "An `async` function always returns a Promise, even when it returns a plain text value. Without `await`, `name` holds the Promise. The type of a Promise is `object`, and it is not equal to the text `'Ana'`. The fix is `const name = await getName();` inside an async function.",
+      "optionNotes": {
+        "0": "This would be the result with `await`. The call here has no `await`, so you get the Promise and not the text.",
+        "2": "The function does return something. It returns a Promise, which is an object.",
+        "3": "The type cannot be `string`. A Promise is an object, and it is also not equal to `'Ana'`."
+      },
+      "skills": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "iq-js-async-003",
+      "area": "js-async",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Judge true and false statements about async and await",
+      "prompt": "Select ALL statements about `async` and `await` that are true.",
+      "options": [
+        "An `async` function always returns a Promise, even if it returns a plain value.",
+        "`await` stops the whole program, including all other code, until the promise is done.",
+        "If an awaited promise rejects, an error is thrown at that line, and `try/catch` can catch it.",
+        "`await` can be used in any normal function."
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "multi": true,
+      "explanation": "An async function wraps its result in a Promise. A rejected promise becomes a thrown error at the `await` line, so `try/catch` works as in normal code. `await` pauses only the function that uses it. Other code can run in the meantime. It works inside async functions and at the top level of ES modules.",
+      "optionNotes": {
+        "1": "`await` pauses only its own function. JavaScript keeps running other work, such as timers and other tasks, while it waits.",
+        "3": "In a normal function, `await` is a syntax error. The function must be `async` (or the code must be at the top level of a module)."
+      },
+      "skills": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "iq-js-async-004",
+      "area": "js-async",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain what await does and does not do",
+      "prompt": "A friend says: \"`await` freezes the computer until the answer comes.\" Explain what `await` really does. Use a small example in your answer, for example waiting for a page to load.",
+      "keyPoints": [
+        "`await` pauses only the async function that contains it, not the whole program.",
+        "While it waits, JavaScript can run other code (other tasks, timers, other tests in other workers).",
+        "`await` waits for a Promise and gives you its value when the Promise is done.",
+        "If the Promise fails, `await` throws an error at that line.",
+        "Without `await`, the next line runs at once and you hold a Promise, not the value."
+      ],
+      "modelAnswer": "`await` pauses only the async function it is in. The rest of the program is free to continue. Think of a test that waits for a page to load. The test function stops at the `await` line and waits for the Promise. When the page is ready, the function continues with the real value. If loading fails, `await` throws an error at that line, and you can catch it with `try/catch`. If you forget `await`, the next line runs at once. You then hold a Promise and not the value, and the test may check too early.",
+      "commonMistakes": [
+        "Saying that `await` blocks the whole program. That would make the page or the server freeze. JavaScript uses a single thread and relies on tasks that resume later.",
+        "Saying that `await` makes code run faster. It makes the order clear. It does not speed up the work."
+      ],
+      "followUps": [
+        "What happens if you `await` a value that is not a Promise?",
+        "How would you wait for two independent things at the same time?"
+      ],
+      "skills": [
+        "javascript"
+      ],
+      "explanation": "`await` pauses only the async function it is in. The rest of the program is free to continue."
+    },
+    {
+      "id": "iq-js-async-005",
+      "area": "js-async",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Find the bug in an async loop and choose a correct fix",
+      "prompt": "This code is meant to add up three values. It prints `0` and not `6`.\n\n```js\nlet total = 0;\n[1, 2, 3].forEach(async (n) => {\n  total += await Promise.resolve(n);\n});\nconsole.log(total);\n```\n\nWhich change fixes it for the right reason?",
+      "options": [
+        "Put `await` in front of `forEach`.",
+        "Make the outer function `async`.",
+        "Wait 100 ms with `setTimeout` before the `console.log`.",
+        "Use a `for...of` loop with `await` inside, or `await Promise.all(numbers.map(...))`."
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "`forEach` ignores what the callback returns, so it never waits for the promises. It returns `undefined` and moves on, and `console.log` runs before any addition has happened. A `for...of` loop awaits each step in the same function. `Promise.all` with `map` waits for all promises together.",
+      "optionNotes": {
+        "0": "`forEach` returns `undefined`, not a Promise. Awaiting `undefined` waits for nothing.",
+        "1": "Making the outer function `async` does not change `forEach`. The callbacks are still not awaited.",
+        "2": "A timer is a guess. It can work on a fast machine and fail on a slow one, which is the pattern of a flaky test."
+      },
+      "skills": [
+        "javascript",
+        "flaky-diagnosis"
+      ]
+    },
+    {
+      "id": "iq-js-async-006",
+      "area": "js-async",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Choose the right Promise helper for a reporting task",
+      "prompt": "Three independent checks each return a promise: `checkLogin()`, `checkSearch()` and `checkCart()`. Any of them can fail. You want a report that shows the result of every check, also when one of them fails. Which code is the best choice?",
+      "options": [
+        "`const results = await Promise.allSettled([checkLogin(), checkSearch(), checkCart()]);`",
+        "`const results = await Promise.all([checkLogin(), checkSearch(), checkCart()]);`",
+        "`const first = await Promise.race([checkLogin(), checkSearch(), checkCart()]);`",
+        "`await checkLogin(); await checkSearch(); await checkCart();`"
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "`Promise.allSettled` waits until all promises are done. It gives a list with `status: 'fulfilled'` and a `value`, or `status: 'rejected'` and a `reason` for each. So you get all three results. The checks also run at the same time.",
+      "optionNotes": {
+        "1": "`Promise.all` rejects as soon as one promise rejects. You get one error and lose the results of the others.",
+        "2": "`Promise.race` returns only the first promise that finishes. It tells you nothing about the other two.",
+        "3": "This runs the checks one after the other, which is slower. The first failure also throws, so the later checks never run."
+      },
+      "skills": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "iq-js-async-007",
+      "area": "js-async",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Explain why try/catch misses an error from a promise that was not awaited",
+      "prompt": "Look at this code:\n\n```js\nasync function load() {\n  throw new Error('boom');\n}\n\nasync function run() {\n  try {\n    load();\n    console.log('after call');\n  } catch (e) {\n    console.log('caught');\n  }\n}\nrun();\n```\n\nIt prints `after call`, never prints `caught`, and Node then reports an unhandled rejection. Explain why. How do you fix it? What does this mean for test code?",
+      "keyPoints": [
+        "`load()` is async, so the `throw` does not throw at once. It rejects the Promise that `load()` returns.",
+        "Without `await`, the `try` block finishes before the rejection is known. The `catch` can only catch errors thrown while the `try` block is running.",
+        "The rejection has no handler. By default Node treats an unhandled rejection as an error and ends the process.",
+        "The fix is `await load();` inside the `try`, or a `.catch()` on the promise.",
+        "In tests, a forgotten `await` can hide a failing step, or make a failure show up later in another test."
+      ],
+      "modelAnswer": "Because `load` is async, its `throw` does not stop the caller. It turns the returned Promise into a rejected Promise. In `run`, I do not await that Promise, so the `try` block ends right away and prints `after call`. A `catch` can only catch an error that is thrown while its `try` block is running, so nobody handles the rejection. Node then reports an unhandled rejection and, by default, ends the process. The fix is to write `await load();` inside the `try`. In test code the same mistake can hide a failing step, or the error can appear later and be blamed on another test.",
+      "commonMistakes": [
+        "Adding `async` to the `try` block or to `catch`. This does nothing for a promise that nobody waits for.",
+        "Wrapping the call in `setTimeout` to wait for the error. A timer is a guess, and it does not connect the error to the `catch`.",
+        "Using an empty `.catch(() => {})` to remove the warning. The error is hidden, so the test passes while the step failed."
+      ],
+      "followUps": [
+        "What is the difference between `return load()` and `return await load()` inside a `try` block?",
+        "Which lint rule can find a promise that is not awaited?"
+      ],
+      "skills": [
+        "javascript",
+        "debugging-trace"
+      ],
+      "explanation": "Because `load` is async, its `throw` does not stop the caller. It turns the returned Promise into a rejected Promise."
+    },
+    {
+      "id": "iq-js-async-008",
+      "area": "js-async",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Choose the most reliable fix for a flaky async test",
+      "prompt": "This Playwright test is flaky. It often fails on the build server, but it passes on a laptop.\n\n```ts\ntest('save shows a message', async ({ page }) => {\n  page.getByRole('button', { name: 'Save' }).click();\n  expect(await page.locator('#status').textContent()).toBe('Saved');\n});\n```\n\nWhich change fixes the cause best?",
+      "options": [
+        "Add `await page.waitForTimeout(1000);` before reading the status.",
+        "Add `await` to the click, and replace the check with `await expect(page.locator('#status')).toHaveText('Saved');`.",
+        "Wrap the whole body in `try/catch` and ignore errors.",
+        "Keep the code, but add `.then(() => {})` after `click()`."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "There are two problems. The click is not awaited, so the test may read the status before the click has happened. And `textContent()` reads once, with no retry, so it can read the text before the app has updated. A web-first assertion such as `toHaveText` retries until the text matches or the timeout ends. Awaiting both steps removes both races.",
+      "optionNotes": {
+        "0": "A fixed wait is a guess. It is too short on a slow server and too long on a fast one. It also does not fix the missing `await` on the click.",
+        "2": "This hides the failure. The test would pass without checking anything.",
+        "3": "A `.then` with an empty function neither waits for the click nor retries the check. The status is still read once at an uncertain time."
+      },
+      "skills": [
+        "javascript",
+        "actions-assertions-sync",
+        "flaky-diagnosis"
+      ]
+    },
+    {
+      "id": "iq-js-async-009",
+      "area": "js-async",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Reason about leftover async work that breaks a later test",
+      "prompt": "A test passes. Then a different test, which runs later in the same worker, fails with an error that has nothing to do with its own steps. The stack trace points to code from the first test. How can this happen? How do you find the cause, and how do you stop it from happening again?",
+      "keyPoints": [
+        "The first test started async work (a request, a timer, a cleanup step) and did not await it. The test ended while the work was still running.",
+        "The leftover work finishes or fails later, while another test runs. The error is then reported in the wrong place.",
+        "Find it by reading the stack trace for the first test's code, and by looking for calls without `await` (floating promises).",
+        "Turn on the lint rule `@typescript-eslint/no-floating-promises` to find them at review time.",
+        "Await all steps, including clean-up in hooks such as `afterEach`. Do not use shared module-level state between tests.",
+        "Run the failing test alone: if it passes alone, it points to leftover work from another test."
+      ],
+      "modelAnswer": "The first test probably started async work and did not await it. The test ended and was marked as passed, but the work was still running. Later, that work finished or failed while the next test was running, so the error appears in the wrong test. To find it, I read the stack trace to see which code started the work, and I search that test for calls without `await`. I also run the failing test alone. If it passes alone, then another test is leaking work. To stop it, I await every step and every clean-up. I enable the lint rule `@typescript-eslint/no-floating-promises`, so this mistake is caught during review.",
+      "commonMistakes": [
+        "Retrying the failing test until it passes. The leftover work is still there, and the failure moves to another test.",
+        "Increasing timeouts. The cause is work that nobody waits for, and a longer timeout does not change that.",
+        "Blaming the second test and rewriting it. Its steps are correct, and the error comes from the first test."
+      ],
+      "followUps": [
+        "Why can a test pass even though one of its steps failed?",
+        "How would you prove that a test leaks work, with a small experiment?"
+      ],
+      "skills": [
+        "javascript",
+        "flaky-diagnosis",
+        "debugging-trace"
+      ],
+      "explanation": "The first test probably started async work and did not await it. The test ended and was marked as passed, but the work was still running."
+    },
+    {
+      "id": "iq-js-async-010",
+      "area": "js-async",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Plan how a team prevents floating promises in test code",
+      "prompt": "Your team of ten people writes TypeScript tests. About once a week, a test is merged with a promise that nobody awaits. These tests later become flaky. What do you put in place to stop this? Explain your reasoning, the cost of each step, and how you check that it works.",
+      "keyPoints": [
+        "Use tools first, because people forget: the lint rule `@typescript-eslint/no-floating-promises` (it needs type information) and `no-misused-promises`.",
+        "Run lint in CI as a required check, so a merge with this problem is blocked.",
+        "Teach the reason with a short example from your own flaky tests, so the rule is not seen as random.",
+        "Add a review checklist item and a template for new tests that already uses `await` and web-first assertions.",
+        "Cost: type-aware lint is slower, and old code needs a clean-up first. Fix old code in small steps and keep the rule as an error for new code.",
+        "Measure: count flaky failures caused by missing `await` before and after, and look at them in a retrospective."
+      ],
+      "modelAnswer": "I rely on tools first, because people forget. I turn on `@typescript-eslint/no-floating-promises` and `no-misused-promises`, and I run lint as a required check in CI, so such a change cannot be merged. The rules need type information, so lint is slower. Old code may have many warnings, so I fix them in small steps while the rule is an error for new code. I also teach why it matters, with a real flaky test from our own suite. I add a short item to the review checklist and use a starter template with `await`. After a few weeks I count flaky failures that came from a missing `await`. If the number drops, the plan works.",
+      "commonMistakes": [
+        "Relying on code review only. Reviewers miss a missing `await` because the code looks right.",
+        "Turning the rule on as an error for the whole old code base at once. The team then disables the rule to get work done.",
+        "Using `// eslint-disable` comments freely. The rule loses its value if everyone can switch it off without a reason."
+      ],
+      "followUps": [
+        "How do you treat a promise that you truly want to leave running on purpose?",
+        "What would you do if the type-aware lint step makes CI too slow?"
+      ],
+      "skills": [
+        "javascript",
+        "flaky-diagnosis",
+        "enterprise-standards"
+      ],
+      "explanation": "I rely on tools first, because people forget. I turn on `@typescript-eslint/no-floating-promises` and `no-misused-promises`, and I run lint as a required check in CI, so such a change cannot be merged."
+    }
+  ]
+}

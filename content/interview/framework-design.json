@@ -1,0 +1,291 @@
+{
+  "area": "framework-design",
+  "questions": [
+    {
+      "id": "iq-framework-design-001",
+      "area": "framework-design",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Predict when a fixture runs",
+      "prompt": "A fixture has the default scope. How many times is the text `setup` printed when the three tests run?\n\n```ts\nimport { test as base } from '@playwright/test';\n\nconst test = base.extend<{ user: string }>({\n  user: async ({}, use) => {\n    console.log('setup');\n    await use('ana');\n  },\n});\n\ntest('a', async ({ user }) => {});\ntest('b', async ({ user }) => {});\ntest('c', async ({}) => {});\n```",
+      "options": [
+        "Once, because the fixture is shared.",
+        "Two times.",
+        "Three times.",
+        "Zero times, because the fixture is never used."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "The default scope is test. The fixture is set up for each test that asks for it. Tests `a` and `b` ask for `user`. Test `c` does not, so the fixture does not run for it.",
+      "optionNotes": {
+        "0": "Sharing needs worker scope. The default is one setup per test.",
+        "2": "Fixtures are lazy. They only run for tests that name them (unless they are marked `auto`).",
+        "3": "Two tests ask for `user`, so the fixture runs for them."
+      },
+      "skills": [
+        "fixtures-hooks"
+      ]
+    },
+    {
+      "id": "iq-framework-design-002",
+      "area": "framework-design",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Pick the better page object design",
+      "prompt": "Which page object is the best design?",
+      "options": [
+        "A `ShopPage` class with one method, `doEverything()`, that logs in, adds items, pays and checks the receipt.",
+        "A `LoginPage` class that holds the login locators and small methods such as `login(user, password)`. The test makes its own assertions.",
+        "A file of global variables that hold every locator in the app, with no methods.",
+        "A `LoginPage` class whose methods hide a `waitForTimeout(3000)` after every click."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "A good page object represents one page or component. It has clear locators and small actions. The test keeps its own assertions, so a failure message says which check failed.",
+      "optionNotes": {
+        "0": "One giant method cannot be reused. A failure inside it is hard to understand, and the test hides what it checks.",
+        "2": "Without methods, every test repeats the same steps. Changes to a page still reach many files.",
+        "3": "A hidden fixed wait makes every test slower and still does not prove the page is ready."
+      },
+      "skills": [
+        "pom-framework"
+      ]
+    },
+    {
+      "id": "iq-framework-design-003",
+      "area": "framework-design",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain the purpose of a page object",
+      "prompt": "Explain what a page object is and what problem it solves. Name one sign that a page object has become a problem.",
+      "keyPoints": [
+        "A page object is a class that holds the locators and actions of one page or component.",
+        "It puts a change to the page in one place, not in every test.",
+        "Tests read like user steps, such as `loginPage.login(...)`.",
+        "Smell: a very large class with hundreds of lines and many unrelated methods.",
+        "Smell: hidden fixed waits or hidden assertions that surprise the reader."
+      ],
+      "modelAnswer": "A page object is a class for one page or one part of a page. It holds the locators and the actions, such as `login`. Suppose the login button changes. I fix it once in the page object, and not in 50 tests. The tests also become easier to read, because they show user steps. A page object becomes a problem when it grows too large and holds many unrelated things. Hidden waits or hidden checks are another bad sign. The reader of the test cannot see what is really happening.",
+      "commonMistakes": [
+        "One page object for the whole site. It becomes huge and every change touches it.",
+        "Putting every assertion inside page objects. Tests then do not show what they check."
+      ],
+      "followUps": [
+        "When would you use a fixture instead of a page object?",
+        "How do you split a very large page into smaller parts?"
+      ],
+      "skills": [
+        "pom-framework"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-framework-design-004",
+      "area": "framework-design",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Choose how to run the same tests on several environments",
+      "prompt": "The same tests must run against a local app and a staging app. Which approach is best?",
+      "options": [
+        "Set `baseURL` in `playwright.config.ts` from an environment variable, with a safe local default.",
+        "Copy the test folder and edit the web address in every test.",
+        "Write the staging address in every `page.goto` call.",
+        "Comment out the local address when running on staging."
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "One config value changes the address for every test. Tests use short paths like `/login`, and the environment decides the host.",
+      "optionNotes": {
+        "1": "Two copies drift apart. Every fix must be made twice.",
+        "2": "Addresses spread over many files. Changing the environment means editing all of them.",
+        "3": "Editing code by hand for each run is slow and easy to forget. A wrong edit can send tests to the wrong system."
+      },
+      "skills": [
+        "config-environments"
+      ]
+    },
+    {
+      "id": "iq-framework-design-005",
+      "area": "framework-design",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Predict how baseURL and goto combine",
+      "prompt": "The config has `use: { baseURL: 'http://127.0.0.1:4320/app/' }`. A test runs `await page.goto('/login')`. Which page does the browser open?",
+      "options": [
+        "http://127.0.0.1:4320/app/login",
+        "http://127.0.0.1:4320/app//login",
+        "http://127.0.0.1:4320/login",
+        "The call throws an error because the path starts with a slash."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "Playwright joins the two with the standard URL rules. A path that starts with `/` replaces the whole path of the base. Using `goto('login')` with no slash would give `/app/login`.",
+      "optionNotes": {
+        "0": "This is the result for `goto('login')`, without the leading slash.",
+        "1": "URL rules do not create a double slash here.",
+        "3": "A leading slash is allowed. It only changes how the path is joined."
+      },
+      "skills": [
+        "config-environments"
+      ]
+    },
+    {
+      "id": "iq-framework-design-006",
+      "area": "framework-design",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Design test data that is safe to run in parallel",
+      "prompt": "Several tests create a customer with the email `ana@example.test`. When the suite runs in parallel, some tests fail with 'email already exists'. Explain the root cause and design a fix with a data factory.",
+      "keyPoints": [
+        "Root cause: tests share a fixed value, so parallel tests collide.",
+        "A data factory builds new data for each test and gives it a unique value.",
+        "Unique values can come from a counter, a random id, or the test and worker index.",
+        "Allow tests to override fields, so a test shows what matters to it.",
+        "Create data through the API in a fixture, and clean it up afterwards.",
+        "Do not fix it with one worker or retries. That hides the design problem."
+      ],
+      "modelAnswer": "The root cause is shared fixed data. Two tests run at the same time and both try to create the same email. I would write a factory function such as `makeCustomer(overrides)`. It returns a new object with a unique email, for example one that ends with a random id. The test can override one field when that field matters. A fixture can create the customer through the API before the test and delete it after. Setting workers to 1 would make the failure disappear, but the suite would be slow and the design would still be weak. Retries would only hide it.",
+      "commonMistakes": [
+        "Using `workers: 1` to hide the clash. It removes the speed and the defect is still there.",
+        "Making unique data with the current time only. Two tests in the same millisecond can still collide."
+      ],
+      "followUps": [
+        "How do you clean up data when a test fails halfway?",
+        "When is it fine for tests to share data?"
+      ],
+      "skills": [
+        "test-data-management",
+        "parallel-sharding",
+        "fixtures-hooks"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-framework-design-007",
+      "area": "framework-design",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Recognise parallel-unsafe test design",
+      "prompt": "The suite runs with `fullyParallel: true`. Which test designs are likely to cause failures? Select all that apply.",
+      "options": [
+        "Test B only passes if test A ran first and created a record.",
+        "Each test creates its own customer with a unique name.",
+        "Two tests edit the same shared account at the same time.",
+        "Each test uses its own browser context, which the `page` fixture provides."
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "multi": true,
+      "explanation": "Parallel tests may run in any order and at the same time. Tests that need another test, or that change shared data, will fail some of the time.",
+      "optionNotes": {
+        "1": "Unique data per test is the safe design.",
+        "3": "A separate context per test keeps cookies and storage apart. It supports parallel runs."
+      },
+      "skills": [
+        "parallel-sharding",
+        "test-data-management"
+      ]
+    },
+    {
+      "id": "iq-framework-design-008",
+      "area": "framework-design",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Understand fixture scope and dependencies",
+      "prompt": "A teammate wants to log in once per worker. They write a fixture with `{ scope: 'worker' }` and it asks for the built-in `page` fixture. What happens?\n\n```ts\nconst test = base.extend<{}, { shared: string }>({\n  shared: [async ({ page }, use) => {\n    await use('x');\n  }, { scope: 'worker' }],\n});\n```",
+      "options": [
+        "It works. One page is shared by all tests in the worker.",
+        "Playwright quietly changes the fixture to test scope.",
+        "It works only when `workers` is set to 1.",
+        "Playwright reports an error: a worker fixture cannot depend on a test fixture such as `page`."
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "A longer-lived fixture cannot depend on a shorter-lived one. `page` is created per test, so a worker fixture cannot use it. Use `browser`, which has worker scope, and create the context or request yourself.",
+      "optionNotes": {
+        "0": "The `page` fixture belongs to one test. It is closed after that test.",
+        "1": "Playwright does not change scopes silently. It reports an error and names the fixture.",
+        "2": "The rule does not depend on the number of workers."
+      },
+      "skills": [
+        "fixtures-hooks",
+        "parallel-sharding"
+      ]
+    },
+    {
+      "id": "iq-framework-design-009",
+      "area": "framework-design",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Design a framework layout and explain trade-offs",
+      "prompt": "You start a new Playwright framework for a team of six. Describe the layers you create (config, fixtures, page objects, helpers, data). Explain how fixtures and page objects work together, and one trade-off you accept.",
+      "keyPoints": [
+        "Config holds environments, timeouts, retries and reporters.",
+        "Page objects hold locators and actions for pages and components.",
+        "Fixtures create page objects and data, and handle setup and clean-up.",
+        "Data factories build unique data for each test.",
+        "Tests stay short and show the user steps and the assertions.",
+        "Trade-off: more layers means more code to learn, so add layers only when needed."
+      ],
+      "modelAnswer": "The config file holds the address, timeouts, retries and reporters, and it reads environment names from variables. Page objects hold locators and actions for each page or component. Fixtures build those page objects and give them to tests, so a test just asks for `loginPage`. Fixtures also create test data through factories and clean it up. The tests stay short. They show the steps and keep their own assertions. The trade-off is that every layer is more code for new people to learn. I would start small and add a layer only when I see repeated code or a real problem.",
+      "commonMistakes": [
+        "Building every layer before the first test. The team gets code that nobody needs.",
+        "Hiding assertions and waits inside helper layers. Test failures become hard to read."
+      ],
+      "followUps": [
+        "How do you combine fixtures from two files?",
+        "What would make you split a page object?"
+      ],
+      "skills": [
+        "pom-framework",
+        "fixtures-hooks",
+        "config-environments",
+        "enterprise-standards"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-framework-design-010",
+      "area": "framework-design",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Govern a shared test framework over time",
+      "prompt": "Three teams now use your framework. Pull requests disagree on style, some tests ignore the fixtures, and upgrades are slow. As the lead, what practices do you introduce?",
+      "keyPoints": [
+        "Write a short guide: structure, naming, locator order, how to use fixtures.",
+        "Enforce it with lint rules, type checks and a pull request checklist.",
+        "Pin the Playwright version, and upgrade on a plan with a small trial first.",
+        "Name owners for the shared code, and review changes to it carefully.",
+        "Help new people with an example test and a short onboarding.",
+        "Collect feedback, and remove code that nobody uses."
+      ],
+      "modelAnswer": "I would write a short guide that covers folder structure, naming, locator order and how to use fixtures. I would then enforce the simple parts with tools: lint rules and type checks that run on every pull request. A short checklist helps reviewers with the rest. I would pin the Playwright version and upgrade on a schedule, trying the new version on a small set of tests first. The shared code has named owners, and changes to it get a careful review. New people receive an example test and a short onboarding. Every few months I would ask the teams what slows them down and delete code that nobody uses.",
+      "commonMistakes": [
+        "Relying on a document only. People forget documents, but tools catch mistakes every time.",
+        "Upgrading the version on all projects at once. One problem then blocks every team."
+      ],
+      "followUps": [
+        "How do you handle a team that needs something the framework does not offer?",
+        "How do you measure if the framework helps?"
+      ],
+      "skills": [
+        "enterprise-standards",
+        "pom-framework",
+        "config-environments"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    }
+  ]
+}

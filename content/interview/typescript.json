@@ -1,0 +1,292 @@
+{
+  "area": "typescript",
+  "questions": [
+    {
+      "id": "iq-typescript-001",
+      "area": "typescript",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Explain that types are checked at build time and not on real data",
+      "prompt": "This TypeScript compiles in strict mode with no error:\n\n```ts\nconst id: number = JSON.parse('{\"id\":\"7\"}').id;\nconsole.log(typeof id);\n```\n\nThe text contains `\"id\":\"7\"`, which is a string. What happens when the code runs, and why?",
+      "options": [
+        "The compiler reports an error, because `\"7\"` is a string.",
+        "TypeScript converts the value, so it prints `number`.",
+        "It prints `string`. `JSON.parse` returns `any`, so the compiler cannot check the data, and types do not exist at run time.",
+        "It throws a TypeError at run time, because the type does not match."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "`JSON.parse` returns the type `any`, so TypeScript trusts the annotation `number`. Type annotations are removed when the code is turned into JavaScript. Nothing checks the data when the code runs, so the value stays a string. To check real data, you need a check at run time.",
+      "optionNotes": {
+        "0": "The compiler cannot see inside the text. It sees `any`, and `any` fits every type.",
+        "1": "TypeScript never changes values. The annotation only describes what you promise.",
+        "3": "There is no run-time check. The program just prints the type and continues."
+      },
+      "skills": [
+        "typescript"
+      ]
+    },
+    {
+      "id": "iq-typescript-002",
+      "area": "typescript",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Fix a union type error by narrowing",
+      "prompt": "This function gives a compiler error: `Property 'toFixed' does not exist on type 'string | number'`.\n\n```ts\nfunction show(v: string | number) {\n  return v.toFixed(2);\n}\n```\n\nWhich fix solves the problem and keeps the code honest?",
+      "options": [
+        "`return (v as number).toFixed(2);`",
+        "Change the parameter type to `any`.",
+        "Put `// @ts-ignore` above the line.",
+        "`return typeof v === 'number' ? v.toFixed(2) : v;`"
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "`toFixed` exists only on numbers. The check `typeof v === 'number'` narrows the type, so inside the branch the compiler knows that `v` is a number. The other branch handles the string. The error was a real warning: a string would crash at run time.",
+      "optionNotes": {
+        "0": "The assertion silences the compiler but does not change the value. A string still arrives and `toFixed` fails with a TypeError at run time.",
+        "1": "`any` turns the checking off for this value. The bug stays and no tool will warn you again.",
+        "2": "The comment hides the message. The crash for string input is still there."
+      },
+      "skills": [
+        "typescript"
+      ]
+    },
+    {
+      "id": "iq-typescript-003",
+      "area": "typescript",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Know what strict mode turns on",
+      "prompt": "A project has `\"strict\": true` in `tsconfig.json`. Select ALL options that this one setting turns on.",
+      "options": [
+        "`strictNullChecks` (`null` and `undefined` are not allowed everywhere)",
+        "`noImplicitAny` (a value with no known type is an error, not a silent `any`)",
+        "`noUnusedLocals` (unused variables are errors)",
+        "`esModuleInterop` (a way to import older module styles)"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "multi": true,
+      "explanation": "`strict` is a group switch. It includes `strictNullChecks`, `noImplicitAny`, `strictFunctionTypes` and a few more. Options such as `noUnusedLocals` and `esModuleInterop` are separate and need their own lines in the config.",
+      "optionNotes": {
+        "2": "Unused variables are checked by `noUnusedLocals`, which is not part of `strict`. Many teams use a lint rule for this.",
+        "3": "`esModuleInterop` is about how modules are imported. It is a separate setting and `strict` does not set it."
+      },
+      "skills": [
+        "typescript"
+      ]
+    },
+    {
+      "id": "iq-typescript-004",
+      "area": "typescript",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain unknown versus any",
+      "prompt": "A helper function receives data from outside the program, for example a JSON reply. A teammate types the parameter as `any`. You suggest `unknown`. Explain the difference and why `unknown` is safer.",
+      "keyPoints": [
+        "`any` turns off checking. You can call anything on it and the compiler says nothing.",
+        "`unknown` means \"a value of a type I do not know yet\". You cannot use it until you check it.",
+        "With `unknown` you must narrow first, for example with `typeof` or a check function, before you read properties.",
+        "A mistake becomes a compile error and not a surprise at run time.",
+        "`any` also spreads: a result from an `any` value is often `any` too, and the lost checking spreads."
+      ],
+      "modelAnswer": "`any` tells the compiler to stop checking. You can read any property or call any function on it, and the compiler stays silent, even if the value is wrong at run time. `unknown` means a value whose type is not known yet. The compiler does not allow you to use it until you check it, for example with `typeof` or with a function that tests the shape. So a missing check becomes a compile error, not a crash in the middle of a test. For data from outside, `unknown` is the honest type, because we really do not know what arrives.",
+      "commonMistakes": [
+        "Saying that `unknown` and `any` are the same, only with different names. With `unknown` you cannot use the value before you check it.",
+        "Using `as SomeType` right after receiving an `unknown` value. The assertion skips the check, so it has the same risk as `any`."
+      ],
+      "followUps": [
+        "How would you write a function that checks that an unknown value has a `name` that is a string?",
+        "Why is `catch (e)` typed as `unknown` in strict mode?"
+      ],
+      "skills": [
+        "typescript"
+      ],
+      "explanation": "`any` tells the compiler to stop checking. You can read any property or call any function on it, and the compiler stays silent, even if the value is wrong at run time."
+    },
+    {
+      "id": "iq-typescript-005",
+      "area": "typescript",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Understand the risk of a type assertion",
+      "prompt": "What happens with this code in strict mode?\n\n```ts\ninterface User { name: string }\nconst user = {} as User;\nconsole.log(user.name.length);\n```",
+      "options": [
+        "It compiles, and fails at run time with `Cannot read properties of undefined (reading 'length')`. The assertion tells the compiler to trust you. It does not create a `name`.",
+        "It does not compile, because `{}` has no `name`.",
+        "It compiles, and prints `0`, because TypeScript gives `name` an empty string.",
+        "It compiles, and prints `undefined`."
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "`as User` is an instruction to the compiler: \"treat this as a User\". It does not add or check anything. The object is still empty, so `user.name` is `undefined` and `.length` fails. Prefer to build a real object, or to check the data first, and avoid `as` unless you have proof.",
+      "optionNotes": {
+        "1": "A direct assertion from `{}` to a type with a property is allowed, because the types overlap enough. That is why this danger is easy to miss.",
+        "2": "TypeScript never adds default values. Types are removed when the code runs.",
+        "3": "Reading `user.name` gives `undefined`, but the next step reads `.length` of it, which throws an error before anything is printed."
+      },
+      "skills": [
+        "typescript"
+      ]
+    },
+    {
+      "id": "iq-typescript-006",
+      "area": "typescript",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Choose a generic design over any",
+      "prompt": "A helper returns the first item of a list. Here are two designs:\n\n```ts\nfunction firstA(items: any[]): any { return items[0]; }\nfunction firstB<T>(items: T[]): T | undefined { return items[0]; }\n```\n\nA test calls `firstB(['a']).toUpperCase()`. The compiler reports an error: the result is possibly `undefined`. Which statement is the best judgement?",
+      "options": [
+        "`firstA` is better, because it never gives compile errors.",
+        "Both are the same, because types are removed when the code runs.",
+        "`firstB` is better. It keeps the item type (`string` here), and the error is correct: an empty list returns `undefined`, so the caller must handle that case.",
+        "`firstB` is wrong, because a function should never return `undefined`."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "A generic type `T` links the input and the output, so the compiler knows that a list of strings gives a string. The `| undefined` is honest, because an empty list has no first item. The compiler forces the caller to handle that. With `any`, the empty list would cause a crash later, and no tool would warn you.",
+      "optionNotes": {
+        "0": "No compile errors is not a goal. With `firstA`, `firstA([]).toUpperCase()` compiles and then crashes at run time.",
+        "1": "Types are removed at run time, but their value is before that: they find mistakes while you write the code.",
+        "3": "Returning `undefined` for \"nothing found\" is normal. The type simply says so, and the compiler helps to check it."
+      },
+      "skills": [
+        "typescript"
+      ]
+    },
+    {
+      "id": "iq-typescript-007",
+      "area": "typescript",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Keep types honest for data that comes from an API",
+      "prompt": "Your tests call an API and read the JSON reply. A teammate writes `const user = (await res.json()) as User;` everywhere. Later, the API changes a field name, and the tests fail in confusing ways, far from the real cause. How do you make the types honest? Explain the trade-offs.",
+      "keyPoints": [
+        "`as User` only tells the compiler to trust you. Nothing checks the real reply, so a changed field is found late.",
+        "Check the reply at the border: read it as `unknown` and test its shape, for example with a schema library such as zod, or with a small check function.",
+        "Then the failure message names the field that changed, at the place where the data came in.",
+        "Keep one type and one check next to each other (for example derive the type from the schema), so they cannot drift apart.",
+        "Trade-off: the check costs code and a little run time. Use it at the border (API replies, files), not for every internal value.",
+        "For some tests, checking the full reply is not needed. Check only the fields the test uses, so small unrelated API changes do not break the test."
+      ],
+      "modelAnswer": "`as User` is only a promise to the compiler. It does not look at the real reply, so a renamed field shows up later as a strange failure. I treat the reply as `unknown` and check its shape where it enters the tests. I can use a schema library such as zod, or a small check function. When the shape is wrong, the error names the field at once. I keep the type and the check together, for example by creating the type from the schema, so they cannot drift apart. The cost is more code and a little run time, so I do this only at the border, such as API replies. And I check only the fields the test really uses.",
+      "commonMistakes": [
+        "Writing a very large interface by hand and adding `as`. The interface looks safe, but nothing proves it matches the real reply.",
+        "Using `any` for the reply because the shape changes often. Then a missing field is found only when the test fails.",
+        "Checking every field of every reply in every test. The tests then break for unrelated API changes and become noise."
+      ],
+      "followUps": [
+        "How does a contract test or an API schema file help with this?",
+        "Where would you keep the shared check, so all tests use the same one?"
+      ],
+      "skills": [
+        "typescript",
+        "pw-api-testing"
+      ],
+      "explanation": "`as User` is only a promise to the compiler. It does not look at the real reply, so a renamed field shows up later as a strange failure."
+    },
+    {
+      "id": "iq-typescript-008",
+      "area": "typescript",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Know that Playwright runs TypeScript without type-checking",
+      "prompt": "A pull request changes a function's return type. A test file still uses the old type, so `tsc` would report an error. The whole Playwright suite is green, and the change is merged. The build was: install, then `npx playwright test`. What explains this, and what is the fix?",
+      "options": [
+        "Playwright type-checks everything, so the error must be a mistake in `tsc`.",
+        "Playwright turns TypeScript into JavaScript, but it does not check types. Add a separate step such as `npx tsc --noEmit` to CI.",
+        "The tests were not run, because green means skipped.",
+        "TypeScript errors only matter in production code, never in test code."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "Playwright Test removes the types so it can run `.ts` files. It does not check them. A type error therefore does not fail a test run. A separate type-check step (`tsc --noEmit`) in CI turns type errors into failures before merge. It also runs without starting any browser, so it is fast.",
+      "optionNotes": {
+        "0": "The error is real. The test runner is not a type checker, so the error is not shown.",
+        "2": "The tests did run and passed. The issue is about types, which are not checked while running.",
+        "3": "A type error in test code often points to a real mismatch, for example a changed return value. Test code needs the same care."
+      },
+      "skills": [
+        "typescript",
+        "pw-setup",
+        "ci-cd-yaml"
+      ]
+    },
+    {
+      "id": "iq-typescript-009",
+      "area": "typescript",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Plan an incremental move from JavaScript to TypeScript",
+      "prompt": "Your team has 200 JavaScript test files and wants to move to TypeScript. You cannot stop feature work for weeks. Describe how you do it in steps, what you check at each step, and what you do about `any`.",
+      "keyPoints": [
+        "Start with a `tsconfig.json` that allows JavaScript (`allowJs`), so old and new files work together.",
+        "Convert in small steps: shared helpers and page objects first, because many files use them and they gain the most from types.",
+        "Add a type-check step to CI early (`tsc --noEmit`), so new errors cannot be merged.",
+        "Turn on `strict` for new files first, or use separate configs, and raise the bar over time. Do not start by turning it all on for the whole code base.",
+        "Allow `any` for a short time only. Track the count, and use a lint rule so every `any` needs a short reason.",
+        "Check progress by counting converted files and `any` uses, and keep the tests green at every step."
+      ],
+      "modelAnswer": "I begin with a `tsconfig.json` that has `allowJs`, so JavaScript and TypeScript files can live together. I add `tsc --noEmit` to CI at once, so type errors cannot be merged. Then I convert in small pull requests. I start with shared helpers and page objects, because many tests use them and they gain the most from types. New files must follow `strict`. For old files I raise the strictness over time. I allow `any` only for a short time, with a lint rule that asks for a reason, and I count how many are left. At each step the suite must stay green, so feature work is never blocked.",
+      "commonMistakes": [
+        "Renaming all files to `.ts` in one big pull request. It produces hundreds of errors and blocks other work.",
+        "Using `any` everywhere to get green quickly. The code looks typed but is not, and the real work is postponed with no record.",
+        "Skipping the type-check step in CI. Playwright does not check types, so the new errors would never fail the build."
+      ],
+      "followUps": [
+        "Which files would you convert last, and why?",
+        "How do you handle a package that has no type information?"
+      ],
+      "skills": [
+        "typescript",
+        "enterprise-standards",
+        "ci-cd-yaml"
+      ],
+      "explanation": "json` that has `allowJs`, so JavaScript and TypeScript files can live together. I add `tsc --noEmit` to CI at once, so type errors cannot be merged."
+    },
+    {
+      "id": "iq-typescript-010",
+      "area": "typescript",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Set TypeScript standards for a shared test framework",
+      "prompt": "Five teams will share one test framework written in TypeScript. You set the typing standards. What do you decide about compiler settings, lint rules, the types of the framework's public API, and how teams get changes? Explain your reasoning and the trade-offs.",
+      "keyPoints": [
+        "Use one shared base `tsconfig` with `strict` on. Teams extend it, and only change it with a reason.",
+        "Make the public API of the framework carefully typed (fixtures, page object methods, helper inputs) and keep `any` out of it. Teams then get help from the editor and errors early.",
+        "Add lint rules: no explicit `any` without a reason, and no floating promises. Run `tsc --noEmit` and lint in CI.",
+        "Treat a changed type in the public API as a breaking change: use version numbers and a short change log, so teams can plan.",
+        "Trade-off: strict rules slow down the first steps for new people. Give examples and good error messages, and allow small, recorded exceptions.",
+        "Pin the TypeScript version and upgrade it on purpose, because a new version can add new errors."
+      ],
+      "modelAnswer": "I publish one base `tsconfig` with `strict` on, and each team extends it. I take the most care with the public API: fixtures, page object methods and helper inputs get precise types and no `any`. Teams will rely on them, and the editor will help them. In CI, every change runs `tsc --noEmit` and lint, with rules against explicit `any` and floating promises. I treat a change of a public type as a breaking change, with a version number and a change log. I pin the TypeScript version and upgrade it on purpose, because a new version can add errors. The trade-off is that strict rules slow beginners, so I give examples and allow small exceptions that are written down.",
+      "commonMistakes": [
+        "Letting every team choose its own compiler settings. The same code then compiles for one team and fails for another.",
+        "Typing the public API loosely so it is easy to use. Every team then pays later with bugs that types could have found.",
+        "Upgrading TypeScript with no notice. New errors then appear in every team at the same time."
+      ],
+      "followUps": [
+        "How would you let a team gradually move to a stricter setting?",
+        "How would you test that the framework's types are correct?"
+      ],
+      "skills": [
+        "typescript",
+        "pom-framework",
+        "enterprise-standards"
+      ],
+      "explanation": "I publish one base `tsconfig` with `strict` on, and each team extends it. I take the most care with the public API: fixtures, page object methods and helper inputs get precise types and no `any`. Teams will rely on them, and the editor will help them."
+    }
+  ]
+}

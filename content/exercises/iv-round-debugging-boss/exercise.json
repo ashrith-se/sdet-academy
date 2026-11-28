@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-debugging-boss",
+  "title": "Round task 3 (boss): find the problem in three helpers",
+  "kind": "challenge",
+  "lessonId": "iv-round-debugging",
+  "languages": ["js"],
+  "instructions": "**Goal:** a review round. Three test helpers look fine, but each has one problem. Find it, fix it, and say why it matters.\n\nThe helpers are `checkCartTotal`, `waitForReady` and `namesOf`. Each comment above a helper says what it must do. Each helper has one `// 👉 YOUR TURN` block.\n\n**Steps**\n1. Read all three helpers before you change any line.\n2. For each helper, write down in one sentence what is wrong. Say it out loud.\n3. Fix the three blocks.\n4. Press **Run**.\n\n**When it works you will see:** seven green checks in about three seconds. The hidden checks use a wrong cart, a quick job, a slow job, a job that never gets ready and a slow API.\n\nGive yourself 15 minutes. Stuck? Hints are free.",
+  "skills": ["debugging-trace", "flaky-diagnosis", "interview-communication"],
+  "hints": [
+    "Helper 1 checks too little (any total above zero passes). Helper 2 waits a fixed time. Helper 3 uses a Promise before its answer arrives.",
+    "Helper 1: work out the wanted total from `cart.items` (price x qty, added up) and compare it with `cart.total()`. Helper 2: a function called `waitUntil` is already in the file.",
+    "Helper 2: `await waitUntil(() => job.ready, timeoutMs);`. Helper 3: put `await` in front of `api.listProducts()`.",
+    "Helper 1: `const wanted = cart.items.reduce((sum, item) => sum + item.price * item.qty, 0); assert.equal(cart.total(), wanted, 'message');`"
+  ],
+  "learnerFile": { "js": "review-round.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

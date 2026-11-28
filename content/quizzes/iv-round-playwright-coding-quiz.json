@@ -1,0 +1,88 @@
+{
+  "id": "iv-round-playwright-coding-quiz",
+  "lessonId": "iv-round-playwright-coding",
+  "title": "Check yourself: the Playwright coding round",
+  "skills": ["locators", "actions-assertions-sync", "interview-communication"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A page has a real button with the text `Create account`. Which locator is the best choice?",
+      "options": [
+        "`page.locator('div.btn-primary')`",
+        "`page.locator('//div[3]/button')`",
+        "`page.getByRole('button', { name: 'Create account' })`",
+        "`page.locator('#root > div > div:nth-child(2)')`"
+      ],
+      "answer": [2],
+      "explanation": "A role and a name describe what a user sees. They keep working when the page layout changes. Role locators also fail when the page is not accessible, and that is useful news.",
+      "optionNotes": {
+        "0": "A class name is a style detail. It can change with no change for the user."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "This test is for the German page.\n\n```js\nawait expect(page.getByTestId('add-to-cart')).toBeVisible();\n```\n\nWhich defect would this test still accept?",
+      "options": [
+        "The button is missing from the page.",
+        "The button shows the English words `Add to cart`.",
+        "The page does not load.",
+        "The button is hidden by a style."
+      ],
+      "answer": [1],
+      "explanation": "`toBeVisible` only checks that something is shown. It does not check the words. A German page with an English button still passes. Use `toHaveText('In den Warenkorb')` to catch it.",
+      "optionNotes": {
+        "0": "A missing button would make `toBeVisible` fail."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A teammate writes this line in a test:\n\n```js\nexpect(dialog).toBeHidden();\n```\n\nWhat is the problem?",
+      "options": [
+        "`toBeHidden` does not exist in Playwright.",
+        "The `await` is missing, so the test can end before the check is done.",
+        "A dialog can never be hidden.",
+        "The line must use `page.waitForTimeout` first."
+      ],
+      "answer": [1],
+      "explanation": "A Playwright check returns a Promise. Without `await`, the test moves on and may finish before the check has run. The test can then pass when the page is wrong. Always write `await expect(...)`.",
+      "optionNotes": {
+        "3": "A fixed wait is not needed. The check already waits and retries by itself."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "A dialog is closed with the Escape key. After it closes, which element should have focus?",
+      "options": [
+        "The page body, because nothing is selected.",
+        "The `Close` button inside the dialog.",
+        "The button that opened the dialog.",
+        "The first field of the form."
+      ],
+      "answer": [2],
+      "explanation": "Focus should go back to where the user was. A keyboard user then continues from the same place. A test can check this with `toBeFocused()`.",
+      "optionNotes": {
+        "0": "This is the broken behaviour. The user loses their place."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "multi",
+      "prompt": "Which of these help you in a timed Playwright round? Choose all that apply.",
+      "options": [
+        "Say what the test must prove before you write it.",
+        "Run the test after each small change.",
+        "Use `waitForTimeout(5000)` after every click.",
+        "Read the failure message and say what it tells you."
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "A clear goal, small steps and careful reading of failures are good habits. A fixed wait makes tests slow and still flaky.",
+      "optionNotes": {
+        "2": "Fixed waits are slow when the page is quick and too short when the page is slow."
+      }
+    }
+  ]
+}

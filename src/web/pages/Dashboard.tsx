@@ -10,7 +10,7 @@ import {
   skillsNeedingPractice,
   suggestNext,
 } from '../progress.js';
-import { SECTIONS, navIdForLesson, sectionLabel } from '../sections.js';
+import { SECTIONS, navIdForLesson, sectionLabel, sectionPath } from '../sections.js';
 import { EngagementOverview } from '../components/Engagement.js';
 
 export function Dashboard() {
@@ -92,7 +92,7 @@ export function Dashboard() {
                 return (
                   <li key={s.id}>
                     <div className="flex justify-between text-sm mb-1">
-                      <Link className="hover:underline" to={`/section/${s.id}`}>{s.label}</Link>
+                      <Link className="hover:underline" to={sectionPath(s.id)}>{s.label}</Link>
                       <span className="text-muted">{p.done}/{p.total} lessons</span>
                     </div>
                     <ProgressBar pct={p.pct} label={`${s.label} progress`} />

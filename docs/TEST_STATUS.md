@@ -94,3 +94,6 @@ Real runs by authors through the real runner: s20/s23 36/36, a11y 24/24, compat 
 
 ## Phase 6 projects and apps, 2026-11-28
 Authors ran all new exercises through the real runner (pr-api 84/84, pr-ecom 23 exercises JS+TS, pr-cap 11 exercises). Lead: tests/content guards 1303/1304 (outline.test.ts fails: it expects a planned chapter and none remain; fix awaits the user), practice-app 247/247, web 74/74, readability 0 debt, typecheck and lint clean. Not run: full unit suite, e2e, lead re-run of Playwright exercises.
+
+## Phase 7 (Interview Centre, Library, rounds), 2026-11-28
+Authors: all 15 round exercises through the real runner. Lead: tests/content (excluding exercises) 1339/1340 (outline.test.ts, known), web+mastery+persistence+engagement+interview+practice-app 456/456, readability 0 debt (1239 files), typecheck, lint, build clean. Real-content loader smoke: 162 questions, 4 mocks, 13 gates, 12 graduation items, 66 library entries. Not run: full unit suite, e2e, browser check of the new pages, fact-check of unrun Playwright/Git claims in question and library text.

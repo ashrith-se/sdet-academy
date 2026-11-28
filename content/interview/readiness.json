@@ -1,0 +1,31 @@
+{
+  "gates": [
+    { "id": "r01", "area": "JavaScript", "skills": ["javascript"], "minState": "competent", "lessons": ["s02-js-assessment"], "note": "Write and fix everyday JavaScript, including async code, and finish the JavaScript assessment lesson." },
+    { "id": "r02", "area": "TypeScript", "skills": ["typescript"], "minState": "competent", "lessons": ["s03-ts-assessment"], "note": "Use types, generics and strict mode, and finish the TypeScript assessment lesson." },
+    { "id": "r03", "area": "Node.js and npm", "skills": ["nodejs", "npm", "terminal-shell"], "minState": "competent", "note": "Run scripts, manage packages and use the terminal with confidence." },
+    { "id": "r04", "area": "Test design", "skills": ["testing-test-design", "risk-test-strategy"], "minState": "competent", "note": "Choose what to test and why, using risk." },
+    { "id": "r05", "area": "Playwright UI", "skills": ["pw-setup", "locators", "actions-assertions-sync"], "minState": "competent", "note": "Write stable UI tests with good locators, assertions and waiting." },
+    { "id": "r06", "area": "Interactive elements", "skills": ["ui-forms-inputs", "ui-dropdowns-autocomplete", "ui-dialogs-modals-tabs", "ui-tables-grids"], "minState": "competent", "note": "Handle forms, dropdowns, dialogs and tables." },
+    { "id": "r07", "area": "API testing", "skills": ["api-fundamentals", "pw-api-testing", "api-auth-test-data"], "minState": "competent", "lessons": ["s18-api-assertions-validation"], "note": "Test APIs, sign in with tokens and check responses." },
+    { "id": "r08", "area": "Network mocking", "skills": ["network-monitoring", "network-mocking"], "minState": "competent", "lessons": ["s19-mock-scenarios"], "note": "Watch and fake network calls, including failures." },
+    { "id": "r09", "area": "Framework", "skills": ["fixtures-hooks", "pom-framework", "config-environments"], "minState": "competent", "lessons": ["s12-framework-structure"], "note": "Build a small framework with fixtures, page objects and config." },
+    { "id": "r10", "area": "Debugging", "skills": ["debugging-trace", "flaky-diagnosis"], "minState": "competent", "lessons": ["s14-flaky-diagnosis"], "note": "Find the real cause of a failing or flaky test." },
+    { "id": "r11", "area": "CI/CD", "skills": ["ci-cd-yaml", "parallel-sharding", "reporting"], "minState": "competent", "lessons": ["s16-gha-workflow-basics"], "note": "Run tests in a pipeline and read the reports." },
+    { "id": "r12", "area": "Integrated project", "skills": ["integrated-projects"], "minState": "competent", "lessons": ["p10-capstone-build-suite"], "note": "Finish a project that joins UI, API and framework skills." },
+    { "id": "r13", "area": "Explaining trade-offs without copied answers", "skills": ["interview-communication"], "minState": "competent", "lessons": ["p10-capstone-report-explain", "s12-framework-review"], "note": "Explain your own design choices in your own words." }
+  ],
+  "graduation": [
+    { "id": "g01", "title": "JavaScript fundamentals assessment", "rule": { "type": "exercise-validated", "exerciseIds": ["s02-js-assessment-log", "s02-js-assessment-registry", "s02-js-assessment-report", "s02-js-assessment-runner"] } },
+    { "id": "g02", "title": "TypeScript fundamentals assessment", "rule": { "type": "exercise-validated", "exerciseIds": ["s03-ts-assessment-parta", "s03-ts-assessment-partb", "s03-ts-assessment-partc", "s03-ts-assessment-partd"] } },
+    { "id": "g03", "title": "Playwright locator and interaction exercises", "rule": { "type": "lesson-complete", "lessonIds": ["s07-strictness-dynamic", "s07-locator-best-practices", "s07-actions-files-values", "s07-actions-drag-scroll-evaluate"] } },
+    { "id": "g04", "title": "Assertions and synchronisation exercises", "rule": { "type": "lesson-complete", "lessonIds": ["s07-assertions-core", "s07-assertions-retry-soft", "s07-sync-autowaiting", "s07-sync-explicit-waits"] } },
+    { "id": "g05", "title": "Authentication and network exercises", "rule": { "type": "lesson-complete", "lessonIds": ["s09-auth-roles-sessions", "s19-mock-scenarios"] } },
+    { "id": "g06", "title": "API test suite", "rule": { "type": "skill-state", "skills": ["pw-api-testing", "api-auth-test-data"], "minState": "competent" } },
+    { "id": "g07", "title": "Framework build using POM and fixtures", "rule": { "type": "skill-state", "skills": ["fixtures-hooks", "pom-framework"], "minState": "competent" } },
+    { "id": "g08", "title": "Debugging of broken tests", "rule": { "type": "skill-state", "skills": ["debugging-trace", "flaky-diagnosis"], "minState": "competent" } },
+    { "id": "g09", "title": "Parallel execution and CI/CD exercise", "rule": { "type": "lesson-complete", "lessonIds": ["s10-parallel-retries-timeouts", "s16-gha-workflow-basics", "s16-gha-practical-outcome"] } },
+    { "id": "g10", "title": "At least three mock interviews", "rule": { "type": "mocks", "min": 3 } },
+    { "id": "g11", "title": "Capstone project", "rule": { "type": "exercise-validated", "exerciseIds": ["p10-capstone-build-suite-setup", "p10-capstone-build-suite-suite"] } },
+    { "id": "g12", "title": "Explain design choices without relying on AI", "rule": { "type": "exercise-validated", "exerciseIds": ["p10-capstone-report-explain-final"] } }
+  ]
+}

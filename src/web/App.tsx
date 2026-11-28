@@ -1,11 +1,14 @@
 import { NavLink, Route, Routes } from 'react-router-dom';
-import { SECTIONS } from './sections.js';
+import { SECTIONS, sectionPath } from './sections.js';
 import { useApp } from './state.js';
 import { Dashboard } from './pages/Dashboard.js';
 import { SectionPage } from './pages/SectionPage.js';
 import { LessonPage } from './pages/LessonPage.js';
 import { MasteryPage } from './pages/MasteryPage.js';
 import { SettingsPage } from './pages/SettingsPage.js';
+import { InterviewPage } from './pages/InterviewPage.js';
+import { MockPage } from './pages/MockPage.js';
+import { LibraryPage } from './pages/LibraryPage.js';
 import { AchievementsPage } from './pages/AchievementsPage.js';
 import { AchievementToast, EngagementChip } from './components/Engagement.js';
 import { Empty } from './components/ui.js';
@@ -32,7 +35,7 @@ export function App() {
             Dashboard
           </NavLink>
           {SECTIONS.map((s) => (
-            <NavLink key={s.id} to={s.id === 'skill-mastery' ? '/mastery' : `/section/${s.id}`} className={navCls}>
+            <NavLink key={s.id} to={sectionPath(s.id)} className={navCls}>
               {s.label}
             </NavLink>
           ))}
@@ -71,6 +74,10 @@ export function App() {
               <Route path="/section/:id" element={<SectionPage />} />
               <Route path="/lesson/:id" element={<LessonPage />} />
               <Route path="/mastery" element={<MasteryPage />} />
+              <Route path="/interview" element={<InterviewPage />} />
+              <Route path="/interview/mock/:id" element={<MockPage />} />
+              <Route path="/library" element={<LibraryPage />} />
+              <Route path="/library/:id" element={<LibraryPage />} />
               <Route path="/achievements" element={<AchievementsPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<Empty title="Page not found" />} />

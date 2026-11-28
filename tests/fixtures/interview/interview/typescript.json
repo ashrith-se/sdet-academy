@@ -1,0 +1,4 @@
+{ "area": "typescript", "questions": [
+  { "id": "iq-typescript-001", "area": "typescript", "band": "junior", "kind": "choice", "competency": "Know what a type annotation is", "prompt": "What does `let n: number` do?", "options": ["Declares n as a number", "Converts n to a number", "Nothing"], "answer": [0], "explanation": "It tells TypeScript that n holds a number.", "skills": ["typescript"] },
+  { "id": "iq-typescript-002", "area": "typescript", "band": "senior", "kind": "open", "explanation": "This tests a clear mental model.", "competency": "Explain generics with an example", "prompt": "Explain generics and give one example from a test framework.", "keyPoints": ["A type parameter", "Keeps type safety", "Example such as a page object helper"], "modelAnswer": "A generic is a type placeholder. It keeps type safety while the code works for many types.", "skills": ["typescript"] }
+] }

@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-design-verbal-levels",
+  "title": "Round task 1: put each check at the right test level",
+  "kind": "guided",
+  "lessonId": "iv-round-design-verbal",
+  "languages": ["js"],
+  "instructions": "**Goal:** choose the best test level for five checks of a new feature. The feature is a gift card at checkout. The data is made up.\n\nA design round often starts like this. The interviewer asks: \"Where would you test this?\" A good answer names a level and gives one reason.\n\n**Steps**\n1. Read the three levels in the comments: `unit`, `api` and `e2e`.\n2. Read the five checks in `checks`.\n3. At `// 👉 YOUR TURN`, replace each `'TODO'` with `'unit'`, `'api'` or `'e2e'`. Use the lowest level that can still find the problem.\n4. Press **Run**.\n\n**When it works you will see:** six green checks. A wrong level shows a short reason.\n\nGive yourself 5 minutes. Say your reason for each check out loud. Stuck? Hints are free.",
+  "skills": ["risk-test-strategy", "testing-test-design", "interview-communication"],
+  "hints": [
+    "Ask: does the check need a page, a server, or only one function?",
+    "A calculation or a text conversion needs only a function: unit. A status code from the server: api. Words that a person reads on the page: e2e.",
+    "Two checks are unit, two are api and one is e2e.",
+    "balance-math: unit, max-two-cards: api, banner-text: e2e, expired-code: api, dollars-to-cents: unit."
+  ],
+  "learnerFile": { "js": "levels.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

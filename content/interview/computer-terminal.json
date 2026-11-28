@@ -1,0 +1,298 @@
+{
+  "area": "computer-terminal",
+  "questions": [
+    {
+      "id": "iq-computer-terminal-001",
+      "area": "computer-terminal",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Read a relative path from the current folder",
+      "prompt": "You open a terminal. The current folder is `C:\\project\\tests`. You run this command:\n\n```\nnode ..\\scripts\\run.js\n```\n\nIn a path, `..` means the parent folder (one level up). Which file does Node try to run?",
+      "options": [
+        "`C:\\project\\tests\\scripts\\run.js`",
+        "`C:\\project\\scripts\\run.js`",
+        "`C:\\scripts\\run.js`",
+        "`C:\\project\\tests\\run.js`"
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "A relative path starts from the current folder. The parent of `C:\\project\\tests` is `C:\\project`. From there the path goes into `scripts` and finds `run.js`.",
+      "optionNotes": {
+        "0": "This ignores the `..`. It would be the right answer for `scripts\\run.js` with no `..`.",
+        "2": "This goes up two levels. Only one `..` is written, so it goes up one level.",
+        "3": "This drops the `scripts` folder from the path. Every part of the path counts."
+      },
+      "skills": [
+        "terminal-shell",
+        "computer-os-files"
+      ]
+    },
+    {
+      "id": "iq-computer-terminal-002",
+      "area": "computer-terminal",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Explain why spaces in a name break a command",
+      "prompt": "A file is named `my report.txt`. You type this in Git Bash:\n\n```\ncat my report.txt\n```\n\nThe terminal prints two errors: `cat: my: No such file or directory` and `cat: report.txt: No such file or directory`. Which command reads the file correctly?",
+      "options": [
+        "`cat my report.txt` (type it again, more slowly)",
+        "`cat my-report.txt`",
+        "`cat (my report.txt)`",
+        "`cat \"my report.txt\"`"
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "The shell splits a command at spaces. Each piece becomes one argument, so `cat` looked for two files. Quotes keep `my report.txt` together as one argument.",
+      "optionNotes": {
+        "0": "This is the same command that failed. Typing it again gives the same two arguments.",
+        "1": "This asks for a different file name, with a dash. That file does not exist.",
+        "2": "Round brackets have their own meaning in a shell. They do not group a file name. The shell reports a syntax error."
+      },
+      "skills": [
+        "terminal-shell"
+      ]
+    },
+    {
+      "id": "iq-computer-terminal-003",
+      "area": "computer-terminal",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Diagnose a command that the terminal cannot find",
+      "prompt": "On Windows you type `node --version`. The terminal answers: `'node' is not recognized as an internal or external command`. Select ALL causes that can produce this message.",
+      "options": [
+        "Node.js is not installed on this computer.",
+        "Node.js is installed, but its folder is not listed in the PATH setting.",
+        "You changed PATH, but you are still using a terminal window that was open before the change.",
+        "The file `package.json` is missing from the current folder."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "multi": true,
+      "explanation": "The terminal looks for a program in each folder listed in PATH. It fails when the program is not installed, when its folder is not in PATH, or when the window still has the old PATH. A terminal reads PATH when it starts. A running window does not see later changes.",
+      "optionNotes": {
+        "3": "`node --version` does not read `package.json`. The current folder does not matter for this command. It only needs the `node` program to be in PATH."
+      },
+      "skills": [
+        "terminal-shell",
+        "computer-os-files",
+        "nodejs"
+      ]
+    },
+    {
+      "id": "iq-computer-terminal-004",
+      "area": "computer-terminal",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain relative and absolute paths and why test code needs care with them",
+      "prompt": "Explain the difference between an absolute path and a relative path. Then explain why a test that reads a data file with a relative path can pass on your laptop and fail on a build server.",
+      "keyPoints": [
+        "An absolute path starts at the root of the drive (for example `C:\\project\\data\\users.json`). It names one exact place.",
+        "A relative path starts from the current folder of the running process.",
+        "The current folder depends on where the command is started, not on where the test file is saved.",
+        "A build server often starts the command from a different folder, so the relative path points to the wrong place.",
+        "A safer way is to build the path from the file's own location, for example with `path.join(__dirname, ...)` or a path set in config."
+      ],
+      "modelAnswer": "An absolute path names one exact place, such as `C:\\project\\data\\users.json`. A relative path, such as `data\\users.json`, starts from the current folder. The current folder is the folder where the command was started. On your laptop you may always start the tests from the project folder, so the path works. A build server may start the command from another folder, so the same relative path points to nothing. To avoid this, build the path from the location of the test file or from one setting in the config file. Do not rely on where the command started.",
+      "commonMistakes": [
+        "Saying that a hard-coded absolute path such as `C:\\Users\\sam\\data` is the fix. It only works on one computer, and it fails on the build server.",
+        "Saying that a relative path is relative to the test file. For most file functions it is relative to the current folder of the process, which can be different."
+      ],
+      "followUps": [
+        "How does `process.cwd()` help you see this problem?",
+        "How would you write the path so it also works on Linux, where the separator is `/`?"
+      ],
+      "skills": [
+        "computer-os-files",
+        "terminal-shell"
+      ],
+      "explanation": "json`. json`, starts from the current folder."
+    },
+    {
+      "id": "iq-computer-terminal-005",
+      "area": "computer-terminal",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Read exit codes through a pipeline",
+      "prompt": "A build script (bash) has this line, and then ends:\n\n```\nnpm test | tee test.log\n```\n\nThe tests fail, so `npm test` exits with code 1. `tee` copies the output to `test.log` and exits with code 0. By default, what exit code does this line give, and what should you do?",
+      "options": [
+        "It gives 1, because the first command failed. Nothing needs to change.",
+        "It gives 0. This is fine, because the log file shows the failure.",
+        "It gives 0, because a pipeline returns the exit code of its last command. Add `set -o pipefail` so a failure anywhere in the pipeline is reported.",
+        "It gives no exit code, because `tee` takes over the process."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "In bash, a pipeline returns the exit code of the last command unless `pipefail` is set. Here that is `tee`, which succeeds. So the build would look green while tests fail. With `set -o pipefail` the pipeline returns the failing code. A pass or fail must come from a real exit code, not from a log file.",
+      "optionNotes": {
+        "0": "This is what most people expect, but it is not the default. The failure of the first command is hidden.",
+        "1": "A green build with failing tests is the worst result. Nobody reads the log if the build looks fine.",
+        "3": "Every command ends with an exit code. A pipeline always gives one."
+      },
+      "skills": [
+        "terminal-shell",
+        "ci-cd-yaml"
+      ]
+    },
+    {
+      "id": "iq-computer-terminal-006",
+      "area": "computer-terminal",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Predict how far an environment variable reaches",
+      "prompt": "In Git Bash, file `check.js` contains `console.log(process.env.API_URL)`. You run these two lines, one after the other:\n\n```\nAPI_URL=http://localhost:4320 node check.js\nnode check.js\n```\n\nWhat is printed?",
+      "options": [
+        "`http://localhost:4320` and then `undefined`",
+        "`http://localhost:4320` and then `http://localhost:4320`",
+        "`undefined` and then `http://localhost:4320`",
+        "`undefined` and then `undefined`"
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "A variable written in front of a command is set only for that one command. The second command starts with a clean environment, so the value is missing and Node prints `undefined`. To keep a variable for the rest of the session you would use `export API_URL=...`.",
+      "optionNotes": {
+        "1": "This would be true after `export API_URL=...`. Without `export`, the value does not stay.",
+        "2": "The order is reversed. The first command is the one that has the variable.",
+        "3": "The first command does receive the value. Node reads it from `process.env`."
+      },
+      "skills": [
+        "terminal-shell",
+        "nodejs"
+      ]
+    },
+    {
+      "id": "iq-computer-terminal-007",
+      "area": "computer-terminal",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Diagnose a port that is already in use, safely",
+      "prompt": "You start the practice app and see `Error: listen EADDRINUSE: address already in use 127.0.0.1:4320`. Explain what it means. Describe the steps you take to fix it on Windows, and what you must avoid doing.",
+      "keyPoints": [
+        "The error means another process already listens on that port. Two programs cannot use one port at the same time.",
+        "Most often it is an old copy of your own app that did not stop.",
+        "Find which process owns the port, for example with `netstat -ano` and look for the port number to get a PID (process id).",
+        "Check what that PID is (for example with `tasklist`) before you stop anything.",
+        "Stop only that one process by its PID. Do not stop all processes with a name such as `node`.",
+        "If the program is not yours, do not stop it. Choose another port instead."
+      ],
+      "modelAnswer": "The error means that another process already listens on port 4320. Two programs cannot share one port. Often it is an old copy of your own app. I list the connections with `netstat -ano` and find the line for port 4320 to get the PID, the process id. Then I check that PID with `tasklist` to be sure what it is. If it is my old app, I stop only that process by its PID. If it belongs to something else, I leave it and start my app on another port. I never stop every `node` process, because that can close other work, such as other servers or editors.",
+      "commonMistakes": [
+        "Restarting the computer first. It works, but it teaches nothing and costs time. It also hides why the old process did not stop.",
+        "Stopping every process called `node` by name. This also stops other tools that use Node, and you may lose work.",
+        "Changing the port in the code every time. The old process keeps running and uses memory, and the config then differs between people."
+      ],
+      "followUps": [
+        "How could the test setup avoid this problem for good (for example, a free port chosen at start)?",
+        "Why can the same error appear on a build server that runs two jobs at once?"
+      ],
+      "skills": [
+        "terminal-shell",
+        "computer-os-files"
+      ],
+      "explanation": "The error means that another process already listens on port 4320. Two programs cannot share one port."
+    },
+    {
+      "id": "iq-computer-terminal-008",
+      "area": "computer-terminal",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Choose a safe way to pass a secret to a test run",
+      "prompt": "A teammate wants the test script to use an API token. They suggest this command in the build file:\n\n```\nnode run-tests.js --token abc123\n```\n\n(`abc123` is a fake example.) Which reply is the best, and why?",
+      "options": [
+        "It is fine. The build server is private, so nobody can see the command.",
+        "Do not put the token in the command. Command lines are often saved in shell history and build logs, and other processes can read them. Read the token from an environment variable that the build system sets from its secret store.",
+        "Put the token in a file called `token.txt` in the repository, so everyone has it.",
+        "Encode the token with base64 in the command. This hides it from readers."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "Arguments in a command line are not secret. Build logs often print the command, shell history keeps it, and other programs on the machine can list running commands. A secret store with an environment variable keeps the value out of the code and out of the logs. The build tool can also hide the value in its output.",
+      "optionNotes": {
+        "0": "Private does not mean safe. Many people can read build logs, and logs are often kept for months.",
+        "2": "A file in the repository is copied to every clone and stays in the history, even after you delete it.",
+        "3": "Base64 is only a way to write data. Anyone can decode it in one step. It is not a secret."
+      },
+      "skills": [
+        "terminal-shell",
+        "security-test-data"
+      ]
+    },
+    {
+      "id": "iq-computer-terminal-009",
+      "area": "computer-terminal",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Find causes of tests that pass on Windows and fail on Linux",
+      "prompt": "Your tests pass on every Windows laptop. On the Linux build server, one test fails with `Cannot find module './Helpers'`. The file on disk is named `helpers.ts`. Explain the cause. Then list other differences between the two systems that can break tests, and how a team protects against them.",
+      "keyPoints": [
+        "Windows file names are not case-sensitive by default. Linux file names are. `Helpers` and `helpers` are different names on Linux.",
+        "The fix is to make the import match the real file name exactly.",
+        "Other differences: path separators (`\\` and `/`), line endings (CRLF and LF), different default shells, and tools that exist on only one system.",
+        "Protect the team with a Linux job in CI that runs on every change, so the problem is found before merge.",
+        "Use `path.join` or `path.resolve` instead of hard-coded separators, and a `.gitattributes` or editor config for line endings.",
+        "A lint rule for consistent import names, or a check that compares import names to the real file names, finds mistakes early."
+      ],
+      "modelAnswer": "Windows does not care about upper or lower case in file names, so `./Helpers` finds `helpers.ts` there. Linux treats them as two names, so the import fails. The fix is to write the exact name. This is one case of a wider problem: the laptop and the build server are different systems. Path separators differ, line endings can differ, and shells differ. A script with Windows line endings can fail on Linux. The best protection is a CI job on Linux that runs on every pull request. Also build paths with `path.join`, set line endings in `.gitattributes`, and avoid commands that exist on only one system.",
+      "commonMistakes": [
+        "Renaming the file to match the import on the server only. It then fails on a case-insensitive laptop with a different spelling, and the root cause stays.",
+        "Saying the build server is broken. The server is correct. It is stricter, which makes it a better check.",
+        "Running tests only on the developer's own system. The first difference then shows up late, during a release."
+      ],
+      "followUps": [
+        "How can you make Git notice a file name that changed only in case?",
+        "Which TypeScript option can warn about inconsistent file name case?"
+      ],
+      "skills": [
+        "computer-os-files",
+        "terminal-shell",
+        "ci-cd-yaml"
+      ],
+      "explanation": "ts` there. Linux treats them as two names, so the import fails."
+    },
+    {
+      "id": "iq-computer-terminal-010",
+      "area": "computer-terminal",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Design a way for a team to run the same commands everywhere",
+      "prompt": "Your team of eight people uses Windows, macOS and a Linux build server. New people spend days getting the tests to run, and results differ by machine. What standards do you put in place so everyone runs the same commands and gets the same result? Explain your reasoning and the trade-offs.",
+      "keyPoints": [
+        "Give one entry point per task, such as `npm test` and `npm run lint`. The scripts hide the machine-specific details.",
+        "Pin the Node version (for example `.nvmrc` and the `engines` field), and use the same file in CI.",
+        "Use a lock file and `npm ci`, so everyone gets the same dependency versions.",
+        "Avoid machine-specific paths and shell features in scripts. Use cross-platform tools or Node scripts when the shell differs.",
+        "Document setup in a short README and check it on a clean machine. A setup script or a check command can warn about a wrong Node version.",
+        "Trade-off: more rules cost time to maintain. Start with the steps that fail most often."
+      ],
+      "modelAnswer": "I want everyone to type the same few commands. I define `npm test`, `npm run lint` and a setup command in `package.json`, and I keep machine details inside those scripts. I pin the Node version in `.nvmrc` and in `engines`, and CI reads the same file. A lock file and `npm ci` give the same dependency versions. In scripts I avoid shell features that differ between systems, or I write the script in Node. I add a short README and I ask each new person to follow it and fix what is unclear. The cost is some upkeep, so I begin with the steps that fail most often and add more when problems repeat.",
+      "commonMistakes": [
+        "Writing a long wiki page of manual steps. People skip steps, and the page becomes old without anyone noticing.",
+        "Forcing everyone to use one operating system. It hides the problem until the build server runs a different one.",
+        "Fixing it with a script that only works in Git Bash. People who use another shell are blocked again."
+      ],
+      "followUps": [
+        "How do you check that the setup instructions still work after six months?",
+        "When would you use a container instead of these steps?"
+      ],
+      "skills": [
+        "terminal-shell",
+        "nodejs",
+        "npm",
+        "enterprise-standards"
+      ],
+      "explanation": "I want everyone to type the same few commands. json`, and I keep machine details inside those scripts."
+    }
+  ]
+}

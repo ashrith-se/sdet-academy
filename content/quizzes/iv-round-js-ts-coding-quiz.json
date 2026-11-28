@@ -1,0 +1,79 @@
+{
+  "id": "iv-round-js-ts-coding-quiz",
+  "lessonId": "iv-round-js-ts-coding",
+  "title": "Check yourself: the JavaScript and TypeScript coding round",
+  "skills": ["javascript", "typescript", "interview-communication"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nconst out = [];\n[1, 2].forEach(async (n) => {\n  out.push(await Promise.resolve(n));\n});\nconsole.log(out.length);\n```",
+      "options": ["2", "0", "undefined", "It throws an error"],
+      "answer": [1],
+      "explanation": "`forEach` starts each async callback and moves on. The `push` happens after the `await`, which is later. `console.log` runs before that, so the list is still empty and the length is 0.",
+      "optionNotes": {
+        "0": "Tempting, because both numbers are pushed in the end. But the print happens first.",
+        "2": "Tempting, but the pushes have not happened yet when `console.log` runs."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "What does this print?\n\n```js\nconst counts = {};\ncounts.paid = (counts.paid ?? 0) + 1;\nconsole.log(counts);\n```",
+      "options": ["{ paid: NaN }", "{}", "{ paid: 1 }", "It throws an error"],
+      "answer": [2],
+      "explanation": "`counts.paid` has no value yet, so `??` gives 0. Then 0 + 1 is 1. Without `?? 0` the code would add 1 to `undefined`, and the result would be NaN.",
+      "optionNotes": {
+        "0": "This is what you get when you forget `?? 0`. Here the default is there."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "An interviewer gives you a small coding task. What is the best first step?",
+      "options": [
+        "Start to type at once, so the interviewer sees you are fast.",
+        "Stay silent until the code works, so you do not make mistakes.",
+        "Ask for the answer to a hard case first, then write the code.",
+        "Say the task in your own words, ask about empty input and bad input, then say your plan."
+      ],
+      "answer": [3],
+      "explanation": "A round is not a speed test. The interviewer wants to hear how you think. Saying the task in your own words shows you understood it. Asking about edge cases shows care. A short plan makes the code easy to follow.",
+      "optionNotes": {
+        "1": "A silent candidate gives the interviewer nothing to judge, even when the code is right."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "Inside a `try` block, a function writes `return await task();` and not `return task();`. Why does the `await` matter?",
+      "options": [
+        "It makes the task run faster.",
+        "Without it, a failed task escapes the `try` block, so the `catch` block never sees the error.",
+        "It changes the answer of the task into a string.",
+        "It is only a style choice and changes nothing."
+      ],
+      "answer": [1],
+      "explanation": "`return task()` hands back the Promise and leaves the function. If the Promise fails later, the `catch` has already been left behind. `return await task()` waits inside the `try`, so the `catch` can handle the failure.",
+      "optionNotes": {
+        "3": "In many places it is only style. Inside `try` it changes the result."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In TypeScript, what does the type `Record<string, number>` describe?",
+      "options": [
+        "An object where every key is a text and every value is a number.",
+        "A list of numbers.",
+        "A function that takes a text and returns a number.",
+        "An object with exactly one key."
+      ],
+      "answer": [0],
+      "explanation": "`Record<string, number>` is an object with any text keys and number values, such as `{ paid: 2, shipped: 1 }`. It fits a table of counts.",
+      "optionNotes": {
+        "2": "A function type looks like `(text: string) => number`."
+      }
+    }
+  ]
+}

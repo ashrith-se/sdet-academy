@@ -1,0 +1,295 @@
+{
+  "area": "debugging-flaky",
+  "questions": [
+    {
+      "id": "iq-debugging-flaky-001",
+      "area": "debugging-flaky",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Find a missing await",
+      "prompt": "This test passes on some runs and fails on others. What is the most likely cause?\n\n```ts\ntest('save shows message', async ({ page }) => {\n  await page.goto('/profile');\n  page.getByRole('button', { name: 'Save' }).click();\n  await expect(page.getByText('Saved')).toBeVisible();\n});\n```",
+      "options": [
+        "`toBeVisible` cannot be used on text.",
+        "The click has no `await`. The test moves on before the click is done, so the order of events changes from run to run.",
+        "`getByRole` is too slow, so the test must use a CSS selector.",
+        "The test needs `retries: 5` in the config."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "`click()` returns a promise. Without `await`, the test does not wait for the click to finish. The next line may run too early, and the result depends on timing. The root cause is the missing `await`.",
+      "optionNotes": {
+        "0": "`toBeVisible` works on any locator, including text.",
+        "2": "`getByRole` is a good locator. Its speed is not the problem here.",
+        "3": "Retries hide the symptom and do not fix the cause. The code stays wrong."
+      },
+      "skills": [
+        "actions-assertions-sync",
+        "flaky-diagnosis"
+      ]
+    },
+    {
+      "id": "iq-debugging-flaky-002",
+      "area": "debugging-flaky",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Explain why a fixed sleep is a weak wait",
+      "prompt": "A test uses `await page.waitForTimeout(3000)` before it checks a message. Why is this a weak way to wait?",
+      "options": [
+        "It always fails in Playwright.",
+        "It can only be used once in a test.",
+        "It makes the page load slower for real users.",
+        "It waits the full time even when the page is ready earlier, and it still fails when the page needs longer than 3 seconds."
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "A fixed sleep guesses the time. If the guess is too long, the suite is slow. If it is too short, the test fails. A web-first assertion such as `expect(locator).toBeVisible()` waits only as long as needed, up to a limit.",
+      "optionNotes": {
+        "0": "It does run. That is part of the problem: it looks fine until the timing changes.",
+        "1": "There is no such limit.",
+        "2": "It only slows the test, not the page that users see."
+      },
+      "skills": [
+        "flaky-diagnosis",
+        "actions-assertions-sync"
+      ]
+    },
+    {
+      "id": "iq-debugging-flaky-003",
+      "area": "debugging-flaky",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Use the trace viewer to find a failure cause",
+      "prompt": "A test failed on a CI machine. You cannot reproduce it on your laptop. Explain how a Playwright trace helps and how you use it.",
+      "keyPoints": [
+        "A trace records actions, page snapshots, network calls and console messages.",
+        "Config options such as `trace: 'on-first-retry'` or `'retain-on-failure'` save traces for failures.",
+        "Open it with `npx playwright show-trace trace.zip`, or from the HTML report.",
+        "Walk through the actions on the timeline and look at the snapshot before and after the failing step.",
+        "Check the network and console tabs for failed calls and errors."
+      ],
+      "modelAnswer": "A trace is a recording of the test run. It contains each action, a snapshot of the page at each step, the network calls and the console messages. I set `trace` in the config to `on-first-retry` or `retain-on-failure`, so CI saves a trace when a test fails. Then I download the file and open it with `npx playwright show-trace`, or from the HTML report. I click the failing action and look at the page before and after it. I also check the network tab for failed calls and the console for errors. This usually shows the real cause without running the test again.",
+      "commonMistakes": [
+        "Turning tracing on for every run. Large files slow down the suite and use disk space. Save them on failure or retry.",
+        "Looking only at the error message. The message shows the symptom, and the trace shows what the page looked like."
+      ],
+      "followUps": [
+        "What can you see in a trace that a screenshot does not show?",
+        "Why might you choose on-first-retry instead of retain-on-failure?"
+      ],
+      "skills": [
+        "debugging-trace",
+        "flaky-diagnosis"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-debugging-flaky-004",
+      "area": "debugging-flaky",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Find a weak assertion that does not retry",
+      "prompt": "The message appears about one second after the click. Which line is the least reliable way to check it?",
+      "options": [
+        "`expect(await page.getByText('Saved').isVisible()).toBe(true);`",
+        "`await expect(page.getByText('Saved')).toBeVisible();`",
+        "`await expect(page.getByText('Saved')).toHaveText('Saved');`",
+        "`await expect(page.getByRole('status')).toContainText('Saved');`"
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "`isVisible()` checks once and returns at once. It does not wait. The message is not there yet, so the answer is false. The other lines are web-first assertions, which retry until the condition is true or the timeout ends.",
+      "optionNotes": {
+        "1": "This retries until the text is visible, so it is reliable.",
+        "2": "This also retries until the text matches.",
+        "3": "This also retries. The locator also uses a role, which is a good practice."
+      },
+      "skills": [
+        "actions-assertions-sync",
+        "flaky-diagnosis"
+      ]
+    },
+    {
+      "id": "iq-debugging-flaky-005",
+      "area": "debugging-flaky",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Choose the right timeout to change",
+      "prompt": "A report takes about 12 seconds to appear. This line fails after 5 seconds with a timeout error. Which change is the best fix?\n\n```ts\nawait expect(page.getByText('Report ready')).toBeVisible();\n```",
+      "options": [
+        "Set the whole test timeout to 120 seconds in the config.",
+        "Add `await page.waitForTimeout(12000)` before the line.",
+        "Add `{ timeout: 20000 }` to this one assertion.",
+        "Set `retries: 3` so the test gets more chances."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "The assertion has its own timeout. Its default is 5 seconds. Raising it for this one slow step fixes the cause. Other checks keep the fast limit.",
+      "optionNotes": {
+        "0": "The test timeout is a separate limit for the whole test. It does not change the 5 second limit of an assertion.",
+        "1": "A fixed sleep always waits 12 seconds, and still fails if the report needs 13.",
+        "3": "A retry repeats the same 5 second limit. It fails again for the same reason."
+      },
+      "skills": [
+        "flaky-diagnosis",
+        "actions-assertions-sync"
+      ]
+    },
+    {
+      "id": "iq-debugging-flaky-006",
+      "area": "debugging-flaky",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Separate root cause from symptom",
+      "prompt": "A test passes when you run it alone. It fails when the whole suite runs in parallel, with the message 'expected 3 items, received 5'. Describe how you find the root cause. Say why a bigger timeout or a retry is not the answer.",
+      "keyPoints": [
+        "The symptom is a wrong count. The cause is probably shared data changed by other tests.",
+        "Run the test alone, then with the suite, then with `--workers=1`, to see if parallel runs matter.",
+        "Look at the trace and the data each test creates or deletes.",
+        "Check whether tests share a user, a record or a fixture with too wide a scope.",
+        "Fix the design: unique data per test, or a correct fixture scope.",
+        "A longer timeout does not change the count, and a retry may hide the clash."
+      ],
+      "modelAnswer": "The message is a symptom. The cause is probably that another test adds items to the same data at the same time. I would run the test alone, then in the suite, then with `--workers=1`. If it passes with one worker, the parallel clash is confirmed. Then I would look at the trace and at what the other tests create and delete. I would check if they share a user or a record, or if a fixture has a scope that is too wide. The fix is to give each test its own data. A longer timeout does nothing, because the page already shows the wrong count. A retry might pass by luck and hide the clash.",
+      "commonMistakes": [
+        "Raising the timeout. The count is wrong, not late.",
+        "Adding retries. The test passes sometimes, and the clash stays hidden."
+      ],
+      "followUps": [
+        "How would you prove that your fix worked?",
+        "How could a fixture with the wrong scope cause this?"
+      ],
+      "skills": [
+        "flaky-diagnosis",
+        "parallel-sharding",
+        "test-data-management"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-debugging-flaky-007",
+      "area": "debugging-flaky",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Recognise signs of shared data in parallel runs",
+      "prompt": "Which signs point to shared data as the cause of parallel failures? Select all that apply.",
+      "options": [
+        "The test passes alone and fails in the full suite.",
+        "The failure message shows data that no step of this test created.",
+        "The failure always shows the same typo in a locator.",
+        "The test passes with `--workers=1` and fails with more workers."
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "multi": true,
+      "explanation": "Shared data shows up only when tests overlap. It depends on timing. Seeing foreign data, or passing with one worker, are strong hints.",
+      "optionNotes": {
+        "2": "A typo in a locator fails on every run, alone or in the suite. It does not depend on other tests."
+      },
+      "skills": [
+        "flaky-diagnosis",
+        "parallel-sharding"
+      ]
+    },
+    {
+      "id": "iq-debugging-flaky-008",
+      "area": "debugging-flaky",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Choose a first step for a rare failure",
+      "prompt": "One test fails about 1 run in 20 on CI. Nobody can reproduce it. What is the best first step?",
+      "options": [
+        "Set `retries: 3` so the failure no longer shows.",
+        "Raise every timeout in the config.",
+        "Run the test many times with `npx playwright test --repeat-each=40 --trace=retain-on-failure`, then study the traces of the failures.",
+        "Mark the test as skipped and move on."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "A rare failure needs evidence. Repeating the test makes the failure appear more often, and the saved traces show what was different in the failed runs.",
+      "optionNotes": {
+        "0": "Retries hide the failure. The defect can be in the app and users can still meet it.",
+        "1": "Longer timeouts may only hide the signal, and make every other failure slower.",
+        "3": "Skipping may be right for a short time, but it removes the signal and does not find the cause."
+      },
+      "skills": [
+        "flaky-diagnosis",
+        "debugging-trace"
+      ]
+    },
+    {
+      "id": "iq-debugging-flaky-009",
+      "area": "debugging-flaky",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Triage and reduce flaky tests across a suite",
+      "prompt": "About 8 percent of your suite's runs fail for flaky reasons. Describe how you find which tests are the worst. Then describe how you sort the causes, using the common defect types, and how you fix them in order.",
+      "keyPoints": [
+        "Collect data: failures and retries per test over many runs, from CI reports.",
+        "Start with the tests that fail most often or block most people.",
+        "Sort causes: missing await, weak assertion, fixed sleep, wrong timeout, wrong locator.",
+        "Also sort design causes: wrong fixture scope, shared data in parallel runs, wrong endpoint or payload.",
+        "Fix the root cause, then prove it with `--repeat-each`.",
+        "Quarantine with an owner and a date when a fix will take time, and track the number."
+      ],
+      "modelAnswer": "I start with data, not guesses. From the CI reports I count failures and retries for each test, and I pick the worst ones first. For each one I open the trace and sort the cause. Common code causes are a missing await, a weak assertion that does not retry, a fixed sleep, a wrong timeout or a wrong locator. Design causes are a wrong fixture scope, shared data in parallel runs, and a wrong endpoint or payload. I fix the root cause and prove the fix by running the test many times with `--repeat-each`. If a fix takes time, I quarantine the test with a named owner and a date, and I track the count so that the quarantine does not grow without limit.",
+      "commonMistakes": [
+        "Fixing the symptom with longer waits. The suite becomes slower and the cause stays.",
+        "Quarantining with no owner or date. Quarantined tests are forgotten and coverage disappears."
+      ],
+      "followUps": [
+        "How do you decide whether a flaky failure is a test defect or an app defect?",
+        "What number would you show to the team to track progress?"
+      ],
+      "skills": [
+        "flaky-diagnosis",
+        "reporting",
+        "debugging-trace"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-debugging-flaky-010",
+      "area": "debugging-flaky",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Set a team practice for flaky tests",
+      "prompt": "Developers say they ignore red builds because 'it is probably flaky'. As the test lead, what team practice do you set so that trust in the suite comes back?",
+      "keyPoints": [
+        "Treat a flaky test as a defect with an owner, not as noise.",
+        "Set a rule: a flaky test is fixed or quarantined within an agreed time.",
+        "Keep retries small, and report every test that needed a retry.",
+        "Make failures easy to read: traces, clear messages, links in the report.",
+        "Prevent new flakiness with code review rules: web-first assertions, no fixed sleeps, unique data.",
+        "Share the flaky count and time to fix, so the team sees progress."
+      ],
+      "modelAnswer": "Trust is lost when failures are ignored, so I make every flaky test visible and owned. We agree on a rule: a flaky test is fixed or quarantined within an agreed time, and the quarantine list is reviewed each week. Retries stay small, and the report shows every test that needed a retry. It is not hidden as a pass. Failures are easy to read, because CI saves traces and links them in the report. To prevent new flakiness, code review checks for web-first assertions, no fixed sleeps and unique data per test. We share the flaky count and the time to fix, so people see the suite getting better.",
+      "commonMistakes": [
+        "Raising retries to make the build green. The suite looks healthy, but the problems remain.",
+        "Blaming the people who wrote the tests. A shared rule and good tools work better than blame."
+      ],
+      "followUps": [
+        "What would you do if a quarantined test covers a high-risk feature?",
+        "How do you tell developers that a failure is real, not flaky?"
+      ],
+      "skills": [
+        "flaky-diagnosis",
+        "enterprise-standards",
+        "reporting"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    }
+  ]
+}

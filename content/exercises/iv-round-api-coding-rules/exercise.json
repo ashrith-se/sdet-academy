@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-api-coding-rules",
+  "title": "Round task 3 (boss): four bank rules, four checks",
+  "kind": "challenge",
+  "lessonId": "iv-round-api-coding",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** write the checks for four rules of the Practice Bank. The money is fake.\n\nThe rules are in the comments at the top of the file. The requests are already sent for you. You write what the bank must answer.\n\n**Steps**\n1. At each `// 👉 YOUR TURN`, write an `assert.equal` line. The first value is what the bank answered. The second value is what a healthy bank must answer.\n2. Give each assert a message that says what was expected and what the bank did.\n3. Press **Run**.\n\n**When it works you will see:** three green tests in about three seconds. Then the academy runs your checks on four broken banks. In the first the auditor can transfer. In the second a negative amount is accepted. In the third the same account is allowed. In the fourth the audit log forgets a confirm. Your checks must fail on each of them.\n\nGive yourself 15 minutes. Name the status and the error code out loud before you type. Stuck? Hints are free.",
+  "skills": ["pw-api-testing", "api-auth-test-data", "interview-communication"],
+  "hints": [
+    "The statuses: refused by role is 403, bad input is 422. Rule C also has an error code to check.",
+    "The shape is `assert.equal(result.status, 403, 'message')`. For the error code use `result.body.code`.",
+    "For rule D the number of log entries is `log.body.total`. One transfer was confirmed.",
+    "Values in order: asAuditor.status 403; negative.status 422; same.status 422; same.body.code 'SAME_ACCOUNT'; log.body.total 1."
+  ],
+  "learnerFile": { "js": "rules-check.js", "ts": "rules-check.ts" },
+  "mutants": ["bank-auditor-can-transfer", "bank-negative-amount-accepted", "bank-same-account-allowed", "bank-audit-missing-entry"],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

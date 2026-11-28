@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-api-coding-weak",
+  "title": "Round task 2: the check that trusts the status code",
+  "kind": "debug",
+  "lessonId": "iv-round-api-coding",
+  "languages": ["js", "ts"],
+  "instructions": "A teammate wrote a check for the confirm step of a transfer. It is green. Then a customer reported that the bank did not take the money from the account. The check did not notice.\n\n**Goal:** make the check fail when the bank does not take the money, and pass when it does.\n\n**Steps**\n1. Read `run`. It reads the balance before and after the transfer.\n2. Find the block marked `// 👉 YOUR TURN`. It only looks at the status code.\n3. Add a check on the money. Keep the status check too. Do not write a fixed balance such as 795000.\n4. Press **Run**.\n\n**When it works you will see:** three green tests. Then the academy runs your check on a bank that does not take the money. It must fail there.\n\nGive yourself 8 minutes. Say what a status code can and cannot prove. Stuck? Hints are free.",
+  "skills": ["pw-api-testing", "debugging-trace", "api-auth-test-data"],
+  "hints": [
+    "A status 200 says the call worked. It does not say the money moved. Look at the variables `before` and `after`.",
+    "The wanted balance is `before` minus the 5000 cents of the transfer. Compare it with `after`.",
+    "Use `assert.equal(actual, wanted, message)`. Put a message that shows both numbers.",
+    "assert.equal(after, before - 5000, `The balance should drop by 5000 cents: from ${before} to ${before - 5000}. It is ${after}.`);"
+  ],
+  "learnerFile": { "js": "confirm-check.js", "ts": "confirm-check.ts" },
+  "mutants": ["bank-balance-not-debited"],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

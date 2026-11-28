@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-js-ts-coding-debug",
+  "title": "Round task 2: the helper that returns an empty list",
+  "kind": "debug",
+  "lessonId": "iv-round-js-ts-coding",
+  "languages": ["js", "ts"],
+  "instructions": "A teammate wrote `loadAll`. It should load several products and return their names in the same order as the ids. It returns `[]` every time. Nobody knows why.\n\n**Goal:** make `loadAll` return all the names, in the order of the ids.\n\n**Steps**\n1. Read the function. The block under `// 👉 YOUR TURN` is the suspect.\n2. Ask: does the function wait for the loads before it returns?\n3. Rewrite the suspect block so the function waits for all the loads at the same time.\n4. Press **Run**.\n\n**When it works you will see:** five green checks. The hidden checks also test a slow first load, an empty list, a failed load and the speed.\n\nGive yourself 8 minutes. Say what you see before you change anything. Stuck? Hints are free.",
+  "skills": ["javascript", "typescript", "debugging-trace", "interview-communication"],
+  "hints": [
+    "`forEach` starts each callback and moves on. It does not wait for a callback that is async.",
+    "You need one Promise that finishes when all the loads finish. JavaScript has a tool for that: `Promise.all(listOfPromises)`.",
+    "`ids.map((id) => load(id))` gives a list of Promises. Hand that list to `Promise.all`, and return the result.",
+    "return Promise.all(ids.map((id) => load(id)));"
+  ],
+  "learnerFile": { "js": "load-all.js", "ts": "load-all.ts" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

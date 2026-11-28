@@ -12,7 +12,7 @@ import { canCompleteLesson, lessonLanguage, lessonStatus } from '../progress.js'
 import { LanguageTabs } from '../components/LanguagePaths.js';
 import { QuestStrip } from '../components/Quest.js';
 import { exerciseTabLabel } from '../playful.js';
-import { navIdForLesson, sectionLabel } from '../sections.js';
+import { navIdForLesson, sectionLabel, sectionPath } from '../sections.js';
 
 export function LessonPage() {
   const { id = '' } = useParams();
@@ -99,7 +99,7 @@ export function LessonPage() {
     <LessonMarkersProvider value={markers}>
     <article>
       <p className="text-sm mb-2">
-        <Link className="text-info hover:underline" to={`/section/${navIdForLesson(meta.section, meta.languages)}`}>{sectionLabel(navIdForLesson(meta.section, meta.languages))}</Link>
+        <Link className="text-info hover:underline" to={sectionPath(navIdForLesson(meta.section, meta.languages))}>{sectionLabel(navIdForLesson(meta.section, meta.languages))}</Link>
       </p>
       <PageHeader
         title={meta.title}

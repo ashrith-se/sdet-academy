@@ -1,0 +1,1 @@
+{ "mocks": [ { "id": "mock-fixture-junior", "band": "junior", "title": "Fixture mock", "minutes": 10, "questionCount": 3, "roundLessonId": "iv-fixture-round", "verbal": { "prompt": "Explain how you would test a login page.", "keyPoints": ["Happy path", "Wrong password", "Locked account"] } } ] }

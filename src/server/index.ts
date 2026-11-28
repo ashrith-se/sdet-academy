@@ -12,6 +12,11 @@ import { loadInventory } from './content/inventory.js';
 import { buildOutline } from './content/outline.js';
 import { engagementRouter, loadAchievements } from './routes/engagement.js';
 import { startPracticeApp } from '../practice-app/index.js';
+import { loadInterview, loadLibrary, type InterviewStore, type LibraryStore } from './content/interview.js';
+import { interviewRouter, libraryRouter, readinessRouter } from './routes/interview.js';
+import { evaluateReadiness } from './interview/readiness.js';
+import { computeMastery } from './mastery/engine.js';
+import { weakSkills } from './interview/logic.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ID = /^[a-z0-9-]+$/;
@@ -24,11 +29,23 @@ export interface StartOptions {
   practicePort?: number;
   /** serve built web app from dist/ (production `npm start`) */
   serveWeb?: boolean;
+  /** tests may inject interview/library content instead of loading it from contentDir */
+  interview?: InterviewStore;
+  library?: LibraryStore;
 }
 
 export async function startServer(opts: StartOptions = {}) {
   const contentDir = opts.contentDir ?? path.join(ROOT, 'content');
   const content = loadContent(contentDir);
+  const interview =
+    opts.interview ??
+    loadInterview(contentDir, {
+      skills: new Set(loadInventory(contentDir).skills.map((s) => s.id)),
+      masterySkills: new Set(content.skills.map((s) => s.id)),
+      lessons: new Set(content.curriculum.lessons.map((l) => l.id)),
+      exercises: new Set(content.exercises.map((e) => e.id)),
+    });
+  const library = opts.library ?? loadLibrary(contentDir);
   const store = openStore(opts.dataFile ?? path.join(ROOT, '.data', 'academy.db'));
   const practice = await startPracticeApp({ port: opts.practicePort ?? PORTS.practice, host: HOST });
   const runner = createRunner({
@@ -85,6 +102,26 @@ export async function startServer(opts: StartOptions = {}) {
     }
   });
   app.use('/api', quizRouter({ store, getQuiz: (id) => content.quiz(id), getPublic: (id) => content.quizPublic(id) }));
+  app.use('/api', interviewRouter({ store, getQuestions: () => interview.questions, getMocks: () => interview.mocks, getLessons: () => content.curriculum.lessons }));
+  app.use(
+    '/api',
+    readinessRouter({
+      compute: () => {
+        const events = store.listEvents();
+        const mastery = computeMastery({
+          skills: content.skills,
+          lessons: content.curriculum.lessons,
+          exercises: content.exercises,
+          events,
+          revisionFlags: store.getRevisionFlags(),
+          now: new Date(),
+          interviewWeakSkills: weakSkills(events),
+        });
+        return evaluateReadiness({ file: interview.readiness, skills: content.skills, lessons: content.curriculum.lessons, exercises: content.exercises, mastery, events });
+      },
+    }),
+  );
+  app.use('/api', libraryRouter({ getLibrary: () => library }));
   app.use('/api', engagementRouter({ store, getSkills: () => content.skills, getLessons: () => content.curriculum.lessons, getExercises: () => content.exercises, getAchievements: () => loadAchievements(path.join(contentDir, 'achievements.json')) }));
   app.use(
     '/api',

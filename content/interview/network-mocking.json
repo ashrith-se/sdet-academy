@@ -1,0 +1,290 @@
+{
+  "area": "network-mocking",
+  "questions": [
+    {
+      "id": "iq-network-mocking-001",
+      "area": "network-mocking",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Know what route.fulfill does",
+      "prompt": "A test uses `await route.fulfill({ status: 200, json: [] })` inside `page.route`. What happens to the matching request?",
+      "options": [
+        "The request goes to the real server, and the reply is changed later.",
+        "The browser gets the answer you gave, and the real server is never contacted.",
+        "The request fails with a network error.",
+        "The request continues unchanged, and Playwright only records it."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "`fulfill` answers the request itself. The page receives your made-up reply. The server never sees the call.",
+      "optionNotes": {
+        "0": "That describes `route.fetch()` followed by `fulfill`. Plain `fulfill` does not call the server.",
+        "2": "A network failure is made with `route.abort()`.",
+        "3": "Letting a request pass is `route.continue()`."
+      },
+      "skills": [
+        "network-mocking"
+      ]
+    },
+    {
+      "id": "iq-network-mocking-002",
+      "area": "network-mocking",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Find why a mock is not used",
+      "prompt": "The test should show an empty product list, but the page shows the real products. Why?\n\n```ts\nawait page.goto('/products');\nawait page.route('**/api/products', (route) =>\n  route.fulfill({ json: [] }),\n);\nawait expect(page.getByText('No products')).toBeVisible();\n```",
+      "options": [
+        "`fulfill` needs a `status` option, or it does nothing.",
+        "The pattern `**/api/products` is a glob and cannot match a URL.",
+        "`page.route` only works on a browser context, never on a page.",
+        "The route is added after `goto`. The page may already have sent the request before the route existed."
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "A route only affects requests made after it is registered. Register the route first, then call `goto`.",
+      "optionNotes": {
+        "0": "`status` defaults to 200. It is not required.",
+        "1": "Glob patterns are the normal way to match URLs. This pattern is valid.",
+        "2": "`page.route` exists and works. The context has `context.route` too, for all pages."
+      },
+      "skills": [
+        "network-mocking",
+        "network-monitoring"
+      ]
+    },
+    {
+      "id": "iq-network-mocking-003",
+      "area": "network-mocking",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Decide when to mock and when to use the real server",
+      "prompt": "A learner says: \"I will mock every API call, so my tests never fail.\" Explain when mocking is a good idea, when it is not, and why.",
+      "keyPoints": [
+        "Mock to create cases that are hard to get for real: server error, empty list, slow reply.",
+        "Mock to avoid calling things you do not own, such as payment or email services.",
+        "A mock can be wrong. It only proves the page works with the reply you wrote.",
+        "Keep some tests against the real API to prove the whole path works.",
+        "Tests that never fail are not useful. They can hide real defects."
+      ],
+      "modelAnswer": "A mock is a made-up reply. It is good when the real case is hard to make. Examples are a 500 error, an empty list, or a very slow reply. It is also good for services we do not own, such as a payment provider. But a mock only proves that the page works with the reply I wrote. If the real API changes, the mock stays the same and the test still passes. So I keep a smaller set of tests that use the real API. Tests that cannot fail are not a goal. Tests that catch real defects are.",
+      "commonMistakes": [
+        "Mocking everything. The suite stays green while the real API and the page disagree.",
+        "Never mocking. Error cases and third-party services become hard or unsafe to test."
+      ],
+      "followUps": [
+        "How can you keep a mock close to what the real API returns?",
+        "Which of your tests would you keep fully real, and why?"
+      ],
+      "skills": [
+        "network-mocking",
+        "risk-test-strategy"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-network-mocking-004",
+      "area": "network-mocking",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Choose the method that simulates a lost connection",
+      "prompt": "You want to test that the page shows a 'Try again' message when the connection fails and no reply arrives at all. Which call inside the route handler fits best?",
+      "options": [
+        "`route.fulfill({ status: 200, json: {} })`",
+        "`route.continue()`",
+        "`route.abort('failed')`",
+        "`route.fulfill({ status: 404 })`"
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "`abort` makes the request fail as if the network broke. The page sees a failed request, not a reply.",
+      "optionNotes": {
+        "0": "This gives a valid reply. It is not a lost connection.",
+        "1": "This lets the real request go through. Nothing fails.",
+        "3": "A 404 is a reply from a working server. The page code for 'no reply' may not run at all."
+      },
+      "skills": [
+        "network-mocking"
+      ]
+    },
+    {
+      "id": "iq-network-mocking-005",
+      "area": "network-mocking",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Predict the result of a modify-the-real-reply route",
+      "prompt": "What does this route do?\n\n```ts\nawait page.route('**/api/items', async (route) => {\n  const response = await route.fetch();\n  const items = await response.json();\n  items.push({ id: 99, name: 'Extra' });\n  await route.fulfill({ response, json: items });\n});\n```",
+      "options": [
+        "It blocks the request, so the page gets no data.",
+        "It returns only the one item `Extra`.",
+        "It sends the request to the server twice.",
+        "It calls the real server, adds one item to the reply, and gives the changed reply to the page."
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "`route.fetch()` makes the real request. The code changes the data and then fulfills the page's request with the changed data, keeping the other parts of the real response.",
+      "optionNotes": {
+        "0": "Nothing is aborted. The request is answered.",
+        "1": "The real list is read first, and `Extra` is added to it. It is not replaced.",
+        "2": "`fetch` sends the request once. `fulfill` only answers the page. It does not send anything."
+      },
+      "skills": [
+        "network-mocking"
+      ]
+    },
+    {
+      "id": "iq-network-mocking-006",
+      "area": "network-mocking",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Use HAR recordings and know their risk",
+      "prompt": "A teammate wants to record network traffic into a HAR file and replay it in tests. Explain what a HAR file is, how Playwright can use it, and what can go wrong.",
+      "keyPoints": [
+        "A HAR file is a saved record of network requests and replies.",
+        "`page.routeFromHAR` replays matching requests from the file.",
+        "The `update: true` option records the file again from the real server.",
+        "Replays are fast and stable, but the data can become old.",
+        "Recorded files can hold private data: check them before committing.",
+        "Refresh the file on a plan, and keep a few tests on the real API."
+      ],
+      "modelAnswer": "A HAR file is a saved list of requests and replies from a real session. With `page.routeFromHAR`, Playwright answers matching requests from the file instead of the server. With `update: true`, it records the file again from the real server. This gives fast and stable tests. The risk is that the file gets old. The real API may change while the replay stays the same, and the tests still pass. A HAR can also contain tokens or personal data, so I check it before I commit it. I refresh the files on a regular plan and keep a few tests on the real API.",
+      "commonMistakes": [
+        "Committing a HAR with real tokens or personal data. It becomes a security problem.",
+        "Recording once and never refreshing. The replay slowly stops matching the real API."
+      ],
+      "followUps": [
+        "What should happen when a request is not in the HAR file?",
+        "How would you notice that a HAR file is out of date?"
+      ],
+      "skills": [
+        "network-mocking",
+        "network-monitoring"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-network-mocking-007",
+      "area": "network-mocking",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Know the rules of route handlers",
+      "prompt": "Which statements about `page.route` handlers are true? Select all that apply.",
+      "options": [
+        "A handler must finish with `fulfill`, `continue`, `abort` or `fallback`. If it does not, the request waits and the page can hang.",
+        "If several routes match one request, the route registered last runs first.",
+        "The handler also catches calls made by the app's own back-end server to other servers.",
+        "`route.fallback()` passes the request to the next matching route, and finally to the network."
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "multi": true,
+      "explanation": "Every request that a handler takes must be answered in some way. Handlers run from newest to oldest. `fallback` hands the request to the next handler.",
+      "optionNotes": {
+        "2": "Routes only see requests made by the browser page. A back-end server calling another server is outside the browser, so a route cannot see it."
+      },
+      "skills": [
+        "network-mocking"
+      ]
+    },
+    {
+      "id": "iq-network-mocking-008",
+      "area": "network-mocking",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Understand what a mock cannot prove, including CORS",
+      "prompt": "The web app runs on one origin. Its API runs on another origin. In production, users sometimes see a CORS error. CORS means the browser blocks a call to another origin unless the server sends permission headers. Every test uses `route.fulfill` for the API calls and is green. What is the best conclusion?",
+      "options": [
+        "CORS errors cannot happen in a browser that Playwright controls.",
+        "Mocked replies skip the real server, so its CORS headers are never tested. A few tests against the real API are needed.",
+        "Adding more `fulfill` routes will find the CORS problem.",
+        "Fix it by adding `waitForTimeout` before each call."
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "CORS permission comes from headers that the real server sends. If the test answers the call itself, the server is never asked. A real call is needed to test it.",
+      "optionNotes": {
+        "0": "Playwright uses real browsers. They apply the same rules, and real calls can fail with a CORS error.",
+        "2": "More mocks test less of the real path. They cannot reveal a server header problem.",
+        "3": "Waiting does not change a header that the server sends or does not send."
+      },
+      "skills": [
+        "network-mocking",
+        "web-http"
+      ]
+    },
+    {
+      "id": "iq-network-mocking-009",
+      "area": "network-mocking",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Test real-time features with WebSocket awareness",
+      "prompt": "A chat page uses a WebSocket. A WebSocket is a long-lived connection where both sides send messages at any time. How do you test it? Cover what you observe, what you mock, and what you keep real.",
+      "keyPoints": [
+        "`page.route` handles HTTP requests. A WebSocket needs `page.routeWebSocket`.",
+        "Observe messages with the page `websocket` event and its frame events.",
+        "With `routeWebSocket`, a test can answer messages and send its own, for example a server push.",
+        "Mock to test odd cases: a closed connection, a bad message, a slow reply.",
+        "Keep at least one test with the real server for the full path.",
+        "Do not use fixed waits. Wait for the visible result with a web-first assertion."
+      ],
+      "modelAnswer": "A normal route handles HTTP calls, so for a WebSocket I use `page.routeWebSocket`. With it, my test can read messages from the page and send messages back, like a small fake server. This is useful for cases that are hard to create for real: a message in a wrong format, a closed connection, or a very slow reply. To only watch the traffic, I can listen to the page `websocket` event and its frame events. I would keep one test with the real server to prove that the whole path works. I would not use a fixed sleep to wait for a message. I assert on what the user sees, and the assertion retries.",
+      "commonMistakes": [
+        "Trying to mock a WebSocket with `page.route`. That only handles HTTP requests.",
+        "Using `waitForTimeout` to wait for a message. It is slow when the message is quick and fails when the message is late."
+      ],
+      "followUps": [
+        "What would you assert after the server pushes a message?",
+        "How would you test that the page reconnects after the connection closes?"
+      ],
+      "skills": [
+        "network-mocking",
+        "network-monitoring",
+        "web-http"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    },
+    {
+      "id": "iq-network-mocking-010",
+      "area": "network-mocking",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Set a team policy for mocking",
+      "prompt": "Your team has many mocks. Some tests stay green while the real app is broken. As the lead, what policy do you set for mocks, so they help and do not mislead?",
+      "keyPoints": [
+        "Define which layers may be mocked: third-party and hard-to-create cases only.",
+        "Build mocks from the real contract or from real recorded replies.",
+        "Add contract checks so a change to the real API is noticed.",
+        "Keep a small set of real end-to-end tests for the main journeys.",
+        "Keep mocks in shared files, so each fix is made once.",
+        "Review mocks in code review, and refresh old recordings on a plan."
+      ],
+      "modelAnswer": "I would write a short rule. We may mock services we do not own and cases that are hard to create for real, such as errors and slow replies. We do not mock our own API in the main journeys. Mock data comes from the real contract or from real recordings, and it lives in shared files, so one fix helps everyone. Contract checks run against the real API, so a change is noticed even when mocks stay the same. A small set of end-to-end tests runs without mocks. In code review, we ask of each mock: what real risk does this remove, and what does it hide?",
+      "commonMistakes": [
+        "Banning mocks completely. Tests become slow and some cases cannot be tested.",
+        "Letting each test write its own mock. The copies drift and nobody knows which one is right."
+      ],
+      "followUps": [
+        "How do you find the mocks that already hide problems?",
+        "Who owns the shared mock files?"
+      ],
+      "skills": [
+        "network-mocking",
+        "enterprise-standards",
+        "risk-test-strategy"
+      ],
+      "explanation": "Compare your answer with the key points. A strong answer names the main idea first and then gives a reason for it."
+    }
+  ]
+}

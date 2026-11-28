@@ -1,0 +1,278 @@
+{
+  "area": "git",
+  "questions": [
+    {
+      "id": "iq-git-001",
+      "area": "git",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Read git status output and choose the next command",
+      "prompt": "You edited `tests/login.spec.ts`. You run `git status` and see:\n\n```\nChanges not staged for commit:\n  modified:   tests/login.spec.ts\n```\n\nYou want this change in your next commit. Which command do you run next?",
+      "options": [
+        "`git push`",
+        "`git commit -m \"Fix login test\"` only",
+        "`git add tests/login.spec.ts`",
+        "`git stash`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A commit only saves what is staged. `git add` moves the change to the staging area. After that, `git commit` will include it.",
+      "optionNotes": {
+        "0": "`git push` sends commits to a remote. There is no new commit yet.",
+        "1": "A commit with nothing staged finds nothing to save. Git says there are no changes added to commit.",
+        "3": "`git stash` puts your changes aside. That is the opposite of what you want here."
+      },
+      "skills": [
+        "git"
+      ]
+    },
+    {
+      "id": "iq-git-002",
+      "area": "git",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Predict what a commit contains after more edits",
+      "prompt": "You run these steps in order:\n\n1. Write `a.txt` with the text `one`.\n2. `git add a.txt`\n3. Change `a.txt` to the text `two`.\n4. `git commit -m \"Add a\"`\n\nWhat is saved in the commit?",
+      "options": [
+        "The text `two`, because it is the latest edit.",
+        "The text `one`. The change to `two` is still unstaged.",
+        "Nothing. Git needs a second `git add`.",
+        "Git shows an error because the file changed after `git add`."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`git add` copies the file as it is at that moment into the staging area. A commit saves the staged copy. The later edit stays as an unstaged change, and `git status` would still show `a.txt` as modified.",
+      "optionNotes": {
+        "0": "Git does not look at the working file when it commits. It uses what was staged.",
+        "2": "The first `git add` already staged the text `one`, so there is something to commit.",
+        "3": "Git allows this. It is common to have both a staged and an unstaged change in one file."
+      },
+      "skills": [
+        "git"
+      ]
+    },
+    {
+      "id": "iq-git-003",
+      "area": "git",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Explain the staging area and why it exists",
+      "prompt": "You changed five files. Three belong to a fix for the login test. Two are about a different task. How would you use the staging area to make clean commits? Why is it useful?",
+      "keyPoints": [
+        "The staging area holds the changes that go into the next commit",
+        "Add only the three login files with git add",
+        "Commit them with a clear message",
+        "Then add and commit the other two files separately",
+        "Small, focused commits are easier to review and to undo"
+      ],
+      "modelAnswer": "The staging area is a waiting place for the next commit. I would run `git add` for only the three login files. Then I would run `git commit` with a message such as `Fix login test wait`. After that I would add the other two files and make a second commit with its own message. Each commit now has one purpose. A reviewer can read it quickly. If one change causes a problem, I can undo that commit alone.",
+      "commonMistakes": [
+        "Using `git add .` for everything. It puts unrelated changes in one commit and makes it hard to review or undo.",
+        "Writing a message like `changes`. A future reader cannot tell what the commit does."
+      ],
+      "followUps": [
+        "How would you check what is staged before you commit?"
+      ],
+      "skills": [
+        "git"
+      ],
+      "explanation": "The staging area is a waiting place for the next commit. I would run `git add` for only the three login files."
+    },
+    {
+      "id": "iq-git-004",
+      "area": "git",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Decide which files belong in .gitignore",
+      "prompt": "A Playwright project has these items. Which ones should go in `.gitignore`? Select all that apply.",
+      "options": [
+        "`node_modules/`",
+        "`tests/login.spec.ts`",
+        "`playwright-report/`",
+        "`package-lock.json`",
+        "A `.env` file that holds real passwords"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Installed packages and generated reports can be rebuilt, so they should not be saved. A file with real secrets must never be shared. Test code and the lock file are part of the project and must be committed.",
+      "optionNotes": {
+        "1": "Test code is the main product of the repository. If you ignore it, nobody else can run it.",
+        "3": "The lock file records exact package versions. Committing it makes installs the same for everyone."
+      },
+      "skills": [
+        "git"
+      ],
+      "multi": true
+    },
+    {
+      "id": "iq-git-005",
+      "area": "git",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Read the markers of a merge conflict",
+      "prompt": "You are on the branch `main`. You run `git merge feature/slow-env`. Git stops and the file contains:\n\n```\n<<<<<<< HEAD\nconst timeout = 5000;\n=======\nconst timeout = 10000;\n>>>>>>> feature/slow-env\n```\n\nWhat does the part between `<<<<<<< HEAD` and `=======` show?",
+      "options": [
+        "The version from `main`, the branch you are on.",
+        "The version from `feature/slow-env`.",
+        "The version that Git thinks is correct.",
+        "The old version from before both changes."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "`HEAD` points to the branch you are on, which is `main`. The part after `=======` comes from the branch you are merging in. You must choose or combine the two, remove the markers, then add and commit.",
+      "optionNotes": {
+        "1": "That version is the second part, between `=======` and `>>>>>>>`.",
+        "2": "Git does not guess. That is why it stopped and asked you to decide.",
+        "3": "The old shared version is not shown with the default marker style."
+      },
+      "skills": [
+        "git"
+      ]
+    },
+    {
+      "id": "iq-git-006",
+      "area": "git",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Explain why .gitignore does not hide a file that is already tracked",
+      "prompt": "You add `.env` to `.gitignore`. Later `git status` still shows `.env` as modified. Why does this happen? What do you do, and what else must you think about if the file holds a real password?",
+      "keyPoints": [
+        "The file was committed earlier, so Git already tracks it",
+        ".gitignore only affects files that are not tracked yet",
+        "Run git rm --cached .env to stop tracking, keep the local file",
+        "Commit that change",
+        "The old commits still contain the secret, so change the password"
+      ],
+      "modelAnswer": "Git tracks the file because it was committed earlier. The `.gitignore` list only affects files that are not tracked. To fix it, I run `git rm --cached .env`. This removes the file from Git but keeps it on my disk. Then I commit that change. If the file held a real password, the old commits still contain it. Anyone with the history can read it. So I must change the password and treat the old one as unsafe.",
+      "commonMistakes": [
+        "Deleting the file from the folder only. The next commit then records a deletion and teammates lose their local copy.",
+        "Thinking the secret is gone after the new commit. The old commits still show it."
+      ],
+      "followUps": [
+        "How can a team stop secrets from being committed in the first place?"
+      ],
+      "skills": [
+        "git",
+        "security-test-data"
+      ],
+      "explanation": "Git tracks the file because it was committed earlier. The `.gitignore` list only affects files that are not tracked."
+    },
+    {
+      "id": "iq-git-007",
+      "area": "git",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Read git log output and predict the merge result",
+      "prompt": "`git log --oneline --all` shows:\n\n```\nc3f1a2b (HEAD -> fix-login) Fix login wait\n9d0e4aa Add login test\n5b7c1de (main) Add config\n```\n\nYou run `git switch main` and then `git merge fix-login`. What happens?",
+      "options": [
+        "Git always creates a new merge commit with two parents.",
+        "Git reports a conflict in the login test.",
+        "Git stops with an error because `fix-login` is behind `main`.",
+        "Git does a fast-forward. `main` moves to `c3f1a2b` and no new merge commit is made."
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "`main` has no commit that `fix-login` lacks. The commit `5b7c1de` is already in the history of `fix-login`. So Git can just move the `main` label forward.",
+      "optionNotes": {
+        "0": "A merge commit is needed only when both branches have their own new commits. By default Git skips it when a fast-forward is possible.",
+        "1": "A conflict needs both branches to change the same lines. Only one branch has new commits here.",
+        "2": "`fix-login` is ahead of `main`, not behind. The log shows two extra commits."
+      },
+      "skills": [
+        "git"
+      ]
+    },
+    {
+      "id": "iq-git-008",
+      "area": "git",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Undo a bad commit on a shared branch safely",
+      "prompt": "A teammate pushed a commit to the shared branch `main`. It breaks the test run, and CI is red for everybody. Others have already pulled it. What is the safest way to fix `main` fast?",
+      "options": [
+        "Run `git reset --hard` to the commit before it, then force-push `main`.",
+        "Run `git revert <commit>` and push the new commit.",
+        "Delete the local repository and clone it again.",
+        "Ask everyone to stop pulling until the commit is removed from the history."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`git revert` adds a new commit that undoes the bad one. It does not change old history. Everyone can pull it in the normal way, and CI can turn green again.",
+      "optionNotes": {
+        "0": "A force-push rewrites shared history. People who already pulled the bad commit now have a different history from the server. This causes confusion and lost work.",
+        "2": "A fresh clone of your own copy does not change the shared branch on the server.",
+        "3": "Stopping the team is slow and does not fix anything. A revert fixes the branch in minutes."
+      },
+      "skills": [
+        "git",
+        "enterprise-standards"
+      ]
+    },
+    {
+      "id": "iq-git-009",
+      "area": "git",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Set branch and review practice for a shared test repository",
+      "prompt": "Five people add tests to one repository. Reviews are slow, `main` is sometimes red, and some pull requests are huge. What Git practices would you set up? Explain how each one helps.",
+      "keyPoints": [
+        "Short branches that start from an up-to-date main",
+        "Small pull requests with one purpose",
+        "CI runs on every pull request, and main only accepts green changes",
+        "Review checklist: stable locators, no fixed sleeps, no secrets, no generated files",
+        "Clear commit messages and a written team rule"
+      ],
+      "modelAnswer": "I would ask for short branches that start from an up-to-date `main` and are merged within a day or two. Each pull request has one purpose, so it is small and quick to review. CI runs on every pull request, and `main` accepts only changes where the checks are green. This keeps `main` healthy. I would give reviewers a short checklist. It covers stable locators, no fixed sleeps, no secrets and no generated files such as reports. I would write these rules down and keep them short, so the team can follow them without effort.",
+      "commonMistakes": [
+        "Long-living branches. They drift far from main and create large, painful conflicts.",
+        "Making rules only by agreement in chat. Without CI and a written checklist, people forget them."
+      ],
+      "followUps": [
+        "When would you choose a squash merge over a normal merge?"
+      ],
+      "skills": [
+        "git",
+        "enterprise-standards"
+      ],
+      "explanation": "I would ask for short branches that start from an up-to-date `main` and are merged within a day or two. Each pull request has one purpose, so it is small and quick to review."
+    },
+    {
+      "id": "iq-git-010",
+      "area": "git",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Respond to a secret committed to a shared repository",
+      "prompt": "A tester committed an API token for the test environment. It was pushed to the shared repository two days ago. Many people have pulled it. What do you do, in what order, and why?",
+      "keyPoints": [
+        "Make the token useless first: revoke or rotate it",
+        "Remove it from the current files and use a safe store instead",
+        "Understand that old commits keep it, so deleting the file is not enough",
+        "Decide with the team whether to rewrite history, and who does it",
+        "Check logs for use of the token",
+        "Prevent it next time: ignore rules, secret scanning, short training, no blame"
+      ],
+      "modelAnswer": "The first step is to make the token useless. I revoke it and create a new one. Changing the repository comes second, because many people already have a copy. Next I remove the token from the files and load the new one from a safe place, such as a CI secret. The old commits still contain the token. Rewriting history is possible, but it needs a plan and a clear message to the team, because everyone must update. I also check access logs to see if the old token was used. To stop it happening again, I add ignore rules and a secret scan in CI. I explain the cause to the team without blame.",
+      "commonMistakes": [
+        "Deleting the file and calling it done. The secret stays in history and in every clone.",
+        "Rewriting history first. This does not help if the token is still valid, and it can disturb the team."
+      ],
+      "followUps": [
+        "What would you tell the team about the order of these steps?"
+      ],
+      "skills": [
+        "git",
+        "security-test-data",
+        "enterprise-standards"
+      ],
+      "explanation": "The first step is to make the token useless. I revoke it and create a new one."
+    }
+  ]
+}

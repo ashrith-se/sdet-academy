@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-design-verbal-plan",
+  "title": "Round task 2: four problems in a teammate's test plan",
+  "kind": "debug",
+  "lessonId": "iv-round-design-verbal",
+  "languages": ["js"],
+  "instructions": "A teammate wrote a test plan for a gift card at checkout and asks for a review. The plan looks neat. A reviewer says it has four problems: one with the time, one with a number, one with what is faked, and one with the data and the claim.\n\n**Goal:** fix the plan so that every fact in it is true.\n\n**Steps**\n1. Read the facts in the comments at the top of the file.\n2. Add up the minutes of the selected tests. Compare with the budget and with the number in the plan.\n3. At `// 👉 YOUR TURN`, fix `selected`, `totalMinutes`, `mocked`, `dataPlan` and `claim`.\n4. Press **Run**.\n\n**When it works you will see:** six green checks. Each failed check names the problem.\n\nGive yourself 10 minutes. Say each problem out loud, with its number. The academy checks the facts and the numbers. It cannot judge how well you write. Stuck? Hints are free.",
+  "skills": ["risk-test-strategy", "test-data-management", "interview-communication"],
+  "hints": [
+    "The selected tests add up to 2 + 2 + 4 + 4 + 12 + 10 + 15 = 49 minutes. The budget is 25. Slow e2e tests may use half of the minutes at most.",
+    "Remove e2e-error and e2e-full-order. Then add the minutes again and write the sum in totalMinutes.",
+    "Fake only the outside provider. Our own orders-api stays real. The clean-up sentence must name POST /__reset. The claim must say what is NOT covered.",
+    "selected: unit-balance, unit-cents, api-max-cards, api-expired, e2e-apply. totalMinutes: 24. mocked: ['giftcard-provider']."
+  ],
+  "learnerFile": { "js": "plan.js" },
+  "mutants": [],
+  "timeoutMs": 60000,
+  "mode": "node"
+}

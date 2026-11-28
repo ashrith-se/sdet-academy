@@ -1,0 +1,80 @@
+{
+  "mocks": [
+    {
+      "id": "mock-junior-1",
+      "band": "junior",
+      "title": "Junior mock: basics, a small coding task and one explanation",
+      "minutes": 45,
+      "questionCount": 8,
+      "roundLessonId": "iv-round-js-ts-coding",
+      "verbal": {
+        "prompt": "Explain how you would test a login page. Say what you would check, how you would find the fields on the page, and how you would know that your test can fail.",
+        "keyPoints": [
+          "Names the happy path: a right email and password lead to the signed-in page.",
+          "Names at least two failure cases: a wrong password and an empty field.",
+          "Finds fields by label or role, because users see them.",
+          "Checks a clear result, such as a message or the page address, and not only that a button exists.",
+          "Says the test must fail when the page is wrong, and shows how to check that.",
+          "Uses made-up test data and never real passwords."
+        ]
+      }
+    },
+    {
+      "id": "mock-intermediate-1",
+      "band": "intermediate",
+      "title": "Intermediate mock: HTTP and API questions, an API coding round and one explanation",
+      "minutes": 60,
+      "questionCount": 10,
+      "roundLessonId": "iv-round-api-coding",
+      "verbal": {
+        "prompt": "Explain how your test framework handles test data and parallel runs. Say where the data comes from, how tests stay apart from each other, and how you clean up.",
+        "keyPoints": [
+          "Each test makes its own data, for example with a unique name or email.",
+          "Tests do not depend on the order or on each other.",
+          "Set-up uses the API or a fixture, and not the slow screen steps.",
+          "Clean-up happens after each test, or the data is unique so no clean-up is needed.",
+          "Names what is shared between parallel workers, such as one server, and how that is kept safe.",
+          "Gives an example of a failure that shared data caused, and how it was found."
+        ]
+      }
+    },
+    {
+      "id": "mock-senior-1",
+      "band": "senior",
+      "title": "Senior mock: reliability questions, a debugging round and one explanation",
+      "minutes": 75,
+      "questionCount": 12,
+      "roundLessonId": "iv-round-debugging",
+      "verbal": {
+        "prompt": "Walk me through how you would find the root cause of a flaky checkout test. Say what you look at first, how you prove the cause, and what you do so it does not come back.",
+        "keyPoints": [
+          "Starts with facts: the failure message, the trace, how often it fails, and what changed.",
+          "Reproduces the failure, for example by running the test many times or in a different order.",
+          "Sorts the causes into groups: timing, shared data, the environment, or a real product bug.",
+          "Changes one thing at a time and proves the cause before the fix.",
+          "Fixes the cause and does not only add a retry or a longer wait.",
+          "Adds a guard: a better check, a data rule, a review item or a tracked flaky list."
+        ]
+      }
+    },
+    {
+      "id": "mock-lead-1",
+      "band": "lead",
+      "title": "Lead mock: strategy questions, a design round and one explanation",
+      "minutes": 90,
+      "questionCount": 14,
+      "roundLessonId": "iv-round-design-verbal",
+      "verbal": {
+        "prompt": "Your team has 400 slow end-to-end tests and releases are late. Explain how you would change the test strategy, and how you would show the team that the change worked.",
+        "keyPoints": [
+          "Measures first: run time, flaky rate, and which tests found real defects.",
+          "Moves checks to a lower level, such as api and unit tests, when a lower level can find the problem.",
+          "Keeps a small set of end-to-end tests for the most important user journeys.",
+          "Names a trade-off and its cost, for example less realism for more speed.",
+          "Gives a plan in steps with owners, and a rule for quarantine and removal of flaky tests.",
+          "Chooses numbers that show the result, such as run time, flaky rate and escaped defects, and says how often to look at them."
+        ]
+      }
+    }
+  ]
+}

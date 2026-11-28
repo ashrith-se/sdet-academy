@@ -1,0 +1,19 @@
+{
+  "id": "iv-round-playwright-coding-signup",
+  "title": "Round task 1: the sign-up page",
+  "kind": "guided",
+  "lessonId": "iv-round-playwright-coding",
+  "languages": ["js", "ts"],
+  "instructions": "**Goal:** finish a small Playwright test file for the sign-up page of the practice Accessibility lab. Two expected values are left for you.\n\nThe file has three tests. The first test already fills the form.\n\n**Steps**\n1. Find `// 👉 YOUR TURN 1`. Replace `'TODO'` with the message the page shows after the account is created. It is `Account created for` and then the email you typed.\n2. Find `// 👉 YOUR TURN 2`. Replace `'TODO'` with the name of the logo image.\n3. Press **Run**.\n\n**When it works you will see:** three green tests. This exercise is slow: expect about 1 to 2 minutes. Then the academy turns on three planted defects, one at a time: the labels are missing, the button is not a real button, and the logo has no text. Your file must fail for each of them.\n\nGive yourself 10 minutes. Stuck? Hints are free.",
+  "skills": ["locators", "actions-assertions-sync", "interview-communication"],
+  "hints": [
+    "Only two values change: the text in `toHaveText` and the name in `getByRole('img', ...)`.",
+    "The message starts with `Account created for ` and ends with the email you typed in the form.",
+    "The email in the form is sam@example.test. The logo name is the words Academy and logo.",
+    "'Account created for sam@example.test' and 'Academy logo'"
+  ],
+  "learnerFile": { "js": "signup.spec.js", "ts": "signup.spec.ts" },
+  "mutants": ["q-a11y-no-label", "q-a11y-div-button", "q-a11y-no-alt"],
+  "timeoutMs": 160000,
+  "mode": "playwright"
+}

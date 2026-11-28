@@ -1,0 +1,88 @@
+{
+  "id": "iv-round-api-coding-quiz",
+  "lessonId": "iv-round-api-coding",
+  "title": "Check yourself: the API coding round",
+  "skills": ["pw-api-testing", "api-auth-test-data", "interview-communication"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A customer sends 5000.01 when the daily limit is 5000.00. Which answer fits the rules of the Practice Bank?",
+      "options": [
+        "Status 200 and the transfer works.",
+        "Status 422 because the input is bad.",
+        "Status 409 with the code `DAILY_LIMIT_EXCEEDED`.",
+        "Status 500 because the bank crashed."
+      ],
+      "answer": [2],
+      "explanation": "The amount is a valid number. The problem is the state of the account today, because the limit is used up. A rule about state is a conflict: 409. Bad input, such as a negative amount, is 422.",
+      "optionNotes": {
+        "1": "422 is for input that is wrong by itself, such as -500."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A check confirms a transfer and only asserts `status === 200`. The bank has a defect: it never takes money from the sender. What happens to the check?",
+      "options": [
+        "It fails, because the money is missing.",
+        "It passes, because the status is still 200.",
+        "It crashes with an error.",
+        "It passes only on the second run."
+      ],
+      "answer": [1],
+      "explanation": "A status code says that the call was accepted. It does not say that the money moved. Check the balance before and after. A check that cannot fail on a real defect gives false comfort.",
+      "optionNotes": {
+        "0": "The check never looks at the money, so it cannot see the defect."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "Which wanted value is better in a check of the balance after a transfer of 5000 cents?",
+      "options": [
+        "`795000`, because that was the result in the last run.",
+        "`before - 5000`, where `before` is the balance read at the start of this run.",
+        "Any number above zero.",
+        "The balance after the transfer, read from the same call."
+      ],
+      "answer": [1],
+      "explanation": "The wanted value should come from the start of this run. Then the check works on the first run and on every later run. A fixed number only describes one moment.",
+      "optionNotes": {
+        "3": "Comparing a value with itself always passes, so it proves nothing."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "The academy runs your API checks against a bank with a planted defect. Why?",
+      "options": [
+        "To slow the run down.",
+        "To teach you how banks are built.",
+        "To prove that your checks can fail when something is wrong.",
+        "To fill the audit log."
+      ],
+      "answer": [2],
+      "explanation": "A check that passes on a healthy system may also pass on a broken one. A planted defect shows whether the check can see the problem. The same idea in real work is called checking that a test can fail.",
+      "optionNotes": {
+        "1": "The goal is about your checks, not about how the bank is built."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "You get an API round with a login and a transfer endpoint. You have 25 minutes. What is a good plan?",
+      "options": [
+        "Write all checks first and run them once at the end.",
+        "Check the happy path first and run it. Then add one rule at a time, running after each one.",
+        "Only test the error cases, because the happy path is obvious.",
+        "Ask the interviewer to write the first test."
+      ],
+      "answer": [1],
+      "explanation": "A working happy path proves your set-up is right: the login, the token and the base URL. Then each new rule is a small step. If a run fails, you know the last change caused it.",
+      "optionNotes": {
+        "0": "A single run at the end hides which line is wrong."
+      }
+    }
+  ]
+}

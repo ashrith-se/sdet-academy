@@ -1,0 +1,88 @@
+{
+  "id": "iv-round-debugging-quiz",
+  "lessonId": "iv-round-debugging",
+  "title": "Check yourself: the debugging round",
+  "skills": ["debugging-trace", "flaky-diagnosis", "interview-communication"],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single",
+      "prompt": "A robot stops with this error:\n\n```\nTypeError: Cannot read properties of undefined (reading 'balanceCents')\n```\n\nThe line before it is `const account = call(base, 'GET', '/accounts/ACC-1001');`. What is the most likely cause?",
+      "options": [
+        "The bank is switched off.",
+        "The word `await` is missing, so `account` is a Promise and not the answer.",
+        "The account number is too long.",
+        "The test needs more memory."
+      ],
+      "answer": [1],
+      "explanation": "An async function returns a Promise. A Promise has no `body`, so `account.body` is `undefined`. Reading `balanceCents` from `undefined` gives the error. Adding `await` gives the real answer.",
+      "optionNotes": {
+        "0": "If the bank were off, you would see a connection error, not this one."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "single",
+      "prompt": "A test waits with `await sleep(300)` and then checks a job. The job is sometimes ready after 50 ms and sometimes after 900 ms. What is wrong?",
+      "options": [
+        "The sleep is too slow for the quick case and too short for the slow case.",
+        "Nothing, 300 ms is a good value.",
+        "The sleep should be 10 seconds, so it always works.",
+        "The check should come before the sleep."
+      ],
+      "answer": [0],
+      "explanation": "A fixed wait is a guess. It wastes time when the job is quick and fails when the job is slow. Wait until the job is ready, with a time limit. Then the test is as fast as it can be and still safe.",
+      "optionNotes": {
+        "2": "A long sleep stops the flakiness but makes every run slow. Waiting for the real signal is better."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "single",
+      "prompt": "A test passes the first time you run it. It fails every time after that with `Email already used`. What do you suspect first?",
+      "options": [
+        "Leftover data from the earlier run.",
+        "A bug in Node.",
+        "A slow computer.",
+        "A wrong version of the browser."
+      ],
+      "answer": [0],
+      "explanation": "The test used the same data twice, and the system kept the first copy. Make data unique for each run, or clean up after each test. This is the most common cause of tests that break each other.",
+      "optionNotes": {
+        "2": "A slow computer causes timeouts. It does not remember an email."
+      }
+    },
+    {
+      "id": "q4",
+      "type": "single",
+      "prompt": "This check is meant to test a cart total:\n\n```js\nassert.ok(cart.total() > 0);\n```\n\nWhich wrong total would it still accept?",
+      "options": [
+        "0",
+        "-100",
+        "2999 when the right total is 3000",
+        "It accepts none of them."
+      ],
+      "answer": [2],
+      "explanation": "2999 is above zero, so the weak check passes. Work out the wanted total from the items and compare it with `assert.equal`. Then a total that is off by one cent fails.",
+      "optionNotes": {
+        "0": "0 is not above zero, so the weak check does catch it. The danger is the numbers that look fine."
+      }
+    },
+    {
+      "id": "q5",
+      "type": "single",
+      "prompt": "In a debugging round, which order of steps do interviewers like to see?",
+      "options": [
+        "Change several lines at once, then run.",
+        "Read the error, say a guess, change one thing, run again.",
+        "Delete the test and write a new one.",
+        "Run the test ten times and hope it passes."
+      ],
+      "answer": [1],
+      "explanation": "Reading the error first uses the clue the tool gives you. Saying a guess lets the interviewer follow your thinking. One change at a time shows which change fixed the problem.",
+      "optionNotes": {
+        "0": "With several changes you cannot know which one helped, or which one broke something."
+      }
+    }
+  ]
+}

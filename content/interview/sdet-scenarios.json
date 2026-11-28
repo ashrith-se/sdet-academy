@@ -1,0 +1,423 @@
+{
+  "area": "sdet-scenarios",
+  "questions": [
+    {
+      "id": "iq-sdet-scenarios-001",
+      "area": "sdet-scenarios",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Choose what to automate first with a risk score",
+      "prompt": "Scenario: you join a team that has no automation. You have time to automate ONE check this week. The team gives you a table. The risk score is likelihood times impact, each from 1 to 5.\n\n| Check | Likelihood | Impact |\n|---|---|---|\n| Pay with a valid card | 4 | 5 |\n| Change the colour of the promo banner | 2 | 1 |\n| Search for a product by name | 4 | 3 |\n| Upload a profile photo | 3 | 1 |\n\nWhich check do you automate first, and why?",
+      "options": [
+        "Pay with a valid card, because its score is 20, the highest.",
+        "Search, because it is the easiest page to automate.",
+        "Banner colour, because it takes only five minutes.",
+        "Profile photo, because file upload is a good skill to show."
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "Pay with a valid card has the score 4 x 5 = 20. Search has 12, profile photo has 3 and banner colour has 2. Choose by risk first, not by how easy the check is.",
+      "optionNotes": {
+        "1": "Ease is a reason to do a check soon, not first. Search has a score of 12, lower than payment.",
+        "2": "A quick check with a score of 2 protects almost nothing. Choosing by effort is a common mistake.",
+        "3": "Showing a skill is not a risk reason. This check has a score of 3."
+      },
+      "skills": [
+        "risk-test-strategy",
+        "testing-test-design"
+      ]
+    },
+    {
+      "id": "iq-sdet-scenarios-002",
+      "area": "sdet-scenarios",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Pick the defect report title that a developer can use",
+      "prompt": "You tested checkout in the practice app and the server answered with status 500 when you paid with a valid card. Which title is the best for the defect report?",
+      "options": [
+        "Checkout broken",
+        "The developer's change from Monday ruined payment again",
+        "Please look at the payment page when you have time",
+        "Paying with a valid card returns status 500 and no order number"
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "A good title says what is broken, in one line, with the visible result. It names the action (pay with a valid card) and the result (status 500, no order number). A developer can search for it and understand it without opening the report.",
+      "optionNotes": {
+        "0": "Too short. It does not say which part is broken or what you saw.",
+        "1": "It blames a person and states a cause that you have not proved. Reports describe the problem and the evidence, not people.",
+        "2": "It has no problem and no result. The reader must open the report to learn anything."
+      },
+      "skills": [
+        "interview-communication",
+        "reporting"
+      ]
+    },
+    {
+      "id": "iq-sdet-scenarios-003",
+      "area": "sdet-scenarios",
+      "band": "junior",
+      "kind": "open",
+      "competency": "Write a defect report with evidence",
+      "prompt": "While testing the practice shop, you add a mug that costs 12.00 and a pen that costs 3.50 to the cart. The cart page shows a total of 15.00. You expected 15.50. Describe the defect report you would write. Name each part and give an example of what you put in it.",
+      "keyPoints": [
+        "Title: one line with the problem, for example the cart total is wrong with two items",
+        "Environment: browser and version, operating system, app version",
+        "Numbered steps that a stranger can repeat",
+        "Expected result (15.50) and actual result (15.00)",
+        "Evidence: a screenshot, a trace or a log line",
+        "A fair severity, with a short reason"
+      ],
+      "modelAnswer": "My title would be: Cart total is 15.00, not 15.50, with a mug and a pen. For the environment I would write the browser and its version, the operating system and the app version. The steps would be numbered: open the shop, add the mug (12.00), add the pen (3.50), open the cart. Expected: 15.50. Actual: 15.00. I would attach a screenshot of the cart and the trace if a test found it. I would set the severity high, because a wrong total touches money, and say why in one line.",
+      "commonMistakes": [
+        "Writing only 'The total is wrong'. The developer cannot repeat it or see what you expected.",
+        "Writing a guess about the cause as a fact. A guess may send the developer to the wrong file; mark it as a guess.",
+        "Leaving out the environment. A bug that only shows in one browser cannot be found without it."
+      ],
+      "followUps": [
+        "The developer says it works on their computer. What do you add to the report?",
+        "How would you change the severity if the wrong total only happened with a 100 percent discount code?"
+      ],
+      "skills": [
+        "reporting",
+        "interview-communication"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-sdet-scenarios-004",
+      "area": "sdet-scenarios",
+      "band": "junior",
+      "kind": "choice",
+      "competency": "Report coverage and known gaps honestly from a result table",
+      "prompt": "Scenario: your test run ended with this table.\n\n| Area | Planned | Passed | Failed | Skipped |\n|---|---|---|---|---|\n| Login | 5 | 5 | 0 | 0 |\n| Search | 6 | 6 | 0 | 0 |\n| Checkout | 6 | 4 | 2 | 0 |\n| Refunds | 3 | 0 | 0 | 3 |\n\nSelect ALL the statements that are honest.",
+      "options": [
+        "15 of the 20 planned checks have a passed result as proof.",
+        "Refunds is a known gap, because no test passed there.",
+        "The 3 skipped refund tests count as covered, because they exist.",
+        "The 2 failed checkout tests are findings to report, not coverage.",
+        "Login passed 5 of 5, so the whole app is safe."
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "multi": true,
+      "explanation": "Coverage here means checks that passed. 5 + 6 + 4 + 0 = 15 passed out of 20. A skipped test proved nothing, so Refunds is a known gap. A failed test is a finding. A good result in one area says nothing about the other areas.",
+      "optionNotes": {
+        "2": "A skipped test proves nothing. Counting it would hide the gap.",
+        "4": "Five passed login tests prove login only. Checkout and refunds are separate areas with their own risk."
+      },
+      "skills": [
+        "interview-communication",
+        "risk-test-strategy"
+      ]
+    },
+    {
+      "id": "iq-sdet-scenarios-005",
+      "area": "sdet-scenarios",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Review a teammate's test and find the blocking problem",
+      "prompt": "Scenario: a teammate opened a pull request. The description says: \"Adds a checkout test. It passes on my machine.\" This is the test:\n\n```ts\nimport { test, expect } from '@playwright/test';\n\ntest('checkout works', async ({ page }) => {\n  await page.goto('/checkout');\n  await page.waitForTimeout(5000);\n  await page.getByRole('button', { name: 'Pay' }).click();\n  expect(await page.locator('.msg').count()).toBeGreaterThanOrEqual(0);\n});\n```\n\nWhich review comment should be marked blocking?",
+      "options": [
+        "The test name should use the format 'area: action and result'.",
+        "`waitForTimeout(5000)` is slow, so use a condition to wait.",
+        "The last line can never fail, because a count is never below 0. The test proves nothing about payment.",
+        "The file should import `test` and `expect` on separate lines."
+      ],
+      "answer": [
+        2
+      ],
+      "multi": false,
+      "explanation": "A test that cannot fail gives false safety. `count()` returns 0 or more, so `toBeGreaterThanOrEqual(0)` is always true. It must check a real result, such as the order number. The other comments are good suggestions, but they can wait.",
+      "optionNotes": {
+        "0": "A clear name is a good suggestion. It does not stop the test from doing its job, so it is not blocking.",
+        "1": "A fixed wait is a real problem and worth a comment. But the test would still have a useful result if the assertion were real. A test that cannot fail is the more serious fault.",
+        "3": "This is a style choice with no effect on the result."
+      },
+      "skills": [
+        "enterprise-standards",
+        "actions-assertions-sync"
+      ]
+    },
+    {
+      "id": "iq-sdet-scenarios-006",
+      "area": "sdet-scenarios",
+      "band": "intermediate",
+      "kind": "choice",
+      "competency": "Calculate the pay-back time of an automation",
+      "prompt": "Scenario: a manager asks if automating a regression check is worth the cost. The facts are:\n- Manual: 45 minutes per run.\n- Automated: 3 minutes of attention per run.\n- The check runs 20 times a month.\n- Building the automation takes 40 hours.\n- Maintenance takes 4 hours a month.\n\nHow many months until the automation has paid back its build time?",
+      "options": [
+        "2 months",
+        "4 months",
+        "3 months",
+        "8 months"
+      ],
+      "answer": [
+        1
+      ],
+      "multi": false,
+      "explanation": "Manual cost per month: 20 x 45 minutes = 900 minutes = 15 hours. Automated cost per month: 20 x 3 minutes = 1 hour of attention, plus 4 hours of maintenance = 5 hours. The saving is 15 - 5 = 10 hours a month. The build cost of 40 hours is paid back after 40 / 10 = 4 months.",
+      "optionNotes": {
+        "0": "This ignores the maintenance hours or the attention time. You must subtract all the monthly cost of the automation.",
+        "2": "This forgets part of the monthly cost, so the saving looks larger than the 10 hours it really is.",
+        "3": "This halves the saving, perhaps by counting the manual cost twice. The saving is 10 hours a month."
+      },
+      "skills": [
+        "risk-test-strategy",
+        "interview-communication"
+      ]
+    },
+    {
+      "id": "iq-sdet-scenarios-007",
+      "area": "sdet-scenarios",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Choose tests within a time limit using risk",
+      "prompt": "Scenario: a release goes out in 2 days. The full suite has 120 tests and takes 3 hours. You only have time to run about 30 tests. The changes touch checkout and the promo code field. Explain how you choose the 30 tests, and how you tell the team what you did not run.",
+      "keyPoints": [
+        "Start from the change: the areas that changed (checkout, promo codes) have the highest likelihood of new defects",
+        "Score the other areas by likelihood and impact and fill the budget from the top",
+        "Cover the highest risks at two levels when possible (an API test and an end-to-end test)",
+        "Add a small smoke set for login and the main journey, to find a broken build early",
+        "Write down what was not run and its risk, so the team decides with full facts",
+        "Do not claim the release is safe; say what has proof and what has not"
+      ],
+      "modelAnswer": "I start from the change, because new code is where new defects are most likely. Checkout and the promo code field go first. I score the other areas by likelihood and impact and add tests from the top of the list until I have about 30. For the highest risks I want an API test and an end-to-end test. I add a few smoke tests for login and the main journey, so a broken build is found early. Then I write a short note. It lists the areas I did not run and the risk of each. The team and the product owner can then decide with the facts.",
+      "commonMistakes": [
+        "Running the first 30 tests in file order. File order has no link to risk.",
+        "Running the easiest 30 tests. Easy tests are often low risk, so the budget protects little.",
+        "Saying 'all good' at the end. With 90 tests not run, the honest message names the gaps."
+      ],
+      "followUps": [
+        "Tests for the promo field take 40 minutes by themselves. What do you cut, and what do you keep?",
+        "How would you choose these 30 tests faster the next time?"
+      ],
+      "skills": [
+        "risk-test-strategy",
+        "testing-test-design"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-sdet-scenarios-008",
+      "area": "sdet-scenarios",
+      "band": "intermediate",
+      "kind": "open",
+      "competency": "Respond when a developer rejects a defect as not a bug",
+      "prompt": "Scenario: you reported that the cart total is 15.00 and not 15.50. The developer closes it with the comment: \"Not a bug. Works as designed.\" You believe the report is right. What do you do?",
+      "keyPoints": [
+        "Stay calm and ask what the design says: check the requirement, the ticket or the product owner's decision",
+        "Compare the written requirement with the actual result and show the evidence again (steps, screenshot, trace)",
+        "If the requirement is unclear, ask the product owner to decide, so the decision is written down",
+        "If the design is right, update the test and close the report with a note, so nobody repeats the question",
+        "Talk about the behaviour and the user, not about the person"
+      ],
+      "modelAnswer": "First I check what the requirement says. If a written rule says the total includes the second item, I add the rule and my evidence to the report and ask the developer to look again. If no written rule exists, I ask the product owner to decide. Then the answer is written down and nobody has to guess. If the design is right, I say thank you, close the report with a note and fix my test or my expectation. I keep the talk about the behaviour and the user. I never write about who is right.",
+      "commonMistakes": [
+        "Reopening the report with no new information. Nothing has changed, so the same answer comes back.",
+        "Making it personal. A fight about who is right ends the cooperation, and the real question stays open.",
+        "Giving up without a written decision. The same question returns with the next tester."
+      ],
+      "followUps": [
+        "The product owner and the developer disagree. What is your next step?",
+        "How could a test name or a written acceptance rule prevent this talk?"
+      ],
+      "skills": [
+        "interview-communication",
+        "reporting"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-sdet-scenarios-009",
+      "area": "sdet-scenarios",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Read repeated results and decide which failure is a product bug",
+      "prompt": "Scenario: you ran the suite 5 times on the same build. Here is the history of 3 failing tests.\n\n| Test | Runs failed | Error |\n|---|---|---|\n| T1 pay with card | 5 of 5 | Expected `Total: 20.00`, received `Total: 19.99` |\n| T2 search results | 1 of 5 | Timeout 5000 ms waiting for the results list |\n| T3 profile photo | 5 of 5, only in Firefox | strict mode violation: getByLabel('Photo') resolved to 2 elements |\n\nWhich test is the most likely product bug, and what do you do with the others?",
+      "options": [
+        "T1, because it fails every time with a wrong value. Check T2 for timing and shared data, and check T3 for a locator problem in Firefox.",
+        "T2, because timeouts always mean the product is slow. Report all three as product bugs.",
+        "T3, because it fails every time. Ignore T1 and T2.",
+        "None of them. Re-run until all three pass, then report green."
+      ],
+      "answer": [
+        0
+      ],
+      "multi": false,
+      "explanation": "T1 fails in every run with a wrong value, so the product is the first suspect. T2 fails 1 in 5 times, so it is flaky: look for timing or shared data. T3 fails only in Firefox with a message that the locator matched 2 elements, so check the locator and the page in that browser. Do this before you blame the product.",
+      "optionNotes": {
+        "1": "One timeout in five runs points to flaky timing, not a slow product. Reporting all three as product bugs sends developers on a false search.",
+        "2": "T3 is consistent, but only in one browser, so the evidence points to a locator or browser difference first. T1 has the clearest wrong value.",
+        "3": "Re-running until green is the way to hide a real wrong value. T1 would fail again."
+      },
+      "skills": [
+        "flaky-diagnosis",
+        "debugging-trace"
+      ]
+    },
+    {
+      "id": "iq-sdet-scenarios-010",
+      "area": "sdet-scenarios",
+      "band": "senior",
+      "kind": "open",
+      "competency": "Plan the first two weeks on an inherited slow and flaky suite",
+      "prompt": "Scenario: you inherit an end-to-end suite of 400 tests. It takes 70 minutes. About 8 percent of tests are flaky. Developers ignore the result. Describe your first two weeks. Say what you measure and what you change first.",
+      "keyPoints": [
+        "Measure before you change: run time, pass rate, flaky rate and the slowest tests, so improvements have numbers",
+        "Read the failures and sort them by cause: product, test and environment",
+        "Remove the biggest waste first: fixed pauses, repeated UI logins, one worker, one long run",
+        "Quarantine flaky tests with an owner, a ticket and a date, so the main result is trusted again",
+        "Share a short report with numbers before and after, and name what is not fixed yet",
+        "Do not rewrite the whole suite; make small changes and measure each one"
+      ],
+      "modelAnswer": "In the first days I measure. I record the run time, the pass rate, the flaky rate and the ten slowest tests. I read the failures and sort them by cause. Then I take the biggest waste first. That is often fixed waits, a UI login in every test, and a run with one worker. I would use saved login state, real waits and more workers, then shards if needed. I quarantine flaky tests with an owner, a ticket and a date, so developers can trust the main result again. At the end of week two I share the numbers before and after. I also list what is still not fixed.",
+      "commonMistakes": [
+        "Rewriting the suite from the start. It takes months, the old risk stays, and no one can see progress.",
+        "Changing many things at once. Then you cannot tell which change helped.",
+        "Reporting 'it feels faster'. Without numbers, nobody can tell if it worked."
+      ],
+      "followUps": [
+        "After your changes, the run takes 35 minutes. How do you decide if that is good enough?",
+        "A developer asks you to delete all flaky tests. What do you answer?"
+      ],
+      "skills": [
+        "flaky-diagnosis",
+        "enterprise-standards",
+        "parallel-sharding"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-sdet-scenarios-011",
+      "area": "sdet-scenarios",
+      "band": "senior",
+      "kind": "choice",
+      "competency": "Design a reliable two-user end-to-end test",
+      "prompt": "Scenario: a seller lists an item and a buyer buys it. You must write an end-to-end test for this flow in Playwright. Select ALL the good design choices.",
+      "options": [
+        "Use one browser context for each user, so each user has their own session.",
+        "Use one page and log out and in again as the other user.",
+        "Wait for real conditions, such as the item appearing in the buyer's list, and not for a fixed time.",
+        "Wait with `waitForTimeout(10000)` after the seller saves.",
+        "Create unique data for each test run, so parallel tests do not use the same item."
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "multi": true,
+      "explanation": "Two contexts keep two sessions apart and let you act as each user in order. Waiting for a real condition makes the test as fast as the product and not slower. Unique data stops parallel tests from changing each other's items.",
+      "optionNotes": {
+        "1": "Switching users on one page is slow and hides bugs where both users are active together. It also breaks when the logout is flaky.",
+        "3": "A fixed pause is too long when the product is fast and too short when it is slow. It is a main source of flaky tests."
+      },
+      "skills": [
+        "contexts-auth-state",
+        "test-data-management",
+        "risk-test-strategy"
+      ]
+    },
+    {
+      "id": "iq-sdet-scenarios-012",
+      "area": "sdet-scenarios",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Answer a manager who wants everything automated",
+      "prompt": "Scenario: your manager says: \"Let us automate 100 percent of the manual test cases by the end of the year. Then we can cut the test team.\" You lead a team of 3 testers. How do you answer, and what do you propose instead?",
+      "keyPoints": [
+        "Agree with the goal (faster, safer releases) and do not argue about the number only",
+        "Explain that automation has a cost: build time, maintenance each month, and a return only for stable, repeated, high-risk checks",
+        "Some checks should stay manual or exploratory: new features, visual judgement, rare one-time checks",
+        "Propose a risk-based plan: score the areas, automate the top ones first, and put checks at the lowest level that works (unit, API, then end-to-end)",
+        "Show the return with numbers: build hours, monthly maintenance, saved minutes, and a pay-back time",
+        "Offer a few measurable goals, such as run time, flaky rate and known gaps, and review them each quarter"
+      ],
+      "modelAnswer": "I would agree with the goal, which is faster and safer releases. Then I would explain that 100 percent has a cost. Every automated test needs build time and monthly care. It pays back only when the check is stable, repeated and important. Some work is better done by a person, such as exploring a new feature. I would propose a plan by risk. We score the areas, automate the top ones, and test at the lowest level that works. I would show a pay-back time for the first three checks, using real hours. I would offer clear goals for run time, flaky rate and known gaps, and review them each quarter. I would also say that automation changes the team's work and does not remove the need for judgement.",
+      "commonMistakes": [
+        "Saying 'impossible' with no numbers. The manager hears a refusal, not a plan.",
+        "Agreeing to the number. The team then builds many low-value, flaky tests and the cost grows.",
+        "Counting only the build time. Maintenance is a monthly cost, and it often decides the return."
+      ],
+      "followUps": [
+        "The manager asks for one number to show progress. Which one do you give, and what does it hide?",
+        "Which three manual checks would you automate first, and why?"
+      ],
+      "skills": [
+        "risk-test-strategy",
+        "interview-communication",
+        "enterprise-standards"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-sdet-scenarios-013",
+      "area": "sdet-scenarios",
+      "band": "lead",
+      "kind": "open",
+      "competency": "Set a test strategy for a new product with an API and a web page",
+      "prompt": "Scenario: a new team builds an online shop with an API and a web front end. There is no test code yet. You have 3 testers and developers who will write unit tests. Describe the test strategy for the first quarter. Say what goes at each level and what you leave out on purpose.",
+      "keyPoints": [
+        "Use a pyramid: many fast unit tests (developers), a good number of API tests for rules and data, and few end-to-end tests for the main journeys",
+        "Choose end-to-end journeys that make money, protect data, or cross many parts (sign up, pay)",
+        "Test rules, errors and value combinations at the API or unit level, not through the page",
+        "Plan test data that each test owns, so parallel runs do not collide",
+        "Set up the pipeline early: a fast run on each pull request and a longer nightly run, with reports saved after failures",
+        "Name what is left out on purpose (rare layout details, low-risk pages) and the plan to review it"
+      ],
+      "modelAnswer": "I would use a pyramid. Developers write many unit tests. We write API tests for the rules, the errors and the data, because they are fast and exact. We keep the end-to-end tests few. They cover the journeys that matter most: sign up and pay. Rules and value combinations are tested lower down. Each test creates and owns its data, so parallel runs do not collide. In week one we set up the pipeline. It runs a fast set on each pull request and a longer set every night, and it saves the report even after a failure. We leave out small layout details and low-risk pages on purpose. We write that list down and review it each month.",
+      "commonMistakes": [
+        "Starting with many end-to-end tests. They are slow and break often, so the team stops trusting them.",
+        "Testing every error message through the page. The same rule can be tested faster and more exactly at the API level.",
+        "Leaving the pipeline for later. Tests nobody runs on every change lose their value."
+      ],
+      "followUps": [
+        "After one quarter, bugs still reach users from the refund area. How does your strategy change?",
+        "Which test would you add first for the API, and what would it check?"
+      ],
+      "skills": [
+        "risk-test-strategy",
+        "api-fundamentals",
+        "integrated-projects"
+      ],
+      "explanation": "A strong answer covers the key points and gives a reason for each choice, not only a list of terms."
+    },
+    {
+      "id": "iq-sdet-scenarios-014",
+      "area": "sdet-scenarios",
+      "band": "lead",
+      "kind": "choice",
+      "competency": "Give an honest release recommendation from test results",
+      "prompt": "Scenario: in the release meeting the product owner asks: \"Can we ship?\" Your numbers are: 100 planned tests, 82 passed, 10 failed, 8 skipped. The 10 failures are 4 reported product bugs (2 are high severity in checkout) and 6 test problems. The 8 skipped tests are for refunds, which had no test data. What is the best answer?",
+      "options": [
+        "\"82 percent passed, so the risk is low. Ship.\"",
+        "\"Wait until 100 percent pass. I cannot say more.\"",
+        "\"The 8 skipped tests do not matter, because nobody tested refunds before either.\"",
+        "\"I recommend a decision after the 2 high checkout bugs are fixed. 82 checks have proof. The 6 test problems are being fixed. Refunds has no proof yet, which is a known gap. Here is the risk of each item.\""
+      ],
+      "answer": [
+        3
+      ],
+      "multi": false,
+      "explanation": "The best answer gives facts and a recommendation, and it names the gaps. It separates what has proof (82), real product bugs (4, two of them high), test problems (6) and a gap (refunds). The product owner can then decide with the risk in business words. No test report can promise that a release is safe.",
+      "optionNotes": {
+        "0": "A pass percentage hides the 2 high bugs in checkout and the refund gap. A single number is not a risk statement.",
+        "1": "This gives the owner nothing to decide with. A good report says what is known and what is not, and it recommends an action.",
+        "2": "This is a guess. Not testing before is not proof that refunds work, and refunds touch money."
+      },
+      "skills": [
+        "interview-communication",
+        "risk-test-strategy",
+        "reporting"
+      ]
+    }
+  ]
+}

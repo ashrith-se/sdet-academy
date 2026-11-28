@@ -30,6 +30,10 @@ export const SECTIONS: NavSection[] = [
   { id: 'knowledge-library', label: 'Knowledge Library', hint: 'Reference material and glossaries' },
 ];
 
+/** Where a sidebar entry leads. A few entries have their own page instead of the lesson list. */
+const OWN_PAGE: Record<string, string> = { 'skill-mastery': '/mastery', 'interview-centre': '/interview', 'knowledge-library': '/library' };
+export const sectionPath = (id: string) => OWN_PAGE[id] ?? `/section/${id}`;
+
 export function sectionLabel(id: string): string {
   return SECTIONS.find((s) => s.id === id)?.label ?? id;
 }
