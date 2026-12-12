@@ -1,12 +1,11 @@
 # Documentation index
 
-Use this page to find the right guide. The documents stay separate where they describe different parts of the app, but this index provides one entry point.
+## App guides
 
-## Start here
-
-- [Development guide](DEVELOPMENT.md) — installation, startup, checks, project layout, and open-source preparation.
-- [Learner guide](APP_GUIDE.html) — what the app teaches and how to use its features.
-- [Final report](FINAL_REPORT.md) — implementation scope, verification previously completed, and known limitations.
+- [Learner guide](LEARNER_GUIDE.md) — start the app, follow a learning path, complete exercises, and manage progress.
+- [Developer and product owner guide](DEVELOPER_PRODUCT_OWNER_GUIDE.md) — architecture, local setup, product behavior, persistence, and maintenance.
+- PDF copies are available as [Learner Guide](LEARNER_GUIDE.pdf) and [Developer and Product Owner Guide](DEVELOPER_PRODUCT_OWNER_GUIDE.pdf).
+- [Development guide](DEVELOPMENT.md) — setup commands, checks, project layout, and safety notes.
 
 ## Learning content
 

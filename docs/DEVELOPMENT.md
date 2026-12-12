@@ -50,14 +50,15 @@ The full test suite includes exercise execution and real-browser checks, so it c
 npx playwright test -c tests/e2e/playwright.config.ts
 ```
 
-See [the final report](FINAL_REPORT.md) for the scope of checks previously run and the known limitations. Results can vary by operating system and browser installation.
+See the [developer and product owner guide](DEVELOPER_PRODUCT_OWNER_GUIDE.md) for architecture, maintenance, and current product limitations. Record actual command outcomes when validating a change; results can vary by operating system and browser installation.
 
 ## Project map
 
 - `src/` — web client, API server, execution runner, and local practice site
 - `content/` — lessons, exercises, quizzes, interview questions, and library entries
 - `tests/` — unit, content, security, and end-to-end checks
-- `docs/APP_GUIDE.html` — learner-facing product and curriculum guide
+- `docs/LEARNER_GUIDE.md` and `docs/LEARNER_GUIDE.pdf` — learner onboarding and app usage
+- `docs/DEVELOPER_PRODUCT_OWNER_GUIDE.md` and its PDF — architecture and product maintenance
 - `docs/MASTER_CURRICULUM.md` — curriculum map
 - `docs/CONTENT_GUIDE.md` — guidance for editing learning content
 - `docs/CONTRACTS.md` and `docs/LAB_CONTRACT_*.md` — practice lab behavior and API contracts
@@ -70,4 +71,4 @@ The exercise runner executes learner code with the permissions of the current op
 
 ## Open-source preparation
 
-Before publishing a public repository, review the tracked files and history for secrets, personal data, generated files, and material you do not have permission to publish. Add a suitable open-source license and confirm that dependencies and included content can be redistributed. This repository is currently configured as a private npm package; that does not prevent hosting its source on GitHub.
+Before distributing a release, review tracked files and Git history for secrets, personal data, generated files, and material you do not have permission to publish. Confirm that dependencies and included content can be redistributed, and add a license only when you are ready to choose one.
