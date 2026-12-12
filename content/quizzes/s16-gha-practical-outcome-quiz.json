@@ -48,7 +48,7 @@
         "Copy the secrets to your own repository to test them"
       ],
       "answer": [2],
-      "explanation": "A organization pipeline can deploy code and use secrets. Never connect to it or change it without clear permission from its owner.",
+      "explanation": "A shared pipeline can deploy code and use secrets. Never connect to it or change it without clear permission from its owner.",
       "optionNotes": {
         "1": "Hiding failures is the worst change you can make to a pipeline.",
         "3": "Secrets must never be copied. That can leak them."
@@ -78,7 +78,7 @@
         "The academy runs your workflow on GitHub and shows the result",
         "The academy parses your YAML and checks its structure. It never runs a pipeline",
         "The academy installs browsers on the managed computer for the pipeline",
-        "The academy sends your YAML to a organization pipeline"
+        "The academy sends your YAML to a shared pipeline"
       ],
       "answer": [1],
       "explanation": "The academy has no GitHub connection. It reads your YAML text with a parser and checks keys, order and safe choices. You run the real pipeline later on your own repository.",

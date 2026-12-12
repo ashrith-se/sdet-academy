@@ -6,7 +6,7 @@
 
 You joined a team. Your lead says: "Add a pipeline for the Playwright tests by Friday." You have never written one. You know the parts: checkout, Node, packages, browser, tests, report. Now you put them together and read the result like a reviewer.
 
-**Honest note:** the academy does not run this pipeline. It reads your YAML and checks its structure. The real run happens only when you copy the file to your own GitHub repository later. This lesson does not teach you to connect to a organization pipeline. See the rule at the end.
+**Honest note:** the academy does not run this pipeline. It reads your YAML and checks its structure. The real run happens only when you copy the file to your own GitHub repository later. This lesson does not teach you to connect to a shared pipeline. See the rule at the end.
 
 ## Code you will see
 
@@ -90,7 +90,7 @@ In plain English: ask the same eight questions every time you read a workflow.
 
 To run this workflow on your own computer's GitHub account, later:
 
-1. Create a new repository on GitHub with your own synthetic practice project. Do not use a organization repository.
+1. Create a new repository on GitHub with your own synthetic practice project. Do not use a shared repository.
 2. Put the file at `.github/workflows/playwright.yml`.
 3. Push to the `main` branch.
 4. Open the **Actions** tab in the repository. You see the run and each step, with its log.
@@ -100,9 +100,9 @@ Expected result: a green tick when tests pass. A red cross when one fails, with 
 
 The academy cannot do these steps for you. It has no GitHub connection and runs no pipeline. What the academy checks is that your YAML has the right structure: the keys, the order and the safe choices.
 
-**The rule:** never connect to a organization pipeline, and never change one, without clear permission. A pipeline can deploy code, use secrets and cost money. Ask the owner first. Use your own practice repository to learn.
+**The rule:** never connect to a shared pipeline, and never change one, without clear permission. A pipeline can deploy code, use secrets and cost money. Ask the owner first. Use your own practice repository to learn.
 
-In plain English: learn on your own repository. Ask before you touch a organization pipeline.
+In plain English: learn on your own repository. Ask before you touch a shared pipeline.
 
 {{check:s16-gha-practical-outcome-quiz:q3}}
 

@@ -102,7 +102,7 @@ Use a **review checklist** every time AI gives you test code.
    [ ] A teammate reviewed it as they would review my own code.
 ```
 
-Your organization rules come first. Some companies do not allow code or data to leave the building. Ask before you use any AI tool at work.
+Your local security rules come first. Some some workplaces do not allow code or data to leave the building. Ask before you use any AI tool at work.
 
 > **Common mistake:** trusting a test because it passed. An AI-written test that passes proves only that it passes. The academy's mutant check asks the better question: does it fail when the app is wrong?
 
@@ -116,7 +116,7 @@ In plain English: AI is a fast helper that needs a careful reviewer.
 
 {{check:s17-adjacent-tools-ai-quiz:q6}}
 
-> **Interview connection:** "How would you use AI in testing?" A strong answer: "As an assistant to draft tests and explain errors, never as the final judge. I review every line, run the test, and make sure it fails when the app is broken. I never paste secrets or real customer data, and I follow organization rules." Add that a UI test tool is not a load test tool.
+> **Interview connection:** "How would you use AI in testing?" A strong answer: "As an assistant to draft tests and explain errors, never as the final judge. I review every line, run the test, and make sure it fails when the app is broken. I never paste secrets or real customer data, and I follow local security rules." Add that a UI test tool is not a load test tool.
 
 ## What you just unlocked
 

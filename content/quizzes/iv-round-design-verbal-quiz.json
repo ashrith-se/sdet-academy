@@ -9,8 +9,8 @@
       "type": "single",
       "prompt": "A feature calls an outside payment organization. The organization is slow and charges money for each call. What do you do in your automated tests?",
       "options": [
-        "Call the real organization in every test, to be as real as possible.",
-        "Fake the outside organization, and test our own server for real.",
+        "Call the production system in every test, to be as real as possible.",
+        "Fake the external provider, and test our own server for real.",
         "Fake our own server as well, so nothing can go wrong.",
         "Do not test the feature at all."
       ],

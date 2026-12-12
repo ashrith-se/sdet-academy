@@ -16,7 +16,7 @@ Nobody attacked anything. The leak came from a normal log. Leaks like this are c
 
 ## Concept 1: sensitive-data exposure
 
-**Sensitive data** is information that can hurt a person or a organization if others see it. Examples are passwords, tokens, card numbers, health details and private emails.
+**Sensitive data** is information that can hurt a person or an organization if others see it. Examples are passwords, tokens, card numbers, health details and private emails.
 
 **Exposure** means the data shows up where it should not. Look at four common places.
 

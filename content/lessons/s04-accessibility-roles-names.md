@@ -53,7 +53,7 @@ Two buttons both have role `button`. The **accessible name** tells them apart. W
   <button aria-label="Close dialog">X</button>
         name = "Close dialog"   (not "X": aria-label wins)
 
-  <img src="logo.png" alt="organization logo">   role=img name="organization logo"
+  <img src="logo.png" alt="Organization logo">   role=img name="Organization logo"
 ```
 
 Why testers care: if an element has no name, you cannot write a good role-based locator for it. A user cannot find it either. An empty name is a **finding** (a problem to report).

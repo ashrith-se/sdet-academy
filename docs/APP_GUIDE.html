@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDET Learning Academy: the complete guide</title>
+<style>
+:root{
+  --ink:#1b2437; --muted:#5b6780; --bg:#f4f6fb; --card:#ffffff; --line:#e3e8f3;
+  --blue:#2563eb; --violet:#7c3aed; --pink:#db2777; --orange:#ea580c; --amber:#d97706;
+  --green:#059669; --teal:#0d9488; --cyan:#0891b2; --red:#dc2626; --slate:#475569;
+  --code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+code,pre,kbd{font-family:Consolas,"Cascadia Mono",Menlo,monospace}
+code{background:#eef2ff;color:#3730a3;padding:1px 6px;border-radius:5px;font-size:.9em}
+pre{background:var(--code);color:#e2e8f0;padding:14px 16px;border-radius:12px;overflow:auto;font-size:.88em;line-height:1.5;margin:10px 0}
+pre code{background:none;color:inherit;padding:0}
+.layout{display:flex;align-items:flex-start;max-width:1400px;margin:0 auto}
+nav.toc{position:sticky;top:0;align-self:flex-start;width:270px;flex:0 0 270px;height:100vh;overflow:auto;padding:18px 14px;background:#0f172a;color:#cbd5e1}
+nav.toc h2{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;margin:0 0 10px}
+nav.toc a{display:block;color:#cbd5e1;padding:5px 10px;border-radius:8px;font-size:.9rem;border-left:4px solid transparent}
+nav.toc a:hover{background:#1e293b;text-decoration:none;color:#fff}
+nav.toc a .n{display:inline-block;width:22px;color:#64748b}
+nav.toc .grp{margin:14px 0 4px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#64748b}
+main{flex:1;min-width:0;padding:0 28px 60px}
+.hero{margin:22px 0 28px;padding:38px 36px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#1d4ed8 0%,#7c3aed 45%,#db2777 100%);box-shadow:0 18px 40px rgba(76,29,149,.25);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero h1{margin:0 0 6px;font-size:2.3rem;line-height:1.15}
+.hero p{margin:6px 0;font-size:1.1rem;max-width:760px;opacity:.95}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.95rem}
+.badge b{font-size:1.15rem}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:26px 0;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+section.sec>header{padding:16px 24px;color:#fff;display:flex;align-items:center;gap:14px}
+section.sec>header h2{margin:0;font-size:1.45rem}
+section.sec>header .num{font-size:1.4rem;background:rgba(255,255,255,.22);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:700}
+section.sec>header .who{margin-left:auto;font-size:.78rem;background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px;white-space:nowrap}
+section.sec>.body{padding:20px 26px 26px}
+.c-blue>header{background:linear-gradient(90deg,#1d4ed8,#3b82f6)} .c-violet>header{background:linear-gradient(90deg,#6d28d9,#8b5cf6)}
+.c-pink>header{background:linear-gradient(90deg,#be185d,#ec4899)} .c-orange>header{background:linear-gradient(90deg,#c2410c,#fb923c)}
+.c-green>header{background:linear-gradient(90deg,#047857,#10b981)} .c-teal>header{background:linear-gradient(90deg,#0f766e,#14b8a6)}
+.c-cyan>header{background:linear-gradient(90deg,#0e7490,#22d3ee)} .c-red>header{background:linear-gradient(90deg,#b91c1c,#f87171)}
+.c-slate>header{background:linear-gradient(90deg,#334155,#64748b)} .c-amber>header{background:linear-gradient(90deg,#b45309,#f59e0b)}
+h3{margin:22px 0 8px;font-size:1.15rem;color:var(--ink)}
+h3:first-child{margin-top:4px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 22px;padding:0} li{margin:4px 0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;border-top:5px solid var(--blue)}
+.card h4{margin:0 0 4px;font-size:1.02rem}
+.card p{margin:4px 0;font-size:.93rem;color:#334155}
+.t-blue{border-top-color:var(--blue)} .t-violet{border-top-color:var(--violet)} .t-pink{border-top-color:var(--pink)} .t-orange{border-top-color:var(--orange)}
+.t-green{border-top-color:var(--green)} .t-teal{border-top-color:var(--teal)} .t-cyan{border-top-color:var(--cyan)} .t-red{border-top-color:var(--red)} .t-amber{border-top-color:var(--amber)}
+.callout{border-radius:14px;padding:12px 16px;margin:14px 0;border-left:6px solid;font-size:.96rem}
+.info{background:#eff6ff;border-color:var(--blue)} .warn{background:#fffbeb;border-color:var(--amber)} .good{background:#ecfdf5;border-color:var(--green)} .bad{background:#fef2f2;border-color:var(--red)} .tip{background:#f5f3ff;border-color:var(--violet)}
+.callout b.t{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th{background:#eef2ff;color:#312e81;text-align:left;padding:9px 12px;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:hover td{background:#fafbff}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff;margin-right:4px;white-space:nowrap}
+.p-blue{background:var(--blue)} .p-violet{background:var(--violet)} .p-pink{background:var(--pink)} .p-orange{background:var(--orange)} .p-green{background:var(--green)} .p-teal{background:var(--teal)} .p-red{background:var(--red)} .p-slate{background:var(--slate)} .p-amber{background:var(--amber)} .p-cyan{background:var(--cyan)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:14px 0}
+.step{flex:1 1 170px;min-width:160px;border-radius:14px;padding:12px 14px;color:#fff;position:relative;font-size:.9rem}
+.step b{display:block;margin-bottom:3px;font-size:.98rem}
+.step .no{position:absolute;top:-10px;left:-8px;background:#0f172a;color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;border:2px solid #fff}
+.s1{background:linear-gradient(135deg,#2563eb,#60a5fa)} .s2{background:linear-gradient(135deg,#7c3aed,#a78bfa)} .s3{background:linear-gradient(135deg,#db2777,#f472b6)}
+.s4{background:linear-gradient(135deg,#ea580c,#fb923c)} .s5{background:linear-gradient(135deg,#059669,#34d399)} .s6{background:linear-gradient(135deg,#0d9488,#2dd4bf)}
+.s7{background:linear-gradient(135deg,#0891b2,#67e8f9)} .s8{background:linear-gradient(135deg,#d97706,#fbbf24)} .s9{background:linear-gradient(135deg,#475569,#94a3b8)}
+.arrow{align-self:center;font-size:1.4rem;color:#94a3b8}
+.stage{display:grid;grid-template-columns:70px 1fr 120px;gap:10px;align-items:center;margin:6px 0;font-size:.92rem}
+.stage .sn{font-weight:700;color:#fff;border-radius:10px;padding:5px 0;text-align:center}
+.stage .bar{background:#e8ecf6;border-radius:999px;height:14px;overflow:hidden}
+.stage .bar i{display:block;height:100%;border-radius:999px}
+.stage .cnt{color:var(--muted);font-size:.85rem;text-align:right}
+.tree{background:#0f172a;color:#cbd5e1;border-radius:14px;padding:14px 18px;font-family:Consolas,monospace;font-size:.84rem;line-height:1.55;overflow:auto;white-space:pre}
+.tree .d{color:#7dd3fc}.tree .f{color:#fde68a}.tree .c{color:#86efac}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;margin:14px 0;overflow:auto}
+.diagram svg{width:100%;height:auto;min-width:760px;display:block}
+.cap{font-size:.85rem;color:var(--muted);text-align:center;margin-top:4px}
+details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+details>summary{cursor:pointer;padding:10px 14px;font-weight:600;color:#312e81;background:#f5f6ff;border-radius:12px}
+details[open]>summary{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+details>div{padding:8px 14px 12px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:.93rem}
+.kv dt{font-weight:700;color:#334155} .kv dd{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1000px){nav.toc{display:none}.two{grid-template-columns:1fr}main{padding:0 12px 40px}.hero{padding:26px 20px}.hero h1{font-size:1.7rem}}
+@media print{nav.toc{display:none}body{background:#fff}main{padding:0}.hero,section.sec>header,.step,.stage .sn,.pill{-webkit-print-color-adjust:exact;print-color-adjust:exact}section.sec{break-inside:avoid-page;box-shadow:none}details{break-inside:avoid}details>div{display:block}}
+.foot{text-align:center;color:var(--muted);font-size:.85rem;margin:30px 0}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <div class="grp">Start here</div>
+  <a href="#overview"><span class="n">1</span>What this app is</a>
+  <a href="#quickstart"><span class="n">2</span>Quick start (5 minutes)</a>
+  <a href="#logins"><span class="n">3</span>Logins and passwords</a>
+  <a href="#urls"><span class="n">4</span>Every practice URL</a>
+  <div class="grp">For learners</div>
+  <a href="#learn"><span class="n">5</span>How to learn with it</a>
+  <a href="#path"><span class="n">6</span>The course map</a>
+  <a href="#sections"><span class="n">7</span>The left menu, section by section</a>
+  <a href="#features"><span class="n">8</span>All features</a>
+  <div class="grp">How it works</div>
+  <a href="#arch"><span class="n">9</span>Architecture diagram</a>
+  <a href="#dataflow"><span class="n">10</span>Data flow diagrams</a>
+  <a href="#validation"><span class="n">11</span>How code is validated</a>
+  <a href="#stack"><span class="n">12</span>Tech stack</a>
+  <div class="grp">For developers</div>
+  <a href="#built"><span class="n">13</span>What was vibe coded</a>
+  <a href="#structure"><span class="n">14</span>Folder map</a>
+  <a href="#api"><span class="n">15</span>API reference</a>
+  <a href="#devguide"><span class="n">16</span>Developer guide</a>
+  <a href="#install"><span class="n">17</span>Install on another PC</a>
+  <a href="#security"><span class="n">18</span>Safety and security</a>
+  <div class="grp">Honest part</div>
+  <a href="#limits"><span class="n">19</span>Limitations</a>
+  <a href="#trouble"><span class="n">20</span>Troubleshooting</a>
+  <a href="#verified"><span class="n">21</span>What was tested</a>
+  <a href="#glossary"><span class="n">22</span>Glossary</a>
+</nav>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<div class="hero" id="top">
+  <h1>SDET Learning Academy</h1>
+  <p>A local-first app that takes you from <b>zero</b> to an <b>interview-ready SDET / Playwright engineer</b>, in JavaScript and TypeScript. You write real code, and the app runs it as a real test against a practice website on your own computer.</p>
+  <p>No cloud. No AI inside. No tracking. Everything stays on your machine.</p>
+  <div class="badges">
+    <span class="badge"><b>238</b> lessons</span>
+    <span class="badge"><b>767</b> exercises</span>
+    <span class="badge"><b>237</b> quizzes</span>
+    <span class="badge"><b>192</b> interview questions</span>
+    <span class="badge"><b>66</b> library entries</span>
+    <span class="badge"><b>104</b> planted bugs</span>
+    <span class="badge"><b>10</b> projects</span>
+  </div>
+</div>
+
+<!-- ============ 1 OVERVIEW ============ -->
+<section class="sec c-blue" id="overview">
+  <header><span class="num">1</span><h2>What this app is</h2><span class="who">Everyone</span></header>
+  <div class="body">
+    <p>Imagine a gym for test automation. Each lesson is a short workout. You read a little, then you <b>try it yourself</b> in a code editor. When you press <b>Run</b>, the app really runs your code. A green result means your code truly works, because the app also checks that your test <b>fails when the website is broken</b>.</p>
+    <div class="grid g3">
+      <div class="card t-blue"><h4>📚 Learn</h4><p>Short lessons, with an example first, plain words, and a check question after every idea.</p></div>
+      <div class="card t-violet"><h4>⌨️ Practice</h4><p>A code editor in the page. Run your code for real. Hints are free. Starters are almost finished: you change one marked spot.</p></div>
+      <div class="card t-pink"><h4>🐞 Find bugs</h4><p>A practice website with 104 bugs planted on purpose. Your test must catch each one.</p></div>
+      <div class="card t-green"><h4>📈 Prove it</h4><p>A tracker shows what you can do, based on evidence. Opening a lesson never counts as skill.</p></div>
+      <div class="card t-orange"><h4>🧩 Build projects</h4><p>E-commerce, banking, CRM, insurance, a framework and a capstone. One milestone at a time.</p></div>
+      <div class="card t-teal"><h4>🎤 Prepare for interviews</h4><p>192 questions, timed mock interviews and honest readiness gates. No job guarantee.</p></div>
+    </div>
+    <div class="callout good"><b class="t">The one rule behind everything</b>Results are never faked. A pass or fail comes from the real exit code of a real process. If something cannot run on your computer, the Run button says so and is switched off.</div>
+    <h3>Who is this guide for?</h3>
+    <div class="two">
+      <div class="card t-blue"><h4>👩‍🎓 Learners and end users</h4><p>Read sections 2 to 8, then 17 (install) and 20 (troubleshooting). You do not need to know any code to begin.</p></div>
+      <div class="card t-violet"><h4>🧑‍💻 Developers and vibe coders</h4><p>Read sections 9 to 18. They explain the architecture, data flow, folders, API, how to add content and what the safety rules are.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 QUICK START ============ -->
+<section class="sec c-green" id="quickstart">
+  <header><span class="num">2</span><h2>Quick start (5 minutes)</h2><span class="who">Learners</span></header>
+  <div class="body">
+    <div class="flow">
+      <div class="step s1"><span class="no">1</span><b>Install Node 24</b>Check with <code style="background:rgba(255,255,255,.25);color:#fff">node --version</code></div><span class="arrow">➜</span>
+      <div class="step s2"><span class="no">2</span><b>Install packages</b><code style="background:rgba(255,255,255,.25);color:#fff">npm ci</code></div><span class="arrow">➜</span>
+      <div class="step s3"><span class="no">3</span><b>Install the browser</b><code style="background:rgba(255,255,255,.25);color:#fff">npx playwright install chromium</code></div><span class="arrow">➜</span>
+      <div class="step s5"><span class="no">4</span><b>Start the app</b><code style="background:rgba(255,255,255,.25);color:#fff">npm start</code></div><span class="arrow">➜</span>
+      <div class="step s4"><span class="no">5</span><b>Open it</b>http://127.0.0.1:4310</div>
+    </div>
+    <div class="grid g2">
+      <div class="card t-green"><h4>The two addresses you need</h4>
+        <dl class="kv"><dt>Academy (your lessons)</dt><dd><a href="http://127.0.0.1:4310">http://127.0.0.1:4310</a></dd>
+        <dt>Practice website</dt><dd><a href="http://127.0.0.1:4320">http://127.0.0.1:4320</a></dd>
+        <dt>Index of all labs</dt><dd><a href="http://127.0.0.1:4320/lab.html">http://127.0.0.1:4320/lab.html</a></dd></dl>
+      </div>
+      <div class="card t-amber"><h4>Good to know</h4>
+        <ul><li>The academy has <b>no login</b>. It is for one person.</li><li>Only the practice website has logins (section 3). They are fake.</li><li>Your progress is saved on your computer in <code>.data/academy.db</code>.</li><li>Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal to stop it.</li></ul>
+      </div>
+    </div>
+    <div class="callout warn"><b class="t">Use 127.0.0.1 or localhost only</b>The app refuses other host names on purpose. This blocks a web attack called DNS rebinding. Do not use your computer name or an IP address from another device.</div>
+    <p>Moving to another computer? Go to <a href="#install">section 17</a>.</p>
+  </div>
+</section>
+
+<!-- ============ 3 LOGINS ============ -->
+<section class="sec c-orange" id="logins">
+  <header><span class="num">3</span><h2>Logins and passwords</h2><span class="who">Learners · Testers</span></header>
+  <div class="body">
+    <div class="callout info"><b class="t">All accounts are fake</b>They exist only inside the practice website (port 4320), live in memory and are reset by the exercises. Nothing here is a real credential.</div>
+    <table>
+      <tr><th>Practice app</th><th>Login page</th><th>Email</th><th>Password</th><th>Role</th></tr>
+      <tr><td rowspan="2"><span class="pill p-blue">Shop</span></td><td rowspan="2"><code>/login.html</code></td><td><code>user@example.test</code></td><td><code>Password123!</code></td><td>normal user</td></tr>
+      <tr><td><code>admin@example.test</code></td><td><code>Admin123!</code></td><td>admin (opens <code>/admin.html</code>)</td></tr>
+      <tr><td rowspan="3"><span class="pill p-green">Bank</span></td><td rowspan="3"><code>/bank/login</code></td><td><code>cust@example.test</code></td><td><code>Bank123!</code></td><td>customer</td></tr>
+      <tr><td><code>cust2@example.test</code></td><td><code>Bank123!</code></td><td>second customer</td></tr>
+      <tr><td><code>audit@example.test</code></td><td><code>Bank123!</code></td><td>auditor (read-only)</td></tr>
+      <tr><td rowspan="3"><span class="pill p-violet">CRM</span></td><td rowspan="3"><code>/crm/login.html</code></td><td><code>sales@example.test</code></td><td><code>Crm12345!</code></td><td>sales</td></tr>
+      <tr><td><code>manager@example.test</code></td><td><code>Crm12345!</code></td><td>manager (can delete)</td></tr>
+      <tr><td><code>viewer@example.test</code></td><td><code>Crm12345!</code></td><td>viewer (read-only)</td></tr>
+      <tr><td rowspan="3"><span class="pill p-pink">Insurance</span></td><td rowspan="3"><code>/insurance/login</code></td><td><code>pat@example.test</code></td><td><code>Policy123!</code></td><td>customer</td></tr>
+      <tr><td><code>lee@example.test</code></td><td><code>Policy123!</code></td><td>second customer</td></tr>
+      <tr><td><code>adjuster@example.test</code></td><td><code>Adjust123!</code></td><td>adjuster (changes claim status)</td></tr>
+    </table>
+    <div class="grid g2">
+      <div class="card t-blue"><h4>What you will see after the shop login</h4><p>The page stays on the login screen and shows <b>“Welcome, user@example.test”</b>. This is by design: the first lesson teaches you to write a test that checks that exact message. A wrong password shows an error message instead.</p></div>
+      <div class="card t-teal"><h4>Starting fresh</h4><p>The practice website forgets everything when it restarts. You can also reset it any time by sending <code>POST /__reset</code> to port 4320. The exercises do this for you.</p></div>
+    </div>
+    <p>The shop also has a sign-up page at <code>/signup.html</code>. The bank and insurance login addresses have no <code>.html</code> at the end.</p>
+  </div>
+</section>
+
+<!-- ============ 4 URLS ============ -->
+<section class="sec c-cyan" id="urls">
+  <header><span class="num">4</span><h2>Every practice URL</h2><span class="who">Learners · Testers</span></header>
+  <div class="body">
+    <p>All addresses start with <code>http://127.0.0.1:4320</code>. The main list of labs is <a href="http://127.0.0.1:4320/lab.html"><code>/lab.html</code></a>. Each area belongs to a section of the course.</p>
+
+    <h3><span class="pill p-blue">Shop</span> Core practice pages (Stages 4 to 14)</h3>
+    <table>
+      <tr><th>Page</th><th>Address</th><th>Used for</th></tr>
+      <tr><td>Login</td><td><code>/login.html</code></td><td>First lesson: locators, a welcome message, wrong-password error</td></tr>
+      <tr><td>Sign up</td><td><code>/signup.html</code></td><td>Forms and validation messages</td></tr>
+      <tr><td>Shop</td><td><code>/shop.html</code></td><td>Search, category filter, cart</td></tr>
+      <tr><td>Account</td><td><code>/account.html</code></td><td>Cookies, sessions, logout</td></tr>
+      <tr><td>Orders</td><td><code>/orders.html</code></td><td>Order history, totals</td></tr>
+      <tr><td>Admin</td><td><code>/admin.html</code></td><td>Roles: only an admin may enter</td></tr>
+      <tr><td>Actions</td><td><code>/actions.html</code></td><td>Clicks, keys, hover, drag</td></tr>
+      <tr><td>Report</td><td><code>/report.html</code></td><td>Slow or failing report (timing lessons)</td></tr>
+    </table>
+
+    <h3><span class="pill p-violet">Interactive Elements Lab</span> Stage 8</h3>
+    <table>
+      <tr><th>Topic</th><th>Address</th></tr>
+      <tr><td>Dropdowns and autocomplete</td><td><code>/lab-dropdowns.html</code></td></tr>
+      <tr><td>Calendars and date pickers</td><td><code>/lab-dates.html</code></td></tr>
+      <tr><td>Frames and iframes</td><td><code>/lab-frames.html</code></td></tr>
+      <tr><td>Dialogs, modals and tabs</td><td><code>/lab-dialogs.html</code></td></tr>
+      <tr><td>Forms and inputs</td><td><code>/lab-forms.html</code></td></tr>
+      <tr><td>File upload and download</td><td><code>/lab-files.html</code></td></tr>
+      <tr><td>Tables and grids</td><td><code>/lab-tables.html</code></td></tr>
+      <tr><td>Menus and widgets</td><td><code>/lab-menus.html</code></td></tr>
+      <tr><td>Shadow DOM, SVG and canvas</td><td><code>/lab-shadow-svg-canvas.html</code></td></tr>
+      <tr><td>Rich text, drag and drop</td><td><code>/lab-rich-drag.html</code></td></tr>
+      <tr><td>Dynamic content</td><td><code>/lab-dynamic.html</code></td></tr>
+      <tr><td>Popup, frame and two users</td><td><code>/lab-workflow.html</code></td></tr>
+    </table>
+
+    <h3><span class="pill p-green">API Testing Academy</span> Stage 18</h3>
+    <table>
+      <tr><th>Item</th><th>Address</th></tr>
+      <tr><td>Tickets: page and REST API</td><td><code>/lab-api-tickets.html</code> and <code>/api/v1/…</code> (tickets)</td></tr>
+      <tr><td>Shop REST API (login, products, cart, orders)</td><td><code>/api/login</code>, <code>/api/products</code>, <code>/api/cart</code>, <code>/api/orders</code>, <code>/api/me</code></td></tr>
+      <tr><td>List of planted bugs</td><td><code>/api/mutants</code></td></tr>
+    </table>
+
+    <h3><span class="pill p-orange">Network Mocking Lab</span> Stage 19</h3>
+    <table>
+      <tr><th>Topic</th><th>Address</th></tr>
+      <tr><td>Products list states (empty, slow, error)</td><td><code>/net-products.html</code></td></tr>
+      <tr><td>Search suggestions</td><td><code>/net-suggestions.html</code></td></tr>
+      <tr><td>Checkout (400, 401, 403, 404, 409, 429, 500)</td><td><code>/net-checkout.html</code></td></tr>
+      <tr><td>Profile and cache</td><td><code>/net-profile.html</code></td></tr>
+      <tr><td>HAR record and replay</td><td><code>/net-har.html</code></td></tr>
+      <tr><td>Live updates (WebSocket, server-sent events)</td><td><code>/net-realtime.html</code></td></tr>
+      <tr><td>Service worker</td><td><code>/net-sw.html</code></td></tr>
+      <tr><td>CORS</td><td><code>/net-cors.html</code></td></tr>
+    </table>
+
+    <h3><span class="pill p-pink">Quality lab</span> Stage 21</h3>
+    <table>
+      <tr><th>Topic</th><th>Address</th></tr>
+      <tr><td>Accessibility: form, keyboard, dialog</td><td><code>/lab/a11y-form.html</code></td></tr>
+      <tr><td>Languages and right-to-left</td><td><code>/lab/i18n.html?lang=en</code> (also <code>de</code>, <code>ar</code>)</td></tr>
+      <tr><td>Responsive layout (breakpoint 768 px)</td><td><code>/lab/responsive.html</code></td></tr>
+      <tr><td>Visual checks (screenshots)</td><td><code>/lab/visual.html</code></td></tr>
+    </table>
+
+    <h3><span class="pill p-teal">Project apps</span> Stage 6 to 10 projects</h3>
+    <table>
+      <tr><th>Project</th><th>Start address</th><th>What is inside</th></tr>
+      <tr><td>Shop extras (Project 3)</td><td><code>/shop/products.html</code></td><td>Price filter, product page, checkout with address, confirmation, order history</td></tr>
+      <tr><td>Practice Bank (Project 6)</td><td><code>/bank/login</code></td><td>Accounts, beneficiaries, transfers with a daily limit, history, audit log. Fake money.</td></tr>
+      <tr><td>Mini CRM (Project 7)</td><td><code>/crm/login.html</code></td><td>35 customers, search, filters, pages, roles, clean-up</td></tr>
+      <tr><td>Practice Insurance (Project 8)</td><td><code>/insurance/login</code></td><td>Onboarding, dummy document upload, claims, status tracking, audit</td></tr>
+    </table>
+    <div class="callout tip"><b class="t">Tip</b>Each lesson that uses a lab page tells you the exact address. You do not need to memorise this list.</div>
+  </div>
+</section>
+
+<!-- ============ 5 HOW TO LEARN ============ -->
+<section class="sec c-violet" id="learn">
+  <header><span class="num">5</span><h2>How to learn with it</h2><span class="who">Learners</span></header>
+  <div class="body">
+    <h3>A lesson from start to finish</h3>
+    <div class="flow">
+      <div class="step s1"><span class="no">1</span><b>Read the mission</b>One sentence: what you will be able to do.</div><span class="arrow">➜</span>
+      <div class="step s2"><span class="no">2</span><b>Learn a concept</b>Example first, then the idea. A “In plain English” line.</div><span class="arrow">➜</span>
+      <div class="step s3"><span class="no">3</span><b>Check question</b>Instant feedback with an explanation.</div><span class="arrow">➜</span>
+      <div class="step s4"><span class="no">4</span><b>Try it</b>Change one marked spot (👉 YOUR TURN). Press Run.</div><span class="arrow">➜</span>
+      <div class="step s5"><span class="no">5</span><b>Quick win · Debug mission · Boss</b>Easy, then repair, then independent.</div><span class="arrow">➜</span>
+      <div class="step s8"><span class="no">6</span><b>Quiz</b>Check yourself. Wrong answers are explained.</div>
+    </div>
+    <h3>What the result words mean</h3>
+    <table>
+      <tr><th>Result</th><th>Meaning</th></tr>
+      <tr><td><span class="pill p-green">Validated</span></td><td>Your code passed, caught <b>every</b> planted bug, and passed the hidden checks. Only this earns XP and skill progress.</td></tr>
+      <tr><td><span class="pill p-amber">Passed, not yet validated</span></td><td>It works on the healthy site, but it does not catch every bug, or fails a hidden check. Read the message and improve.</td></tr>
+      <tr><td><span class="pill p-red">Failed</span></td><td>The test failed. The error message tells you where to look.</td></tr>
+      <tr><td><span class="pill p-slate">Timed out / error</span></td><td>It took too long, or could not start. Check troubleshooting (section 20).</td></tr>
+    </table>
+    <h3>Helpful things</h3>
+    <ul>
+      <li><b>Hints</b> are free and go from small to big. Using hints lowers the weight of an attempt but never blocks you.</li>
+      <li><b>Reveal solution</b> works after two unvalidated tries, or early if you confirm. It is recorded and gives no mastery.</li>
+      <li><b>JS or TS:</b> choose “JS Programming Foundation” or “TS Programming Foundation” in the left menu. They are separate courses and your progress is kept apart.</li>
+      <li><b>XP, levels, streak and achievements</b> come only from real validated work.</li>
+      <li><b>Export your progress</b> from Settings before you move computers (section 17).</li>
+    </ul>
+    <div class="callout good"><b class="t">Suggested daily routine (about 45 minutes)</b>1 lesson (15 min) → its 2 or 3 exercises (20 min) → the quiz (5 min) → one interview question (5 min). Repeat. Use the Revision queue in Skill Mastery once a week.</div>
+  </div>
+</section>
+
+<!-- ============ 6 COURSE MAP ============ -->
+<section class="sec c-pink" id="path">
+  <header><span class="num">6</span><h2>The course map: Stage 0 to 23</h2><span class="who">Learners</span></header>
+  <div class="body">
+    <p>A <b>Stage</b> is one unit of the course. The bar shows how many lessons it has (counts do not include the 16 project lessons or the 5 interview round lessons).</p>
+    <div id="stages">
+      <div class="stage"><span class="sn" style="background:#2563eb">0</span><div><b>Computer, OS and terminal basics</b><div class="bar"><i style="width:75%;background:#2563eb"></i></div></div><span class="cnt">15 lessons · 58 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#2563eb">1</span><div><b>Node.js and npm</b><div class="bar"><i style="width:60%;background:#2563eb"></i></div></div><span class="cnt">12 · 46 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#7c3aed">2</span><div><b>JavaScript foundations</b><div class="bar"><i style="width:100%;background:#7c3aed"></i></div></div><span class="cnt">20 · 86 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#7c3aed">3</span><div><b>TypeScript foundations</b><div class="bar"><i style="width:85%;background:#7c3aed"></i></div></div><span class="cnt">17 · 68 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#0891b2">4</span><div><b>HTML, CSS, DOM and the browser</b><div class="bar"><i style="width:70%;background:#0891b2"></i></div></div><span class="cnt">14 · 48 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#0891b2">5</span><div><b>Software testing, SDET basics and Git</b><div class="bar"><i style="width:80%;background:#0891b2"></i></div></div><span class="cnt">16 · 52 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#059669">6</span><div><b>Playwright fundamentals and setup</b><div class="bar"><i style="width:35%;background:#059669"></i></div></div><span class="cnt">7 · 18 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#059669">7</span><div><b>Locators, actions and assertions</b><div class="bar"><i style="width:75%;background:#059669"></i></div></div><span class="cnt">15 · 45 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#d97706">8</span><div><b>Interactive Elements Lab</b><div class="bar"><i style="width:75%;background:#d97706"></i></div></div><span class="cnt">15 · 44 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#059669">9</span><div><b>Contexts, authentication and state</b><div class="bar"><i style="width:40%;background:#059669"></i></div></div><span class="cnt">8 · 24 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#059669">10</span><div><b>Test runner, config and execution</b><div class="bar"><i style="width:30%;background:#059669"></i></div></div><span class="cnt">6 · 20 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#db2777">11</span><div><b>Fixtures</b><div class="bar"><i style="width:15%;background:#db2777"></i></div></div><span class="cnt">3 · 9 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#db2777">12</span><div><b>Page Object Model and framework design</b><div class="bar"><i style="width:40%;background:#db2777"></i></div></div><span class="cnt">8 · 24 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#db2777">13</span><div><b>Test data, environments, SQL</b><div class="bar"><i style="width:30%;background:#db2777"></i></div></div><span class="cnt">6 · 18 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#dc2626">14</span><div><b>Debugging and flaky tests</b><div class="bar"><i style="width:40%;background:#dc2626"></i></div></div><span class="cnt">8 · 26 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#0d9488">15</span><div><b>Reporting and quality metrics</b><div class="bar"><i style="width:10%;background:#0d9488"></i></div></div><span class="cnt">2 · 3 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#0d9488">16</span><div><b>CI/CD and YAML</b><div class="bar"><i style="width:40%;background:#0d9488"></i></div></div><span class="cnt">8 · 15 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#059669">17</span><div><b>Playwright Library and adjacent tools</b><div class="bar"><i style="width:15%;background:#059669"></i></div></div><span class="cnt">3 · 6 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#d97706">18</span><div><b>API Testing Academy</b><div class="bar"><i style="width:35%;background:#d97706"></i></div></div><span class="cnt">7 · 21 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#d97706">19</span><div><b>Network Mocking Lab</b><div class="bar"><i style="width:40%;background:#d97706"></i></div></div><span class="cnt">8 · 24 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#7c3aed">20</span><div><b>Test strategy and engineering standards</b><div class="bar"><i style="width:30%;background:#7c3aed"></i></div></div><span class="cnt">6 · 15 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#7c3aed">21</span><div><b>Accessibility, compatibility, security</b><div class="bar"><i style="width:40%;background:#7c3aed"></i></div></div><span class="cnt">8 · 18 ex.</span></div>
+      <div class="stage"><span class="sn" style="background:#7c3aed">22</span><div><b>Performance and reliability awareness</b><div class="bar"><i style="width:10%;background:#7c3aed"></i></div></div><span class="cnt">2 · text + quiz</span></div>
+      <div class="stage"><span class="sn" style="background:#7c3aed">23</span><div><b>Professional communication</b><div class="bar"><i style="width:15%;background:#7c3aed"></i></div></div><span class="cnt">3 · 9 ex.</span></div>
+    </div>
+    <div class="grid g3">
+      <div class="card t-orange"><h4>🧩 Projects (16 lessons, 55 exercises)</h4><p>Project 3 e-commerce · 6 bank · 7 CRM · 8 insurance · 9 enterprise framework · 10 SDET capstone. Plus the first project, Shop Inspector, in Stage 5.</p></div>
+      <div class="card t-teal"><h4>🎤 Interview rounds (5 lessons, 15 exercises)</h4><p>Timed coding, Playwright, API, debugging and design rounds, used by the mock interviews.</p></div>
+      <div class="card t-slate"><h4>Total</h4><p><b>238 lessons</b>, 767 exercises, 237 quizzes. Every topic of the 123-topic curriculum list has at least one lesson.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 SECTIONS ============ -->
+<section class="sec c-teal" id="sections">
+  <header><span class="num">7</span><h2>The left menu, section by section</h2><span class="who">Learners</span></header>
+  <div class="body">
+    <table>
+      <tr><th>Menu entry</th><th>What you find there</th><th>Stages</th></tr>
+      <tr><td>🏠 Dashboard</td><td>Your next mission, progress, XP, level and streak.</td><td>·</td></tr>
+      <tr><td>🚀 Getting Started</td><td>Computer, terminal, Node, npm and JSON basics. Works for both languages.</td><td>0, 1</td></tr>
+      <tr><td>🟨 JS Programming Foundation</td><td>JavaScript from variables to async/await.</td><td>2</td></tr>
+      <tr><td>🟦 TS Programming Foundation</td><td>TypeScript types, generics and strict mode.</td><td>3</td></tr>
+      <tr><td>🌐 Web Foundations</td><td>HTML, CSS, the DOM, HTTP, cookies and browser basics.</td><td>4</td></tr>
+      <tr><td>🧪 Testing &amp; SDET Foundations</td><td>Test design, defects, Git and the Shop Inspector first project. Later: test strategy and engineering standards, accessibility, compatibility and security, performance awareness, and professional communication.</td><td>5, 20, 21, 22, 23</td></tr>
+      <tr><td>🎭 Playwright Academy</td><td>Setup, locators, actions, assertions, contexts, config, library.</td><td>6, 7, 9, 10, 17</td></tr>
+      <tr><td>🖱️ Interactive Elements Lab</td><td>Dropdowns, dates, frames, dialogs, forms, files, tables, widgets and more.</td><td>8</td></tr>
+      <tr><td>🔌 API Testing Academy</td><td>Requests, status codes, auth, data workflows, API plus UI.</td><td>18</td></tr>
+      <tr><td>🛰️ Network Mocking Lab</td><td>Routing, mocks, HAR, WebSocket, service workers, CORS.</td><td>19</td></tr>
+      <tr><td>🏗️ Framework Engineering</td><td>Fixtures, page objects, framework structure, test data, environments and SQL.</td><td>11, 12, 13</td></tr>
+      <tr><td>🔍 Debugging &amp; Reliability Lab</td><td>Reading failures, traces, flaky tests and the 8-bug catalogue.</td><td>14</td></tr>
+      <tr><td>⚙️ CI/CD &amp; Reporting</td><td>Reporters, metrics, YAML, GitHub Actions samples, Docker and Jenkins concepts.</td><td>15, 16</td></tr>
+      <tr><td>🏆 Projects &amp; Capstone</td><td>Ten projects with milestones and a final independent task.</td><td>projects</td></tr>
+      <tr><td>🎤 Interview Centre</td><td>Questions, weak areas, 4 timed mocks, coding rounds, readiness.</td><td>·</td></tr>
+      <tr><td>📊 Skill Mastery</td><td>7 views of what you can do, with the evidence behind each state.</td><td>·</td></tr>
+      <tr><td>📖 Knowledge Library</td><td>66 short reference pages: locators, assertions, CLI, errors, patterns, interview notes.</td><td>·</td></tr>
+      <tr><td>🎖️ Achievements · ⚙️ Settings</td><td>Badges earned from real evidence. Export and import progress, reset (type RESET to confirm).</td><td>·</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 8 FEATURES ============ -->
+<section class="sec c-violet" id="features">
+  <header><span class="num">8</span><h2>All features</h2><span class="who">Everyone</span></header>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card t-blue"><h4>▶ Real code runner</h4><p>Runs your JS or TS as a real Node or Playwright process. Pass or fail is the real exit code. TypeScript is also checked with <code>tsc --strict</code>.</p></div>
+      <div class="card t-pink"><h4>🐞 Planted bugs (mutants)</h4><p>104 deliberate defects. Your test must pass on the healthy site <b>and</b> fail on each listed bug before it counts.</p></div>
+      <div class="card t-green"><h4>📊 Skill Mastery Tracker</h4><p>50 skills, JS and TS tracked separately. Six states from not-started to mastered. A “Why this state?” box shows the evidence and what is still needed.</p></div>
+      <div class="card t-amber"><h4>🎮 XP, levels, streaks, achievements</h4><p>Only validated work earns them. 39 achievements, 3 hidden. Opening a lesson gives nothing.</p></div>
+      <div class="card t-violet"><h4>🎤 Interview Centre</h4><p>192 questions in 15 areas and 4 bands (junior to lead). Write your answer first, then reveal. Choice questions are marked automatically; open ones you rate yourself.</p></div>
+      <div class="card t-orange"><h4>⏱ Timed mock interviews</h4><p>4 mocks (45 to 90 minutes): questions, a coding or debug round, and a spoken explanation with key points to tick.</p></div>
+      <div class="card t-teal"><h4>✅ Readiness gates</h4><p>13 gates and 12 graduation items, each showing exactly what evidence is missing. It says clearly: this is practice evidence, not a guarantee of a job.</p></div>
+      <div class="card t-cyan"><h4>📖 Knowledge Library</h4><p>Searchable references with real error messages from Playwright, Node, TypeScript, Git and YAML.</p></div>
+      <div class="card t-red"><h4>🔁 Revision queue</h4><p>Skills you flag, or have not practised for 30 days, plus weak interview areas. Nothing is deleted for you.</p></div>
+      <div class="card t-blue"><h4>💾 Backup and restore</h4><p>Export all progress to a JSON file and import it on another computer. Import needs a confirmation.</p></div>
+      <div class="card t-slate"><h4>🔒 Local and private</h4><p>Loopback only. No cloud, no AI calls, no analytics. Synthetic data only.</p></div>
+      <div class="card t-green"><h4>🧭 Honest labels</h4><p>Every lesson shows its depth: hands-on, content, or outline. Anything that cannot run here is labelled, never faked.</p></div>
+    </div>
+    <h3>The six mastery states</h3>
+    <div class="flow">
+      <div class="step s9"><b>Not started</b>No evidence yet.</div><span class="arrow">➜</span>
+      <div class="step s1"><b>Learning</b>Lesson viewed. A quiz alone gives only this.</div><span class="arrow">➜</span>
+      <div class="step s2"><b>Practising</b>An exercise was attempted.</div><span class="arrow">➜</span>
+      <div class="step s5"><b>Competent</b>A challenge passed and validated.</div><span class="arrow">➜</span>
+      <div class="step s4"><b>Advanced</b>Debug exercise validated and a challenge with no hints.</div><span class="arrow">➜</span>
+      <div class="step s8"><b>Mastered</b>Advanced, plus a quiz score of 80% or more.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 ARCHITECTURE ============ -->
+<section class="sec c-blue" id="arch">
+  <header><span class="num">9</span><h2>Architecture: how the parts fit together</h2><span class="who">Developers</span></header>
+  <div class="body">
+    <p>Two web servers run on your computer, side by side. The <b>Academy</b> is the app you learn in. The <b>Practice app</b> is the website your tests run against. Both listen on <code>127.0.0.1</code> only.</p>
+    <div class="diagram">
+<svg viewBox="0 0 1120 700" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+    <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+    <linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <linearGradient id="gC" x1="0" x2="1"><stop offset="0" stop-color="#db2777"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <linearGradient id="gD" x1="0" x2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="gE" x1="0" x2="1"><stop offset="0" stop-color="#ea580c"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+    <linearGradient id="gF" x1="0" x2="1"><stop offset="0" stop-color="#0891b2"/><stop offset="1" stop-color="#67e8f9"/></linearGradient>
+  </defs>
+  <rect width="1120" height="700" rx="18" fill="#f8fafc"/>
+
+  <!-- Browser -->
+  <rect x="20" y="40" width="210" height="190" rx="16" fill="url(#gA)"/>
+  <text x="125" y="70" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">Your browser</text>
+  <text x="125" y="95" text-anchor="middle" fill="#fff">React 19 web app</text>
+  <text x="125" y="115" text-anchor="middle" fill="#fff">Tailwind 4 · CodeMirror</text>
+  <text x="125" y="135" text-anchor="middle" fill="#fff">lessons · editor · tracker</text>
+  <text x="125" y="155" text-anchor="middle" fill="#fff">interview · library</text>
+  <text x="125" y="205" text-anchor="middle" fill="#e0f2fe" font-size="12">http://127.0.0.1:4310</text>
+
+  <!-- Academy server -->
+  <rect x="300" y="20" width="440" height="330" rx="18" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="520" y="48" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="17">Academy server (Express 5, port 4310)</text>
+  <rect x="320" y="62" width="400" height="38" rx="10" fill="#dc2626"/>
+  <text x="520" y="86" text-anchor="middle" fill="#fff" font-weight="600">Security guard: Host and Origin must be 127.0.0.1 / localhost</text>
+  <rect x="320" y="112" width="190" height="52" rx="10" fill="url(#gB)"/><text x="415" y="134" text-anchor="middle" fill="#fff" font-weight="600">REST routes /api/*</text><text x="415" y="152" text-anchor="middle" fill="#fff" font-size="12">zod-validated</text>
+  <rect x="530" y="112" width="190" height="52" rx="10" fill="url(#gB)"/><text x="625" y="134" text-anchor="middle" fill="#fff" font-weight="600">Static web app</text><text x="625" y="152" text-anchor="middle" fill="#fff" font-size="12">dist/ (built by Vite)</text>
+  <rect x="320" y="176" width="190" height="52" rx="10" fill="url(#gD)"/><text x="415" y="198" text-anchor="middle" fill="#fff" font-weight="600">Mastery engine</text><text x="415" y="216" text-anchor="middle" fill="#fff" font-size="12">6 states from evidence</text>
+  <rect x="530" y="176" width="190" height="52" rx="10" fill="url(#gD)"/><text x="625" y="198" text-anchor="middle" fill="#fff" font-weight="600">Engagement + Readiness</text><text x="625" y="216" text-anchor="middle" fill="#fff" font-size="12">XP · streak · gates</text>
+  <rect x="320" y="240" width="190" height="52" rx="10" fill="url(#gE)"/><text x="415" y="262" text-anchor="middle" fill="#fff" font-weight="600">Content loader</text><text x="415" y="280" text-anchor="middle" fill="#fff" font-size="12">checks every reference</text>
+  <rect x="530" y="240" width="190" height="52" rx="10" fill="url(#gE)"/><text x="625" y="262" text-anchor="middle" fill="#fff" font-weight="600">Interview + Library</text><text x="625" y="280" text-anchor="middle" fill="#fff" font-size="12">attempt before reveal</text>
+  <rect x="320" y="304" width="400" height="34" rx="10" fill="url(#gC)"/><text x="520" y="326" text-anchor="middle" fill="#fff" font-weight="700">Runner (shell:false · timeouts · output caps · cleanup)</text>
+
+  <!-- Content -->
+  <rect x="830" y="30" width="270" height="150" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="965" y="56" text-anchor="middle" fill="#9a3412" font-weight="700" font-size="15">Content files (read only)</text>
+  <text x="965" y="80" text-anchor="middle" fill="#7c2d12" font-size="13">content/lessons/*.md (238)</text>
+  <text x="965" y="100" text-anchor="middle" fill="#7c2d12" font-size="13">content/exercises/* (767)</text>
+  <text x="965" y="120" text-anchor="middle" fill="#7c2d12" font-size="13">content/quizzes/*.json (237)</text>
+  <text x="965" y="140" text-anchor="middle" fill="#7c2d12" font-size="13">content/interview/*.json · library/*.md</text>
+  <text x="965" y="160" text-anchor="middle" fill="#7c2d12" font-size="13">content/inventory/* (curriculum baseline)</text>
+
+  <!-- DB -->
+  <rect x="830" y="215" width="270" height="110" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="965" y="243" text-anchor="middle" fill="#065f46" font-weight="700" font-size="15">Your progress (SQLite)</text>
+  <text x="965" y="266" text-anchor="middle" fill="#064e3b" font-size="13">.data/academy.db (node:sqlite)</text>
+  <text x="965" y="286" text-anchor="middle" fill="#064e3b" font-size="13">append-only evidence events</text>
+  <text x="965" y="306" text-anchor="middle" fill="#064e3b" font-size="13">revision flags · settings · backups</text>
+
+  <!-- Runner workspace -->
+  <rect x="300" y="420" width="440" height="150" rx="16" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="520" y="446" text-anchor="middle" fill="#9d174d" font-weight="700" font-size="15">Throwaway workspace .runtime/ws/&lt;random id&gt;</text>
+  <rect x="320" y="460" width="190" height="46" rx="10" fill="#fff" stroke="#db2777"/><text x="415" y="480" text-anchor="middle" fill="#831843" font-size="13" font-weight="600">learner file (your code)</text><text x="415" y="497" text-anchor="middle" fill="#831843" font-size="12">+ hidden validate file</text>
+  <rect x="530" y="460" width="190" height="46" rx="10" fill="#fff" stroke="#db2777"/><text x="625" y="480" text-anchor="middle" fill="#831843" font-size="13" font-weight="600">child process</text><text x="625" y="497" text-anchor="middle" fill="#831843" font-size="12">node test or playwright test</text>
+  <text x="520" y="540" text-anchor="middle" fill="#9d174d" font-size="12">node_modules is linked in, never copied. The folder is deleted after every run.</text>
+
+  <!-- Practice app -->
+  <rect x="830" y="400" width="270" height="260" rx="16" fill="url(#gF)"/>
+  <text x="965" y="428" text-anchor="middle" fill="#fff" font-weight="700" font-size="16">Practice app (Express, 4320)</text>
+  <text x="965" y="452" text-anchor="middle" fill="#fff" font-size="13">Shop · login · cart · orders</text>
+  <text x="965" y="472" text-anchor="middle" fill="#fff" font-size="13">Interactive Elements labs</text>
+  <text x="965" y="492" text-anchor="middle" fill="#fff" font-size="13">REST API v1 · Network lab</text>
+  <text x="965" y="512" text-anchor="middle" fill="#fff" font-size="13">Quality lab (a11y, i18n, visual)</text>
+  <text x="965" y="532" text-anchor="middle" fill="#fff" font-size="13">Bank · Insurance · CRM · Shop extras</text>
+  <rect x="850" y="552" width="230" height="92" rx="10" fill="rgba(255,255,255,.9)"/>
+  <text x="965" y="576" text-anchor="middle" fill="#0e7490" font-weight="700" font-size="13">104 planted bugs (mutants)</text>
+  <text x="965" y="597" text-anchor="middle" fill="#155e75" font-size="12">turned on per request by the</text>
+  <text x="965" y="615" text-anchor="middle" fill="#155e75" font-size="12">cookie "mutant" or header "x-mutant"</text>
+  <text x="965" y="633" text-anchor="middle" fill="#155e75" font-size="12">All data in memory, reset by /__reset</text>
+
+  <!-- arrows -->
+  <path d="M230 120 L298 120" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+  <path d="M298 160 L230 160" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+  <text x="264" y="108" text-anchor="middle" fill="#334155" font-size="11">JSON</text>
+  <path d="M722 150 C780 150 790 110 828 105" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <text x="780" y="140" fill="#334155" font-size="11">reads</text>
+  <path d="M722 205 L828 255" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <path d="M828 285 L722 215" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <text x="780" y="240" fill="#334155" font-size="11">events</text>
+  <path d="M520 340 L520 418" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+  <text x="528" y="385" fill="#334155" font-size="11">spawn (args array, no shell)</text>
+  <path d="M742 490 L828 490" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+  <text x="785" y="480" text-anchor="middle" fill="#334155" font-size="11">HTTP</text>
+  <path d="M716 418 L716 342" stroke="#475569" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+  <text x="724" y="372" fill="#334155" font-size="11">result</text>
+  <text x="724" y="386" fill="#334155" font-size="11">(exit code)</text>
+  <text x="520" y="600" text-anchor="middle" fill="#9d174d" font-size="12">The runner reads the exit code, the test list and which planted bugs were caught.</text>
+
+  <!-- user -->
+  <rect x="20" y="300" width="210" height="80" rx="14" fill="#fef9c3" stroke="#d97706" stroke-width="2"/>
+  <text x="125" y="330" text-anchor="middle" fill="#92400e" font-weight="700">You (the learner)</text>
+  <text x="125" y="352" text-anchor="middle" fill="#92400e" font-size="12">edit code · press Run · read results</text>
+  <path d="M125 298 L125 232" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+</svg>
+    <div class="cap">Diagram 1: the parts and how they talk. Only the arrows shown exist. Nothing leaves your computer.</div>
+    </div>
+    <h3>Why two servers?</h3>
+    <p>The practice website must behave like <i>someone else’s</i> website. It has its own port, its own state and deliberate bugs. The runner starts tests that talk to it over normal HTTP, exactly like a real test against a real site.</p>
+  </div>
+</section>
+
+<!-- ============ 10 DATA FLOW ============ -->
+<section class="sec c-violet" id="dataflow">
+  <header><span class="num">10</span><h2>Data flow diagrams</h2><span class="who">Developers</span></header>
+  <div class="body">
+    <h3>Flow A: pressing Run</h3>
+    <div class="flow">
+      <div class="step s1"><span class="no">1</span><b>Editor</b>You edit the starter in CodeMirror. Draft saved in the browser.</div>
+      <div class="step s2"><span class="no">2</span><b>POST /api/run</b>Body: exercise id, language, your code.</div>
+      <div class="step s3"><span class="no">3</span><b>Guard + checks</b>Host and Origin checked. Ids must match <code style="background:rgba(255,255,255,.25);color:#fff">[a-z0-9-]</code>. Only one run at a time.</div>
+      <div class="step s4"><span class="no">4</span><b>Workspace</b>New folder under <code style="background:rgba(255,255,255,.25);color:#fff">.runtime/ws</code>. Your file, the hidden checks and a config are written.</div>
+      <div class="step s5"><span class="no">5</span><b>Run on healthy app</b>Child process, allow-listed environment, timeout, output cap.</div>
+      <div class="step s6"><span class="no">6</span><b>Run on each bug</b>The same test again for every listed mutant. It must <u>fail</u> each time.</div>
+      <div class="step s7"><span class="no">7</span><b>Type check (TS)</b><code style="background:rgba(255,255,255,.25);color:#fff">tsc --strict</code> must report no errors.</div>
+      <div class="step s8"><span class="no">8</span><b>Verdict</b>Passed + all bugs caught + hidden checks passed = <b>validated</b>. Folder deleted.</div>
+      <div class="step s9"><span class="no">9</span><b>UI + evidence</b>Result shown. The attempt is saved as an evidence event. Mastery, XP and achievements update.</div>
+    </div>
+
+    <h3>Flow B: from evidence to everything you see</h3>
+    <div class="diagram">
+<svg viewBox="0 0 1120 360" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+  <rect width="1120" height="360" rx="18" fill="#f8fafc"/>
+  <!-- events -->
+  <rect x="20" y="30" width="230" height="300" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="135" y="58" text-anchor="middle" fill="#1e40af" font-weight="700" font-size="15">Evidence events (SQLite)</text>
+  <g font-size="13" fill="#1e3a8a">
+    <rect x="36" y="72" width="198" height="34" rx="8" fill="#fff"/><text x="135" y="94" text-anchor="middle">lesson-viewed · lesson-complete</text>
+    <rect x="36" y="114" width="198" height="34" rx="8" fill="#fff"/><text x="135" y="136" text-anchor="middle">attempt (passed? validated? hints)</text>
+    <rect x="36" y="156" width="198" height="34" rx="8" fill="#fff"/><text x="135" y="178" text-anchor="middle">quiz (score, skills)</text>
+    <rect x="36" y="198" width="198" height="34" rx="8" fill="#fef3c7"/><text x="135" y="220" text-anchor="middle">interview-answer</text>
+    <rect x="36" y="240" width="198" height="34" rx="8" fill="#fef3c7"/><text x="135" y="262" text-anchor="middle">mock-interview</text>
+    <text x="135" y="305" text-anchor="middle" font-size="12" fill="#475569">yellow = practice evidence only</text>
+  </g>
+  <!-- engines -->
+  <rect x="330" y="30" width="250" height="130" rx="16" fill="url(#g1)"/>
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#d97706"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+  </defs>
+  <text x="455" y="58" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Mastery engine (pure code)</text>
+  <text x="455" y="84" text-anchor="middle" fill="#fff" font-size="13">per skill and per language (JS / TS)</text>
+  <text x="455" y="106" text-anchor="middle" fill="#fff" font-size="13">state + reason + what is needed next</text>
+  <text x="455" y="128" text-anchor="middle" fill="#fff" font-size="13">stale after 30 days · revision flag</text>
+  <rect x="330" y="185" width="250" height="145" rx="16" fill="url(#g3)"/>
+  <text x="455" y="213" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">Engagement engine</text>
+  <text x="455" y="239" text-anchor="middle" fill="#fff" font-size="13">XP · level · streak</text>
+  <text x="455" y="261" text-anchor="middle" fill="#fff" font-size="13">39 achievements</text>
+  <text x="455" y="287" text-anchor="middle" fill="#fff" font-size="12">only from validated evidence</text>
+  <text x="455" y="309" text-anchor="middle" fill="#fff" font-size="12">interview events give no XP</text>
+  <!-- outputs -->
+  <rect x="680" y="30" width="200" height="60" rx="14" fill="url(#g2)"/><text x="780" y="56" text-anchor="middle" fill="#fff" font-weight="700">Skill Mastery tabs</text><text x="780" y="76" text-anchor="middle" fill="#fff" font-size="12">7 views · Why this state?</text>
+  <rect x="680" y="104" width="200" height="60" rx="14" fill="url(#g2)"/><text x="780" y="130" text-anchor="middle" fill="#fff" font-weight="700">Revision queue</text><text x="780" y="150" text-anchor="middle" fill="#fff" font-size="12">flagged · stale · weak interview</text>
+  <rect x="680" y="178" width="200" height="60" rx="14" fill="url(#g2)"/><text x="780" y="204" text-anchor="middle" fill="#fff" font-weight="700">Readiness gates</text><text x="780" y="224" text-anchor="middle" fill="#fff" font-size="12">13 gates · 12 graduation items</text>
+  <rect x="680" y="252" width="200" height="78" rx="14" fill="url(#g2)"/><text x="780" y="278" text-anchor="middle" fill="#fff" font-weight="700">Dashboard + Achievements</text><text x="780" y="298" text-anchor="middle" fill="#fff" font-size="12">next mission · XP toast</text><text x="780" y="316" text-anchor="middle" fill="#fff" font-size="12">level · streak</text>
+  <!-- arrows -->
+  <path d="M252 120 L328 100" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#ah2)"/>
+  <path d="M252 230 L328 250" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#ah2)"/>
+  <path d="M582 80 L678 62" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#ah2)"/>
+  <path d="M582 100 L678 130" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ah2)"/>
+  <path d="M582 120 L678 200" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#ah2)"/>
+  <path d="M582 270 L678 285" stroke="#475569" stroke-width="2.5" fill="none" marker-end="url(#ah2)"/>
+  <text x="1000" y="70" font-size="13" fill="#334155">Rules built in:</text>
+  <text x="1000" y="94" font-size="12" fill="#334155">• opening a lesson ≠ skill</text>
+  <text x="1000" y="114" font-size="12" fill="#334155">• one quiz alone ≠ skill</text>
+  <text x="1000" y="134" font-size="12" fill="#334155">• JS and TS never merge</text>
+  <text x="1000" y="154" font-size="12" fill="#334155">• nothing is erased for you</text>
+  <text x="1000" y="174" font-size="12" fill="#334155">• readiness = evidence,</text>
+  <text x="1000" y="192" font-size="12" fill="#334155">  never a job promise</text>
+</svg>
+    <div class="cap">Diagram 2: every number on screen is computed from stored events. Nothing is typed in by hand.</div>
+    </div>
+
+    <h3>Flow C: an interview question (attempt before reveal)</h3>
+    <div class="flow">
+      <div class="step s1"><span class="no">1</span><b>GET question</b>The server sends the question <u>without</u> the answer, notes or model answer.</div>
+      <div class="step s2"><span class="no">2</span><b>Choice?</b>POST <code style="background:rgba(255,255,255,.25);color:#fff">/check</code>: marked on the server, then explanation shown.</div>
+      <div class="step s3"><span class="no">3</span><b>Open?</b>You type your answer. POST <code style="background:rgba(255,255,255,.25);color:#fff">/reveal</code> with your attempt. An empty attempt gets a 400 error.</div>
+      <div class="step s4"><span class="no">4</span><b>Compare</b>Model answer, key points and common mistakes appear.</div>
+      <div class="step s5"><span class="no">5</span><b>Rate yourself</b>POST <code style="background:rgba(255,255,255,.25);color:#fff">/rate</code>: good, partial or missed. Saved as <i>self-rated</i>.</div>
+      <div class="step s8"><span class="no">6</span><b>Weak areas</b>Three or more answers under 60% marks an area weak and offers new questions.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 VALIDATION ============ -->
+<section class="sec c-red" id="validation">
+  <header><span class="num">11</span><h2>How code is validated: the “planted bug” idea</h2><span class="who">Everyone</span></header>
+  <div class="body">
+    <p>A test that always passes is useless. So the app checks that <b>your test can fail</b>.</p>
+    <div class="grid g3">
+      <div class="card t-green"><h4>Healthy site</h4><p>Your test runs against the normal practice site. It must <b>pass</b>.</p></div>
+      <div class="card t-red"><h4>Broken copies</h4><p>The same test runs against copies with one deliberate bug each (for example “login accepts any password”). It must <b>fail</b> on every one.</p></div>
+      <div class="card t-violet"><h4>Hidden checks</h4><p>Extra tests you cannot see check edge cases, so keyword tricks cannot pass.</p></div>
+    </div>
+    <div class="callout info"><b class="t">Example</b>Lesson 1 asks you to test a login page. A test that only checks the happy path passes on the healthy site but also passes when the bug “wrong error text” is on. The app marks it <i>not yet validated</i> and tells you what to add.</div>
+    <table>
+      <tr><th>Exercise mode</th><th>What runs</th><th>Speed</th></tr>
+      <tr><td><span class="pill p-green">node</span></td><td>Your module plus a hidden <code>node:test</code> file. May call the practice app with <code>fetch</code>.</td><td>about 1 to 3 seconds</td></tr>
+      <tr><td><span class="pill p-blue">playwright</span></td><td>A real Playwright test in Chromium against the practice app.</td><td>about 12 to 60 seconds (cold start)</td></tr>
+    </table>
+    <p>Where the exercise needs a browser the lesson says so. Where it does not, the fast node mode is used so feedback is instant.</p>
+  </div>
+</section>
+
+<!-- ============ 12 STACK ============ -->
+<section class="sec c-slate" id="stack">
+  <header><span class="num">12</span><h2>Tech stack</h2><span class="who">Developers</span></header>
+  <div class="body">
+    <table>
+      <tr><th>Layer</th><th>Technology</th><th>Version / note</th></tr>
+      <tr><td>Runtime</td><td><span class="pill p-green">Node.js</span></td><td>24 (needs 22.5 or newer for <code>node:sqlite</code>)</td></tr>
+      <tr><td>Language</td><td><span class="pill p-blue">TypeScript</span></td><td>5.9.3, pinned (typescript-eslint does not support TS 7)</td></tr>
+      <tr><td>Server</td><td><span class="pill p-slate">Express</span></td><td>5.x, two servers: Academy (4310) and Practice app (4320)</td></tr>
+      <tr><td>Web UI</td><td><span class="pill p-cyan">React</span> + Vite + <span class="pill p-teal">Tailwind CSS 4</span></td><td>React 19, React Router 7, Vite 8</td></tr>
+      <tr><td>Code editor</td><td>CodeMirror 6</td><td><code>@uiw/react-codemirror</code> + JavaScript language</td></tr>
+      <tr><td>Test engine</td><td><span class="pill p-violet">Playwright</span> Test</td><td><b>1.63.0 exactly</b> (matches the cached browsers; never bump it blindly)</td></tr>
+      <tr><td>Storage</td><td>SQLite via <code>node:sqlite</code></td><td>Append-only migrations v1 to v3. A JSON-file fallback exists.</td></tr>
+      <tr><td>Validation</td><td>zod 4</td><td>Shared schemas in <code>src/shared/schemas.ts</code></td></tr>
+      <tr><td>YAML checks</td><td><code>yaml</code> 2.x (dev dependency)</td><td>Used by the CI/CD exercises</td></tr>
+      <tr><td>Tests</td><td>Vitest 5 · Playwright e2e</td><td>Unit, content guards, real-runner exercise tests, browser tests</td></tr>
+      <tr><td>Quality</td><td>ESLint 10 · typescript-eslint</td><td><code>npm run lint</code>, <code>npm run typecheck</code></td></tr>
+      <tr><td>Dev tools</td><td>tsx · concurrently</td><td><code>npm run dev</code> starts the API, practice site, and web app</td></tr>
+    </table>
+    <div class="grid g3">
+      <div class="card t-blue"><h4>Ports</h4><dl class="kv"><dt>4310</dt><dd>Academy API + built web app</dd><dt>4320</dt><dd>Practice app</dd><dt>5173</dt><dd>Vite dev server (dev mode)</dd><dt>4411 / 4421</dt><dd>e2e test copies</dd></dl></div>
+      <div class="card t-violet"><h4>Environment variables</h4><dl class="kv"><dt>ACADEMY_PORT</dt><dd>API port</dd><dt>ACADEMY_PRACTICE_PORT</dt><dd>practice port</dd><dt>ACADEMY_DATA_FILE</dt><dd>database file</dd><dt>ACADEMY_CONTENT_DIR</dt><dd>content folder</dd></dl></div>
+      <div class="card t-orange"><h4>No dependencies on</h4><p>Cloud services, AI services, analytics, Docker, a remote Git server, or admin rights. Browsers come from the local Playwright cache.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 VIBE CODED ============ -->
+<section class="sec c-pink" id="built">
+  <header><span class="num">13</span><h2>What was vibe coded, and how</h2><span class="who">Developers</span></header>
+  <div class="body">
+    <p>The whole app was built with an AI coding assistant (Claude Code) working with a human owner, in phases. The owner approved each phase before the next began. AI authors wrote most lessons in parallel; strict rules and automated checks kept quality honest.</p>
+    <table>
+      <tr><th>Phase</th><th>What was built</th><th>Result</th></tr>
+      <tr><td><span class="pill p-slate">0</span></td><td>Scaffold, pinned Playwright and TypeScript, shared schemas, docs</td><td>Project skeleton</td></tr>
+      <tr><td><span class="pill p-blue">1</span></td><td>Practice app, real runner, API, first lesson, first browser tests</td><td>End-to-end loop works</td></tr>
+      <tr><td><span class="pill p-violet">2</span></td><td>Foundations: Stages 0 to 5, quiz engine, XP, achievements, Shop Inspector project</td><td>89 lessons</td></tr>
+      <tr><td><span class="pill p-green">3</span></td><td>Playwright Academy: Stages 6, 7, 9 to 15, 17</td><td>58 lessons, 169 exercises</td></tr>
+      <tr><td><span class="pill p-orange">4</span></td><td>Three labs: Interactive Elements, API Testing, Network Mocking</td><td>27 lessons, 46 planted bugs</td></tr>
+      <tr><td><span class="pill p-pink">5</span></td><td>Skill Mastery Tracker: 7 views, “Why this state?”, revision queue</td><td>Evidence-based tracker</td></tr>
+      <tr><td><span class="pill p-teal">6</span></td><td>CI/CD and YAML, Stages 20 to 23, bank / CRM / insurance / shop apps, 10 projects, capstone</td><td>about 60 lessons, 35 more planted bugs</td></tr>
+      <tr><td><span class="pill p-amber">7</span></td><td>Interview Centre, mock interviews, readiness gates, Knowledge Library</td><td>192 questions, 66 entries</td></tr>
+      <tr><td><span class="pill p-red">8</span></td><td>Audit, fact check, security review, full test run, final docs</td><td>Gaps closed, DNS-rebinding fixed</td></tr>
+    </table>
+    <h3>How quality was kept (the “governance” layer)</h3>
+    <div class="grid g3">
+      <div class="card t-blue"><h4>Curriculum baseline</h4><p><code>content/inventory/*.json</code> lists every topic and sub-topic. A topic is added there first, and the course map tracks where it is taught.</p></div>
+      <div class="card t-violet"><h4>Content tool</h4><p><code>scripts/content-tool.ts</code> builds a sandbox of the content plus one author’s work, validates it like the server does, then installs it. Authors never touch each other’s files.</p></div>
+      <div class="card t-green"><h4>Guards (automatic tests)</h4><p>Lessons must have a mission, a quiz and a debug mission and boss. Exercise solutions must validate; starters must not. References must exist.</p></div>
+      <div class="card t-pink"><h4>Plain-wording test</h4><p>A readability test blocks idioms and sentences over 30 words in all lessons, quizzes, exercises, interview questions and library entries.</p></div>
+      <div class="card t-orange"><h4>Independent reviews</h4><p>Separate AI reviewers audited every sub-topic, fact-checked claims by running them, and probed security. Their findings were fixed.</p></div>
+      <div class="card t-teal"><h4>Real results only</h4><p>No “passed” without running it. Test status files list exactly what was and was not run.</p></div>
+    </div>
+    <div class="callout warn"><b class="t">Be honest with yourself</b>AI-written content can contain mistakes. About 140 claims were fact-checked by running them and 7 were wrong or imprecise and were fixed, but a few claims depend on GitHub or the operating system and could not be run here. Report anything that looks wrong.</div>
+  </div>
+</section>
+
+<!-- ============ 14 STRUCTURE ============ -->
+<section class="sec c-cyan" id="structure">
+  <header><span class="num">14</span><h2>Folder map</h2><span class="who">Developers</span></header>
+  <div class="body">
+<div class="tree"><span class="d">project/</span>
+├─ <span class="f">README.md</span>                     setup and project overview
+├─ <span class="f">package.json · package-lock.json</span>  scripts and pinned dependencies
+├─ <span class="d">src/</span>
+│  ├─ <span class="d">server/</span>                    Academy API (Express 5)
+│  │  ├─ index.ts                 start-up, routes wiring, static web app
+│  │  ├─ security.ts              Host/Origin guard, JSON error handler
+│  │  ├─ routes/                  progress · quizzes · interview · engagement
+│  │  ├─ execution/index.ts       THE RUNNER (spawn, workspace, mutants, timeouts)
+│  │  ├─ mastery/engine.ts        evidence → 6 states (pure function)
+│  │  ├─ engagement/              XP, streak, achievements
+│  │  ├─ interview/               question logic, readiness gates
+│  │  ├─ persistence/             SQLite store, migrations, backup format
+│  │  └─ content/                 loaders: lessons, quizzes, inventory, outline, interview
+│  ├─ <span class="d">web/</span>                       React app (pages, components, markdown renderer)
+│  ├─ <span class="d">shared/</span>                    zod schemas used by server and web  (changes go through the lead)
+│  └─ <span class="d">practice-app/</span>              the website your tests run against
+│     ├─ index.ts · mutants.ts · products.ts
+│     ├─ labs/                    elements, api, network, quality, bank, insurance, crm, shop-ext
+│     └─ public/                  static pages (login.html, shop.html, lab-*.html …)
+├─ <span class="d">content/</span>                      ALL learning material (data, not code)
+│  ├─ inventory/                  curriculum baseline (topics, skills, projects, structure)
+│  ├─ lessons/*.md · exercises/&lt;id&gt;/ · quizzes/*.json
+│  ├─ interview/*.json            question bank, mocks.json, readiness.json
+│  ├─ library/&lt;collection&gt;/*.md  Knowledge Library
+│  └─ curriculum.d/*.json         lesson metadata fragments
+├─ <span class="d">tests/</span>                        content guards · exercises (real runner) · e2e · unit
+├─ <span class="d">scripts/</span>                      content-tool · readability · interview-check · curriculum doc
+├─ <span class="d">docs/</span>                         learner guide · final report · curriculum · contributor and lab guides
+├─ <span class="d">project-notes/</span>               local planning notes (excluded from public Git)
+├─ <span class="d">.data/</span>                        <span class="c">your progress database (git-ignored, never reset)</span>
+└─ <span class="d">.runtime/</span>                     <span class="c">temporary workspaces and sandboxes (git-ignored)</span></div>
+    <h3>Anatomy of one exercise</h3>
+<div class="tree"><span class="d">content/exercises/&lt;id&gt;/</span>
+├─ exercise.json        title, kind (guided / debug / challenge), mode, hints, <span class="c">mutants: [bugs it must catch]</span>
+├─ starter.js|ts        what the learner sees (80 to 95% finished, one 👉 YOUR TURN)
+├─ solution.js|ts       the reference answer (must validate)
+└─ validate.node.js|ts  hidden checks   <span class="c">or validate.spec.js|ts for browser tests</span></div>
+  </div>
+</section>
+
+<!-- ============ 15 API ============ -->
+<section class="sec c-violet" id="api">
+  <header><span class="num">15</span><h2>API reference (Academy, port 4310)</h2><span class="who">Developers</span></header>
+  <div class="body">
+    <div class="callout info"><b class="t">Rules for every call</b>JSON in, JSON out. The Host must be 127.0.0.1 or localhost, and any Origin must be local. Bad input gets a short JSON error, never a stack trace. Ids may only contain <code>a-z 0-9 -</code>.</div>
+    <details open><summary>Content and running code</summary><div>
+    <table><tr><th>Method</th><th>Route</th><th>Purpose</th></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/health</code></td><td>Is it up? Can code run here? Practice app address.</td></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/curriculum</code>, <code>/api/outline</code>, <code>/api/skills</code></td><td>All lessons, the course map, the skill list.</td></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/lessons/:id</code></td><td>One lesson (metadata + markdown).</td></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/exercises/:id?lang=js|ts</code></td><td>Exercise definition and starter. Never the solution.</td></tr>
+    <tr><td><span class="pill p-blue">POST</span></td><td><code>/api/exercises/:id/solution</code></td><td>Reveal the solution. Recorded; gives no mastery.</td></tr>
+    <tr><td><span class="pill p-blue">POST</span></td><td><code>/api/run</code></td><td>Run code. 409 if busy, 400 if invalid, 503 if running is unavailable.</td></tr></table></div></details>
+    <details><summary>Quizzes, progress and mastery</summary><div>
+    <table><tr><th>Method</th><th>Route</th><th>Purpose</th></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/quizzes/:id</code></td><td>Quiz without answers.</td></tr>
+    <tr><td><span class="pill p-blue">POST</span></td><td><code>/api/quizzes/:id/check</code></td><td>Mark answers; final check records a quiz event.</td></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/progress</code></td><td>Attempts, completed and viewed lessons.</td></tr>
+    <tr><td><span class="pill p-blue">POST</span></td><td><code>/api/progress/event</code></td><td>Record an evidence event.</td></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/mastery</code></td><td>Every skill: state, reason, next step, evidence, stale flag.</td></tr>
+    <tr><td><span class="pill p-blue">POST</span></td><td><code>/api/mastery/revision</code></td><td>Flag or clear a skill for revision.</td></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/engagement</code></td><td>XP, level, streak, achievements.</td></tr></table></div></details>
+    <details><summary>Interview Centre, readiness and library</summary><div>
+    <table><tr><th>Method</th><th>Route</th><th>Purpose</th></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/interview/questions?area=&amp;band=</code></td><td>Public questions (no answers).</td></tr>
+    <tr><td><span class="pill p-blue">POST</span></td><td><code>/api/interview/questions/:id/check</code></td><td>Mark a choice question.</td></tr>
+    <tr><td><span class="pill p-blue">POST</span></td><td><code>/api/interview/questions/:id/reveal</code></td><td>Needs a non-empty attempt. Returns the model answer.</td></tr>
+    <tr><td><span class="pill p-blue">POST</span></td><td><code>/api/interview/questions/:id/rate</code></td><td>Self-rate after a reveal.</td></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/interview/summary</code></td><td>Scores per area and band, weak areas, new questions.</td></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/interview/mocks</code></td><td>List the mock interviews.</td></tr>
+    <tr><td><span class="pill p-blue">POST</span></td><td><code>/api/interview/mocks/:id/start</code> · <code>/complete</code></td><td>Start (picks questions) and finish a mock.</td></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/readiness</code></td><td>Gates and graduation items with exact missing evidence.</td></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/library</code> · <code>/api/library/:id</code></td><td>Index and one entry.</td></tr></table></div></details>
+    <details><summary>Backup and reset</summary><div>
+    <table><tr><th>Method</th><th>Route</th><th>Purpose</th></tr>
+    <tr><td><span class="pill p-green">GET</span></td><td><code>/api/backup</code></td><td>Download all progress as JSON.</td></tr>
+    <tr><td><span class="pill p-blue">POST</span></td><td><code>/api/backup</code></td><td>Import. Needs <code>{ "confirm": true }</code>. Capped at 5 MB.</td></tr>
+    <tr><td><span class="pill p-red">POST</span></td><td><code>/api/progress/reset</code></td><td>Delete progress. Needs <code>{ "confirm": true }</code>.</td></tr></table></div></details>
+    <details><summary>Practice app (port 4320) highlights</summary><div>
+    <table><tr><th>Route</th><th>Purpose</th></tr>
+    <tr><td><code>POST /api/login</code> → <code>{token}</code></td><td>Shop login. Token or the <code>session</code> cookie authenticates later calls.</td></tr>
+    <tr><td><code>GET /api/products?q=</code> · <code>/api/products/:id</code></td><td>Products and search.</td></tr>
+    <tr><td><code>GET/POST /api/cart</code> · <code>DELETE /api/cart/:productId</code> · <code>POST /api/orders</code></td><td>Cart and orders.</td></tr>
+    <tr><td><code>/api/v1/…</code> · <code>/api/crm/…</code> · <code>/api/bank/…</code> · <code>/api/insurance/…</code> · <code>/api/shop/…</code></td><td>Lab and project APIs (see <code>docs/LAB_CONTRACT_*.md</code>).</td></tr>
+    <tr><td><code>GET /api/mutants</code> · <code>POST /__reset</code></td><td>List planted bugs. Reset all practice state.</td></tr>
+    <tr><td>Cookie <code>mutant=&lt;id&gt;</code> or header <code>x-mutant: &lt;id&gt;</code></td><td>Turns one planted bug on for that request.</td></tr></table></div></details>
+  </div>
+</section>
+
+<!-- ============ 16 DEV GUIDE ============ -->
+<section class="sec c-orange" id="devguide">
+  <header><span class="num">16</span><h2>Developer guide</h2><span class="who">Developers</span></header>
+  <div class="body">
+    <h3>Commands</h3>
+<pre><code>npm start                 # build the web app and serve everything on 127.0.0.1:4310
+npm run dev               # api (includes practice on 4320) + web 5173 with hot reload
+npm run typecheck         # tsc --noEmit
+npm run lint              # eslint src tests
+npm test                  # vitest: everything, including the slow real-runner exercise test
+npm run build             # vite build to dist/
+npm run curriculum:doc    # regenerate docs/MASTER_CURRICULUM.md from content/inventory
+
+# faster ways to test
+npx vitest run --exclude tests/content/exercises.test.ts        # all but the slow exercise run (about 2 minutes)
+ACADEMY_EXERCISE_MODE=node ACADEMY_EXERCISE_SHARD=0/3 npx vitest run tests/content/exercises.test.ts --testTimeout=400000
+ACADEMY_CONTENT_DIR=content npx vitest run tests/content/exercises.test.ts -t "&lt;exercise-id&gt;" --testTimeout=400000
+npx playwright test -c tests/e2e/playwright.config.ts           # browser tests on their own ports and a throwaway database
+npx tsx scripts/readability.ts --show &lt;prefix&gt;                   # plain-wording check
+npx tsx scripts/interview-check.ts                              # check interview and library content</code></pre>
+    <h3>Add a lesson (the safe way)</h3>
+    <div class="flow">
+      <div class="step s1"><span class="no">1</span><b>Inventory first</b>Add or find the topic in <code style="background:rgba(255,255,255,.25);color:#fff">content/inventory/*.json</code>.</div>
+      <div class="step s2"><span class="no">2</span><b>Write in a sandbox</b><code style="background:rgba(255,255,255,.25);color:#fff">content/_wip/&lt;author&gt;/</code>: lesson, exercises, quiz, fragment.</div>
+      <div class="step s3"><span class="no">3</span><b>Validate</b><code style="background:rgba(255,255,255,.25);color:#fff">npx tsx scripts/content-tool.ts sandbox &lt;author&gt;</code></div>
+      <div class="step s4"><span class="no">4</span><b>Run the exercises</b>Solution validates, starter does not, every mutant is caught.</div>
+      <div class="step s5"><span class="no">5</span><b>Install</b><code style="background:rgba(255,255,255,.25);color:#fff">… content-tool.ts install &lt;author&gt;</code></div>
+      <div class="step s8"><span class="no">6</span><b>Docs + guards</b><code style="background:rgba(255,255,255,.25);color:#fff">npm run curriculum:doc</code> and run the content tests.</div>
+    </div>
+    <h3>Add a practice page with a planted bug</h3>
+    <ol>
+      <li>Add the page and its API to a module in <code>src/practice-app/labs/</code> (copy a small one). Register the module in <code>labs/index.ts</code>.</li>
+      <li>Register each bug id in <code>mutants.ts</code> with a clear prefix (<code>lab-</code>, <code>net-</code>, <code>q-</code>, <code>bank-</code> …). Bugs switch on from the cookie or header only.</li>
+      <li>Document pages, selectors, endpoints and bugs in a <code>docs/LAB_CONTRACT_*.md</code> file with a Playwright snippet that passes on healthy and fails on each bug.</li>
+      <li>Add tests in <code>tests/practice-app/</code>, and update the “total mutants” count test.</li>
+    </ol>
+    <h3>Rules that must not be broken</h3>
+    <table>
+      <tr><th>#</th><th>Rule</th></tr>
+      <tr><td>1</td><td><b>Never fake a result.</b> Pass or fail is the real exit code. If running is unavailable, disable Run and say why.</td></tr>
+      <tr><td>2</td><td><b>Validation is behavioural.</b> A test must pass on the app and fail on each listed bug. Keyword checks only coach.</td></tr>
+      <tr><td>3</td><td><b>Safe execution.</b> <code>shell:false</code>, argument arrays, clean environment, timeouts, output caps, temp workspaces, cleanup in <code>finally</code>.</td></tr>
+      <tr><td>4</td><td><b>Mastery needs evidence.</b> JS and TS are tracked separately. Opening a lesson or one quiz never gives mastery.</td></tr>
+      <tr><td>5</td><td><b>Never reset learner data</b> in <code>.data/academy.db</code>. Migrations are append-only.</td></tr>
+      <tr><td>6</td><td><b>Honest labels.</b> Every lesson has a true depth. Unfinished parts say so.</td></tr>
+      <tr><td>7</td><td><b>Synthetic data only.</b> No installs or admin rights beyond what is approved.</td></tr>
+      <tr><td>8</td><td><b>Plain wording</b> for everything a learner reads: short sentences, no idioms, terms explained, a 12-year-old with English as a second language should follow it.</td></tr>
+      <tr><td>9</td><td>Do not rewrite the architecture. Continue from the real code.</td></tr>
+    </table>
+    <h3>Contributor documents in docs/</h3>
+    <table>
+      <tr><th>File</th><th>What it holds</th></tr>
+      <tr><td><code>FINAL_REPORT.md</code></td><td>What is built, real test numbers, honest limits.</td></tr>
+      <tr><td><code>CONTRACTS.md</code></td><td>Interfaces and file ownership.</td></tr>
+      <tr><td><code>MASTER_CURRICULUM.md</code></td><td>Generated list of every topic and where it is taught.</td></tr>
+      <tr><td><code>CONTENT_GUIDE.md</code> · <code>INTERVIEW_CONTENT_FORMAT.md</code></td><td>How to write lessons, exercises, questions and library entries.</td></tr>
+      <tr><td><code>LAB_CONTRACT_*.md</code></td><td>Pages, selectors, endpoints and planted bugs of each lab.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 17 INSTALL ============ -->
+<section class="sec c-green" id="install">
+  <header><span class="num">17</span><h2>Install</h2><span class="who">Everyone</span></header>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card t-blue"><h4>You need</h4><ul><li><b>Node.js 24</b> (check: <code>node --version</code>)</li><li><b>Internet once</b>, for packages and the Chromium browser (roughly 150 to 200 MB)</li><li>A terminal. On Windows use Git Bash.</li><li>Git is optional</li></ul></div>
+      <div class="card t-amber"><h4>Platform support</h4><p>The full automated verification was run on Windows. Basic setup, type checking, build, and startup were also verified on macOS. See section 19 for the remaining macOS limitation.</p></div>
+    </div>
+    <h3>Install and start</h3>
+<pre><code>npm ci
+npx playwright install chromium
+npm run typecheck
+npm start</code></pre>
+    <p>Open <a href="http://127.0.0.1:4310">http://127.0.0.1:4310</a>. To import progress from another copy, export it in Settings, then import the JSON file here.</p>
+    <h3>Do not</h3>
+    <ul><li>Do not run <code>npm install</code> without the lockfile: it would pick newer versions.</li><li>Do not update Playwright. The pinned version matches the browser you install.</li><li>Do not copy <code>.data/academy.db</code> by hand while the app runs. Use Export and Import.</li></ul>
+  </div>
+</section>
+
+<!-- ============ 18 SECURITY ============ -->
+<section class="sec c-red" id="security">
+  <header><span class="num">18</span><h2>Safety and security</h2><span class="who">Developers · Reviewers</span></header>
+  <div class="body">
+    <div class="grid g3">
+      <div class="card t-red"><h4>🔐 Loopback only</h4><p>Every server binds <code>127.0.0.1</code>. Other devices cannot connect.</p></div>
+      <div class="card t-red"><h4>🛡 Host and Origin guard</h4><p>Requests whose Host or Origin is not local are refused. This stops DNS rebinding, where a hostile web page tricks your browser into calling the local app.</p></div>
+      <div class="card t-red"><h4>🧱 Runner safety</h4><p><code>shell:false</code>, argument arrays, allow-listed environment, timeouts, 256 KB output cap, a new workspace per run, cleanup always.</p></div>
+      <div class="card t-orange"><h4>🧼 Safe errors</h4><p>Bad or huge input returns a short JSON error. No stack traces or file paths.</p></div>
+      <div class="card t-orange"><h4>🔎 Safe ids and links</h4><p>Ids are checked against <code>[a-z0-9-]</code> and looked up in memory, never used to build file paths. Markdown renders as React nodes, never raw HTML, and unsafe links are dropped.</p></div>
+      <div class="card t-orange"><h4>🗄 Safe storage</h4><p>All SQL is parameterised. Import and reset need a confirmation. Backups are validated before use.</p></div>
+    </div>
+    <div class="callout bad"><b class="t">The one honest limit</b>Code you run in an exercise runs with <b>your own account’s rights</b>. That is the feature (“run real code”) and there is no operating-system sandbox. Only run the academy’s own exercises, and keep the app on a computer you trust. The Host and Origin guard stops a web page from triggering a run.</div>
+  </div>
+</section>
+
+<!-- ============ 19 LIMITS ============ -->
+<section class="sec c-amber" id="limits">
+  <header><span class="num">19</span><h2>Limitations (nothing hidden)</h2><span class="who">Everyone</span></header>
+  <div class="body">
+    <table>
+      <tr><th>Limit</th><th>What it means for you</th></tr>
+      <tr><td><b>Platform verification</b></td><td>Full automated verification was run on Windows. On macOS, setup, type checking, build, and startup passed; a real learner browser exercise still needs verification.</td></tr>
+      <tr><td><b>One learner file per exercise</b></td><td>Projects and the framework are built one file at a time. No multi-file repository is built or run. The lessons say so.</td></tr>
+      <tr><td><b>Chromium only</b></td><td>Firefox, WebKit and real cross-browser runs are taught and quizzed, not run.</td></tr>
+      <tr><td><b>Not run in the app</b></td><td>Real <code>toHaveScreenshot</code> baselines, axe, k6, Docker, a real CI pipeline, Jenkins, VS Code. They are explained with real examples and questions.</td></tr>
+      <tr><td><b>No real shell</b></td><td>Terminal, npm and Git lessons use scenarios and output reading. The browser never gets a shell.</td></tr>
+      <tr><td><b>Writing and speaking are not judged</b></td><td>Strategy, defect-report, framework-review and verbal tasks are checked for structure and facts (planted problems, numbers, order). Open interview answers are self-rated. There is no AI inside.</td></tr>
+      <tr><td><b>Readiness is not a promise</b></td><td>Gates show practice evidence. They do not guarantee an interview result or a job.</td></tr>
+      <tr><td><b>Text and quiz only</b></td><td>A few sub-topics (for example cross-origin frames, canvas pixels, some mock variants) are explained and quizzed without a running exercise. The course map and lesson labels show these limits.</td></tr>
+      <tr><td><b>Real runs take time</b></td><td>Browser exercises take about 12 to 60 seconds. A heavily loaded computer can cause false “timed out” results.</td></tr>
+      <tr><td><b>Learner code runs with your rights</b></td><td>See section 18.</td></tr>
+      <tr><td><b>Excluded on purpose</b></td><td>BDD/Cucumber, AI features (interview coach, generated challenges).</td></tr>
+      <tr><td><b>Facts can change</b></td><td>Action versions (for example <code>actions/checkout@v4</code>), Web Vitals thresholds and GitHub behaviour change over time. Lessons say “check the current version”.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 20 TROUBLESHOOTING ============ -->
+<section class="sec c-slate" id="trouble">
+  <header><span class="num">20</span><h2>Troubleshooting</h2><span class="who">Everyone</span></header>
+  <div class="body">
+    <details open><summary>The page does not open</summary><div><ul>
+      <li>Is it running? Run <code>npm start</code> and wait for “Academy API: http://127.0.0.1:4310”.</li>
+      <li>Type exactly <code>http://127.0.0.1:4310</code> (http, not https). Use <code>localhost</code> or <code>127.0.0.1</code>; other host names get “Blocked”.</li>
+      <li>Use a browser on the same computer. The app does not answer other devices.</li></ul></div></details>
+    <details><summary>“Port already in use” (EADDRINUSE)</summary><div><p>Another copy is running. Find it with <code>netstat -ano | findstr :4310</code> (Windows) and stop that <b>exact process id</b> only. Never stop all node processes: that can close other programs.</p></div></details>
+    <details><summary>Run is disabled, or says execution is unavailable</summary><div><p>Playwright or its browser is missing. Run <code>npx playwright install chromium</code> and restart the app. The message on the page says what is missing.</p></div></details>
+    <details><summary>A browser exercise says it timed out, or “tsc timed out”</summary><div><p>The computer is busy. Close heavy programs and run again. Cold starts take longer. TypeScript has a 45-second compile limit.</p></div></details>
+    <details><summary><code>npm ci</code> fails with a network or 404 error</summary><div><p>The lockfile still points to a private server. Do the <code>sed</code> step in section 17 first.</p></div></details>
+    <details><summary>The shop login shows a message but no new page</summary><div><p>That is correct. The first lesson checks the “Welcome, …” message on the same page.</p></div></details>
+    <details><summary>Bank or insurance login page not found</summary><div><p>Use <code>/bank/login</code> and <code>/insurance/login</code> (no <code>.html</code>). The CRM page is <code>/crm/login.html</code>.</p></div></details>
+    <details><summary>I want to start over</summary><div><p>Settings → Reset progress (type RESET). Export first if you may want it back.</p></div></details>
+    <details><summary>Something else</summary><div><p>Read <code>docs/FINAL_REPORT.md</code> for known limits. For a code problem, give your AI helper the exact error text and ask it to read <code>README.md</code> first.</p></div></details>
+  </div>
+</section>
+
+<!-- ============ 21 VERIFIED ============ -->
+<section class="sec c-green" id="verified">
+  <header><span class="num">21</span><h2>What was tested (real runs)</h2><span class="who">Everyone</span></header>
+  <div class="body">
+    <div class="grid g4">
+      <div class="card t-green"><h4>2,283</h4><p>exercise checks through the real runner. 0 failing.</p></div>
+      <div class="card t-blue"><h4>1,933</h4><p>unit, content-guard, web, practice-app, security and interview tests. All passing.</p></div>
+      <div class="card t-violet"><h4>19</h4><p>end-to-end tests in a real browser, including the tracker, projects, library, interview and security refusals.</p></div>
+      <div class="card t-pink"><h4>0</h4><p>readability problems across 1,339 learner-facing files.</p></div>
+    </div>
+    <ul>
+      <li><b>Audit:</b> five independent reviewers checked about 700 sub-topics against the lesson text. About 50 thin or missing items were closed.</li>
+      <li><b>Fact check:</b> about 140 claims were run against the installed tools. Four wrong and three imprecise claims were corrected.</li>
+      <li><b>Security review:</b> one real issue (DNS rebinding) was found, fixed and tested, along with smaller findings.</li>
+      <li><b>Not done yet:</b> a hands-on review by the owner in a browser, and testing on macOS or Linux.</li>
+    </ul>
+    <p>Full details: <code>docs/FINAL_REPORT.md</code>.</p>
+  </div>
+</section>
+
+<!-- ============ 22 GLOSSARY ============ -->
+<section class="sec c-teal" id="glossary">
+  <header><span class="num">22</span><h2>Glossary</h2><span class="who">Learners</span></header>
+  <div class="body">
+    <table>
+      <tr><th>Word</th><th>Plain meaning</th></tr>
+      <tr><td>SDET</td><td>Software Developer in Test: someone who writes code to test software.</td></tr>
+      <tr><td>Playwright</td><td>A tool that controls a real browser to test websites.</td></tr>
+      <tr><td>Locator</td><td>How a test finds a thing on a page, for example a button named “Login”.</td></tr>
+      <tr><td>Assertion</td><td>A check that something is true, for example “the page shows Welcome”.</td></tr>
+      <tr><td>Practice app</td><td>The fake website at port 4320 that your tests run against.</td></tr>
+      <tr><td>Mutant / planted bug</td><td>A deliberate defect in the practice app. Your test must catch it.</td></tr>
+      <tr><td>Validated</td><td>Passed on the healthy site, failed on every planted bug, and passed the hidden checks.</td></tr>
+      <tr><td>Evidence event</td><td>A saved record of something you did (an attempt, a quiz, an interview answer).</td></tr>
+      <tr><td>Mastery state</td><td>One of six levels for a skill, computed from your evidence.</td></tr>
+      <tr><td>Stage</td><td>One unit of the course (0 to 23). A Phase is a build step of the app, not part of the course.</td></tr>
+      <tr><td>Mock interview</td><td>A timed practice interview made of questions, a coding round and a spoken explanation.</td></tr>
+      <tr><td>Loopback / 127.0.0.1</td><td>An address that means “this computer only”.</td></tr>
+      <tr><td>DNS rebinding</td><td>A trick where a hostile web page makes your browser treat your own computer as part of that page. The app blocks it.</td></tr>
+      <tr><td>CI/CD</td><td>Automatic building and testing of code every time it changes.</td></tr>
+      <tr><td>YAML</td><td>A simple text format for settings, used for CI files.</td></tr>
+      <tr><td>HAR</td><td>A recording of network requests that can be replayed.</td></tr>
+      <tr><td>Flaky test</td><td>A test that sometimes passes and sometimes fails with no code change.</td></tr>
+      <tr><td>Vibe coding</td><td>Building software by describing goals to an AI assistant and reviewing the results, instead of typing all the code by hand.</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="foot">SDET Learning Academy guide · numbers checked against the project at its final Phase 8 commit · all accounts and data are synthetic · no job or interview result is guaranteed</div>
+
+</main>
+</div>
+</body>
+</html>

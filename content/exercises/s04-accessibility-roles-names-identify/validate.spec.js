@@ -11,7 +11,7 @@ const PAGE = `
   <button data-id="pay">Pay now</button>
   <button aria-label="Close dialog" data-id="close">X</button>
   <a href="/help" data-id="help">Help center</a>
-  <img src="logo.png" alt="organization logo" data-id="logo">
+  <img src="logo.png" alt="Organization logo" data-id="logo">
   <div role="alert" data-id="alert">Card declined</div>
 </main>`;
 

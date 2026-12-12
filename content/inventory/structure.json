@@ -314,7 +314,7 @@
     {
       "level": 18,
       "title": "CI/CD and DevOps",
-      "outcome": "Configure a sample pipeline to run Playwright tests and publish reports (no real organization pipeline).",
+      "outcome": "Configure a sample pipeline to run Playwright tests and publish reports (no production pipeline).",
       "topics": [
         "s16-github-actions-pipeline"
       ]

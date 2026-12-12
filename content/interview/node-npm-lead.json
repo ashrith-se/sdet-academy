@@ -19,7 +19,7 @@
         "Check the package: who keeps it, when it was last updated, and whether it is widely used",
         "Check its own dependencies and its licence",
         "Put it in `devDependencies` if only tests need it, and commit the lockfile change",
-        "Use the approved organization registry only, and run `npm audit` in the pipeline",
+        "Use the approved approved package registry only, and run `npm audit` in the pipeline",
         "Write a short rule for adding packages, so the review is the same each time"
       ],
       "modelAnswer": "Ten saved lines is a small gain. Each package adds risk: it can have a bug, a security problem or a licence we cannot use. It also brings its own dependencies. First I ask if Node 24 or Playwright already does the job. If not, I look at the package. Is it kept up to date? Does it have many users? How many dependencies does it bring? I check that it comes from the approved registry and that the licence is allowed. A test-only tool belongs in `devDependencies`. The pull request must include the lockfile change, so everyone gets the same version. The pipeline runs `npm audit` and `npm ci`. For the team, I write a short checklist with these questions. A checklist makes the review fair and quick, and nobody feels blamed.",

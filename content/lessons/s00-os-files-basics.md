@@ -51,7 +51,7 @@ There are three big families. They look different but do the same job.
 
 | OS | Where you meet it | Path separator | Shell you meet later |
 |---|---|---|---|
-| Windows | Most managed computers | `\` as in `C:\project\src` | PowerShell |
+| Windows | Most Windows laptops | `\` as in `C:\project\src` | PowerShell |
 | macOS | Apple laptops | `/` as in `/Users/mia/project` | zsh |
 | Linux | Servers and test machines in the cloud | `/` | bash |
 

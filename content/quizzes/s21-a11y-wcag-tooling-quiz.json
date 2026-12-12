@@ -99,7 +99,7 @@
         "axe only works on Mac"
       ],
       "answer": [1],
-      "explanation": "On a organization device you only install approved tools. So the academy teaches how to read an axe result and gives you Playwright checks that need no extra tool.",
+      "explanation": "On a managed device you only install approved tools. So the academy teaches how to read an axe result and gives you Playwright checks that need no extra tool.",
       "optionNotes": {
         "2": "Playwright can check roles, names, descriptions and focus. That is what the Boss does."
       }

@@ -275,7 +275,7 @@ function visualPage(m: Set<string>): string {
 <section class="cards" aria-label="Plans">
 <article class="card"><h2>Basic</h2><p>3 projects</p><p class="price">$5</p></article>
 <article class="card"><h2>Team</h2><p>20 projects</p><p class="price">$25</p></article>
-<article class="card"><h2>organization</h2><p>Unlimited projects</p><p class="price">$90</p></article>
+<article class="card"><h2>Organization</h2><p>Unlimited projects</p><p class="price">$90</p></article>
 </section>
 <section class="live" aria-label="Live counter">
 <p>Live counter: <span id="tick" data-testid="dynamic-region">Ticks: 0</span></p>

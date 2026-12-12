@@ -6,7 +6,7 @@
   "languages": [
     "js"
   ],
-  "instructions": "Here is the page:\n\n```html\n<header><nav aria-label=\"Main\"><a href=\"/\">Home</a></nav></header>\n<main>\n  <h1>Checkout</h1>\n  <h2>Order summary</h2>\n  <label for=\"em\">Email</label><input id=\"em\" type=\"email\">\n  <input type=\"checkbox\" id=\"tos\"><label for=\"tos\">I accept the terms</label>\n  <button>Pay now</button>\n  <button aria-label=\"Close dialog\">X</button>\n  <a href=\"/help\">Help center</a>\n  <img src=\"logo.png\" alt=\"organization logo\">\n  <div role=\"alert\">Card declined</div>\n</main>\n```\n\nFor each element below, write its **role** and its **accessible name** in `answers.js`. Use `''` when the element has no name. The academy asks the real browser: `getByRole(role, { name })` must find exactly that one element.\n\nHint for roles: `a` with href is a `link`; `h1`-`h6` are `heading`; `input type=\"email\"` is `textbox`.\n\nDone looks like: all eight elements are found by your role and name.",
+  "instructions": "Here is the page:\n\n```html\n<header><nav aria-label=\"Main\"><a href=\"/\">Home</a></nav></header>\n<main>\n  <h1>Checkout</h1>\n  <h2>Order summary</h2>\n  <label for=\"em\">Email</label><input id=\"em\" type=\"email\">\n  <input type=\"checkbox\" id=\"tos\"><label for=\"tos\">I accept the terms</label>\n  <button>Pay now</button>\n  <button aria-label=\"Close dialog\">X</button>\n  <a href=\"/help\">Help center</a>\n  <img src=\"logo.png\" alt=\"Organization logo\">\n  <div role=\"alert\">Card declined</div>\n</main>\n```\n\nFor each element below, write its **role** and its **accessible name** in `answers.js`. Use `''` when the element has no name. The academy asks the real browser: `getByRole(role, { name })` must find exactly that one element.\n\nHint for roles: `a` with href is a `link`; `h1`-`h6` are `heading`; `input type=\"email\"` is `textbox`.\n\nDone looks like: all eight elements are found by your role and name.",
   "skills": [
     "html-css-dom",
     "a11y-compat"
@@ -15,7 +15,7 @@
     "Role comes from the element (or a `role` attribute). Name comes from: aria-label, a connected label, alt text, or the text inside.",
     "The X button has an `aria-label`. That label wins over the visible text \"X\" because it is the accessible name.",
     "For the alert, use role `alert` and name `''`. The alert has no name.",
-    "`email`: textbox \"Email\". `terms`: checkbox \"I accept the terms\". `pay`: button \"Pay now\". `close`: button \"Close dialog\". `help`: link \"Help center\". `logo`: img \"organization logo\". `summary`: heading \"Order summary\". `alert`: alert ''."
+    "`email`: textbox \"Email\". `terms`: checkbox \"I accept the terms\". `pay`: button \"Pay now\". `close`: button \"Close dialog\". `help`: link \"Help center\". `logo`: img \"Organization logo\". `summary`: heading \"Order summary\". `alert`: alert ''."
   ],
   "learnerFile": {
     "js": "answers.js"

@@ -18,7 +18,7 @@ test('an input with only a placeholder falls back to it', () => {
   assert.equal(accessibleName({ tag: 'input', attrs: { placeholder: 'Search products' }, text: '' }), 'Search products', 'The placeholder is a last resort for inputs.');
 });
 test('images are named by alt', () => {
-  assert.equal(accessibleName({ tag: 'img', attrs: { alt: 'organization logo' }, text: '' }), 'organization logo', 'img uses alt.');
+  assert.equal(accessibleName({ tag: 'img', attrs: { alt: 'Organization logo' }, text: '' }), 'Organization logo', 'img uses alt.');
   assert.equal(accessibleName({ tag: 'img', attrs: { alt: '' }, text: '' }), '', 'An empty alt means "decorative": no name.');
 });
 test('an icon-only button without a label has no name', () => {

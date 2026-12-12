@@ -95,7 +95,7 @@
       ],
       "explanation": "Downloading programs is a change to the machine, so ask first. Never try to bypass a control. The academy also never downloads browsers by itself.",
       "optionNotes": {
-        "2": "Files from an unknown source can be unsafe, and it may break organization rules."
+        "2": "Files from an unknown source can be unsafe, and it may break local security rules."
       }
     }
   ]

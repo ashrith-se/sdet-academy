@@ -70,6 +70,17 @@ function chromiumPath(): string | null {
   }
 }
 
+function chromiumCachePath(executable: string): string | null {
+  // macOS places Chromium several levels inside a .app bundle, while Windows and Linux use shallower layouts.
+  // Find the versioned browser directory instead of relying on a fixed number of parent-directory steps.
+  let dir = path.dirname(executable);
+  while (dir !== path.dirname(dir)) {
+    if (/^chromium-\d+$/.test(path.basename(dir))) return path.dirname(dir);
+    dir = path.dirname(dir);
+  }
+  return null;
+}
+
 function sanitisedEnv(workspace: string): NodeJS.ProcessEnv {
   const src = process.env;
   const env: NodeJS.ProcessEnv = {};
@@ -85,7 +96,10 @@ function sanitisedEnv(workspace: string): NodeJS.ProcessEnv {
   // Browsers: keep an explicit override if the host had one, otherwise pin to the cache that holds our chromium.
   const exe = chromiumPath();
   if (src.PLAYWRIGHT_BROWSERS_PATH) env.PLAYWRIGHT_BROWSERS_PATH = src.PLAYWRIGHT_BROWSERS_PATH;
-  else if (exe) env.PLAYWRIGHT_BROWSERS_PATH = path.resolve(exe, '..', '..', '..');
+  else if (exe) {
+    const cachePath = chromiumCachePath(exe);
+    if (cachePath) env.PLAYWRIGHT_BROWSERS_PATH = cachePath;
+  }
   return env;
 }
 

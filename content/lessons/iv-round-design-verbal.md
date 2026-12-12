@@ -82,7 +82,7 @@ Here is the check for the end-to-end share. The tests take 4, 5 and 12 minutes. 
 
 {{check:iv-round-design-verbal-quiz:q2}}
 
-Also check what is faked. An outside organization that is slow and costs money is faked. Your own server is not. Also check the claim at the end. An honest claim names a gap.
+Also check what is faked. An external provider that is slow and costs money is faked. Your own server is not. Also check the claim at the end. An honest claim names a gap.
 
 {{check:iv-round-design-verbal-quiz:q3}}
 

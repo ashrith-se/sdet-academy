@@ -8,7 +8,7 @@ Terminology: **Phase 0-8** = build phases. **Stage 0-23** = curriculum units. **
 Each lesson is a short mission, 15-40 minutes, with this shape:
 
 1. `**Mission:**` one sentence saying what the learner will be able to DO ("By the end you can read any package.json and predict what `npm run` will do").
-2. **Hook:** a 2-4 sentence real-world scenario (a flaky checkout, a teammate's broken script). Relatable, not organization.
+2. **Hook:** a 2-4 sentence real-world scenario (a flaky checkout, a teammate's broken script). Relatable, not businesslike.
 3. **Concepts, 2-4 per lesson.** For each concept: plain-language explanation (define every acronym on first use), a relatable analogy (`> **Analogy:** ...`), a small visual (a ```` ```diagram ```` fence: boxes/arrows in ASCII, or a small table), a tiny worked example with expected output shown. Then immediately a **micro-challenge** (2-5 lines of learner code, or one question) placed with a marker (section 6). Instant feedback, then the next concept.
 4. `> **Common mistake:** ...` callouts where learners really slip.
 5. **Debug mission:** a realistic broken thing to diagnose and fix (exercise kind `debug`). Frame it as a mystery to solve.

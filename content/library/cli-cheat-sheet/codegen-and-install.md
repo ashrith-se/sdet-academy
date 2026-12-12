@@ -32,7 +32,7 @@ npx playwright install chromium         # install one browser
 ```
 Other options: `--with-deps`, `--force`, `--only-shell`, `--no-shell`, `--no-progress`, `--no-remove`.
 
-Common mistake: running `install` on a organization computer without asking. It downloads files. Run `--dry-run` first, and ask your team which browser versions are approved.
+Common mistake: running `install` on a managed computer without asking. It downloads files. Run `--dry-run` first, and ask your team which browser versions are approved.
 
 In plain English: codegen watches you and writes the code. Install gets the browsers.
 

@@ -174,13 +174,13 @@ Pipelines often hold powerful things: passwords, access to servers, and the powe
 
 So follow this rule, always:
 
-> **Never connect to or change a organization pipeline without written permission.** This includes its settings, its secrets, its triggers and its runners. Ask the owner first, and keep the answer in writing.
+> **Never connect to or change a shared pipeline without written permission.** This includes its settings, its secrets, its triggers and its runners. Ask the owner first, and keep the answer in writing.
 
 What you may do on your own: read a pipeline file in a project you were given access to, and learn from it. What you may not do: press a run button, edit a pipeline, or copy a secret out, unless the owner agreed in writing.
 
 This academy follows the same rule. It never connects to any real pipeline.
 
-In plain English: look and learn freely. Do not touch a organization pipeline until someone in charge says yes in writing.
+In plain English: look and learn freely. Do not touch a shared pipeline until someone in charge says yes in writing.
 
 ## Check yourself
 
@@ -188,7 +188,7 @@ Now answer this question. Then do the quiz. It uses short pipeline examples and 
 
 {{check:s16-ci-concepts-quiz:q7}}
 
-> **Interview connection:** "What is CI/CD and what is your part in it?" A strong answer: "A robot builds and tests every change. I write reliable tests, tag a small smoke set for pull requests, and run the full regression at night. I help read failures and keep the gate trustworthy. I never change a organization pipeline without permission."
+> **Interview connection:** "What is CI/CD and what is your part in it?" A strong answer: "A robot builds and tests every change. I write reliable tests, tag a small smoke set for pull requests, and run the full regression at night. I help read failures and keep the gate trustworthy. I never change a shared pipeline without permission."
 
 ## What you just unlocked
 

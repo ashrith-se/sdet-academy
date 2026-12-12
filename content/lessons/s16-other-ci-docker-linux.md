@@ -8,7 +8,7 @@ You join a new team. Last team used GitHub Actions. This team uses Jenkins for o
 
 In this lesson you read a tiny file from each tool. Each time you will see the same parts: a trigger, a runner, steps and artifacts.
 
-**Honest note:** this lesson has no code to run. The academy never connects to Jenkins or Azure DevOps. You read the examples as text and answer questions about them. Never connect to a organization pipeline without written permission.
+**Honest note:** this lesson has no code to run. The academy never connects to Jenkins or Azure DevOps. You read the examples as text and answer questions about them. Never connect to a shared pipeline without written permission.
 
 ## Concept 1: Jenkins
 

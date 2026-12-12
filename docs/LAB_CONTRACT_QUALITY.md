@@ -137,7 +137,7 @@ await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
 ```
 
 ## 4. /lab/visual.html  (visual checks)
-Title "Visual lab", h1 "Visual lab". A fixed layout: top bar, logo (48 x 48 px, `getByTestId('logo')`, at x = 24 on the page), three plan cards (`Basic`, `Team`, `organization`) inside `getByRole('region', { name: 'Plans' })`. Blue accent `#1d4ed8`. Fonts are `system-ui` with fixed sizes. No animation, no date, no random data.
+Title "Visual lab", h1 "Visual lab". A fixed layout: top bar, logo (48 x 48 px, `getByTestId('logo')`, at x = 24 on the page), three plan cards (`Basic`, `Team`, `Organization`) inside `getByRole('region', { name: 'Plans' })`. Blue accent `#1d4ed8`. Fonts are `system-ui` with fixed sizes. No animation, no date, no random data.
 
 Dynamic region: `getByTestId('dynamic-region')` shows `Ticks: N` and goes up by one every second. It has a fixed width, so the layout does not move. **Mask it** in screenshots: `mask: [page.getByTestId('dynamic-region')]`.
 

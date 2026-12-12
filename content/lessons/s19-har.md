@@ -4,7 +4,7 @@
 
 ## Hook
 
-A new teammate records a HAR file from the real test system and puts it in the shared project. A week later a security check finds a real access token in that file. The token let anyone read the organization data. A HAR file is useful, but it records everything, including secrets.
+A new teammate records a HAR file from the real test system and puts it in the shared project. A week later a security check finds a real access token in that file. The token let anyone read the customer data. A HAR file is useful, but it records everything, including secrets.
 
 ## Code you will see
 

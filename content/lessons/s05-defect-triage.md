@@ -2,7 +2,7 @@
 
 ## Hook
 
-Two bugs land on the board on the same morning. One is a typo in the organization name on the home page. The other crashes a rarely used admin tool.
+Two bugs land on the board on the same morning. One is a typo in the site name on the home page. The other crashes a rarely used admin tool.
 
 Which one goes first? A new tester says: "The crash. It is more severe." The product owner says: "The typo. The CEO shows the site to customers tomorrow."
 

@@ -35,7 +35,7 @@ Tests leave data behind. A good project cleans up, or it uses data that does not
 
 In this academy the practice app has one reset: `POST /__reset`. It puts the **practice app** back to its start. That means the fake accounts, balances, transfers, beneficiaries and the audit log of the bank. It also logs everyone out and restarts the counters, so the next transfer is `TRF-0001` again.
 
-The reset does **not** touch your lesson progress, your saved code or your mastery. Those live somewhere else. In a real organization you would not have such a reset. You would clean up with test accounts and delete routes. The academy reset is a practice tool.
+The reset does **not** touch your lesson progress, your saved code or your mastery. Those live somewhere else. In a production system you would not have such a reset. You would clean up with test accounts and delete routes. The academy reset is a practice tool.
 
 {{check:p06-bank-assessment-quiz:q2}}
 

@@ -39,7 +39,7 @@ This is the curriculum baseline. Every topic required by the Master Brief (MB), 
 | 15 | Framework architecture and Page Object Model | Build a small reusable automation framework rather than a collection of unrelated test files. | 5 topics |
 | 16 | Test design and data-driven automation | Design a data-driven suite with reliable test isolation. | 8 topics |
 | 17 | Database and test data concepts | Set up synthetic test data and validate a workflow through UI and a test database where appropriate. | 1 topics |
-| 18 | CI/CD and DevOps | Configure a sample pipeline to run Playwright tests and publish reports (no real organization pipeline). | 4 topics |
+| 18 | CI/CD and DevOps | Configure a sample pipeline to run Playwright tests and publish reports (no production pipeline). | 4 topics |
 | 19 | Advanced testing practices | Build a cross-browser and accessibility-aware test suite. | 10 topics |
 | 20 | Enterprise automation standards | Review an automation framework and propose measurable improvements. | 5 topics |
 | 21 | End-to-end projects | Complete projects with requirements, starter tasks, milestones, test cases, failure scenarios and an independent assessment. | 3 topics |
@@ -862,7 +862,7 @@ Section: `cicd-reporting` · Build phase: 6 · Source: EX §20
 
 - Phase 6 · target depth: content · tracks: shared · original levels: 18 · Built: s16-ci-concepts (content)
 - Skills: ci-cd-yaml · Sources: EX §20, MB L18
-- Subtopics: What CI/CD means and why tests run in pipelines; Pipeline, job, step, runner, artifact; Git branch and pull-request workflow; Pipeline triggers; Smoke versus regression; nightly execution; Pull request quality gates; Never connect to or modify a organization pipeline without explicit authorisation
+- Subtopics: What CI/CD means and why tests run in pipelines; Pipeline, job, step, runner, artifact; Git branch and pull-request workflow; Pipeline triggers; Smoke versus regression; nightly execution; Pull request quality gates; Never connect to or modify a shared pipeline without explicit authorisation
 - Practice and assessment: Scenario questions; pipeline-reading exercises
 
 ### s16-yaml-basics: YAML from beginner level
@@ -876,7 +876,7 @@ Section: `cicd-reporting` · Build phase: 6 · Source: EX §20
 
 - Phase 6 · target depth: hands-on · tracks: both · original levels: 18 · Built: s16-gha-workflow-basics (hands-on), s16-gha-practical-outcome (hands-on), s16-gha-scale-matrix-shard (hands-on), s16-gha-flaky-secrets (hands-on)
 - Skills: ci-cd-yaml, parallel-sharding, reporting · Sources: EX §20, MB L18
-- Subtopics: Dependency installation and lockfiles; Browser installation in an approved CI environment; Run Playwright; fail the pipeline on test failure; Publish reports and artifacts; Caching; Matrix execution, parallel jobs and sharding; Retries and flaky tests in CI; failure triage; Environment secrets; Practical outcome: sample pipeline (no real organization pipeline)
+- Subtopics: Dependency installation and lockfiles; Browser installation in an approved CI environment; Run Playwright; fail the pipeline on test failure; Publish reports and artifacts; Caching; Matrix execution, parallel jobs and sharding; Retries and flaky tests in CI; failure triage; Environment secrets; Practical outcome: sample pipeline (no production pipeline)
 - Practice and assessment: Author a workflow YAML validated structurally; no real pipeline is run
 
 ### s16-other-ci-docker-linux: Jenkins, Azure DevOps, Docker and Linux essentials (concepts)

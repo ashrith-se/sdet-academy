@@ -15,7 +15,7 @@
     "dev:api": "tsx watch src/server/index.ts",
     "dev:practice": "tsx watch src/practice-app/index.ts",
     "dev:web": "vite",
-    "dev": "concurrently -k -n api,practice,web \"npm:dev:api\" \"npm:dev:practice\" \"npm:dev:web\"",
+    "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
     "build": "vite build",
     "start": "npm run build && tsx src/server/index.ts --serve-web"
   },

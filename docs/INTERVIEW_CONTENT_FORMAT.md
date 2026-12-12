@@ -1,6 +1,6 @@
 # Interview Centre and Knowledge Library: content format (Phase 7)
 
-Authors write under `content/_wip/<author>/` and install with `npx tsx scripts/content-tool.ts sandbox|install <author>`. Check files with `npx tsx scripts/interview-check.ts content/_wip/<author>` before installing. The schemas are in `src/shared/schemas.ts` (`InterviewQuestion`, `MockDef`, `LibraryMeta`). All learner-facing words follow CLAUDE.md "Plain wording" (short sentences, no idioms, terms defined, no promise of a job).
+Authors write under `content/_wip/<author>/` and install with `npx tsx scripts/content-tool.ts sandbox|install <author>`. Check files with `npx tsx scripts/interview-check.ts content/_wip/<author>` before installing. The schemas are in `src/shared/schemas.ts` (`InterviewQuestion`, `MockDef`, `LibraryMeta`). All learner-facing words follow the plain-language rules in `CONTENT_GUIDE.md` (short sentences, no idioms, terms defined, no promise of a job).
 
 ## Question bank: `interview/<area>.json`
 One file per area. File name = area id. The 15 area ids: computer-terminal, node-npm, js-async, typescript, web-browser, http-testing, git, playwright-ui, api-auth, network-mocking, framework-design, debugging-flaky, cicd-yaml, sdet-scenarios, architecture-communication.

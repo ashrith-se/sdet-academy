@@ -27,7 +27,7 @@ Sam types `npm install` on the restricted network. After a minute the screen fil
   done: a long list of "added 120 packages"
 ```
 
-The **registry** is an online store of packages. Many companies run their own copy, a **mirror**, so that every package can be checked. On a managed computer, the approved mirror is the only place you should install from.
+The **registry** is an online store of packages. Many some teams run their own copy, a **mirror**, so that every package can be checked. On a managed computer, the approved mirror is the only place you should install from.
 
 {{exercise:s01-npm-install-safely-what-happens}}
 
@@ -47,7 +47,7 @@ Most failures come from three places.
 
 > **Analogy:** An install is a delivery. The truck can be late (network), the building can have a locked gate (permission), or the address can be wrong (typo).
 
-**Never** bypass organization protections to make an install work. That means no turning off the antivirus, no administrator tricks, and no hotspots. Ask IT or your lead instead. They can fix the real cause.
+**Never** bypass security controls to make an install work. That means no turning off the antivirus, no administrator tricks, and no hotspots. Ask IT or your lead instead. They can fix the real cause.
 
 {{exercise:s01-npm-install-safely-cause}}
 
@@ -83,7 +83,7 @@ Review three dependencies. Keep the good one, remove the pointless one, and flag
 
 The quiz also asks what to do about a package that is not on the approved list.
 
-> **Interview connection:** "How do you decide whether to add a new dependency?" A good answer: Do I really need it? Is it maintained and widely used? What does it bring with it? Can the team review it? Is it allowed by organization rules?
+> **Interview connection:** "How do you decide whether to add a new dependency?" A good answer: Do I really need it? Is it maintained and widely used? What does it bring with it? Can the team review it? Is it allowed by local security rules?
 
 ## What you just unlocked
 

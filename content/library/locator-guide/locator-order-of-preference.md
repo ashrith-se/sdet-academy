@@ -10,7 +10,7 @@ Purpose: pick the most stable locator first, and use CSS or XPath last.
 | 2 | `getByLabel('Email')` | Form fields that have a label. |
 | 3 | `getByPlaceholder('Search')` | Fields with no label but with placeholder text. |
 | 4 | `getByText('Order placed')` | Plain text that is not a control. |
-| 5 | `getByAltText('organization logo')`, `getByTitle('Close')` | Images and elements with a title. |
+| 5 | `getByAltText('Organization logo')`, `getByTitle('Close')` | Images and elements with a title. |
 | 6 | `getByTestId('cart-total')` | Elements with no good role or text. Needs a `data-testid` attribute. |
 | 7 | `locator('css=...')` or `locator('xpath=...')` | Last choice, when nothing above works. |
 

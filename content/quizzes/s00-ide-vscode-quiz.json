@@ -65,7 +65,7 @@
       "answer": [
         0
       ],
-      "explanation": "Extensions are programs. On a organization device you install only what is approved. Ask first."
+      "explanation": "Extensions are programs. On a managed device you install only what is approved. Ask first."
     },
     {
       "id": "q5",

@@ -28,7 +28,7 @@
     {
       "id": "q2",
       "type": "single",
-      "prompt": "The orders API calls a card gateway owned by another organization. Each real call costs money. What is the best test plan for the rule \"an empty cart cannot be paid\"?",
+      "prompt": "The orders API calls a card gateway owned by an external provider. Each real call costs money. What is the best test plan for the rule \"an empty cart cannot be paid\"?",
       "options": [
         "An API test with the gateway replaced by a stub",
         "An end-to-end test that pays with a real card",
@@ -69,7 +69,7 @@
       "prompt": "Select every part that should usually run for REAL in your API tests.",
       "options": [
         "Your own orders API on localhost",
-        "A paid card gateway from another organization",
+        "A paid card gateway from an external provider",
         "Your own test database that starts in a second",
         "A third-party weather widget"
       ],
@@ -77,9 +77,9 @@
         0,
         2
       ],
-      "explanation": "Your own fast local parts give honest results, so run them for real. Parts that belong to another organization, cost money or are slow get a double.",
+      "explanation": "Your own fast local parts give honest results, so run them for real. Parts that belong to an external provider, cost money or are slow get a double.",
       "optionNotes": {
-        "1": "It costs money and another organization controls it. Use a double.",
+        "1": "It costs money and another security controls it. Use a double.",
         "3": "It is outside your control and not part of your rules. Use a double."
       }
     },

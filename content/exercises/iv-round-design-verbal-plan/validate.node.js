@@ -43,7 +43,7 @@ test('problem 2: totalMinutes is the real sum of the selected tests', () => {
 
 test('problem 3: the outside provider is faked and our own server is not', () => {
   assert.ok(Array.isArray(plan.mocked), 'plan.mocked must be a list.');
-  assert.ok(plan.mocked.includes('giftcard-provider'), 'The gift card provider is an outside organization that is slow and costs money. Fake it in tests.');
+  assert.ok(plan.mocked.includes('giftcard-provider'), 'The gift card provider is an external provider that is slow and costs money. Fake it in tests.');
   assert.ok(!plan.mocked.includes('orders-api'), 'orders-api is our own local server. If you fake it, the test no longer tests it. Remove it from the faked list.');
 });
 

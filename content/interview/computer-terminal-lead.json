@@ -57,7 +57,7 @@
       "multi": false,
       "explanation": "A Node script uses the same code on Windows and Linux, for example `fs.rmSync(\"test-results\", { recursive: true, force: true })`. A shell command such as `rm -rf` exists only in some shells. A shared rule that uses Node removes the problem for everyone.",
       "optionNotes": {
-        "0": "This forces a setup step on people and does not fix the script. Some organization computers do not allow it.",
+        "0": "This forces a setup step on people and does not fix the script. Some managed computers do not allow it.",
         "2": "Two scripts must be kept in step. One of them will soon be old, and people will pick the wrong one.",
         "3": "The step exists for a reason, such as removing old reports. Doing it by hand will be forgotten, and the results will be wrong."
       }

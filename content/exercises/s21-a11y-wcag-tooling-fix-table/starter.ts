@@ -7,7 +7,7 @@ export const FIXES: Record<string, string> = {
 };
 
 // Done for you: adds the fix to the first tag of the HTML.
-// Example: applyFix('<img src="a.svg">', 'image-alt') gives '<img alt="organization logo" src="a.svg">'.
+// Example: applyFix('<img src="a.svg">', 'image-alt') gives '<img alt="Organization logo" src="a.svg">'.
 export function applyFix(html: string, ruleId: string): string {
   const fix = FIXES[ruleId] ?? '';
   return html.replace(/^<(\w+)/, `<$1 ${fix}`);

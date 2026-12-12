@@ -110,7 +110,7 @@
     {
       "id": "q6",
       "type": "single",
-      "prompt": "A checkout test fails about once a week. The error shows that `/api/rates`, a service run by another organization, took 12 seconds to answer. Which change removes this cause?",
+      "prompt": "A checkout test fails about once a week. The error shows that `/api/rates`, a service run by an external provider, took 12 seconds to answer. Which change removes this cause?",
       "options": [
         "Add `retries: 5` to the config",
         "Add `await page.waitForTimeout(15000)` before the check",

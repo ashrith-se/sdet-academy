@@ -74,7 +74,7 @@ Here is a mystery based on exactly that.
 
 **In plain English:** a dot means "not saved". Ctrl+S fixes it.
 
-## Concept 3: the daily routine and organization rules
+## Concept 3: the daily routine and local security rules
 
 Your day in VS Code will look like this:
 

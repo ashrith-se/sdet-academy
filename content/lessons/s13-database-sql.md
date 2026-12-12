@@ -150,7 +150,7 @@ A **database client** is the code that connects your program to a database.
 | PostgreSQL | the `pg` package | `$1`, `$2` |
 | MySQL | the `mysql2` package | `?` |
 
-The steps are the same everywhere: connect, run a query with parameters, read the rows, close. This course only runs SQLite, because it needs no server and no install. If your organization uses PostgreSQL, you would learn the connection details there and reuse everything else.
+The steps are the same everywhere: connect, run a query with parameters, read the rows, close. This course only runs SQLite, because it needs no server and no install. If your project uses PostgreSQL, you would learn the connection details there and reuse everything else.
 
 ## Check yourself
 

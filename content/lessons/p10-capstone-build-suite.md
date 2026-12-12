@@ -36,7 +36,7 @@ await page.goto('/shop/checkout.html');
 
 **Set-up** makes the data the test needs. **Clean-up** removes what the test left behind. Without clean-up one test can break the next one: the history would show two orders, not one.
 
-In this academy the clean-up is `POST /__reset`. It puts the practice app back to its start. It never touches your progress. A real organization has no such button, so there you use test accounts and delete calls.
+In this academy the clean-up is `POST /__reset`. It puts the practice app back to its start. It never touches your progress. A real application has no such button, so there you use test accounts and delete calls.
 
 > **Analogy:** a cook sets the table before the guests come and washes the dishes after. Nobody blames the guests for a dirty table.
 

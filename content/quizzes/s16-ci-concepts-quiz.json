@@ -111,7 +111,7 @@
     {
       "id": "q7",
       "type": "single",
-      "prompt": "A tester is curious. They have a organization pipeline link and want to press Run, just to see what happens. Nobody asked them to. What should they do?",
+      "prompt": "A tester is curious. They have a shared pipeline link and want to press Run, just to see what happens. Nobody asked them to. What should they do?",
       "options": [
         "Press Run. One run does no harm",
         "Change a small setting to see the effect",
@@ -119,7 +119,7 @@
         "Copy the secrets so they can try it at home"
       ],
       "answer": [2],
-      "explanation": "Never connect to or change a organization pipeline without written permission. Even one run can use paid machines, send alerts or block other people's work.",
+      "explanation": "Never connect to or change a shared pipeline without written permission. Even one run can use paid machines, send alerts or block other people's work.",
       "optionNotes": {
         "0": "A run may deploy, send alerts or use shared machines. It is not harmless.",
         "1": "Changing settings is exactly what needs written permission.",

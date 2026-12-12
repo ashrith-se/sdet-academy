@@ -80,7 +80,7 @@
       "answer": [0, 1, 3],
       "explanation": "The command installs the browser and its system packages. Run it only in an approved CI environment. On the managed computer, never install anything that is not approved.",
       "optionNotes": {
-        "2": "managed computers have rules about installing software. The academy already has the browsers it needs."
+        "2": "Managed computers have rules about installing software. The academy already has the browsers it needs."
       }
     }
   ]

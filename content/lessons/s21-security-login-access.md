@@ -32,7 +32,7 @@ She did not break anything. She only read what the shop showed her. But the shop
 
 ## Concept 1: authentication and authorisation
 
-First an example. You walk into an office building. At the door, a guard checks your badge. That check says who you are. Inside, your badge opens some rooms but not the server room.
+First an example. You walk into an building. At the door, a guard checks your badge. That check says who you are. Inside, your badge opens some rooms but not the server room.
 
 Two ideas are in that story.
 

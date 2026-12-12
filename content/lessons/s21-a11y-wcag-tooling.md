@@ -116,7 +116,7 @@ In plain English: use roles, names, attributes and focus checks. They find bugs 
 
 **axe** (from the axe-core project) is a popular tool that runs rules on a page and returns a list of problems. It can be called from a Playwright test.
 
-**The academy does not run axe.** It is not installed. Adding a tool needs approval first. On a organization device, you only install what is approved. So this lesson teaches axe as an idea. You learn to read its results, because that skill is the same later.
+**The academy does not run axe.** It is not installed. Adding a tool needs approval first. On a managed device, you only install what is approved. So this lesson teaches axe as an idea. You learn to read its results, because that skill is the same later.
 
 An axe result is an object. These are the parts you need:
 

@@ -63,7 +63,7 @@
         "So the reports look nicer"
       ],
       "answer": [0],
-      "explanation": "A test that leaves an order behind can break the next test. For example the history count would be 2, not 1. A clean-up step keeps each test independent. A real organization usually has no reset call, so there you clean up with test accounts and delete calls.",
+      "explanation": "A test that leaves an order behind can break the next test. For example the history count would be 2, not 1. A clean-up step keeps each test independent. A production system usually has no reset call, so there you clean up with test accounts and delete calls.",
       "optionNotes": {
         "2": "A reset costs a little time. The reason is a safe start, not speed."
       }

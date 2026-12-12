@@ -30,7 +30,7 @@ A local-first, single-user learning app that takes a beginner to an interview-re
 - **Chromium only.** Firefox, WebKit, real cross-browser runs, real `toHaveScreenshot` baselines, axe, k6, Docker, a real CI pipeline and VS Code are taught and quizzed, not executed. Lessons say so where it applies.
 - **Written and spoken answers cannot be judged.** Strategy, defect-report, framework-review and verbal tasks are checked for structure and facts (planted problem ids, numbers, ordering); the lessons say the academy cannot judge writing quality. Open interview questions are self-rated after an attempt and labelled that way. There is no AI.
 - **Interview and readiness results are evidence of practice, not a guarantee** of interview success or a job; the pages say so. Interview results never raise mastery or give XP.
-- **Text-and-quiz-only sub-items** are listed in REQUIREMENTS_TRACEABILITY.md (sections P and Q).
+- **Text-and-quiz-only sub-items** are labeled in the course map and relevant lessons.
 - **A timing-sensitive debug mission can still flake** on a very loaded machine; one was found in about 400 Playwright-mode checks and fixed. Real runs take 12-60 seconds each, longer under load.
 - **Excluded by decision:** BDD/Cucumber (user decision), the AI Interview Coach and other AI features (spec section 35).
 - **Not done by a human yet:** a hands-on review of the finished app in a browser by the user.

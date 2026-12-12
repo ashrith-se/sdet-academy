@@ -94,7 +94,7 @@ The cause: the users were deleted while orders still pointed to them. Delete the
 
 ## Concept 4: privacy, and what Playwright is not
 
-**Synthetic data and privacy.** Test databases hold made-up data only. Never copy real customers into a test database. If a organization offers a copy of production, ask for removed or scrambled personal data first. Also never put a real database password in code (see the environments lesson).
+**Synthetic data and privacy.** Test databases hold made-up data only. Never copy real customers into a test database. If an organization offers a copy of production, ask for removed or scrambled personal data first. Also never put a real database password in code (see the environments lesson).
 
 **Why Playwright is not a database testing tool.** Playwright drives a browser. It can call web APIs. It does not test database design, speed of queries or data rules by itself. A database client such as `node:sqlite` or `pg` does that job. They work together:
 

@@ -14,7 +14,7 @@
 
 ## Hook
 
-Omar's tests pass on his laptop. On the build server they log in to the real organization website, because the address was typed in the test. They create 40 fake orders in production. A real customer sees one.
+Omar's tests pass on his laptop. On the build server they log in to the real production website, because the address was typed in the test. They create 40 fake orders in production. A real customer sees one.
 
 The tests were fine. The setup was not. Where and as whom a test runs must be a setting, not code.
 

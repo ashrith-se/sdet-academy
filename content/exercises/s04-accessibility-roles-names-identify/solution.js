@@ -4,7 +4,7 @@ export default {
   pay: { role: 'button', name: 'Pay now' },
   close: { role: 'button', name: 'Close dialog' },
   help: { role: 'link', name: 'Help center' },
-  logo: { role: 'img', name: 'organization logo' },
+  logo: { role: 'img', name: 'Organization logo' },
   summary: { role: 'heading', name: 'Order summary' },
   alert: { role: 'alert', name: '' },
 };

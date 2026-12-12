@@ -6,5 +6,11 @@ test-results/
 playwright-report/
 *.log
 .env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
 
 content/_wip/
+# Local project plans, original specs, and AI setup notes. Do not publish these.
+project-notes/

@@ -4,7 +4,7 @@
 
 ## Hook
 
-A support agent says: "Customers on the train lose their cart." The cart works in the office. On a train the network drops for ten seconds. The app never shows an error and the order is lost. You can test this in the office. You only need to switch the network off for a moment.
+A support agent says: "Customers on the train lose their cart." The cart works on a stable network. On a train the network drops for ten seconds. The app never shows an error and the order is lost. You can test this on a stable network. You only need to switch the network off for a moment.
 
 ## Code you will see
 

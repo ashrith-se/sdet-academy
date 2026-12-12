@@ -2,7 +2,7 @@
 // Feature: a gift card at checkout. You have 25 minutes of test time. Write your design answer in the object `answer`.
 //
 // Facts you can trust:
-//   - 'giftcard-provider' is an outside organization. It is slow and it charges money for each call. Fake it in tests.
+//   - 'giftcard-provider' is an external provider. It is slow and it charges money for each call. Fake it in tests.
 //   - 'orders-api' is our own server. It runs on the local machine. Test against the real one.
 //   - The practice app can be put back to its start with POST /__reset.
 export const areas = [

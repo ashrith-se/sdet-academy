@@ -1,6 +1,6 @@
 [
   {"id": "s16-ci-concepts", "title": "CI/CD concepts and pipeline vocabulary", "stage": 16, "legacyLevels": [18], "tracks": "shared", "phase": 6, "depthTarget": "content",
-   "subtopics": ["What CI/CD means and why tests run in pipelines", "Pipeline, job, step, runner, artifact", "Git branch and pull-request workflow", "Pipeline triggers", "Smoke versus regression; nightly execution", "Pull request quality gates", "Never connect to or modify a organization pipeline without explicit authorisation"],
+   "subtopics": ["What CI/CD means and why tests run in pipelines", "Pipeline, job, step, runner, artifact", "Git branch and pull-request workflow", "Pipeline triggers", "Smoke versus regression; nightly execution", "Pull request quality gates", "Never connect to or modify a shared pipeline without explicit authorisation"],
    "practice": ["Scenario questions; pipeline-reading exercises"],
    "skills": ["ci-cd-yaml"], "sources": ["EX §20", "MB L18"]},
   {"id": "s16-yaml-basics", "title": "YAML from beginner level", "stage": 16, "legacyLevels": [18], "tracks": "shared", "phase": 6, "depthTarget": "hands-on",
@@ -8,7 +8,7 @@
    "practice": ["Fix invalid YAML; validate structure by parsing it"],
    "skills": ["ci-cd-yaml"], "sources": ["EX §20", "MB L18"]},
   {"id": "s16-github-actions-pipeline", "title": "GitHub Actions sample pipeline for Playwright", "stage": 16, "legacyLevels": [18], "tracks": "both", "phase": 6, "depthTarget": "hands-on",
-   "subtopics": ["Dependency installation and lockfiles", "Browser installation in an approved CI environment", "Run Playwright; fail the pipeline on test failure", "Publish reports and artifacts", "Caching", "Matrix execution, parallel jobs and sharding", "Retries and flaky tests in CI; failure triage", "Environment secrets", "Practical outcome: sample pipeline (no real organization pipeline)"],
+   "subtopics": ["Dependency installation and lockfiles", "Browser installation in an approved CI environment", "Run Playwright; fail the pipeline on test failure", "Publish reports and artifacts", "Caching", "Matrix execution, parallel jobs and sharding", "Retries and flaky tests in CI; failure triage", "Environment secrets", "Practical outcome: sample pipeline (no production pipeline)"],
    "practice": ["Author a workflow YAML validated structurally; no real pipeline is run"],
    "skills": ["ci-cd-yaml", "parallel-sharding", "reporting"], "sources": ["EX §20", "MB L18"]},
   {"id": "s16-other-ci-docker-linux", "title": "Jenkins, Azure DevOps, Docker and Linux essentials (concepts)", "stage": 16, "legacyLevels": [18], "tracks": "shared", "phase": 6, "depthTarget": "content",

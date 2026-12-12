@@ -50,8 +50,8 @@ Most services depend on other services. The orders service needs a database, a p
 
 ```diagram
   test --> orders API --> database        (yours, local, fast)
-                     \--> card gateway    (other organization, paid)
-                      \-> email service   (other organization, slow)
+                     \--> card gateway    (external provider, paid)
+                      \-> email service   (external provider, slow)
 ```
 
 For each dependency ask three questions. Do I own it? Is it fast? Can it cost money or send real mail? Your answers decide what you replace with a test double in the next concept.
@@ -136,7 +136,7 @@ Use this rule of choice:
 
 | Situation | Choice |
 |---|---|
-| Another organization owns it | double |
+| An external provider owns it | double |
 | It costs money or sends real messages | double |
 | It is slow or often down | double |
 | You own it, it runs on your machine, and it is fast | real |

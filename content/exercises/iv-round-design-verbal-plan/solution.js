@@ -4,7 +4,7 @@
 // Facts you can trust:
 //   - The test time budget is 25 minutes.
 //   - Slow end-to-end tests (level 'e2e') may use at most half of the planned minutes.
-//   - 'giftcard-provider' is an outside organization. It is slow and it charges money for each call. Fake it in tests.
+//   - 'giftcard-provider' is an external provider. It is slow and it charges money for each call. Fake it in tests.
 //   - 'orders-api' is our own server. It runs on the local machine. Test against the real one.
 //   - The practice app can be put back to its start with POST /__reset.
 export const tests = [

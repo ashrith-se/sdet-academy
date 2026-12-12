@@ -6,7 +6,7 @@
 
 ## Concept 1: Remotes, a repository copied somewhere else
 
-A **remote** is another copy of the same repository, usually on a server (GitHub, a organization server). Yours is typically named `origin`. Four commands move work between copies:
+A **remote** is another copy of the same repository, usually on a server (GitHub, a shared server). Yours is typically named `origin`. Four commands move work between copies:
 
 ```diagram
    YOUR COMPUTER                              THE REMOTE (origin)
